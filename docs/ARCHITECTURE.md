@@ -18,6 +18,7 @@ TBD.
 - `src/smagx/secret_redaction.py` — exact-match secret redaction and sensitive env collection. Ported from `smag-governance/src/secret-redaction.mjs`; parity via `tests/fixtures/secret_redaction_parity.json` (19 recorded cases).
 - `src/smagx/executor_routing.py` — executor route classification and availability resolution. Ported from `executor-routing-policy.mjs`; parity via `tests/fixtures/executor_routing_parity.json` (70 recorded cases).
 - `src/smagx/executor_fallback.py` — supervised fallback chain (fallback only after RUNTIME_FAILED, explicit execution log). Ported from `executor-fallback.mjs`; parity via `tests/fixtures/executor_fallback_parity.json` (9 scripted cases). The source's J8 authorization check is unreachable through this entry point; recorded in the module docstring and a test.
+- `src/smagx/process_runner.py` — single child-process runner (POSIX path only): minimal/allowlist/inherit environment policy, output redaction, timeout and cancel that kill the process group. Ported from `smag-governance/src/process.mjs` and `environment.mjs`; parity via `tests/fixtures/process_runner_parity.json` (10 scenarios run on real `sh`). Windows invocation is not ported and not verified; see ADR-0006.
 
 ## External interfaces
 
