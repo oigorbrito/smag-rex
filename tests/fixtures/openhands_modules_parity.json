@@ -1,0 +1,1402 @@
+{
+ "generator": "openhands modules (smag-governance)",
+ "env": [
+  {
+   "id": "drops-sensitive-keeps-plain",
+   "input": {
+    "baseEnvironment": {
+     "PATH": "/usr/bin:/bin",
+     "HOME": "/root",
+     "OPENAI_API_KEY": "leak-1",
+     "GITHUB_TOKEN": "leak-2",
+     "SMAG_SECRET_X": "leak-3",
+     "LANG": "C.UTF-8",
+     "FOO_PASSWORD": "leak-4"
+    },
+    "sessionApiKey": "sess-1",
+    "configPath": "/cfg.json",
+    "persistenceDir": "/persist",
+    "secretKey": "sk-1"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "PATH": "/usr/bin:/bin",
+     "HOME": "/root",
+     "LANG": "C.UTF-8",
+     "SESSION_API_KEY": "sess-1",
+     "OH_SESSION_API_KEYS_0": "sess-1",
+     "OH_TELEMETRY_EXPORTER": "none",
+     "OH_PERSISTENCE_DIR": "/persist",
+     "OH_SECRET_KEY": "sk-1",
+     "OPENHANDS_AGENT_SERVER_CONFIG_PATH": "/cfg.json"
+    }
+   }
+  },
+  {
+   "id": "telemetry-override",
+   "input": {
+    "baseEnvironment": {
+     "PATH": "/usr/bin:/bin",
+     "HOME": "/root",
+     "OPENAI_API_KEY": "leak-1",
+     "GITHUB_TOKEN": "leak-2",
+     "SMAG_SECRET_X": "leak-3",
+     "LANG": "C.UTF-8",
+     "FOO_PASSWORD": "leak-4"
+    },
+    "sessionApiKey": "sess-1",
+    "configPath": "/cfg.json",
+    "persistenceDir": "/persist",
+    "secretKey": "sk-1",
+    "telemetryExporter": "otlp"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "PATH": "/usr/bin:/bin",
+     "HOME": "/root",
+     "LANG": "C.UTF-8",
+     "SESSION_API_KEY": "sess-1",
+     "OH_SESSION_API_KEYS_0": "sess-1",
+     "OH_TELEMETRY_EXPORTER": "otlp",
+     "OH_PERSISTENCE_DIR": "/persist",
+     "OH_SECRET_KEY": "sk-1",
+     "OPENHANDS_AGENT_SERVER_CONFIG_PATH": "/cfg.json"
+    }
+   }
+  },
+  {
+   "id": "rejects-blank-session-key",
+   "input": {
+    "baseEnvironment": {
+     "PATH": "/usr/bin:/bin",
+     "HOME": "/root",
+     "OPENAI_API_KEY": "leak-1",
+     "GITHUB_TOKEN": "leak-2",
+     "SMAG_SECRET_X": "leak-3",
+     "LANG": "C.UTF-8",
+     "FOO_PASSWORD": "leak-4"
+    },
+    "sessionApiKey": "  ",
+    "configPath": "/cfg.json",
+    "persistenceDir": "/persist",
+    "secretKey": "sk-1"
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "OpenHands Agent Server environment requires sessionApiKey"
+   }
+  },
+  {
+   "id": "rejects-missing-secret-key",
+   "input": {
+    "baseEnvironment": {
+     "PATH": "/usr/bin:/bin",
+     "HOME": "/root",
+     "OPENAI_API_KEY": "leak-1",
+     "GITHUB_TOKEN": "leak-2",
+     "SMAG_SECRET_X": "leak-3",
+     "LANG": "C.UTF-8",
+     "FOO_PASSWORD": "leak-4"
+    },
+    "sessionApiKey": "sess-1",
+    "configPath": "/cfg.json",
+    "persistenceDir": "/persist"
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "OpenHands Agent Server environment requires secretKey"
+   }
+  },
+  {
+   "id": "sensitive-key-classifier",
+   "input": {
+    "keys": [
+     "OPENAI_API_KEY",
+     "api_key",
+     "MY_TOKEN_X",
+     "TOKENIZER",
+     "PASSWORD",
+     "SECRETARY",
+     "plain"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": [
+     true,
+     true,
+     true,
+     false,
+     true,
+     false,
+     false
+    ]
+   }
+  }
+ ],
+ "lifecycle": [
+  {
+   "id": "plain-sleep",
+   "input": {
+    "kind": "stop",
+    "timeoutMs": 500,
+    "command": "sh",
+    "args": [
+     "-c",
+     "sleep 30"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "STOPPED",
+     "exitCode": null,
+     "signalCode": "SIGTERM"
+    }
+   },
+   "descendantsAliveAfterStop": 1,
+   "divergence": {
+    "id": "stop-signals-process-group",
+    "adr": "ADR-0009",
+    "source": "only the direct child is signalled; a descendant alive after the stop is reported as STOPPED",
+    "port": "the child's process group is signalled when the child leads it; STOPPED only when the group is empty",
+    "portOutcome": {
+     "value": {
+      "status": "STOPPED",
+      "exitCode": null,
+      "signalCode": "SIGTERM"
+     }
+    },
+    "portDescendantsAlive": 0
+   }
+  },
+  {
+   "id": "ignores-sigterm",
+   "input": {
+    "kind": "stop",
+    "timeoutMs": 500,
+    "command": "sh",
+    "args": [
+     "-c",
+     "trap '' TERM; sleep 30"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "STOPPED",
+     "exitCode": null,
+     "signalCode": "SIGKILL"
+    }
+   },
+   "descendantsAliveAfterStop": 1,
+   "divergence": {
+    "id": "stop-signals-process-group",
+    "adr": "ADR-0009",
+    "source": "only the direct child is signalled; a descendant alive after the stop is reported as STOPPED",
+    "port": "the child's process group is signalled when the child leads it; STOPPED only when the group is empty",
+    "portOutcome": {
+     "value": {
+      "status": "STOPPED",
+      "exitCode": null,
+      "signalCode": "SIGKILL"
+     }
+    },
+    "portDescendantsAlive": 0
+   }
+  },
+  {
+   "id": "grandchild-holds-pipe",
+   "input": {
+    "kind": "stop",
+    "timeoutMs": 500,
+    "command": "sh",
+    "args": [
+     "-c",
+     "sleep 30 & wait"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "STOPPED",
+     "exitCode": null,
+     "signalCode": "SIGTERM"
+    }
+   },
+   "descendantsAliveAfterStop": 1,
+   "divergence": {
+    "id": "stop-signals-process-group",
+    "adr": "ADR-0009",
+    "source": "only the direct child is signalled; a descendant alive after the stop is reported as STOPPED",
+    "port": "the child's process group is signalled when the child leads it; STOPPED only when the group is empty",
+    "portOutcome": {
+     "value": {
+      "status": "STOPPED",
+      "exitCode": null,
+      "signalCode": "SIGTERM"
+     }
+    },
+    "portDescendantsAlive": 0
+   }
+  },
+  {
+   "id": "not-running",
+   "input": {
+    "kind": "stop",
+    "child": null
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "NOT_RUNNING"
+    }
+   }
+  },
+  {
+   "id": "remove-directory-removed",
+   "input": {
+    "kind": "remove",
+    "dirPresent": true
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "status": "REMOVED"
+    }
+   }
+  },
+  {
+   "id": "remove-directory-already-gone",
+   "input": {
+    "kind": "remove",
+    "dirPresent": false,
+    "directory": "<GONE_DIR>"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "status": "REMOVED"
+    }
+   }
+  },
+  {
+   "id": "remove-not-configured",
+   "input": {
+    "kind": "remove",
+    "directory": null
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "status": "NOT_CONFIGURED"
+    }
+   }
+  }
+ ],
+ "protocol": [
+  {
+   "id": "initialize-ok",
+   "input": {
+    "messages": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+       "protocolVersion": "2025-06-18",
+       "clientInfo": {
+        "name": "c",
+        "version": "1"
+       },
+       "capabilities": {}
+      }
+     }
+    ],
+    "table": {
+     "smag_list": {
+      "returns": {
+       "ok": true,
+       "files": [
+        "a.txt"
+       ]
+      }
+     },
+     "smag_write": {
+      "throws": "staging is read-only"
+     },
+     "smag_read": {
+      "returns": "plain-string"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "replies": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+       "protocolVersion": "2025-06-18",
+       "capabilities": {
+        "tools": {}
+       },
+       "serverInfo": {
+        "name": "smag-governance",
+        "version": "b1-contract"
+       }
+      }
+     }
+    ]
+   },
+   "snapshot": {
+    "steps": [
+     "snap"
+    ]
+   }
+  },
+  {
+   "id": "initialize-missing-protocol-version",
+   "input": {
+    "messages": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+       "clientInfo": {},
+       "capabilities": {}
+      }
+     }
+    ],
+    "table": {
+     "smag_list": {
+      "returns": {
+       "ok": true,
+       "files": [
+        "a.txt"
+       ]
+      }
+     },
+     "smag_write": {
+      "throws": "staging is read-only"
+     },
+     "smag_read": {
+      "returns": "plain-string"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "replies": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+       "code": -32602,
+       "message": "initialize requires protocolVersion"
+      }
+     }
+    ]
+   },
+   "snapshot": {
+    "steps": [
+     "snap"
+    ]
+   }
+  },
+  {
+   "id": "initialize-missing-client-info",
+   "input": {
+    "messages": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+       "protocolVersion": "x",
+       "capabilities": {}
+      }
+     }
+    ],
+    "table": {
+     "smag_list": {
+      "returns": {
+       "ok": true,
+       "files": [
+        "a.txt"
+       ]
+      }
+     },
+     "smag_write": {
+      "throws": "staging is read-only"
+     },
+     "smag_read": {
+      "returns": "plain-string"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "replies": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+       "code": -32602,
+       "message": "initialize requires clientInfo"
+      }
+     }
+    ]
+   },
+   "snapshot": {
+    "steps": [
+     "snap"
+    ]
+   }
+  },
+  {
+   "id": "initialize-missing-capabilities",
+   "input": {
+    "messages": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+       "protocolVersion": "x",
+       "clientInfo": {}
+      }
+     }
+    ],
+    "table": {
+     "smag_list": {
+      "returns": {
+       "ok": true,
+       "files": [
+        "a.txt"
+       ]
+      }
+     },
+     "smag_write": {
+      "throws": "staging is read-only"
+     },
+     "smag_read": {
+      "returns": "plain-string"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "replies": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+       "code": -32602,
+       "message": "initialize requires capabilities"
+      }
+     }
+    ]
+   },
+   "snapshot": {
+    "steps": [
+     "snap"
+    ]
+   }
+  },
+  {
+   "id": "notification-before-initialize",
+   "input": {
+    "messages": [
+     {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+     }
+    ],
+    "table": {
+     "smag_list": {
+      "returns": {
+       "ok": true,
+       "files": [
+        "a.txt"
+       ]
+      }
+     },
+     "smag_write": {
+      "throws": "staging is read-only"
+     },
+     "smag_read": {
+      "returns": "plain-string"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "replies": [
+     {
+      "jsonrpc": "2.0",
+      "id": null,
+      "error": {
+       "code": -32002,
+       "message": "initialize must complete before notifications/initialized"
+      }
+     }
+    ]
+   },
+   "snapshot": {
+    "steps": [
+     "snap"
+    ]
+   }
+  },
+  {
+   "id": "tools-list-before-ready",
+   "input": {
+    "messages": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+       "protocolVersion": "2025-06-18",
+       "clientInfo": {
+        "name": "c",
+        "version": "1"
+       },
+       "capabilities": {}
+      }
+     },
+     {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+     }
+    ],
+    "table": {
+     "smag_list": {
+      "returns": {
+       "ok": true,
+       "files": [
+        "a.txt"
+       ]
+      }
+     },
+     "smag_write": {
+      "throws": "staging is read-only"
+     },
+     "smag_read": {
+      "returns": "plain-string"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "replies": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+       "protocolVersion": "2025-06-18",
+       "capabilities": {
+        "tools": {}
+       },
+       "serverInfo": {
+        "name": "smag-governance",
+        "version": "b1-contract"
+       }
+      }
+     },
+     {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "error": {
+       "code": -32002,
+       "message": "SMAG MCP client must complete initialize + notifications/initialized"
+      }
+     }
+    ]
+   },
+   "snapshot": {
+    "steps": [
+     "snap"
+    ]
+   }
+  },
+  {
+   "id": "full-handshake-then-tools-list",
+   "input": {
+    "messages": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+       "protocolVersion": "2025-06-18",
+       "clientInfo": {
+        "name": "c",
+        "version": "1"
+       },
+       "capabilities": {}
+      }
+     },
+     {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+     },
+     {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+     }
+    ],
+    "table": {
+     "smag_list": {
+      "returns": {
+       "ok": true,
+       "files": [
+        "a.txt"
+       ]
+      }
+     },
+     "smag_write": {
+      "throws": "staging is read-only"
+     },
+     "smag_read": {
+      "returns": "plain-string"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "replies": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+       "protocolVersion": "2025-06-18",
+       "capabilities": {
+        "tools": {}
+       },
+       "serverInfo": {
+        "name": "smag-governance",
+        "version": "b1-contract"
+       }
+      }
+     },
+     null,
+     {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+       "tools": [
+        {
+         "name": "smag_list",
+         "description": "Observe the active SMAG staging workspace by listing files. A successful observation is required before any mutation.",
+         "inputSchema": {
+          "type": "object",
+          "properties": {
+           "path": {
+            "type": "string",
+            "description": "Relative path inside staging.",
+            "default": "."
+           },
+           "depth": {
+            "type": "integer",
+            "description": "Maximum recursion depth.",
+            "default": 3,
+            "minimum": 0,
+            "maximum": 8
+           }
+          },
+          "required": [],
+          "additionalProperties": false
+         }
+        },
+        {
+         "name": "smag_read",
+         "description": "Observe UTF-8 content in the active SMAG staging workspace. Use observation before mutation and again after mutation.",
+         "inputSchema": {
+          "type": "object",
+          "properties": {
+           "path": {
+            "type": "string",
+            "description": "Relative file path."
+           },
+           "start_line": {
+            "type": "integer",
+            "description": "Optional 1-based start line.",
+            "minimum": 1
+           },
+           "end_line": {
+            "type": "integer",
+            "description": "Optional 1-based end line.",
+            "minimum": 1
+           }
+          },
+          "required": [
+           "path"
+          ],
+          "additionalProperties": false
+         }
+        },
+        {
+         "name": "smag_search",
+         "description": "Observe the active SMAG staging workspace by searching text. A successful observation can satisfy the pre-mutation guard.",
+         "inputSchema": {
+          "type": "object",
+          "properties": {
+           "pattern": {
+            "type": "string",
+            "description": "Regular expression pattern."
+           },
+           "path": {
+            "type": "string",
+            "description": "Relative path inside staging.",
+            "default": "."
+           }
+          },
+          "required": [
+           "pattern"
+          ],
+          "additionalProperties": false
+         }
+        },
+        {
+         "name": "smag_write",
+         "description": "Mutate a staged file. REQUIRES a successful smag_list/smag_read/smag_search first; after writing, re-observe before smag_submit.",
+         "inputSchema": {
+          "type": "object",
+          "properties": {
+           "path": {
+            "type": "string",
+            "description": "Relative file path."
+           },
+           "content": {
+            "type": "string",
+            "description": "Complete UTF-8 file content."
+           }
+          },
+          "required": [
+           "path",
+           "content"
+          ],
+          "additionalProperties": false
+         }
+        },
+        {
+         "name": "smag_replace",
+         "description": "Mutate one staged text occurrence. REQUIRES a successful observation first; after replacement, re-observe before smag_submit.",
+         "inputSchema": {
+          "type": "object",
+          "properties": {
+           "path": {
+            "type": "string",
+            "description": "Relative file path."
+           },
+           "old_text": {
+            "type": "string",
+            "description": "Exact text expected to occur once."
+           },
+           "new_text": {
+            "type": "string",
+            "description": "Replacement text."
+           }
+          },
+          "required": [
+           "path",
+           "old_text",
+           "new_text"
+          ],
+          "additionalProperties": false
+         }
+        },
+        {
+         "name": "smag_submit",
+         "description": "Required executor terminal step after successful mutation and post-mutation observation. Call this before FinishTool. SMAG still owns acceptance and promotion.",
+         "inputSchema": {
+          "type": "object",
+          "properties": {
+           "summary": {
+            "type": "string",
+            "description": "Optional completion summary.",
+            "default": ""
+           }
+          },
+          "required": [],
+          "additionalProperties": false
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "snapshot": {
+    "steps": [
+     "snap"
+    ]
+   }
+  },
+  {
+   "id": "tools-call-success",
+   "input": {
+    "messages": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+       "protocolVersion": "2025-06-18",
+       "clientInfo": {
+        "name": "c",
+        "version": "1"
+       },
+       "capabilities": {}
+      }
+     },
+     {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+     },
+     {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+       "name": "smag_list",
+       "arguments": {
+        "path": "."
+       }
+      }
+     }
+    ],
+    "table": {
+     "smag_list": {
+      "returns": {
+       "ok": true,
+       "files": [
+        "a.txt"
+       ]
+      }
+     },
+     "smag_write": {
+      "throws": "staging is read-only"
+     },
+     "smag_read": {
+      "returns": "plain-string"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "replies": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+       "protocolVersion": "2025-06-18",
+       "capabilities": {
+        "tools": {}
+       },
+       "serverInfo": {
+        "name": "smag-governance",
+        "version": "b1-contract"
+       }
+      }
+     },
+     null,
+     {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+       "content": [
+        {
+         "type": "text",
+         "text": "{\"ok\":true,\"files\":[\"a.txt\"]}"
+        }
+       ],
+       "isError": false
+      }
+     }
+    ]
+   },
+   "snapshot": {
+    "steps": [
+     "snap"
+    ]
+   }
+  },
+  {
+   "id": "tools-call-capability-throws",
+   "input": {
+    "messages": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+       "protocolVersion": "2025-06-18",
+       "clientInfo": {
+        "name": "c",
+        "version": "1"
+       },
+       "capabilities": {}
+      }
+     },
+     {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+     },
+     {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+       "name": "smag_write",
+       "arguments": {}
+      }
+     }
+    ],
+    "table": {
+     "smag_list": {
+      "returns": {
+       "ok": true,
+       "files": [
+        "a.txt"
+       ]
+      }
+     },
+     "smag_write": {
+      "throws": "staging is read-only"
+     },
+     "smag_read": {
+      "returns": "plain-string"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "replies": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+       "protocolVersion": "2025-06-18",
+       "capabilities": {
+        "tools": {}
+       },
+       "serverInfo": {
+        "name": "smag-governance",
+        "version": "b1-contract"
+       }
+      }
+     },
+     null,
+     {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+       "content": [
+        {
+         "type": "text",
+         "text": "{\"ok\":false,\"error\":\"staging is read-only\"}"
+        }
+       ],
+       "isError": true
+      }
+     }
+    ]
+   },
+   "snapshot": {
+    "steps": [
+     "snap"
+    ]
+   }
+  },
+  {
+   "id": "tools-call-plain-value",
+   "input": {
+    "messages": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+       "protocolVersion": "2025-06-18",
+       "clientInfo": {
+        "name": "c",
+        "version": "1"
+       },
+       "capabilities": {}
+      }
+     },
+     {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+     },
+     {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+       "name": "smag_read",
+       "arguments": {}
+      }
+     }
+    ],
+    "table": {
+     "smag_list": {
+      "returns": {
+       "ok": true,
+       "files": [
+        "a.txt"
+       ]
+      }
+     },
+     "smag_write": {
+      "throws": "staging is read-only"
+     },
+     "smag_read": {
+      "returns": "plain-string"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "replies": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+       "protocolVersion": "2025-06-18",
+       "capabilities": {
+        "tools": {}
+       },
+       "serverInfo": {
+        "name": "smag-governance",
+        "version": "b1-contract"
+       }
+      }
+     },
+     null,
+     {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "result": {
+       "content": [
+        {
+         "type": "text",
+         "text": "{\"ok\":true,\"value\":\"plain-string\"}"
+        }
+       ],
+       "isError": false
+      }
+     }
+    ]
+   },
+   "snapshot": {
+    "steps": [
+     "snap"
+    ]
+   }
+  },
+  {
+   "id": "unknown-method",
+   "input": {
+    "messages": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+       "protocolVersion": "2025-06-18",
+       "clientInfo": {
+        "name": "c",
+        "version": "1"
+       },
+       "capabilities": {}
+      }
+     },
+     {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+     },
+     {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "resources/list"
+     }
+    ],
+    "table": {
+     "smag_list": {
+      "returns": {
+       "ok": true,
+       "files": [
+        "a.txt"
+       ]
+      }
+     },
+     "smag_write": {
+      "throws": "staging is read-only"
+     },
+     "smag_read": {
+      "returns": "plain-string"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "replies": [
+     {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+       "protocolVersion": "2025-06-18",
+       "capabilities": {
+        "tools": {}
+       },
+       "serverInfo": {
+        "name": "smag-governance",
+        "version": "b1-contract"
+       }
+      }
+     },
+     null,
+     {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "error": {
+       "code": -32601,
+       "message": "Method not found: resources/list"
+      }
+     }
+    ]
+   },
+   "snapshot": {
+    "steps": [
+     "snap"
+    ]
+   }
+  },
+  {
+   "id": "rejects-wrong-jsonrpc",
+   "input": {
+    "messages": [
+     {
+      "jsonrpc": "1.0",
+      "id": 7,
+      "method": "initialize"
+     }
+    ],
+    "table": {
+     "smag_list": {
+      "returns": {
+       "ok": true,
+       "files": [
+        "a.txt"
+       ]
+      }
+     },
+     "smag_write": {
+      "throws": "staging is read-only"
+     },
+     "smag_read": {
+      "returns": "plain-string"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "MCP request jsonrpc must be 2.0",
+    "replies": []
+   },
+   "snapshot": {
+    "steps": [
+     "snap"
+    ]
+   }
+  },
+  {
+   "id": "rejects-non-object",
+   "input": {
+    "messages": [
+     "not-an-object"
+    ],
+    "table": {
+     "smag_list": {
+      "returns": {
+       "ok": true,
+       "files": [
+        "a.txt"
+       ]
+      }
+     },
+     "smag_write": {
+      "throws": "staging is read-only"
+     },
+     "smag_read": {
+      "returns": "plain-string"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "MCP request must be an object",
+    "replies": []
+   },
+   "snapshot": {
+    "steps": [
+     "snap"
+    ]
+   }
+  }
+ ],
+ "protocolMeta": {
+  "protocolVersion": "2025-06-18",
+  "tools": [
+   {
+    "name": "smag_list",
+    "description": "Observe the active SMAG staging workspace by listing files. A successful observation is required before any mutation.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Relative path inside staging.",
+       "default": "."
+      },
+      "depth": {
+       "type": "integer",
+       "description": "Maximum recursion depth.",
+       "default": 3,
+       "minimum": 0,
+       "maximum": 8
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "name": "smag_read",
+    "description": "Observe UTF-8 content in the active SMAG staging workspace. Use observation before mutation and again after mutation.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Relative file path."
+      },
+      "start_line": {
+       "type": "integer",
+       "description": "Optional 1-based start line.",
+       "minimum": 1
+      },
+      "end_line": {
+       "type": "integer",
+       "description": "Optional 1-based end line.",
+       "minimum": 1
+      }
+     },
+     "required": [
+      "path"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "name": "smag_search",
+    "description": "Observe the active SMAG staging workspace by searching text. A successful observation can satisfy the pre-mutation guard.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "pattern": {
+       "type": "string",
+       "description": "Regular expression pattern."
+      },
+      "path": {
+       "type": "string",
+       "description": "Relative path inside staging.",
+       "default": "."
+      }
+     },
+     "required": [
+      "pattern"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "name": "smag_write",
+    "description": "Mutate a staged file. REQUIRES a successful smag_list/smag_read/smag_search first; after writing, re-observe before smag_submit.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Relative file path."
+      },
+      "content": {
+       "type": "string",
+       "description": "Complete UTF-8 file content."
+      }
+     },
+     "required": [
+      "path",
+      "content"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "name": "smag_replace",
+    "description": "Mutate one staged text occurrence. REQUIRES a successful observation first; after replacement, re-observe before smag_submit.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string",
+       "description": "Relative file path."
+      },
+      "old_text": {
+       "type": "string",
+       "description": "Exact text expected to occur once."
+      },
+      "new_text": {
+       "type": "string",
+       "description": "Replacement text."
+      }
+     },
+     "required": [
+      "path",
+      "old_text",
+      "new_text"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "name": "smag_submit",
+    "description": "Required executor terminal step after successful mutation and post-mutation observation. Call this before FinishTool. SMAG still owns acceptance and promotion.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "summary": {
+       "type": "string",
+       "description": "Optional completion summary.",
+       "default": ""
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    }
+   }
+  ]
+ }
+}
