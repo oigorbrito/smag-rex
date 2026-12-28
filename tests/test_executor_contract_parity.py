@@ -213,12 +213,11 @@ class AdapterParityTests(unittest.TestCase):
 
 
 class CancelDefectTests(unittest.TestCase):
-    def test_cancel_defect_is_preserved(self):
-        """Documents the source behaviour: caller-supplied signal is not aborted by cancel().
+    def test_cancel_defect_is_declared_divergence(self):
+        """The source probe (caller signal not aborted) is recorded; the port diverges on purpose.
 
-        The recorded probe comes from running the JavaScript original. If this
-        test starts failing, the defect was fixed in the source or the port;
-        update the fixture and this docstring together, with evidence.
+        The source value comes from running the JavaScript original. The port's
+        value is the declared divergence in the fixture (ADR-0005).
         """
         expected = json.loads(FIXTURE.read_text(encoding="utf-8"))["cancelDefectProbe"]
         seen = {}
@@ -239,9 +238,47 @@ class CancelDefectTests(unittest.TestCase):
             return await adapter.execute({"signal": external})
 
         outcome = asyncio.run(go())
-        self.assertEqual(seen, expected["seen"])
-        self.assertEqual(outcome["status"], expected["status"])
+        div = expected["divergence"]
+        self.assertEqual(seen, div["portSeen"])
+        self.assertEqual(outcome["status"], div["portStatus"])
+        # The source value stays recorded in the fixture; the port intentionally differs (ADR-0005).
+        self.assertEqual(expected["seen"], {"runSignalAborted": False})
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CancelCallerSignalTests(unittest.TestCase):
+    """Correct behaviour, not the source's. The port must abort the signal run() observes.
+
+    Source defect (executor-contract.mjs, execute): cancel() aborts an internal
+    controller, so a caller-supplied signal passed to run() is never aborted.
+    See ADR-0005 and docs/audits/executor-contract-cancel-defect.md.
+    """
+
+    def test_cancel_aborts_the_caller_supplied_signal_run_observes(self):
+        seen = {}
+        holder = {}
+
+        async def run(ctx):
+            holder["a"].cancel("stop")
+            seen["runSignalAborted"] = ctx["signal"].aborted
+            seen["runSignalReason"] = ctx["signal"].reason
+            return {"ok": False, "kind": "cancelled"}
+
+        adapter = ProcessExecutorAdapter({"identity": {"id": "exec-a", "name": "Exec A", "version": "1.2.3", "provider": "p", "model": "m"}, "runtime": {"a": 1}, "run": run})
+        holder["a"] = adapter
+
+        async def go():
+            await adapter.prepare({})
+            await adapter.build({})
+            external = Signal()
+            outcome = await adapter.execute({"signal": external})
+            return outcome, external
+
+        outcome, external = asyncio.run(go())
+        self.assertTrue(seen["runSignalAborted"])
+        self.assertEqual(seen["runSignalReason"], "stop")
+        self.assertTrue(external.aborted)
+        self.assertEqual(outcome["status"], "CANCELLED")

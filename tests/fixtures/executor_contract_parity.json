@@ -1845,6 +1845,16 @@
   "seen": {
    "runSignalAborted": false
   },
-  "status": "CANCELLED"
+  "status": "CANCELLED",
+  "divergence": {
+   "id": "cancel-caller-signal",
+   "adr": "ADR-0005",
+   "source": "source aborts only the internal controller; caller signal stays unaborted",
+   "port": "port also aborts the caller-supplied signal",
+   "portSeen": {
+    "runSignalAborted": true
+   },
+   "portStatus": "CANCELLED"
+  }
  }
 }

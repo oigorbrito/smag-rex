@@ -7,10 +7,11 @@ Port notes:
 - Behaviour, error messages and event sequences follow the source module and
   are checked by tests/fixtures/executor_contract_parity.json.
 - `structuredClone` is approximated with `copy.deepcopy`.
-- Known source defect, preserved and tested rather than silently changed:
-  when the caller supplies its own `signal`, `cancel()` aborts an internal
-  controller that `run` never sees, so a run that honours its signal is not
-  stopped by `cancel()`. See `test_cancel_defect_is_preserved`.
+- Known source defect, FIXED in the port and recorded as a declared divergence
+  (ADR-0005): when the caller supplies its own `signal`, the source's `cancel()`
+  aborts only an internal controller, so `run` never sees the abort. The port
+  aborts the caller's signal as well. See `CancelCallerSignalTests` and the
+  `portDivergence` field of the parity fixture.
 """
 
 from __future__ import annotations
@@ -154,6 +155,10 @@ class ProcessExecutorAdapter:
 
         def cancel_active(reason: Any = "cancelled") -> None:
             controller.abort(reason)
+            # Divergence from the source (ADR-0005): the caller's signal is the one run() observes,
+            # so it must be aborted too. The source aborts only the internal controller.
+            if signal is not controller and callable(getattr(signal, "abort", None)):
+                signal.abort(reason)
             if callable(input.get("cancel")):
                 input["cancel"](reason)
 
