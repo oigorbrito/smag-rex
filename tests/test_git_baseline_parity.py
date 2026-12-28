@@ -113,8 +113,11 @@ class GitBaselineParityTests(unittest.TestCase):
                         "drift": git_baseline_drifted(before, after),
                         "headChanged": before["head"] != after["head"],
                     }
-                if got != scenario["expect"]:
-                    mismatches.append((scenario["name"], got, scenario["expect"]))
+                want = dict(scenario["expect"])
+                if scenario.get("divergence") and scenario["divergence"]["field"] == "drift":
+                    want["drift"] = scenario["divergence"]["canonicalDrift"]
+                if got != want:
+                    mismatches.append((scenario["name"], got, want))
         self.assertEqual(mismatches, [], f"mismatches: {mismatches}")
 
     def test_unborn_repository_raises(self):
@@ -125,22 +128,39 @@ class GitBaselineParityTests(unittest.TestCase):
                 get_git_baseline(root)
 
 
-class GitBaselineKnownLimitTests(unittest.TestCase):
-    def test_content_change_on_already_dirty_path_is_not_detected(self):
-        """Recorded from the source (see docs/audits/git-baseline-audit.md).
-
-        A tracked file already modified at baseline time, then edited again with
-        different content, keeps the same porcelain status line and so the same
-        fingerprint. If this test starts failing, the capture was changed: update
-        the fixture and the audit together.
-        """
+class GitBaselineContentDigestTests(unittest.TestCase):
+    def test_second_edit_to_already_dirty_path_is_drift(self):
+        """ADR-0004: the source missed this case; the canonical capture detects it."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             make_repo(root, {"src/a.ts": "a"})
             write(root, "src/a.ts", "first edit")
             before = get_git_baseline(root)
             write(root, "src/a.ts", "second, different edit")
+            self.assertTrue(git_baseline_drifted(before, get_git_baseline(root)))
+
+    def test_same_content_rewrite_is_not_drift(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_repo(root, {"src/a.ts": "a"})
+            write(root, "src/a.ts", "edited")
+            before = get_git_baseline(root)
+            write(root, "src/a.ts", "edited")
             self.assertFalse(git_baseline_drifted(before, get_git_baseline(root)))
+
+    def test_deleting_a_dirty_untracked_file_is_drift(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_repo(root, {"src/a.ts": "a"})
+            write(root, "new.txt", "n")
+            before = get_git_baseline(root)
+            (root / "new.txt").unlink()
+            self.assertTrue(git_baseline_drifted(before, get_git_baseline(root)))
+
+    def test_rename_origin_side_is_covered(self):
+        from smagx.git_baseline import status_paths
+
+        self.assertEqual(status_paths(" M src/a.ts\0R  new.ts\0old.ts\0"), ["new.ts", "old.ts", "src/a.ts"])
 
     def test_head_movement_is_drift(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,6 +1,6 @@
 {
  "source": "smag-governance/src/git.mjs getGitBaseline (verbatim, real git repositories)",
- "note": "Records drift decisions and whether an unborn repository throws. Fingerprint values are not compared (commit hashes vary).",
+ "note": "Records drift decisions and whether an unborn repository throws. Fingerprint values are not compared (commit hashes vary). Scenarios with a 'divergence' field: expect holds the source value, divergence.canonicalDrift the canonical one (ADR-0004).",
  "scenarios": [
   {
    "name": "clean-no-change",
@@ -64,6 +64,12 @@
     "throws": false,
     "drift": false,
     "headChanged": false
+   },
+   "divergence": {
+    "field": "drift",
+    "reason": "Content digest of changed paths (ADR-0004); source fingerprints status only.",
+    "sourceDrift": false,
+    "canonicalDrift": true
    }
   },
   {
@@ -86,6 +92,12 @@
     "throws": false,
     "drift": false,
     "headChanged": false
+   },
+   "divergence": {
+    "field": "drift",
+    "reason": "Content digest of changed paths (ADR-0004); source fingerprints status only.",
+    "sourceDrift": false,
+    "canonicalDrift": true
    }
   },
   {

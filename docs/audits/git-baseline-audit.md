@@ -32,7 +32,12 @@ gate does not block. This is the situation `BLOCKED_BASE_DRIFT` exists to catch,
 
 Preserved in the port, with a test that records the current behaviour (`GitBaselineKnownLimitTests`).
 
-## Proposed fix (needs a decision, not applied)
+## Resolution
+
+Applied in ADR-0004: the fingerprint now includes a digest of every path named by status. The two
+scenarios above are declared divergences in `git_baseline_parity.json`.
+
+## Former proposal (applied)
 
 Include a content digest per changed path in the fingerprint, for example the sha256 of each path listed by
 `git status`, or `git diff --binary` for tracked changes plus hashes for untracked files. Cost: more I/O per
