@@ -5,9 +5,9 @@ donor git repository built from a governed workspace snapshot, with a bundle of 
 trajectory to a result.
 
 Port notes:
-- The source uses synchronous process calls (spawnSync). The port keeps that design, so a cancel() issued during
-  a run cannot take effect until the run returns. This is a known source defect, preserved and tested as an
-  expected failure (tests/test_swe_agent_host_parity.py), not silently changed.
+- The source uses spawnSync, which blocks the event loop: cancel() cannot stop a running entry point, and an
+  already-aborted signal still runs it. The port starts the entry point without blocking, polls for cancel and
+  timeout, and kills the process group on stop. Declared divergence, ADR-0008 (decision 2 and 3).
 - Readiness model check: the source matches the model name by substring, so `llama3` matches `llama3.1:8b`.
   The port matches the installed name exactly (with the implicit `:latest` tag). Declared divergence, ADR-0008.
 - Trajectory files are searched in sorted order; the source uses directory order. Same result when one file exists.
@@ -22,8 +22,10 @@ import json
 import os
 import re
 import shutil
+import signal as _signal
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 from typing import Any, Callable, Optional
 
@@ -49,6 +51,60 @@ def default_spawn_sync(command: str, args: list, *, cwd: Optional[str] = None, e
         return {"status": None, "stdout": "", "stderr": "", "error": "spawnSync ETIMEDOUT", "code": "ETIMEDOUT"}
 
 
+GRACE_SECONDS = 0.25
+POLL_SECONDS = 0.02
+
+
+def run_entry_point(command: str, args: list, *, cwd: Optional[str], env: Optional[dict], timeout: float, is_stopped: Callable[[], bool]) -> dict:
+    """Start the entry point without blocking the caller; stop it when `is_stopped()` turns true or on timeout.
+
+    Output goes to temporary files, not pipes, so a large trajectory cannot block the child.
+    Returns the spawn-result shape plus `stopped` (True when the caller stopped the run).
+    """
+    with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
+        proc = subprocess.Popen([command, *args], cwd=cwd, env=env, stdout=out, stderr=err, stdin=subprocess.DEVNULL, start_new_session=True)
+        deadline = time.monotonic() + timeout
+        stopped = False
+        timed_out = False
+        while proc.poll() is None:
+            if is_stopped():
+                stopped = True
+                break
+            if time.monotonic() >= deadline:
+                timed_out = True
+                break
+            time.sleep(POLL_SECONDS)
+        if proc.poll() is None:
+            _kill_group(proc)
+        out.seek(0)
+        err.seek(0)
+        stdout = out.read().decode("utf-8", "replace")
+        stderr = err.read().decode("utf-8", "replace")
+    return {
+        "status": proc.returncode,
+        "stdout": stdout,
+        "stderr": stderr,
+        "error": "spawnSync entry point ETIMEDOUT" if timed_out else None,
+        "code": "ETIMEDOUT" if timed_out else None,
+        "stopped": stopped,
+    }
+
+
+def _kill_group(proc: subprocess.Popen) -> None:
+    try:
+        os.killpg(proc.pid, _signal.SIGTERM)
+    except ProcessLookupError:
+        return
+    try:
+        proc.wait(timeout=GRACE_SECONDS)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, _signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.wait()
+
+
 class SweAgentHost:
     def __init__(
         self,
@@ -63,6 +119,7 @@ class SweAgentHost:
         total_execution_timeout_seconds: int = 180,
         process_timeout_ms: int = 240000,
         spawn: Callable[..., dict] = default_spawn_sync,
+        run: Callable[..., dict] = run_entry_point,
         env: Optional[dict] = None,
     ) -> None:
         self._model = _normalize_model(model)
@@ -77,6 +134,7 @@ class SweAgentHost:
         self._total_exec_timeout = total_execution_timeout_seconds
         self._process_timeout_ms = process_timeout_ms
         self._spawn = spawn
+        self._run = run
         self._env = dict(os.environ) if env is None else dict(env)
         self._active: Optional[dict] = None
 
@@ -104,6 +162,10 @@ class SweAgentHost:
         files = workspace_snapshot.get("files") if isinstance(workspace_snapshot, dict) else None
         if not isinstance(files, list) or len(files) == 0:
             raise ValueError("SWE-agent bridge requires a non-empty workspace snapshot")
+
+        # Fixed (ADR-0008): an already-aborted signal never starts the entry point.
+        if _aborted(signal):
+            return {"exitStatus": "cancelled"}
 
         sandbox = Path(tempfile.mkdtemp(prefix="smag-swe-agent-donor-"))
         self._active = {"cancelled": False}
@@ -201,8 +263,13 @@ class SweAgentHost:
             ])
 
             run_env = {**self._env, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
-            run = self._spawn(self._python, ["-c", code], cwd=self._source_root, env=run_env, timeout=self._process_timeout_ms / 1000)
-            if _aborted(signal) or self._active.get("cancelled"):
+            # Fixed (ADR-0008): cancel() and abort now stop the running entry point instead of waiting for it.
+            run = self._run(
+                self._python, ["-c", code],
+                cwd=self._source_root, env=run_env, timeout=self._process_timeout_ms / 1000,
+                is_stopped=lambda: _aborted(signal) or self._active.get("cancelled", False),
+            )
+            if run.get("stopped") or _aborted(signal) or self._active.get("cancelled"):
                 return {"exitStatus": "cancelled"}
             if run.get("code") == "ETIMEDOUT":
                 return {"exitStatus": "timeout"}

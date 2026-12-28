@@ -23,7 +23,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.swe_agent_host import SweAgentHost, default_spawn_sync  # noqa: E402
+from smagx.swe_agent_host import SweAgentHost, default_spawn_sync, run_entry_point  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures"
 FIXTURE = FIXTURES / "swe_agent_bridge_parity.json"
@@ -168,35 +168,43 @@ class SweAgentExecuteParityTests(unittest.TestCase):
         self.assertEqual(outcome, scenario["outcome"])
         self.assertEqual(invocations, scenario["invocations"])
 
-    def test_abort_before_start_still_runs_as_recorded(self):
-        # Recorded defect: the source runs the entry point even when the signal is already aborted.
-        outcome, invocations, _ = self._run("submit", pre_abort=True)
+    def test_abort_before_start_follows_declared_divergence(self):
         scenario = self.by_id["execute-abort-before-start-still-runs"]
-        self.assertEqual(outcome, scenario["outcome"])
-        self.assertEqual(invocations, 1)
+        starts = []
+
+        def spy_run(*args, **kwargs):
+            starts.append(args)  # counts start attempts, independent of what the child writes
+            return run_entry_point(*args, **kwargs)
+
+        tmp = Path(tempfile.mkdtemp(prefix="swe-abort-"))
+        try:
+            host = SweAgentHost(model="qwen2.5:7b", python=str(_entry_wrapper(tmp)), source_root=str(SOURCE_STUB), spawn=default_spawn_sync, run=spy_run)
+            signal = _Signal()
+            signal.aborted = True
+            with mock.patch.dict(os.environ, _env_for("submit", tmp / "log", tmp / "capture")):
+                value = host.execute(task="fix a.txt", workspace_snapshot=SNAPSHOT, signal=signal)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        self.assertEqual(value, scenario["divergence"]["portOutcome"]["value"])
+        self.assertEqual(len(starts), scenario["divergence"]["portInvocations"], "no start attempt may be made")
+        # The source's recorded run stays in the fixture as evidence.
+        self.assertEqual(scenario["invocations"], 1)
+
+    def test_cancel_during_run_follows_declared_divergence(self):
+        scenario = self.by_id["execute-cancel-during-run-is-ignored"]
+        started = time.monotonic()
+        outcome, invocations, _ = self._run("sleep", cancel_after_s=0.3)
+        elapsed = time.monotonic() - started
+        self.assertEqual(outcome, {"kind": "resolved", "value": scenario["divergence"]["portOutcome"]["value"]})
+        self.assertEqual(invocations, scenario["divergence"]["portInvocations"])
+        self.assertLess(elapsed, 1.2, "a cancelled run must not wait for the entry point to finish")
+        self.assertEqual(scenario["outcome"]["value"]["exitStatus"], "submitted")
 
     def test_run_configuration_and_bundle_match_original(self):
         _, _, produced = self._run("submit")
         self.assertIsNotNone(produced, "the entry point must have written the capture")
         self.assertEqual(produced["bundleFiles"], self.capture_submit["bundleFiles"])
         self.assertEqual(produced["config"], self.capture_submit["config"])
-
-
-class SweAgentKnownDefectTests(unittest.TestCase):
-    """Desired behaviour that the port does not yet have. Expected failures document the defects."""
-
-    @unittest.expectedFailure
-    def test_cancel_from_another_thread_stops_the_run_early(self):
-        started = time.monotonic()
-        outcome, _, _ = SweAgentExecuteParityTests._run(SweAgentExecuteParityTests(), "sleep", cancel_after_s=0.3)
-        elapsed = time.monotonic() - started
-        self.assertEqual(outcome["value"]["exitStatus"], "cancelled")
-        self.assertLess(elapsed, 1.2, "a cancelled run must not wait for the entry point to finish")
-
-    @unittest.expectedFailure
-    def test_abort_before_start_does_not_spawn(self):
-        _, invocations, _ = SweAgentExecuteParityTests._run(SweAgentExecuteParityTests(), "submit", pre_abort=True)
-        self.assertEqual(invocations, 0)
 
 
 if __name__ == "__main__":

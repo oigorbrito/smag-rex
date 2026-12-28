@@ -281,7 +281,20 @@
      "cost": 0
     }
    },
-   "invocations": 1
+   "invocations": 1,
+   "divergence": {
+    "id": "cancel-stops-run",
+    "adr": "ADR-0008",
+    "source": "spawnSync blocks the loop; cancel() fires after the run and the run completes (submitted)",
+    "port": "cancel() during the run stops the entry point; cancelled, and the run is not waited for",
+    "portOutcome": {
+     "kind": "resolved",
+     "value": {
+      "exitStatus": "cancelled"
+     }
+    },
+    "portInvocations": 1
+   }
   },
   {
    "id": "execute-abort-before-start-still-runs",
@@ -298,7 +311,20 @@
      "exitStatus": "cancelled"
     }
    },
-   "invocations": 1
+   "invocations": 1,
+   "divergence": {
+    "id": "abort-before-start-does-not-spawn",
+    "adr": "ADR-0008",
+    "source": "the entry point runs even when the signal is already aborted; cancelled after the run",
+    "port": "an already-aborted signal returns cancelled without starting the entry point",
+    "portOutcome": {
+     "kind": "resolved",
+     "value": {
+      "exitStatus": "cancelled"
+     }
+    },
+    "portInvocations": 0
+   }
   },
   {
    "id": "execute-rejects-empty-snapshot",

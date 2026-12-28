@@ -1,6 +1,6 @@
-# ADR-0008: Port the SWE-agent bridge host; declare one divergence, keep two defects as expected failures
+# ADR-0008: Port the SWE-agent bridge host; declare the divergences, including two source defects fixed in the port
 
-Status: accepted (configuration and readiness verified against recorded output; a real SWE-agent run NOT verified)
+Status: accepted (configuration, readiness and the stop behaviour verified; a real SWE-agent run NOT verified)
 
 ## Context
 
@@ -20,29 +20,30 @@ port is therefore checked against recorded output from the original, with stand-
 
 ## Decisions
 
-1. **Readiness model match — divergence (fixed in the port).** The source checks `ollama list` output with `includes`, so
-   `llama3` matches `llama3.1:8b`. Recorded: READY. The port matches the first column exactly, including the implicit
-   `:latest` tag. Expected: BLOCKED "required model not installed: llama3". This is the only behaviour change in the port.
-2. **cancel() during a run — defect, kept as an expected failure.** The source uses `spawnSync`, which blocks the event
-   loop, so a timer cannot call `cancel()` until the run returns; the recorded cancel is then a no-op. The Python port is
-   synchronous for the same reason, and a thread could call cancel during the run, but nothing stops the child process.
-   The test `test_cancel_from_another_thread_stops_the_run_early` expects an early stop; it fails, which is recorded.
-3. **Run after an early abort — defect, kept as an expected failure.** The source checks `signal.aborted` only after the
-   entry point has finished. Recorded: the entry point runs once and the result is `cancelled`. The test
-   `test_abort_before_start_does_not_spawn` fails, which is recorded.
-
-## Why defects 2 and 3 are not fixed here
-
-Fixing them means making the run asynchronous and killing the child process, as `mini-swe-process-bridge.mjs` and the
-process runner (ADR-0006) already do. That changes the design of this bridge, not one line, and needs a decision on the
-shape of the port. It is left for a separate decision.
+1. **Readiness model match — divergence.** The source checks `ollama list` output with `includes`, so `llama3` matches
+   `llama3.1:8b`. Recorded: READY. The port matches the first column exactly, including the implicit `:latest` tag.
+   Expected: BLOCKED "required model not installed: llama3".
+2. **cancel() during a run — divergence (source defect fixed in the port).** The source uses `spawnSync`, which blocks
+   the event loop, so a timer cannot call `cancel()` until the run returns; the recorded cancel is then a no-op. The
+   port starts the entry point without blocking, polls every 20 ms for cancel and timeout, and on stop kills the process
+   group (SIGTERM, then SIGKILL after 250 ms, as in ADR-0006). Test: `test_cancel_during_run_follows_declared_divergence`
+   (the run returns `cancelled` in under 1.2 s, while the entry point sleeps 1.5 s).
+3. **Run after an early abort — divergence (source defect fixed in the port).** The source checks `signal.aborted` only
+   after the entry point has finished, so it runs once and then reports `cancelled`. The port returns `cancelled` before
+   any start attempt. Test: `test_abort_before_start_follows_declared_divergence`, which counts start attempts with a spy
+   on the starter, not with the child's log (the log is racy when the child is killed early; a mutation removing the
+   check was missed by the log-based count and caught by the spy).
 
 ## Evidence
 
 - 12 recorded scenarios reproduced; readiness, execution, exit error, missing trajectory, empty snapshot.
 - Run configuration and bundle files equal the captured original (`test_run_configuration_and_bundle_match_original`).
 - Mutations (scratch copies): reintroducing the substring match fails the divergence test; changing one byte of the
-  `smag_replace` bundle fails the configuration test; removing the snapshot check fails the empty-snapshot test.
+  `smag_replace` bundle fails the configuration test; removing the snapshot check fails the empty-snapshot test;
+  disabling the stop check fails the cancel test; removing the pre-start abort check fails the start-count test.
+- No child process of the fake entry point remained after the test run.
+- Limit of the stop path: it is tested with a child that sleeps. It is not tested against a child that ignores SIGTERM
+  for longer than the grace period beyond the SIGKILL fallback, nor against a real SWE-agent process tree.
 
 ## Limits
 
