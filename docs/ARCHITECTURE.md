@@ -15,6 +15,7 @@ TBD.
 ## Components
 
 - `src/smagx/path_policy.py` — protected-path policy (allow / deny / override / ignore, fail-closed). Ported from `smag-governance/src/path-policy.mjs`; equivalence is checked by `tests/fixtures/path_policy_parity.json` (360 verdicts recorded from the original module).
+- `src/smagx/secret_redaction.py` — exact-match secret redaction and sensitive env collection. Ported from `smag-governance/src/secret-redaction.mjs`; parity via `tests/fixtures/secret_redaction_parity.json` (19 recorded cases).
 
 ## External interfaces
 
