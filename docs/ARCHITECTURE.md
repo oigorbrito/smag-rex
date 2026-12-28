@@ -19,6 +19,7 @@ TBD.
 - `src/smagx/executor_routing.py` — executor route classification and availability resolution. Ported from `executor-routing-policy.mjs`; parity via `tests/fixtures/executor_routing_parity.json` (70 recorded cases).
 - `src/smagx/executor_fallback.py` — supervised fallback chain (fallback only after RUNTIME_FAILED, explicit execution log). Ported from `executor-fallback.mjs`; parity via `tests/fixtures/executor_fallback_parity.json` (9 scripted cases). The source's J8 authorization check is unreachable through this entry point; recorded in the module docstring and a test.
 - `src/smagx/process_runner.py` — single child-process runner (POSIX path only): minimal/allowlist/inherit environment policy, output redaction, timeout and cancel that kill the process group. Ported from `smag-governance/src/process.mjs` and `environment.mjs`; parity via `tests/fixtures/process_runner_parity.json` (10 scenarios run on real `sh`). Windows invocation is not ported and not verified; see ADR-0006.
+- `src/smagx/mini_swe_host.py` — host side of the mini-SWE-agent bridge (line protocol: READY, EVENT, ACTION_REQUEST, RESULT, RUN_ERROR; cancel; sensitive environment filter; model-config secret check). Ported from `mini-swe-process-bridge.mjs`; parity via `tests/fixtures/mini_swe_bridge_parity.json` (15 scenarios against a protocol simulator and the reference bridge's library-missing path). The real mini-swe-agent run is not verified here; one declared divergence (spawn retry, ADR-0007).
 
 ## External interfaces
 
