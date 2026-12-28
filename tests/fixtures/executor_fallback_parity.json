@@ -1,0 +1,396 @@
+{
+ "source": "smag-governance/src/executor-fallback.mjs",
+ "cases": [
+  {
+   "name": "primary-pass",
+   "primary": "p",
+   "fallbacks": [
+    "f1"
+   ],
+   "budget": null,
+   "script": {
+    "p": [
+     "PASS"
+    ]
+   },
+   "expect": {
+    "finalDecision": "PASS",
+    "finalExecutor": {
+     "id": "p",
+     "name": "P"
+    },
+    "usedFallback": false,
+    "executionLog": [
+     {
+      "executor": "p",
+      "executorName": "P",
+      "attempt": 1,
+      "result": {
+       "finalDecision": "PASS",
+       "reason": "scripted"
+      },
+      "isFallback": false,
+      "startedClean": true
+     }
+    ],
+    "totalAttempts": 1
+   }
+  },
+  {
+   "name": "fallback-after-runtime-failure",
+   "primary": "p",
+   "fallbacks": [
+    "f1"
+   ],
+   "budget": null,
+   "script": {
+    "p": [
+     "RUNTIME_FAILED"
+    ],
+    "f1": [
+     "PASS"
+    ]
+   },
+   "expect": {
+    "finalDecision": "PASS",
+    "finalExecutor": {
+     "id": "f1",
+     "name": "F1"
+    },
+    "usedFallback": true,
+    "executionLog": [
+     {
+      "executor": "p",
+      "executorName": "P",
+      "attempt": 1,
+      "result": {
+       "finalDecision": "RUNTIME_FAILED",
+       "reason": "scripted"
+      },
+      "isFallback": false,
+      "startedClean": true
+     },
+     {
+      "executor": "f1",
+      "executorName": "F1",
+      "attempt": 2,
+      "result": {
+       "finalDecision": "PASS",
+       "reason": "scripted"
+      },
+      "isFallback": true,
+      "startedClean": true
+     }
+    ],
+    "totalAttempts": 2
+   }
+  },
+  {
+   "name": "second-fallback-after-two-failures",
+   "primary": "p",
+   "fallbacks": [
+    "f1",
+    "f2"
+   ],
+   "budget": null,
+   "script": {
+    "p": [
+     "RUNTIME_FAILED"
+    ],
+    "f1": [
+     "RUNTIME_FAILED"
+    ],
+    "f2": [
+     "PASS"
+    ]
+   },
+   "expect": {
+    "finalDecision": "PASS",
+    "finalExecutor": {
+     "id": "f2",
+     "name": "F2"
+    },
+    "usedFallback": true,
+    "executionLog": [
+     {
+      "executor": "p",
+      "executorName": "P",
+      "attempt": 1,
+      "result": {
+       "finalDecision": "RUNTIME_FAILED",
+       "reason": "scripted"
+      },
+      "isFallback": false,
+      "startedClean": true
+     },
+     {
+      "executor": "f1",
+      "executorName": "F1",
+      "attempt": 2,
+      "result": {
+       "finalDecision": "RUNTIME_FAILED",
+       "reason": "scripted"
+      },
+      "isFallback": true,
+      "startedClean": true
+     },
+     {
+      "executor": "f2",
+      "executorName": "F2",
+      "attempt": 3,
+      "result": {
+       "finalDecision": "PASS",
+       "reason": "scripted"
+      },
+      "isFallback": true,
+      "startedClean": true
+     }
+    ],
+    "totalAttempts": 3
+   }
+  },
+  {
+   "name": "governance-block-no-fallback",
+   "primary": "p",
+   "fallbacks": [
+    "f1"
+   ],
+   "budget": null,
+   "script": {
+    "p": [
+     "BLOCKED"
+    ],
+    "f1": [
+     "PASS"
+    ]
+   },
+   "expect": {
+    "finalDecision": "BLOCKED",
+    "finalExecutor": {
+     "id": "p",
+     "name": "P"
+    },
+    "usedFallback": false,
+    "executionLog": [
+     {
+      "executor": "p",
+      "executorName": "P",
+      "attempt": 1,
+      "result": {
+       "finalDecision": "BLOCKED",
+       "reason": "scripted"
+      },
+      "isFallback": false,
+      "startedClean": true
+     }
+    ],
+    "totalAttempts": 1
+   }
+  },
+  {
+   "name": "fallback-acceptance-fail-stops",
+   "primary": "p",
+   "fallbacks": [
+    "f1",
+    "f2"
+   ],
+   "budget": null,
+   "script": {
+    "p": [
+     "RUNTIME_FAILED"
+    ],
+    "f1": [
+     "FAILED_ACCEPTANCE"
+    ],
+    "f2": [
+     "PASS"
+    ]
+   },
+   "expect": {
+    "finalDecision": "FAILED_ACCEPTANCE",
+    "finalExecutor": {
+     "id": "f1",
+     "name": "F1"
+    },
+    "usedFallback": true,
+    "executionLog": [
+     {
+      "executor": "p",
+      "executorName": "P",
+      "attempt": 1,
+      "result": {
+       "finalDecision": "RUNTIME_FAILED",
+       "reason": "scripted"
+      },
+      "isFallback": false,
+      "startedClean": true
+     },
+     {
+      "executor": "f1",
+      "executorName": "F1",
+      "attempt": 2,
+      "result": {
+       "finalDecision": "FAILED_ACCEPTANCE",
+       "reason": "scripted"
+      },
+      "isFallback": true,
+      "startedClean": true
+     }
+    ],
+    "totalAttempts": 2
+   }
+  },
+  {
+   "name": "all-runtime-failed",
+   "primary": "p",
+   "fallbacks": [
+    "f1"
+   ],
+   "budget": null,
+   "script": {
+    "p": [
+     "RUNTIME_FAILED"
+    ],
+    "f1": [
+     "RUNTIME_FAILED"
+    ]
+   },
+   "expect": {
+    "finalDecision": "RUNTIME_FAILED",
+    "finalExecutor": {
+     "id": "f1",
+     "name": "F1"
+    },
+    "usedFallback": true,
+    "executionLog": [
+     {
+      "executor": "p",
+      "executorName": "P",
+      "attempt": 1,
+      "result": {
+       "finalDecision": "RUNTIME_FAILED",
+       "reason": "scripted"
+      },
+      "isFallback": false,
+      "startedClean": true
+     },
+     {
+      "executor": "f1",
+      "executorName": "F1",
+      "attempt": 2,
+      "result": {
+       "finalDecision": "RUNTIME_FAILED",
+       "reason": "scripted"
+      },
+      "isFallback": true,
+      "startedClean": true
+     }
+    ],
+    "totalAttempts": 2
+   }
+  },
+  {
+   "name": "no-fallbacks-runtime-failed",
+   "primary": "p",
+   "fallbacks": [],
+   "budget": null,
+   "script": {
+    "p": [
+     "RUNTIME_FAILED"
+    ]
+   },
+   "expect": {
+    "finalDecision": "RUNTIME_FAILED",
+    "finalExecutor": {
+     "id": "p",
+     "name": "P"
+    },
+    "usedFallback": false,
+    "executionLog": [
+     {
+      "executor": "p",
+      "executorName": "P",
+      "attempt": 1,
+      "result": {
+       "finalDecision": "RUNTIME_FAILED",
+       "reason": "scripted"
+      },
+      "isFallback": false,
+      "startedClean": true
+     }
+    ],
+    "totalAttempts": 1
+   }
+  },
+  {
+   "name": "budget-exceeded-before-start",
+   "primary": "p",
+   "fallbacks": [
+    "f1"
+   ],
+   "budget": {
+    "status": "EXCEEDED",
+    "reason": "tokens"
+   },
+   "script": {
+    "p": [
+     "PASS"
+    ]
+   },
+   "expect": {
+    "finalDecision": "BLOCKED",
+    "finalExecutor": {
+     "id": "p"
+    },
+    "usedFallback": false,
+    "executionLog": [
+     {
+      "executor": "p",
+      "attempt": 1,
+      "result": {
+       "finalDecision": "BLOCKED",
+       "reason": "budget exceeded: tokens"
+      },
+      "isFallback": false
+     }
+    ],
+    "totalAttempts": 1
+   }
+  },
+  {
+   "name": "budget-ok-runs",
+   "primary": "p",
+   "fallbacks": [],
+   "budget": {
+    "status": "OK"
+   },
+   "script": {
+    "p": [
+     "PASS"
+    ]
+   },
+   "expect": {
+    "finalDecision": "PASS",
+    "finalExecutor": {
+     "id": "p",
+     "name": "P"
+    },
+    "usedFallback": false,
+    "executionLog": [
+     {
+      "executor": "p",
+      "executorName": "P",
+      "attempt": 1,
+      "result": {
+       "finalDecision": "PASS",
+       "reason": "scripted"
+      },
+      "isFallback": false,
+      "startedClean": true
+     }
+    ],
+    "totalAttempts": 1
+   }
+  }
+ ]
+}

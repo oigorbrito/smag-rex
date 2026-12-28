@@ -1,0 +1,1364 @@
+{
+ "source": "smag-governance/src/executor-routing-policy.mjs",
+ "routing": [
+  {
+   "meta": {},
+   "options": {},
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {},
+   "options": {
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {},
+   "options": {
+    "allowExperimentalDonorRouting": true,
+    "explicitExecutor": "  mini-swe  "
+   },
+   "expect": {
+    "preferredExecutor": "mini-swe",
+    "evidenceClass": null,
+    "reason": "EXPLICIT_OVERRIDE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {},
+   "options": {
+    "explicitExecutor": ""
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {},
+   "options": {
+    "explicitExecutor": 7,
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "multi_file",
+    "allowedFileCount": 2,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {},
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "multi_file",
+    "allowedFileCount": 2,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": "swe-agent",
+    "evidenceClass": "R2_BOUNDED_MULTI_FILE_REPAIR",
+    "reason": "R2_EVIDENCE",
+    "automatic": true,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "multi_file",
+    "allowedFileCount": 2,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true,
+    "explicitExecutor": "  mini-swe  "
+   },
+   "expect": {
+    "preferredExecutor": "mini-swe",
+    "evidenceClass": null,
+    "reason": "EXPLICIT_OVERRIDE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "multi_file",
+    "allowedFileCount": 2,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": ""
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "multi_file",
+    "allowedFileCount": 2,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": 7,
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": "swe-agent",
+    "evidenceClass": "R2_BOUNDED_MULTI_FILE_REPAIR",
+    "reason": "R2_EVIDENCE",
+    "automatic": true,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": "3",
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {},
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": "3",
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": "swe-agent",
+    "evidenceClass": "R2_BOUNDED_MULTI_FILE_REPAIR",
+    "reason": "R2_EVIDENCE",
+    "automatic": true,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": "3",
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true,
+    "explicitExecutor": "  mini-swe  "
+   },
+   "expect": {
+    "preferredExecutor": "mini-swe",
+    "evidenceClass": null,
+    "reason": "EXPLICIT_OVERRIDE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": "3",
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": ""
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": "3",
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": 7,
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": "swe-agent",
+    "evidenceClass": "R2_BOUNDED_MULTI_FILE_REPAIR",
+    "reason": "R2_EVIDENCE",
+    "automatic": true,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 1,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {},
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 1,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 1,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true,
+    "explicitExecutor": "  mini-swe  "
+   },
+   "expect": {
+    "preferredExecutor": "mini-swe",
+    "evidenceClass": null,
+    "reason": "EXPLICIT_OVERRIDE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 1,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": ""
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 1,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": 7,
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 2.5,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {},
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 2.5,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 2.5,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true,
+    "explicitExecutor": "  mini-swe  "
+   },
+   "expect": {
+    "preferredExecutor": "mini-swe",
+    "evidenceClass": null,
+    "reason": "EXPLICIT_OVERRIDE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 2.5,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": ""
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 2.5,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": 7,
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 2,
+    "targetPathsAreExplicit": "true",
+    "discoveryRequired": false
+   },
+   "options": {},
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 2,
+    "targetPathsAreExplicit": "true",
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 2,
+    "targetPathsAreExplicit": "true",
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true,
+    "explicitExecutor": "  mini-swe  "
+   },
+   "expect": {
+    "preferredExecutor": "mini-swe",
+    "evidenceClass": null,
+    "reason": "EXPLICIT_OVERRIDE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 2,
+    "targetPathsAreExplicit": "true",
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": ""
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 2,
+    "targetPathsAreExplicit": "true",
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": 7,
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 2,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": true
+   },
+   "options": {},
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 2,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": true
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 2,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": true
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true,
+    "explicitExecutor": "  mini-swe  "
+   },
+   "expect": {
+    "preferredExecutor": "mini-swe",
+    "evidenceClass": null,
+    "reason": "EXPLICIT_OVERRIDE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 2,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": true
+   },
+   "options": {
+    "explicitExecutor": ""
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": 2,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": true
+   },
+   "options": {
+    "explicitExecutor": 7,
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "SINGLE_FILE",
+    "allowedFileCount": 5,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {},
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "SINGLE_FILE",
+    "allowedFileCount": 5,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "SINGLE_FILE",
+    "allowedFileCount": 5,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true,
+    "explicitExecutor": "  mini-swe  "
+   },
+   "expect": {
+    "preferredExecutor": "mini-swe",
+    "evidenceClass": null,
+    "reason": "EXPLICIT_OVERRIDE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "SINGLE_FILE",
+    "allowedFileCount": 5,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": ""
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "SINGLE_FILE",
+    "allowedFileCount": 5,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": 7,
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": true,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {},
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": true,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": true,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true,
+    "explicitExecutor": "  mini-swe  "
+   },
+   "expect": {
+    "preferredExecutor": "mini-swe",
+    "evidenceClass": null,
+    "reason": "EXPLICIT_OVERRIDE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": true,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": ""
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": true,
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": 7,
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": "abc",
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {},
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": "abc",
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": "abc",
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "allowExperimentalDonorRouting": true,
+    "explicitExecutor": "  mini-swe  "
+   },
+   "expect": {
+    "preferredExecutor": "mini-swe",
+    "evidenceClass": null,
+    "reason": "EXPLICIT_OVERRIDE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": "abc",
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": ""
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  },
+  {
+   "meta": {
+    "mutationScope": "MULTI_FILE",
+    "allowedFileCount": "abc",
+    "targetPathsAreExplicit": true,
+    "discoveryRequired": false
+   },
+   "options": {
+    "explicitExecutor": 7,
+    "allowExperimentalDonorRouting": true
+   },
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   }
+  }
+ ],
+ "resolves": [
+  {
+   "route": {
+    "preferredExecutor": "swe-agent",
+    "evidenceClass": "R2_BOUNDED_MULTI_FILE_REPAIR",
+    "reason": "R2_EVIDENCE",
+    "automatic": true,
+    "fallbackAllowed": false
+   },
+   "discovered": [],
+   "expect": {
+    "preferredExecutor": "swe-agent",
+    "evidenceClass": "R2_BOUNDED_MULTI_FILE_REPAIR",
+    "reason": "PREFERRED_EXECUTOR_UNAVAILABLE",
+    "automatic": true,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": false,
+    "unavailableStatus": "NOT_DISCOVERED",
+    "unavailableReason": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": "swe-agent",
+    "evidenceClass": "R2_BOUNDED_MULTI_FILE_REPAIR",
+    "reason": "R2_EVIDENCE",
+    "automatic": true,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    {
+     "id": "swe-agent",
+     "status": "READY"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": "swe-agent",
+    "evidenceClass": "R2_BOUNDED_MULTI_FILE_REPAIR",
+    "reason": "R2_EVIDENCE",
+    "automatic": true,
+    "fallbackAllowed": false,
+    "selectedExecutor": "swe-agent",
+    "available": true
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": "swe-agent",
+    "evidenceClass": "R2_BOUNDED_MULTI_FILE_REPAIR",
+    "reason": "R2_EVIDENCE",
+    "automatic": true,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    {
+     "id": "swe-agent",
+     "status": "UNAVAILABLE",
+     "reason": "no binary"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": "swe-agent",
+    "evidenceClass": "R2_BOUNDED_MULTI_FILE_REPAIR",
+    "reason": "PREFERRED_EXECUTOR_UNAVAILABLE",
+    "automatic": true,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": false,
+    "unavailableStatus": "UNAVAILABLE",
+    "unavailableReason": "no binary"
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": "swe-agent",
+    "evidenceClass": "R2_BOUNDED_MULTI_FILE_REPAIR",
+    "reason": "R2_EVIDENCE",
+    "automatic": true,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    {
+     "id": "swe-agent"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": "swe-agent",
+    "evidenceClass": "R2_BOUNDED_MULTI_FILE_REPAIR",
+    "reason": "PREFERRED_EXECUTOR_UNAVAILABLE",
+    "automatic": true,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": false,
+    "unavailableStatus": "NOT_DISCOVERED",
+    "unavailableReason": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": "swe-agent",
+    "evidenceClass": "R2_BOUNDED_MULTI_FILE_REPAIR",
+    "reason": "R2_EVIDENCE",
+    "automatic": true,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    null,
+    {
+     "id": "x",
+     "status": "READY"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": "swe-agent",
+    "evidenceClass": "R2_BOUNDED_MULTI_FILE_REPAIR",
+    "reason": "PREFERRED_EXECUTOR_UNAVAILABLE",
+    "automatic": true,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": false,
+    "unavailableStatus": "NOT_DISCOVERED",
+    "unavailableReason": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   },
+   "discovered": [],
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    {
+     "id": "swe-agent",
+     "status": "READY"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    {
+     "id": "swe-agent",
+     "status": "UNAVAILABLE",
+     "reason": "no binary"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    {
+     "id": "swe-agent"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    null,
+    {
+     "id": "x",
+     "status": "READY"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   },
+   "discovered": [],
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    {
+     "id": "swe-agent",
+     "status": "READY"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    {
+     "id": "swe-agent",
+     "status": "UNAVAILABLE",
+     "reason": "no binary"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    {
+     "id": "swe-agent"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    null,
+    {
+     "id": "x",
+     "status": "READY"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   },
+   "discovered": [],
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    {
+     "id": "swe-agent",
+     "status": "READY"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    {
+     "id": "swe-agent",
+     "status": "UNAVAILABLE",
+     "reason": "no binary"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    {
+     "id": "swe-agent"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": null
+   }
+  },
+  {
+   "route": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false
+   },
+   "discovered": [
+    null,
+    {
+     "id": "x",
+     "status": "READY"
+    }
+   ],
+   "expect": {
+    "preferredExecutor": null,
+    "evidenceClass": null,
+    "reason": "INSUFFICIENT_EVIDENCE",
+    "automatic": false,
+    "fallbackAllowed": false,
+    "selectedExecutor": null,
+    "available": null
+   }
+  }
+ ],
+ "throws": [
+  "TypeError",
+  "TypeError",
+  "TypeError"
+ ],
+ "badRoutes": [
+  null,
+  "x",
+  3
+ ]
+}
