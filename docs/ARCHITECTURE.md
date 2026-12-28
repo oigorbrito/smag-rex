@@ -14,7 +14,7 @@ TBD.
 
 ## Components
 
-None established yet.
+- `src/smagx/path_policy.py` — protected-path policy (allow / deny / override / ignore, fail-closed). Ported from `smag-governance/src/path-policy.mjs`; equivalence is checked by `tests/fixtures/path_policy_parity.json` (360 verdicts recorded from the original module).
 
 ## External interfaces
 
