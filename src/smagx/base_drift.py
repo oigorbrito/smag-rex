@@ -4,16 +4,18 @@ Decision (confirmed): the promotion-gate implementation in supervise.mjs is cano
 
 What is fingerprinted:
 - directories ("D <path>"), symlinks ("L <path> <target>") and files
-  ("F <path> <size> <sha256>"), walking from the root and skipping ``.git``;
+  ("F <path> <size> <sha256> <exec>"), walking from the root and skipping ``.git``.
+  ``exec`` is 1 when the owner execute bit is set, else 0 (ADR-0003);
 - entries are sorted by name at every level (divergence from the source, which
   uses the filesystem's readdir order, so the hash is deterministic);
 - paths matched by the ignore policy are NOT fingerprinted and NOT walked
   (ignored directories are not descended), but each one is recorded as an
   observation and the baseline is flagged ``partialObservation``.
 
-Known limit, preserved on purpose: file mode is not part of the fingerprint, so
-a permission-only change is not drift. Changing that alters the gate's
-semantics and needs its own decision.
+Only the execute bit is fingerprinted, matching what the Git baseline sees
+(``git status`` reports a mode change only for that bit). Other permission
+changes are not drift, matching Git. The full mode is deliberately not used:
+umask differences would create false drift.
 """
 
 from __future__ import annotations
@@ -68,8 +70,9 @@ def _walk(root: Path, current: Path, entries: list, policy: Mapping[str, Any], i
         if is_link:
             entries.append(f"L {relative} {os.readlink(child)}")
             continue
-        size = child.stat().st_size
-        entries.append(f"F {relative} {size} {_sha256(child.read_bytes())}")
+        info = child.stat()
+        executable = 1 if info.st_mode & stat_mod.S_IXUSR else 0
+        entries.append(f"F {relative} {info.st_size} {_sha256(child.read_bytes())} {executable}")
 
 
 def _observe_ignored(relative: str, full: Path, is_dir: bool, is_link: bool) -> dict:

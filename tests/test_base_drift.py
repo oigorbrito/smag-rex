@@ -126,14 +126,50 @@ class BaseDriftParityTests(unittest.TestCase):
                     "ignoredPaths": after["ignoredPaths"],
                     "ignoredStatuses": [o["status"] for o in after["ignoredObservations"]],
                 }
-                if got != scenario["expect"]:
-                    mismatches.append((scenario["name"], got, scenario["expect"]))
+                want = dict(scenario["expect"])
+                divergence = scenario.get("divergence")
+                if divergence and divergence["field"] == "drift":
+                    want["drift"] = divergence["canonicalDrift"]
+                if got != want:
+                    mismatches.append((scenario["name"], got, want))
         self.assertEqual(mismatches, [], f"mismatches: {mismatches}")
 
-    def test_known_limit_permission_only_change_is_not_drift(self):
-        """Recorded from the source: mode is not part of the fingerprint. Changing this is a separate decision."""
-        scenario = next(s for s in self.scenarios if s["name"] == "mode-change-only")
-        self.assertFalse(scenario["expect"]["drift"])
+    def test_divergence_is_declared_and_only_one(self):
+        """The only intended differences from the source are the execute-bit scenarios (ADR-0003)."""
+        declared = [s["name"] for s in self.scenarios if s.get("divergence")]
+        self.assertEqual(sorted(declared), ["chmod-owner-exec-added", "mode-change-only"])
+
+
+class ExecuteBitTests(unittest.TestCase):
+    def test_adding_owner_execute_is_drift(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script = root / "run.sh"
+            script.write_text("echo")
+            os.chmod(script, 0o644)
+            before = capture_filesystem_baseline(root)
+            os.chmod(script, 0o744)
+            self.assertTrue(drifted(before, capture_filesystem_baseline(root)))
+
+    def test_removing_owner_execute_is_drift(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script = root / "run.sh"
+            script.write_text("echo")
+            os.chmod(script, 0o755)
+            before = capture_filesystem_baseline(root)
+            os.chmod(script, 0o644)
+            self.assertTrue(drifted(before, capture_filesystem_baseline(root)))
+
+    def test_non_execute_permission_change_is_not_drift(self):
+        """Matches the Git baseline, which does not model other mode bits."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "notes.txt").write_text("t")
+            os.chmod(root / "notes.txt", 0o644)
+            before = capture_filesystem_baseline(root)
+            os.chmod(root / "notes.txt", 0o600)
+            self.assertFalse(drifted(before, capture_filesystem_baseline(root)))
 
 
 if __name__ == "__main__":

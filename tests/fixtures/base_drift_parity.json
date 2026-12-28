@@ -1,6 +1,6 @@
 {
  "source": "smag-governance/src/supervise.mjs (captureFilesystemBaseline, hashDirectory, walk, observeIgnoredPath) extracted verbatim; fault injection not exercised",
- "note": "Only drift decisions and ignored observations are recorded; hash values depend on readdir order and are not compared.",
+ "note": "Only drift decisions and ignored observations are recorded; hash values depend on readdir order and are not compared. Scenarios with a 'divergence' field record the source value in expect and the intended canonical value in divergence.canonicalDrift.",
  "scenarios": [
   {
    "name": "no-change",
@@ -308,6 +308,58 @@
      "op": "chmod",
      "path": "run.sh",
      "mode": 493
+    }
+   ],
+   "expect": {
+    "drift": false,
+    "partialObservation": false,
+    "ignoredPaths": [],
+    "ignoredStatuses": []
+   },
+   "divergence": {
+    "field": "drift",
+    "reason": "Canonical semantics track the execute bit (ADR-0003); source tracks no mode.",
+    "sourceDrift": false,
+    "canonicalDrift": true
+   }
+  },
+  {
+   "name": "chmod-owner-exec-added",
+   "tree": {
+    "run.sh": "echo"
+   },
+   "policy": null,
+   "ops": [
+    {
+     "op": "chmod",
+     "path": "run.sh",
+     "mode": 484
+    }
+   ],
+   "expect": {
+    "drift": false,
+    "partialObservation": false,
+    "ignoredPaths": [],
+    "ignoredStatuses": []
+   },
+   "divergence": {
+    "field": "drift",
+    "reason": "Canonical semantics track the execute bit (ADR-0003); source tracks no mode.",
+    "sourceDrift": false,
+    "canonicalDrift": true
+   }
+  },
+  {
+   "name": "chmod-non-exec-only",
+   "tree": {
+    "run.txt": "t"
+   },
+   "policy": null,
+   "ops": [
+    {
+     "op": "chmod",
+     "path": "run.txt",
+     "mode": 384
     }
    ],
    "expect": {

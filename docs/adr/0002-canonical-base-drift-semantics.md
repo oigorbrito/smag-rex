@@ -26,7 +26,7 @@ Three implementations of directory fingerprinting exist in `smag`:
 
 ## Known limits (preserved, not changed by this ADR)
 
-- **File mode is not fingerprinted.** A permission-only change (for example `chmod +x` on a script) is not drift. Recorded in `base_drift_parity.json` as `mode-change-only`. Closing this changes the gate's semantics and needs its own decision.
+- ~~**File mode is not fingerprinted.**~~ Closed for the execute bit by ADR-0003. Other permission bits remain non-drift, matching Git.
 - **Ignored changes do not block.** A change under an ignored path (for example `dist/`) passes the gate silently apart from the observation. An operator who wants stricter behaviour must narrow the ignore policy.
 
 ## Consequences
