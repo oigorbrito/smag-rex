@@ -1,0 +1,82 @@
+{
+ "bundleFiles": {
+  "bin/smag_list": "#!/usr/bin/env python3\nimport pathlib, sys\nroot = pathlib.Path(sys.argv[1])\nfor p in sorted(root.rglob('*')):\n    if p.is_file(): print(p)\n",
+  "bin/smag_replace": "#!/usr/bin/env python3\nimport pathlib, sys\np = pathlib.Path(sys.argv[1])\nold, new = sys.argv[2], sys.argv[3]\ntext = p.read_text(encoding='utf-8')\ncount = text.count(old)\nif count != 1: raise SystemExit(f'expected exactly one match, found {count}')\np.write_text(text.replace(old, new, 1), encoding='utf-8')\nprint('SMAG_REPLACE_OK')\n",
+  "bin/smag_search": "#!/usr/bin/env python3\nimport pathlib, sys\nneedle, root = sys.argv[1], pathlib.Path(sys.argv[2])\nfor p in sorted(root.rglob('*')):\n    if not p.is_file(): continue\n    try: text = p.read_text(encoding='utf-8')\n    except Exception: continue\n    if needle in text: print(p)\n",
+  "bin/smag_view": "#!/usr/bin/env python3\nimport pathlib, sys\nprint(pathlib.Path(sys.argv[1]).read_text(encoding='utf-8'), end='')\n",
+  "bin/submit": "#!/usr/bin/env bash\nset -eu\ngit add -A\ngit diff --cached > /root/model.patch\necho '<<SWE_AGENT_SUBMISSION>>'\ncat /root/model.patch\necho '<<SWE_AGENT_SUBMISSION>>'\n",
+  "config.yaml": "tools:\n  smag_list:\n    signature: \"smag_list <path>\"\n    docstring: \"List files recursively under a governed runtime directory.\"\n    arguments:\n      - name: path\n        type: string\n        description: \"Absolute runtime directory path.\"\n        required: true\n  smag_search:\n    signature: \"smag_search <text> <path>\"\n    docstring: \"Search governed UTF-8 files for literal text.\"\n    arguments:\n      - name: text\n        type: string\n        description: \"Literal text.\"\n        required: true\n      - name: path\n        type: string\n        description: \"Absolute runtime directory path.\"\n        required: true\n  smag_view:\n    signature: \"smag_view <path>\"\n    docstring: \"Read one governed file before and after mutation.\"\n    arguments:\n      - name: path\n        type: string\n        description: \"Absolute runtime path.\"\n        required: true\n  smag_replace:\n    signature: \"smag_replace <path> <old_str> <new_str>\"\n    docstring: \"Replace exactly one exact string.\"\n    arguments:\n      - name: path\n        type: string\n        description: \"Absolute runtime path.\"\n        required: true\n      - name: old_str\n        type: string\n        description: \"Exact old string.\"\n        required: true\n      - name: new_str\n        type: string\n        description: \"Exact new string.\"\n        required: true\n  submit:\n    signature: \"submit\"\n    docstring: \"Submit only after post-mutation smag_view verification.\"\n    arguments: []\n",
+  "install.sh": "#!/usr/bin/env bash\nset -eu\nbundle_dir=$(pwd)\nfor tool in \"$bundle_dir\"/bin/*; do ln -sf \"$tool\" \"/usr/local/bin/$(basename \"$tool\")\"; done\n"
+ },
+ "config": {
+  "agent": {
+   "history_processors": [],
+   "model": {
+    "api_base": "http://127.0.0.1:11434",
+    "completion_kwargs": {
+     "timeout": 90
+    },
+    "max_input_tokens": 32768,
+    "max_output_tokens": 2048,
+    "name": "ollama/qwen2.5:7b",
+    "per_instance_call_limit": 10,
+    "per_instance_cost_limit": 0,
+    "retry": {
+     "max_wait": 2,
+     "min_wait": 1,
+     "retries": 1
+    },
+    "temperature": 0,
+    "top_p": 1,
+    "total_cost_limit": 0
+   },
+   "templates": {
+    "instance_template": "Task: {{problem_statement}}",
+    "next_step_no_output_template": "The tool completed successfully with no output.",
+    "next_step_template": "OBSERVATION:\n{{observation}}",
+    "system_template": "You are a bounded coding agent. Use only the provided tools and the governed repository snapshot. Observe before mutation. After mutation, re-observe the changed file before submit. Never modify a path outside the governed snapshot."
+   },
+   "tools": {
+    "bundles": [
+     {
+      "hidden_tools": [],
+      "path": "<SANDBOX>/smag_aci"
+     }
+    ],
+    "enable_bash_tool": false,
+    "env_variables": {},
+    "execution_timeout": 30,
+    "install_timeout": 180,
+    "max_consecutive_execution_timeouts": 2,
+    "parse_function": {
+     "type": "function_calling"
+    },
+    "registry_variables": {},
+    "submit_command": "submit",
+    "total_execution_timeout": 180
+   }
+  },
+  "env": {
+   "deployment": {
+    "docker_args": [],
+    "image": "python:3.11",
+    "port": null,
+    "pull": "missing",
+    "remove_images": false,
+    "startup_timeout": 180,
+    "type": "docker"
+   },
+   "repo": {
+    "base_commit": "HEAD",
+    "path": "<SANDBOX>/smag-governed-repo",
+    "type": "local"
+   }
+  },
+  "output_dir": "<SANDBOX>/output",
+  "problem_statement": {
+   "extra_fields": {},
+   "text": "fix a.txt The repository root inside the runtime is exactly /smag-governed-repo. The governed snapshot contains only these allowed runtime files: /smag-governed-repo/a.txt. Use smag_list/smag_search/smag_view to observe as needed. For every changed file, observe it before mutation and re-observe it after mutation. Do not submit immediately after a mutation. Post-change smag_view is mandatory. Mutate only files present in the governed snapshot.",
+   "type": "text"
+  }
+ }
+}
