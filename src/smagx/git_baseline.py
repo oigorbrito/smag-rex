@@ -55,14 +55,20 @@ def status_paths(status: str) -> list:
 
 
 def _content_digest(root: str, relative: str) -> str:
+    """One lstat per path. Symlinks are not followed; a missing path is "X"."""
     full = os.path.join(root, relative)
-    if os.path.islink(full):
+    try:
+        info = os.lstat(full)
+    except FileNotFoundError:
+        return "X"
+    mode = info.st_mode
+    if stat.S_ISLNK(mode):
         return "L " + hashlib.sha256(os.readlink(full).encode("utf-8", errors="surrogateescape")).hexdigest()
-    if os.path.isfile(full):
-        executable = 1 if os.stat(full).st_mode & stat.S_IXUSR else 0
+    if stat.S_ISREG(mode):
+        executable = 1 if mode & stat.S_IXUSR else 0
         with open(full, "rb") as handle:
             return f"F {hashlib.sha256(handle.read()).hexdigest()} {executable}"
-    if os.path.isdir(full):
+    if stat.S_ISDIR(mode):
         return "D"
     return "X"
 

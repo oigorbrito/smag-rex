@@ -173,5 +173,42 @@ class GitBaselineContentDigestTests(unittest.TestCase):
             self.assertTrue(git_baseline_drifted(before, get_git_baseline(root)))
 
 
+def _previous_content_digest(root: str, relative: str) -> str:
+    """The three-check version this change replaced. Kept only to prove equivalence."""
+    full = os.path.join(root, relative)
+    if os.path.islink(full):
+        import hashlib as _h
+        return "L " + _h.sha256(os.readlink(full).encode("utf-8", errors="surrogateescape")).hexdigest()
+    if os.path.isfile(full):
+        import hashlib as _h, stat as _st
+        executable = 1 if os.stat(full).st_mode & _st.S_IXUSR else 0
+        with open(full, "rb") as handle:
+            return f"F {_h.sha256(handle.read()).hexdigest()} {executable}"
+    if os.path.isdir(full):
+        return "D"
+    return "X"
+
+
+class ContentDigestEquivalenceTests(unittest.TestCase):
+    def test_single_lstat_matches_previous_checks_for_every_path_kind(self):
+        from smagx.git_baseline import _content_digest
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, "plain.txt", "p")
+            write(root, "run.sh", "echo")
+            os.chmod(root / "run.sh", 0o755)
+            os.symlink("plain.txt", root / "link_ok")
+            os.symlink("does-not-exist", root / "link_broken")
+            (root / "nested_repo").mkdir()
+            cases = ["plain.txt", "run.sh", "link_ok", "link_broken", "nested_repo", "missing.txt"]
+            mismatches = [
+                (c, _content_digest(str(root), c), _previous_content_digest(str(root), c))
+                for c in cases
+                if _content_digest(str(root), c) != _previous_content_digest(str(root), c)
+            ]
+            self.assertEqual(mismatches, [])
+
+
 if __name__ == "__main__":
     unittest.main()

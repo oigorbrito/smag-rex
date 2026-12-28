@@ -33,3 +33,18 @@ Date: 2026-12-28. Machine: 4 CPUs, Linux, Python 3.13.18, git 2.43.0. Measured w
 
     python scripts/bench_git_digest.py --tracked 3000 --untracked 2000 --size-kb 64 --runs 5
     python scripts/bench_git_digest.py --tracked 15000 --untracked 5000 --size-kb 1 --runs 5
+
+## After replacing three checks with one `lstat` per path
+
+Same workloads and parameters. Raw results: `git-digest-cost-*-after-lstat.json`.
+
+| Workload | Digest alone before → after | Full capture before → after | Ratio before → after |
+|---|---|---|---|
+| Large files (5,000 paths, 219 MiB) | 0.68 s → 0.65 s | 1.47 s → 1.42 s | 1.9x → 1.8x |
+| Many small files (20,000 paths) | 0.38 s → 0.32 s | 0.60 s → 0.54 s | 2.9x → 2.4x |
+
+Reading: the gain on many small files is about 16% of the digest, smaller than the per-call overhead estimate
+suggested. The remaining per-path cost is opening, reading and hashing each file, which one `lstat` does not
+remove. The gain on large files is within run-to-run noise, as expected for a byte-bound workload.
+Equivalence with the previous checks is tested for regular, executable, symlink, broken symlink, directory and
+missing paths (`ContentDigestEquivalenceTests`).

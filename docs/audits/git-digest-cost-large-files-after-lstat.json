@@ -1,0 +1,35 @@
+{
+  "machine": {
+    "python": "3.13.18",
+    "git": "2.43.0",
+    "cpus": 4,
+    "system": "Linux"
+  },
+  "workload": {
+    "tracked_dirty": 3000,
+    "untracked": 2000,
+    "bytes_per_file_kb": 64,
+    "changed_paths": 5000,
+    "dirty_bytes": 229376000,
+    "dirty_mib": 218.8
+  },
+  "source_inputs_only": {
+    "runs": 5,
+    "median_s": 0.7754,
+    "min_s": 0.7678,
+    "max_s": 0.79
+  },
+  "canonical_full_capture": {
+    "runs": 5,
+    "median_s": 1.4218,
+    "min_s": 1.4057,
+    "max_s": 1.4329
+  },
+  "digest_only": {
+    "runs": 5,
+    "median_s": 0.65,
+    "min_s": 0.6469,
+    "max_s": 0.659
+  },
+  "overhead_ratio": 1.83
+}
