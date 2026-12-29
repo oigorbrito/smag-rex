@@ -48,7 +48,7 @@ class CodexIsolationParityTests(unittest.TestCase):
                 inp = row["input"]
                 provider = create_codex_isolation_provider(platform=inp["platform"], verification=inp.get("verification"))
                 requirement = inp.get("requirement") or {}
-                result = asyncio.run(provider["prepare"](requirement, inp["runtime"]))
+                result = asyncio.run(provider["prepare"]({"requirement": requirement, "runtime": inp["runtime"]}))
                 self.assertEqual(json.loads(json.dumps({"kind": "resolved", "value": result})), row["outcome"])
 
     def test_helper_functions(self):

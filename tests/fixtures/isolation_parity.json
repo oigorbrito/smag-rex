@@ -2,6 +2,30 @@
  "generator": "isolation.mjs prepareIsolationExecution, evaluateIsolationRequirement",
  "rows": [
   {
+   "id": "undefined-requirement",
+   "input": {
+    "id": "undefined-requirement",
+    "op": "evaluate",
+    "requirement": {
+     "$undef": true
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "NOT_CONFIGURED",
+     "required": false,
+     "provider": "native-process",
+     "requiredCapabilities": [],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [],
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
    "id": "null-requirement",
    "input": {
     "id": "null-requirement",

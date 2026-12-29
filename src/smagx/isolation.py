@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
+from .js_values import is_nullish
 from .mini_swe_command_broker import js_trim
 
 DIMENSIONS = ("filesystem", "network", "credentials")
@@ -57,7 +58,7 @@ async def prepare_isolation_execution(requirement: Any, provider: Any = _MISSING
         provider = create_native_isolation_provider()
     context = {} if context is None else context
 
-    if requirement is None:
+    if is_nullish(requirement):  # JavaScript requirement == null: undefined and null both mean not configured
         return {
             "status": "NOT_CONFIGURED",
             "required": False,

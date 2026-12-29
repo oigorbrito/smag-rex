@@ -19,7 +19,10 @@ _EVIDENCE_OK = ("EXECUTED", "MEASURED")
 
 
 def create_codex_isolation_provider(*, platform: str, verification: Any = None) -> dict:
-    async def prepare(requirement: dict, runtime: Any) -> dict:
+    async def prepare(args: dict) -> dict:
+        # D-ISO-1 contract: one object, as the source's prepare({ requirement, runtime }) destructures it.
+        requirement = args.get("requirement") if isinstance(args, dict) else None
+        runtime = args.get("runtime") if isinstance(args, dict) else None
         if not is_codex_runtime(runtime):
             return {
                 "runtime": runtime,
