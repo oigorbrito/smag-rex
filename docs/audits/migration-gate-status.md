@@ -39,7 +39,8 @@ and the mission runner with operator config (ADR-0032).
 Ported since this record (ADR-0034, parity-tested, no production caller yet): the release gate (`release-gate.mjs`) and
 the supervised push (`supervised-push.mjs`).
 Ported since this record (ADR-0035): the mini-SWE and SWE-agent runtime adapter composition (fixture-tested with scripted
-bridges; real runs UNKNOWN_EXTERNAL; SWE-agent not yet bound to `SweAgentHost`).
+bridges; real runs UNKNOWN_EXTERNAL). The SWE-agent adapter is bound to `SweAgentHost` and tested end to end with the
+stand-in entry point (ADR-0036).
 
 Not ported (**GAP**): the GitHub mission intake (`github-mission-intake.mjs`; network-dependent, its live behaviour is
 UNKNOWN_EXTERNAL), benchmarks, smag-core and GitHub modules, the Windows taskkill kill tree, worktree

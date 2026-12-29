@@ -10,6 +10,7 @@ Governance fields returned by the bridge (``finalDecision``, ``approval``, ``pro
 
 from __future__ import annotations
 
+import asyncio
 import posixpath
 import re
 from typing import Any, Callable, Mapping, Optional
@@ -17,6 +18,7 @@ from typing import Any, Callable, Mapping, Optional
 from .capability_boundary import create_smag_capability_boundary
 from .executor_contract import EmbeddedRuntimeAdapter
 from .mini_swe_command_broker import js_trim
+from .swe_agent_host import SweAgentHost
 
 FORBIDDEN_BRIDGE_FIELDS = ("finalDecision", "approval", "promotion", "acceptance")
 TRAJECTORY_CALLS = ("smag_view", "smag_replace", "submit")
@@ -36,8 +38,10 @@ def create_swe_agent_runtime_adapter(
         raise TypeError("SWE-agent adapter requires createBridge")
 
     async def create_runtime(context: Mapping[str, Any]) -> "_SweAgentRuntime":
-        bridge = await create_bridge(
-            {"identity": context["identity"], "provider": context.get("provider"), "model": context.get("model")}
+        bridge = await _maybe_await(
+            create_bridge(
+                {"identity": context["identity"], "provider": context.get("provider"), "model": context.get("model")}
+            )
         )
         _validate_bridge(bridge)
         return _SweAgentRuntime(bridge)
@@ -359,3 +363,40 @@ def _json(value: Any) -> str:
     import json
 
     return json.dumps(value, separators=(",", ":"))
+
+
+def create_swe_agent_host_runtime_adapter(*, model: Optional[str] = None, version: str = "1.1.0", **host_options: Any) -> EmbeddedRuntimeAdapter:
+    """SWE-agent adapter bound to the process host (``SweAgentHost``). ``host_options`` go to the host unchanged
+    (python, source_root, spawn, run, env, api_base, ...). ``model`` is required by the host, not by the adapter."""
+
+    def create_bridge(context: Mapping[str, Any]) -> "_SweAgentHostBridge":
+        return _SweAgentHostBridge(SweAgentHost(model=context.get("model") or model, **host_options))
+
+    return create_swe_agent_runtime_adapter(
+        create_bridge=create_bridge, version=version, provider="ollama", model=model
+    )
+
+
+class _SweAgentHostBridge:
+    """Maps the adapter's dict contract onto ``SweAgentHost``'s keyword methods.
+
+    The host blocks while the entry point runs, so execute and readiness run in a worker thread. That keeps the event
+    loop free to call cancel(), which only sets a flag the host polls while it waits.
+    """
+
+    def __init__(self, host: SweAgentHost) -> None:
+        self._host = host
+
+    async def readiness(self, input_: Optional[Mapping[str, Any]] = None) -> dict:
+        return await asyncio.to_thread(self._host.readiness)
+
+    async def execute(self, input_: Mapping[str, Any]) -> dict:
+        return await asyncio.to_thread(
+            self._host.execute,
+            task=input_.get("task"),
+            workspace_snapshot=input_.get("workspaceSnapshot"),
+            signal=input_.get("signal"),
+        )
+
+    def cancel(self, reason: Any = "cancelled") -> None:
+        self._host.cancel()

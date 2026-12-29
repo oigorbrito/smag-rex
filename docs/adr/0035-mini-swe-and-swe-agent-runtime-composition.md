@@ -52,8 +52,7 @@ in `smag-core.mjs` calls, was not ported: `createMiniSweRuntimeAdapter`, `create
   (`null-outcome-still-normalised`), not rejected.
 - Donor parity for the governed factory is by refusal and construction only. Its restricted broker is tested by behaviour
   (Python only): GAP against donor output.
-- The SWE-agent adapter is not yet bound to `SweAgentHost` (`swe_agent_host.py` takes keyword arguments and a
-  workspace snapshot). The binding is a thin wrapper like `_ProcessBridge`; it is **GAP** until it has a test.
+- The SWE-agent adapter's binding to `SweAgentHost` was a GAP here; it is closed by ADR-0036.
 - No real mini-SWE-agent, SWE-agent, Codex or OpenCode run (UNKNOWN_EXTERNAL).
 - `mini-swe-runtime-spec.mjs` and `swe-agent-runtime-spec.mjs` (version pins, Python minimum, managed venv path) are not
   ported. They are referenced by the adapters only through the bridges, so they remain a separate GAP.

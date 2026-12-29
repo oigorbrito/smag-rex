@@ -38,4 +38,17 @@ traj = {
     ],
     "trajectory": [{"action": "smag_view /smag-governed-repo/a.txt"}, {"action": "submit"}],
 }
+if mode == "submit-patch":
+    # Used by the adapter binding test: a valid observe-mutate-reobserve-submit run whose patch comes from the caller.
+    traj = {
+        "info": {"exit_status": "submitted", "submission": os.environ["SWEFAKE_PATCH"], "model_stats": {"instance_cost": 0}},
+        "history": [
+            {"tool_calls": [{"function": {"name": "smag_view"}}]},
+            {"tool_calls": [{"function": {"name": "smag_replace"}}]},
+            {"tool_calls": [{"function": {"name": "smag_view"}}]},
+            {"tool_calls": [{"function": {"name": "submit"}}]},
+        ],
+        "trajectory": [{"action": "smag_view /smag-governed-repo/a.txt"}, {"action": "smag_replace /smag-governed-repo/a.txt"},
+                       {"action": "smag_view /smag-governed-repo/a.txt"}, {"action": "submit"}],
+    }
 (run_dir / "x.traj").write_text(json.dumps(traj), encoding="utf-8")
