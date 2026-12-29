@@ -10,15 +10,13 @@ Declared divergences (recorded in ADR-0027, each with a fixture row that shows t
 
 from __future__ import annotations
 
-import math
 import os
 import posixpath
 import re
-import hashlib
 from functools import cmp_to_key
 from typing import Any
 
-from .js_values import (UNDEFINED, is_nullish, is_positive_integer, js_num, js_string, js_truthy, member, nullish, opt,
+from .js_values import (UNDEFINED, is_nullish, is_positive_integer, js_num, js_string, js_truthy, nullish, opt,
                         utf16_sort_key)
 from .mini_swe_command_broker import js_trim
 from .path_policy import compile_path_policy, evaluate_path_policy

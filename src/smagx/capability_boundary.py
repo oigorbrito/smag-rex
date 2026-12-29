@@ -25,8 +25,7 @@ import os
 import re
 import signal as signal_module
 import subprocess
-from dataclasses import dataclass
-from typing import Any, Callable, Iterable, Mapping, Optional
+from typing import Any, Iterable, Mapping, Optional
 
 from .openhands_env import looks_sensitive_environment_key
 from .path_policy import CompiledPolicy, compile_path_policy, evaluate_path_policy

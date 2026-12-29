@@ -21,7 +21,13 @@ class BootstrapTests(unittest.TestCase):
     def test_update_readme_replaces_template_placeholders(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp_readme = Path(tmpdir) / "README.md"
-            tmp_readme.write_text((ROOT / "README.md").read_text(encoding="utf-8"), encoding="utf-8")
+            # A minimal template with the placeholders update_readme replaces. The test must not depend on the
+            # repository's own README, which documents the project and changes over time.
+            tmp_readme.write_text(
+                "# Evidence-Driven Repository Template\n\n**STATUS: UNDEFINED**\n\n"
+                "Describe the project here before implementation is considered established.\n",
+                encoding="utf-8",
+            )
 
             original_readme = b.README_FILE
             try:

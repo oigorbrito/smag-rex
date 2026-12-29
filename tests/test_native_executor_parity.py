@@ -11,7 +11,6 @@ Workspace paths in the recording are <WS>; they are replaced in the Python run's
 import http.server
 import json
 import math
-import os
 import shutil
 import subprocess
 import sys

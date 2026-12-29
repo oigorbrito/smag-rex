@@ -15,7 +15,7 @@ import hashlib
 import os
 import stat
 import subprocess
-from typing import Any, Optional
+from typing import Any
 
 
 def _run_git_text(root: str, args: list) -> str:

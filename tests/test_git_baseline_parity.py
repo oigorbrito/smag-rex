@@ -8,7 +8,6 @@ Fingerprint values are not compared, because commit hashes differ per run.
 
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile

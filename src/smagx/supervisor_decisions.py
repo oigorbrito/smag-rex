@@ -15,7 +15,6 @@ Port notes (ADR-0022):
 
 from __future__ import annotations
 
-import sys
 from typing import Any, Mapping, Optional
 
 from .mini_swe_command_broker import js_trim, js_truthy

@@ -19,7 +19,6 @@ import asyncio
 import copy
 import json
 import math
-import os
 import re
 import shutil
 import tempfile
@@ -188,7 +187,6 @@ class OpenHandsAgentServerBridge:
         self._active = active
         external_abort: Optional[Callable[[Any], None]] = None
         neutral_workspace: Optional[str] = None
-        conversation_id: Optional[str] = None
         try:
             if signal is not None:
                 # Divergence (ADR-0011): an already-aborted signal must not start a run.
@@ -196,9 +194,10 @@ class OpenHandsAgentServerBridge:
                     controller.abort(signal.reason if signal.reason is not None else "cancelled")
                     return _cancelled_outcome(None)
 
-                def external_abort(reason: Any) -> None:
+                def on_external_abort(reason: Any) -> None:
                     controller.abort(reason if reason is not None else "cancelled")
 
+                external_abort = on_external_abort
                 signal.add_listener(external_abort)
 
             neutral_workspace = tempfile.mkdtemp(prefix="smag-openhands-agent-", dir=self._workspace_root)

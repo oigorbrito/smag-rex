@@ -11,7 +11,6 @@ Not verified here: the real mini-swe-agent run. The protocol is exercised with t
 
 import asyncio
 import json
-import os
 import sys
 import tempfile
 import unittest

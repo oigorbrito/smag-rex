@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 from typing import Any, Optional
 
-from .js_values import UNDEFINED, is_nullish, js_string, nullish, opt
+from .js_values import UNDEFINED, is_nullish, nullish, opt
 
 CONFIG_FILENAME = ".smag/config.json"
 RETRY_KEYS = {"maxAttempts", "noProgress"}

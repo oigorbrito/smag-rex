@@ -8,6 +8,7 @@ source's outcome stays in the fixture as evidence, and the port's fail-closed ou
 from __future__ import annotations
 
 import json
+import os
 import math
 import sys
 import time
@@ -48,12 +49,21 @@ class ApprovalParityTests(unittest.TestCase):
         cls.rows = json.loads(FIX.read_text())["rows"]
 
     def test_every_row_matches_the_source_or_its_declared_divergence(self):
-        local_offset = time.localtime(0).tm_gmtoff
-        for row in self.rows:
-            with self.subTest(row=row["id"]):
-                if row["id"] == "ev-dateparse-no-offset-local" and local_offset != 0:  # noqa: E501
-                    self.skipTest("fixture recorded on a UTC host; local-time parsing differs here")
-                self._check_row(row)
+        # The fixture was recorded on a UTC host. Pin the zone for the run instead of skipping the row on other hosts,
+        # so the local-time row is always checked (and the result does not depend on the machine's time zone).
+        previous = os.environ.get("TZ")
+        os.environ["TZ"] = "UTC"
+        time.tzset()
+        try:
+            for row in self.rows:
+                with self.subTest(row=row["id"]):
+                    self._check_row(row)
+        finally:
+            if previous is None:
+                os.environ.pop("TZ", None)
+            else:
+                os.environ["TZ"] = previous
+            time.tzset()
 
     def _check_row(self, row):
         op = row["op"]

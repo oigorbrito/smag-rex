@@ -23,14 +23,13 @@ from __future__ import annotations
 import hashlib
 import math
 import os
-import platform
 import re
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any, Optional
 
-from .js_undefined import UNDEFINED, _Undefined  # noqa: F401  (re-exported)
+from .js_undefined import UNDEFINED
 from .mini_swe_command_broker import js_trim
 from .no_progress import js_number_string
 

@@ -21,7 +21,7 @@ import hashlib
 import inspect
 from typing import Any, Callable, Optional
 
-from .js_values import UNDEFINED, js_string, js_truthy, nullish, opt
+from .js_values import UNDEFINED, js_string, js_truthy, nullish
 from .mission_state import (
     MISSION_STATUS,
     WORK_UNIT_STATUS,

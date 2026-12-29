@@ -18,7 +18,7 @@ import hashlib
 import json
 import math
 from decimal import Decimal
-from typing import Any, Optional
+from typing import Any
 
 from .mini_swe_command_broker import js_trim
 

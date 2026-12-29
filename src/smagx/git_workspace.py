@@ -15,13 +15,12 @@ Port notes (ADR-0023):
 
 from __future__ import annotations
 
-import hashlib  # noqa: F401  (kept for parity of imports in later ports)
 import os
 import shutil
 import stat as _stat
 import sys
 import tempfile
-from typing import Any, Optional
+from typing import Optional
 
 from .mini_swe_command_broker import js_trim
 from .process_runner import run_process

@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import asyncio
 import json
-import math  # noqa: F401  (kept for parity of imports in future fixture rows)
 import sys
 import unittest
 from pathlib import Path

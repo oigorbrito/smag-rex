@@ -21,7 +21,7 @@ import json
 import secrets
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from typing import Any, Callable, Optional
+from typing import Any, Optional
 
 from .openhands_mcp import SMAG_MCP_PROTOCOL_VERSION, SmagMcpProtocolHandler
 from .openhands_mcp_contract import SMAG_OPENHANDS_MCP_TOOLS, OpenHandsMcpDispatcher

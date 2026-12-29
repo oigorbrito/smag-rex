@@ -23,7 +23,7 @@ import time
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any, Awaitable, Callable, Optional
 
-from .no_progress import MAX_SAFE_INTEGER, _is_safe_integer, evaluate_no_progress
+from .no_progress import _is_safe_integer, evaluate_no_progress
 from .mini_swe_command_broker import js_trim
 
 _NOT_CONFIGURED = "NOT_CONFIGURED"

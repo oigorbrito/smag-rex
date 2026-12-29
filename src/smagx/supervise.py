@@ -33,7 +33,7 @@ from .git_workspace import apply_promotion, backup_directory, is_git_repo, list_
 from .isolation import create_native_isolation_provider, prepare_isolation_execution
 from .js_values import UNDEFINED, is_nullish, js_truthy, member, nullish, opt
 from .mutation_adequacy import run_mutation_adequacy_gate
-from .path_policy import evaluate_path_policy, is_ignored_path, validate_policy_shape
+from .path_policy import evaluate_path_policy, validate_policy_shape
 from .provenance import create_execution_provenance, environment_profile, hash_file_if_present, hash_harness_sources, probe_commit, probe_version_line
 from .process_runner import run_process
 from .simple_mutation_provider import SimpleMutationProvider

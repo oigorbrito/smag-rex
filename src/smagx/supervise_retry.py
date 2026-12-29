@@ -14,7 +14,7 @@ from __future__ import annotations
 import inspect
 from typing import Any, Callable, Optional
 
-from .js_values import UNDEFINED, is_nullish, js_truthy, member, nullish, opt
+from .js_values import UNDEFINED, is_nullish, js_truthy, nullish, opt
 from .no_progress import build_progress_fingerprint
 from .retry_budget import run_with_retry
 from .runtime_rebuild import rebuild_runtime_task_payload, strict_equal, validate_runtime_task_payload_transition

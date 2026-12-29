@@ -14,7 +14,7 @@ import shutil
 import signal as _signal
 import time
 from pathlib import Path
-from typing import Any, Optional
+from typing import Optional
 
 
 def _group_alive(pgid: int) -> bool:

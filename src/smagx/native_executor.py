@@ -19,7 +19,7 @@ import json
 import os
 import sys
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 from .capability_boundary import create_smag_capability_boundary
 from .mini_swe_command_broker import js_parse_int, js_trim, js_trim_end, js_truthy
