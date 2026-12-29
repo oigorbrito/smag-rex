@@ -26,6 +26,8 @@ import math
 import re
 from typing import Any, Awaitable, Callable, Iterable, Optional
 
+from .js_undefined import UNDEFINED
+
 _JS_WHITESPACE = frozenset(
     "\t\n\x0b\x0c\r \xa0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
     "\u2028\u2029\u202f\u205f\u3000\ufeff"
@@ -77,7 +79,7 @@ def _is_finite_number(value: Any) -> bool:
 
 
 def js_truthy(value: Any) -> bool:
-    if value is None or value is False:
+    if value is None or value is False or value is UNDEFINED:
         return False
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         return value != 0 and not (isinstance(value, float) and math.isnan(value))

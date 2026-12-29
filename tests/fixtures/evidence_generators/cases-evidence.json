@@ -1,0 +1,714 @@
+[
+ {
+  "id": "full-pass",
+  "result": {
+   "workUnitId": "wu-1",
+   "finalDecision": "PASS",
+   "reason": "ok",
+   "provenance": {
+    "harness": {
+     "commit": "abc"
+    },
+    "executor": {
+     "name": "codex",
+     "version": "1.2"
+    },
+    "environment": {
+     "fingerprintSha256": "f1"
+    },
+    "configuration": {
+     "policyHashSha256": "p1",
+     "runtimePolicyHashSha256": "r1",
+     "acceptanceHashSha256": "a1"
+    }
+   },
+   "baselineIdentity": "base-1",
+   "evidenceRef": "ev-1",
+   "isolationResult": {
+    "status": "PASS",
+    "attestation": {
+     "evidenceClass": "MEASURED"
+    }
+   },
+   "filesystemObservation": {
+    "status": "PASS"
+   },
+   "nativeApproval": {
+    "status": "PASS"
+   },
+   "budgetResult": {
+    "status": "PASS"
+   },
+   "riskResult": {
+    "status": "PASS"
+   },
+   "runtime": {
+    "status": "PASS",
+    "sessionId": "s-9",
+    "usage": {
+     "tokens": 5
+    },
+    "cost": 0.2,
+    "harnessTrajectory": [
+     1
+    ],
+    "mcpDiagnostics": {
+     "a": 1
+    },
+    "diagnostics": "d"
+   },
+   "auditResult": {
+    "status": "PASS"
+   },
+   "stagingAcceptance": {
+    "status": "PASS"
+   },
+   "adequacyResult": {
+    "status": "EXECUTED_PASS"
+   },
+   "promotionApproval": {
+    "status": "PASS"
+   },
+   "promotionResult": {
+    "status": "PASS"
+   },
+   "targetAcceptance": {
+    "status": "PASS"
+   },
+   "rollbackResult": {
+    "status": "PASS"
+   },
+   "timings": {
+    "totalMs": 12.5
+   }
+  },
+  "input": {
+   "task": "fix it",
+   "isolation": {
+    "required": true,
+    "network": true
+   },
+   "approval": {
+    "required": true
+   },
+   "budget": {},
+   "risk": {},
+   "acceptance": {
+    "staging": {},
+    "target": {}
+   },
+   "acceptanceAdequacy": {
+    "mode": "required"
+   },
+   "promotionApproval": {
+    "required": true
+   }
+  }
+ },
+ {
+  "id": "minimal-result",
+  "result": {
+   "workUnitId": "wu-2",
+   "finalDecision": "BLOCK"
+  },
+  "input": {}
+ },
+ {
+  "id": "minimal-result-no-input",
+  "result": {
+   "workUnitId": "wu-2",
+   "finalDecision": "BLOCK"
+  }
+ },
+ {
+  "id": "null-result",
+  "result": null,
+  "input": {}
+ },
+ {
+  "id": "null-input",
+  "result": {
+   "workUnitId": "x"
+  },
+  "input": null
+ },
+ {
+  "id": "null-nativeApproval-throws",
+  "result": {
+   "workUnitId": "x",
+   "nativeApproval": null
+  },
+  "input": {
+   "approval": {
+    "required": true
+   }
+  }
+ },
+ {
+  "id": "null-budget-result-throws",
+  "result": {
+   "workUnitId": "x",
+   "budgetResult": null
+  },
+  "input": {
+   "budget": {}
+  }
+ },
+ {
+  "id": "null-audit-throws",
+  "result": {
+   "workUnitId": "x",
+   "auditResult": null
+  },
+  "input": {}
+ },
+ {
+  "id": "null-acceptance-throws",
+  "result": {
+   "workUnitId": "x",
+   "stagingAcceptance": null
+  },
+  "input": {
+   "acceptance": {
+    "staging": {}
+   }
+  }
+ },
+ {
+  "id": "null-isolation-is-replaced",
+  "result": {
+   "workUnitId": "x",
+   "isolationResult": null
+  },
+  "input": {
+   "isolation": {
+    "required": true
+   }
+  }
+ },
+ {
+  "id": "isolation-no-status-executed-undefined",
+  "result": {
+   "workUnitId": "x",
+   "isolationResult": {}
+  },
+  "input": {
+   "isolation": {
+    "network": true
+   }
+  }
+ },
+ {
+  "id": "isolation-blocked-executed-becomes-code-confirmed",
+  "result": {
+   "workUnitId": "x",
+   "isolationResult": {
+    "status": "BLOCKED_DEPENDENCY",
+    "reason": "no proof",
+    "attestation": {
+     "evidenceClass": "EXECUTED"
+    }
+   }
+  },
+  "input": {
+   "isolation": {
+    "network": true
+   }
+  }
+ },
+ {
+  "id": "isolation-blocked-no-attestation",
+  "result": {
+   "workUnitId": "x",
+   "isolationResult": {
+    "status": "BLOCKED_DEPENDENCY"
+   }
+  },
+  "input": {
+   "isolation": {
+    "network": true
+   }
+  }
+ },
+ {
+  "id": "isolation-not-configured-status",
+  "result": {
+   "workUnitId": "x",
+   "isolationResult": {
+    "status": "NOT_CONFIGURED"
+   }
+  },
+  "input": {
+   "isolation": {
+    "network": true
+   }
+  }
+ },
+ {
+  "id": "isolation-requested-false",
+  "result": {
+   "workUnitId": "x",
+   "isolationResult": {
+    "status": "PASS"
+   }
+  },
+  "input": {}
+ },
+ {
+  "id": "filesystem-not-evaluated",
+  "result": {
+   "workUnitId": "x",
+   "filesystemObservation": {
+    "status": "NOT_EVALUATED"
+   }
+  },
+  "input": {}
+ },
+ {
+  "id": "filesystem-block-with-reason",
+  "result": {
+   "workUnitId": "x",
+   "filesystemObservation": {
+    "status": "BLOCK",
+    "reason": "drift"
+   }
+  },
+  "input": {}
+ },
+ {
+  "id": "approval-not-required-but-result",
+  "result": {
+   "workUnitId": "x",
+   "nativeApproval": {
+    "status": "PASS"
+   }
+  },
+  "input": {
+   "approval": {
+    "required": false
+   }
+  }
+ },
+ {
+  "id": "approval-truthy-not-true",
+  "result": {
+   "workUnitId": "x",
+   "nativeApproval": {
+    "status": "PASS"
+   }
+  },
+  "input": {
+   "approval": {
+    "required": 1
+   }
+  }
+ },
+ {
+  "id": "budget-requested-not-configured",
+  "result": {
+   "workUnitId": "x",
+   "budgetResult": {
+    "status": "NOT_CONFIGURED"
+   }
+  },
+  "input": {
+   "budget": {}
+  }
+ },
+ {
+  "id": "risk-undefined-status",
+  "result": {
+   "workUnitId": "x",
+   "riskResult": {
+    "reason": "r"
+   }
+  },
+  "input": {
+   "risk": {}
+  }
+ },
+ {
+  "id": "runtime-null-not-executed",
+  "result": {
+   "workUnitId": "x",
+   "runtime": null
+  },
+  "input": {}
+ },
+ {
+  "id": "runtime-error",
+  "result": {
+   "workUnitId": "x",
+   "runtime": {
+    "status": "BLOCK",
+    "error": "timeout"
+   }
+  },
+  "input": {}
+ },
+ {
+  "id": "runtime-no-status",
+  "result": {
+   "workUnitId": "x",
+   "runtime": {}
+  },
+  "input": {}
+ },
+ {
+  "id": "runtime-facts-session-from-runtime",
+  "result": {
+   "workUnitId": "x",
+   "runtime": {
+    "status": "PASS",
+    "sessionId": "rt-1"
+   }
+  },
+  "input": {}
+ },
+ {
+  "id": "runtime-falsy-object-zero",
+  "result": {
+   "workUnitId": "x",
+   "runtime": 0,
+   "sessionId": "top"
+  },
+  "input": {}
+ },
+ {
+  "id": "dry-run-promotion-not-requested",
+  "result": {
+   "workUnitId": "x",
+   "promotionResult": {
+    "status": "PASS"
+   },
+   "targetAcceptance": {
+    "status": "PASS"
+   }
+  },
+  "input": {
+   "dryRun": true,
+   "acceptance": {
+    "target": {}
+   },
+   "promotionApproval": {
+    "required": true
+   }
+  }
+ },
+ {
+  "id": "promotion-pass-executed",
+  "result": {
+   "workUnitId": "x",
+   "promotionResult": {
+    "status": "PASS"
+   }
+  },
+  "input": {
+   "dryRun": false
+  }
+ },
+ {
+  "id": "promotion-block",
+  "result": {
+   "workUnitId": "x",
+   "promotionResult": {
+    "status": "BLOCK",
+    "reason": "drift"
+   }
+  },
+  "input": {
+   "dryRun": false
+  }
+ },
+ {
+  "id": "promotion-dry-run-undefined",
+  "result": {
+   "workUnitId": "x"
+  },
+  "input": {
+   "dryRun": 0
+  }
+ },
+ {
+  "id": "adequacy-off",
+  "result": {
+   "workUnitId": "x",
+   "adequacyResult": {
+    "status": "EXECUTED_PASS"
+   }
+  },
+  "input": {
+   "acceptanceAdequacy": {
+    "mode": "off"
+   }
+  }
+ },
+ {
+  "id": "adequacy-not-required-status",
+  "result": {
+   "workUnitId": "x",
+   "adequacyResult": {
+    "status": "NOT_REQUIRED"
+   }
+  },
+  "input": {
+   "acceptanceAdequacy": {
+    "mode": "required"
+   }
+  }
+ },
+ {
+  "id": "adequacy-blocked",
+  "result": {
+   "workUnitId": "x",
+   "adequacyResult": {
+    "status": "BLOCKED",
+    "reason": "no mutations"
+   }
+  },
+  "input": {
+   "acceptanceAdequacy": {
+    "mode": "required"
+   }
+  }
+ },
+ {
+  "id": "rollback-pass",
+  "result": {
+   "workUnitId": "x",
+   "rollbackResult": {
+    "status": "PASS"
+   }
+  },
+  "input": {}
+ },
+ {
+  "id": "rollback-fail",
+  "result": {
+   "workUnitId": "x",
+   "rollbackResult": {
+    "status": "FAIL",
+    "reason": "restore failed"
+   }
+  },
+  "input": {}
+ },
+ {
+  "id": "target-acceptance-dry-run-excluded",
+  "result": {
+   "workUnitId": "x",
+   "targetAcceptance": {
+    "status": "PASS"
+   }
+  },
+  "input": {
+   "dryRun": true,
+   "acceptance": {
+    "target": {}
+   }
+  }
+ },
+ {
+  "id": "duration-string-is-null",
+  "result": {
+   "workUnitId": "x",
+   "timings": {
+    "totalMs": "12"
+   }
+  },
+  "input": {}
+ },
+ {
+  "id": "duration-nan-is-null",
+  "result": {
+   "workUnitId": "x",
+   "timings": {
+    "totalMs": {
+     "$num": "NaN"
+    }
+   }
+  },
+  "input": {}
+ },
+ {
+  "id": "reason-empty-is-undefined",
+  "result": {
+   "workUnitId": "x",
+   "reason": ""
+  },
+  "input": {}
+ },
+ {
+  "id": "harness-facts-with-phases",
+  "result": {
+   "workUnitId": "x",
+   "executorHarness": {
+    "schemaVersion": 1,
+    "variant": "v",
+    "strategy": "s",
+    "phases": [
+     {
+      "id": "localize"
+     },
+     {
+      "id": ""
+     },
+     {
+      "id": "validate"
+     }
+    ],
+    "limits": {
+     "maxFiles": 3
+    },
+    "repository": {
+     "mapKind": "deterministic-symbol-map",
+     "selectedFiles": [
+      {
+       "path": "a"
+      },
+      {
+       "path": "b"
+      }
+     ],
+     "totalCandidateFiles": 4,
+     "policyOmittedFiles": 1,
+     "scannedFiles": 6,
+     "scannedBytes": 100,
+     "skippedLargeFiles": 0,
+     "scanTruncated": false,
+     "rendered": "a: f\nb"
+    }
+   }
+  },
+  "input": {
+   "task": "t"
+  }
+ },
+ {
+  "id": "harness-facts-null-rendered",
+  "result": {
+   "workUnitId": "x",
+   "executorHarness": {
+    "repository": {}
+   }
+  },
+  "input": {}
+ },
+ {
+  "id": "harness-phases-null-element-throws",
+  "result": {
+   "workUnitId": "x",
+   "executorHarness": {
+    "strategy": "s",
+    "phases": [
+     null
+    ],
+    "repository": {
+     "rendered": "a"
+    }
+   }
+  },
+  "input": {}
+ },
+ {
+  "id": "harness-phases-not-array-throws",
+  "result": {
+   "workUnitId": "x",
+   "executorHarness": {
+    "phases": "abc",
+    "repository": {
+     "rendered": "a"
+    }
+   }
+  },
+  "input": {}
+ },
+ {
+  "id": "harness-rendered-number",
+  "result": {
+   "workUnitId": "x",
+   "executorHarness": {
+    "strategy": "s",
+    "phases": [
+     {
+      "id": "p"
+     }
+    ],
+    "repository": {
+     "rendered": 5
+    }
+   }
+  },
+  "input": {}
+ },
+ {
+  "id": "harness-falsy-rendered-not-configured",
+  "result": {
+   "workUnitId": "x",
+   "executorHarness": {
+    "strategy": "s",
+    "repository": {
+     "rendered": ""
+    }
+   }
+  },
+  "input": {}
+ },
+ {
+  "id": "input-task-null-uses-summary",
+  "result": {
+   "workUnitId": "x"
+  },
+  "input": {
+   "task": null,
+   "summary": "sum"
+  }
+ },
+ {
+  "id": "input-no-task-no-summary",
+  "result": {
+   "workUnitId": "x"
+  },
+  "input": {}
+ },
+ {
+  "id": "input-task-object",
+  "result": {
+   "workUnitId": "x"
+  },
+  "input": {
+   "task": {
+    "b": 1,
+    "a": [
+     1,
+     null,
+     {
+      "$undef": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "harness-facts-null-phase-rendered-empty",
+  "result": {
+   "workUnitId": "x",
+   "executorHarness": {
+    "strategy": "s",
+    "phases": [
+     null,
+     {
+      "id": "x"
+     },
+     {
+      "id": 0
+     }
+    ],
+    "repository": {
+     "rendered": ""
+    }
+   }
+  },
+  "input": {}
+ }
+]

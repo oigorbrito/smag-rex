@@ -147,15 +147,24 @@ def _normalize_patterns(patterns: Any, platform: str) -> tuple:
 
 
 def compile_path_policy(policy: Optional[dict] = None, options: Optional[dict] = None) -> CompiledPolicy:
-    policy = policy or {}
+    # Declared divergence D-PP-1: JavaScript throws for a null policy; this port treats None as an empty policy,
+    # which evaluates to default-deny. Recorded in tests/fixtures/path_policy_null_parity.json.
+    # Other non-object inputs behave as in JavaScript: a property read on them yields undefined, so the lists are empty.
+    policy = policy if isinstance(policy, dict) else {}
     options = options or {}
     platform = _platform(options)
     return CompiledPolicy(
-        allow=_normalize_patterns(policy.get("allow", []), platform),
-        deny=_normalize_patterns(policy.get("deny", []), platform),
-        overrides=_normalize_patterns(policy.get("overrides", []), platform),
-        ignore=_normalize_patterns(policy.get("ignore", []), platform),
+        allow=_normalize_patterns(_list_or_empty(policy, "allow"), platform),
+        deny=_normalize_patterns(_list_or_empty(policy, "deny"), platform),
+        overrides=_normalize_patterns(_list_or_empty(policy, "overrides"), platform),
+        ignore=_normalize_patterns(_list_or_empty(policy, "ignore"), platform),
     )
+
+
+def _list_or_empty(policy: dict, key: str) -> Any:
+    """JavaScript ``policy.key ?? []``: null and a missing key both yield an empty list."""
+    value = policy.get(key)
+    return [] if value is None else value
 
 
 def _matches(candidate: str, pattern: Pattern) -> bool:

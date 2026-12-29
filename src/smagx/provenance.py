@@ -30,6 +30,7 @@ import sys
 from pathlib import Path
 from typing import Any, Optional
 
+from .js_undefined import UNDEFINED, _Undefined  # noqa: F401  (re-exported)
 from .mini_swe_command_broker import js_trim
 from .no_progress import js_number_string
 
@@ -37,21 +38,7 @@ NOT_CONFIGURED = "NOT_CONFIGURED"
 EVIDENCE_SCHEMA_VERSION = 1
 
 
-class _Undefined:
-    """JavaScript ``undefined``: a missing member or an absent array element."""
 
-    _instance = None
-
-    def __new__(cls):
-        if cls._instance is None:
-            cls._instance = super().__new__(cls)
-        return cls._instance
-
-    def __repr__(self) -> str:
-        return "UNDEFINED"
-
-
-UNDEFINED = _Undefined()
 
 
 def _js_units(value: str) -> str:
