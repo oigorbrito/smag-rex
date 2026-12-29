@@ -22,6 +22,7 @@ from .mini_swe_adapter import create_governed_mini_swe_runtime_adapter
 from .mini_swe_command_broker import js_truthy
 from .supervise import _default_run as _supervise_default_run
 from .swe_agent_adapter import create_swe_agent_runtime_adapter, swe_agent_host_bridge
+from .mini_swe_runtime_spec import MINI_SWE_PINNED_VERSION, MINI_SWE_RUNTIME_MANIFEST
 from .swe_agent_runtime_spec import SWE_AGENT_PINNED_VERSION
 
 EXIT_CODES = {
@@ -145,6 +146,122 @@ def build_operational_executor_adapter(
         "runtime": dict(runtime),
         "run": _supervise_default_run,
     })
+
+
+def build_executor_runtime(
+    executor: Mapping[str, Any],
+    task: Any,
+    config: Optional[Mapping[str, Any]] = None,
+    env: Optional[Mapping[str, str]] = None,
+) -> dict:
+    """Donor buildExecutorRuntime (smag-core.mjs). Covers every executor the donor covers, not only codex and opencode.
+
+    ``env`` stands for ``process.env``. A key the donor leaves undefined is omitted (not None), as in JSON.
+    """
+    config = config if config is not None else {}
+    env = os.environ if env is None else env
+    env_overrides: dict = {}
+    if config.get("maxTurns") is not None:
+        env_overrides["SMAG_MAX_TURNS"] = _js_string(config["maxTurns"])
+    if js_truthy(task):
+        env_overrides["SMAG_TASK"] = task
+
+    metadata: dict = {"executorName": executor.get("id")}
+    if executor.get("version") is not None:
+        metadata["executorVersion"] = executor["version"]
+
+    executor_id = executor.get("id")
+    if executor_id == "smag-native":
+        raise ValueError('executor "smag-native" is experimental-only and unavailable in the SMAG product runtime')
+    if executor_id == "mini-swe":
+        mini = _or(config.get("miniSwe"), {})
+        model_config = sanitize_mini_swe_model_config(_or(mini.get("modelConfig"), {}))
+        provider_keys = sanitize_provider_environment_keys(_or(mini.get("providerEnvironmentKeys"), []))
+        return {
+            **metadata,
+            "provider": _or(mini.get("provider"), None),
+            "model": _or(mini.get("model"), _or(env.get("SMAG_MINI_SWE_MODEL"), None)),
+            "command": _or(mini.get("python"), _or(executor.get("command"), _default_python())),
+            "args": [],
+            "env": env_overrides,
+            "embeddedMode": "restricted",
+            "allowedCommands": [],
+            "expectedExecutorVersion": _or(
+                mini.get("expectedVersion"),
+                _or(env.get("SMAG_MINI_SWE_EXPECTED_VERSION"), MINI_SWE_PINNED_VERSION),
+            ),
+            "modelConfig": model_config,
+            "providerEnvironmentKeys": provider_keys,
+            "donorEnvironmentFingerprintSha256": read_mini_swe_dependency_fingerprint(),
+        }
+    if executor_id == "swe-agent":
+        swe = _or(config.get("sweAgent"), {})
+        return {
+            **metadata,
+            "provider": _or(swe.get("provider"), "ollama"),
+            "model": _or(swe.get("model"), _or(env.get("SMAG_SWE_AGENT_MODEL"), None)),
+            "command": _or(swe.get("python"), _or(executor.get("command"), _default_python())),
+            "args": [],
+            "env": env_overrides,
+            "expectedExecutorVersion": _or(
+                swe.get("expectedVersion"),
+                _or(env.get("SMAG_SWE_AGENT_EXPECTED_VERSION"), SWE_AGENT_PINNED_VERSION),
+            ),
+        }
+    if executor_id == "codex":
+        return {
+            **metadata,
+            "command": _or(executor.get("command"), "codex"),
+            "args": ["exec", task] if js_truthy(task) else ["exec"],
+            "env": env_overrides,
+        }
+    if executor_id == "opencode":
+        return {
+            **metadata,
+            "command": _or(executor.get("command"), "opencode"),
+            "args": ["run", task] if js_truthy(task) else ["run"],
+            "env": env_overrides,
+        }
+    if executor_id == "agy":
+        return {
+            **metadata,
+            "command": _or(executor.get("command"), "agy"),
+            "args": ["--print", task, "--dangerously-skip-permissions"] if js_truthy(task) else [],
+            "env": env_overrides,
+        }
+    runtime = {**metadata, "args": [task] if js_truthy(task) else [], "env": env_overrides}
+    if executor.get("command") is not None:
+        runtime["command"] = executor["command"]
+    return runtime
+
+
+def read_mini_swe_dependency_fingerprint() -> Optional[str]:
+    """Donor readMiniSweDependencyFingerprint: the manifest's freezeSha256 if it is 64 hex digits, else None."""
+    try:
+        with open(MINI_SWE_RUNTIME_MANIFEST, encoding="utf-8") as handle:
+            parsed = json.loads(handle.read())
+    except (OSError, ValueError):
+        return None
+    dependencies = parsed.get("dependencies") if isinstance(parsed, dict) else None
+    value = dependencies.get("freezeSha256") if isinstance(dependencies, dict) else None
+    if isinstance(value, str) and re.fullmatch(r"[a-fA-F0-9]{64}", value):
+        return value.lower()
+    return None
+
+
+def _default_python() -> str:
+    import sys
+
+    return "python" if sys.platform == "win32" else "python3"
+
+
+def _js_string(value: Any) -> str:
+    """JavaScript String() for the numbers and strings that reach the runtime env."""
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value)
 
 
 def sanitize_mini_swe_model_config(value: Any) -> dict:

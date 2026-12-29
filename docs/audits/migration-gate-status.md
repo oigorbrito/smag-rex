@@ -48,7 +48,12 @@ The mini-SWE runtime specification is ported the same way (ADR-0038). Its defaul
 The `SweAgentHost` defaults now follow the donor's process bridge (ADR-0039).
 
 The operational selection and adapter assembly of `smag-core.mjs` are ported (ADR-0040). Executor discovery (`discoverExecutors`, all probes, resolve/select) is ported and tested against donor
-output with committed fake binaries (ADR-0041). Running the real executors is UNKNOWN_EXTERNAL. The CLI `main()` and
+output with committed fake binaries (ADR-0041).
+
+The CLI run path is ported and compared end to end with the donor's real `main` (ADR-0042): `run`, task text,
+`agents`, `--json`, dry run, the retry and budget flags, and the no-READY path (18 scenarios). `loadConfig` and the
+profiles are ported (no `init`). Not ported: `init`, `doctor`, `reproduce`, `issue`, `pr`, `github`, `mission` and
+`--version`; each answers exit 70 with a message. Running the real executors is UNKNOWN_EXTERNAL. The CLI `main()` and
 the CLI-only helpers are not (GAP). The donor's defaults were confirmed by reading its
 source, not by executing it.
 

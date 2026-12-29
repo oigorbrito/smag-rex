@@ -76,10 +76,10 @@ class ReadinessParityTests(unittest.TestCase):
             parent_env=options.get("parentEnv", {}),
             file_exists=_stub(inp.get("files", [])),
         )
-        value = asyncio.run(probe(
-            {"targetWorkspace": inp["input"]["targetWorkspace"], "runtime": inp["input"].get("runtime")},
-            inp.get("executor"),
-        ))
+        value = asyncio.run(probe({
+            "input": {"targetWorkspace": inp["input"]["targetWorkspace"], "runtime": inp["input"].get("runtime")},
+            "executor": inp.get("executor"),
+        }))
         return value, calls
 
     def test_probe_rows(self):
@@ -113,7 +113,7 @@ class ReadinessParityTests(unittest.TestCase):
                 if row_id == "workspace-is-file":
                     inp["input"]["targetWorkspace"] = str(Path(self.ws, "file.txt"))
                 probe = create_executor_readiness_probe(run_process=None, file_exists=_stub([]))
-                value = asyncio.run(probe({"targetWorkspace": inp["input"]["targetWorkspace"], "runtime": inp["input"]["runtime"]}, inp.get("executor")))
+                value = asyncio.run(probe({"input": {"targetWorkspace": inp["input"]["targetWorkspace"], "runtime": inp["input"]["runtime"]}, "executor": inp.get("executor")}))
                 expected = _subst(row["outcome"]["value"], self.ws)
                 if row_id == "workspace-is-file":
                     expected = {"ok": False, "reason": "target workspace is not a directory: " + str(Path(self.ws, "file.txt"))}

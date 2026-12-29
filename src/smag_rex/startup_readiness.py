@@ -79,7 +79,11 @@ def create_executor_readiness_probe(
     plat = platform if platform is not None else sys.platform
     env_source = parent_env if parent_env is not None else os.environ
 
-    async def executor_readiness_probe(input: Any, executor: Any = None) -> dict:
+    async def executor_readiness_probe(args: Any) -> dict:
+        """Donor signature: one object, {input, executor}. The supervisor session calls it that way."""
+        args = args if isinstance(args, dict) else {}
+        input = args.get("input")
+        executor = args.get("executor")
         runtime = (input or {}).get("runtime") if isinstance(input, dict) else None
         if not isinstance(runtime, dict) or not isinstance(runtime.get("command"), str) or runtime["command"].strip() == "":
             return {"ok": False, "reason": "runtime command is not bound"}

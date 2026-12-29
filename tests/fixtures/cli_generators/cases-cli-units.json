@@ -1,0 +1,80 @@
+{
+  "argv": [
+    [],
+    ["--help"],
+    ["--version"],
+    ["--dry-run", "hello"],
+    ["hello", "world"],
+    ["--agent", "codex", "--dry-run", "say hello"],
+    ["--agent"],
+    ["--agent", "--dry-run", "task"],
+    ["--agent", "", "task"],
+    ["--approve-before-promote", "task"],
+    ["--retry", "2", "--max-turns", "9", "--max-cost", "1.25", "task"],
+    ["run", "task.json"],
+    ["run", "say", "hello", "--dry-run"],
+    ["github", "issue", "--repo", "owner/name", "--json"],
+    ["mission", "run", "--id", "m1", "--approver", "a"],
+    ["agents"],
+    ["reproduce", "t.json", "--repeat", "5", "--output", "out"],
+    ["--json", "--profile", "docs", "task"],
+    ["--", "task"],
+    ["--unknown-flag", "value", "task"],
+    ["init", "--profile", "code", "--force", "--executor", "codex"]
+  ],
+  "lifecycle": [
+    {"event": "EXECUTOR_PROCESS_STARTED", "detail": {"pid": 42}},
+    {"event": "EXECUTOR_PROCESS_STARTED", "detail": {}},
+    {"event": "EXECUTOR_PROCESS_STDOUT", "detail": {"text": "hello"}},
+    {"event": "EXECUTOR_PROCESS_STDERR", "detail": {"text": "warn\n"}},
+    {"event": "EXECUTOR_PROCESS_STDOUT", "detail": {"bytes": 12, "redacted": true}},
+    {"event": "EXECUTOR_PROCESS_STDERR", "detail": {"text": ""}},
+    {"event": "EXECUTOR_PROCESS_EXIT", "detail": {"code": 0}},
+    {"event": "EXECUTOR_PROCESS_EXIT", "detail": {}},
+    {"event": "EXECUTOR_PROCESS_TIMEOUT", "detail": {}},
+    {"event": "EXECUTOR_PROCESS_FAILED", "detail": {"x": 1}},
+    {"event": "SUPERVISOR_STARTING"},
+    {"event": "SUPERVISOR_READY", "detail": {"kind": "operational"}},
+    {"event": "SUPERVISOR_READY", "detail": {}},
+    {"event": "SUPERVISOR_FAILED", "detail": "boom"},
+    {"event": "SUPERVISOR_FAILED", "detail": {"why": "x"}},
+    {"event": "SOMETHING_ELSE"},
+    null
+  ],
+  "headers": [
+    {"task": "say hello", "executor": {"id": "codex", "name": "Codex CLI", "version": "0.9.1"}, "targetWorkspace": "/w", "approveBeforePromote": false},
+    {"task": null, "executor": {"id": "opencode", "name": "External", "version": null}, "targetWorkspace": "/w", "approveBeforePromote": true}
+  ],
+  "results": [
+    {"result": {"finalDecision": "PASS", "reason": "ok", "sessionId": "s1", "x": null}, "attempts": 1},
+    {"result": {"finalDecision": "BLOCKED", "reason": ""}, "attempts": 3},
+    {"result": {"finalDecision": "PENDING_APPROVAL"}, "attempts": 1}
+  ],
+  "runtimes": [
+    {"name": "codex-task", "executor": {"id": "codex", "version": "0.9.1", "command": "/bin/codex"}, "task": "do it", "config": {"maxTurns": 7}, "env": {}},
+    {"name": "codex-no-task-no-version", "executor": {"id": "codex"}, "task": "", "config": {}, "env": {}},
+    {"name": "codex-float-turns-is-js-string", "executor": {"id": "codex"}, "task": "t", "config": {"maxTurns": 2.0}, "env": {}},
+    {"name": "opencode-default-command", "executor": {"id": "opencode", "version": "1"}, "task": "t", "config": {}, "env": {}},
+    {"name": "agy-with-task", "executor": {"id": "agy", "command": "agy-bin"}, "task": "go", "config": {}, "env": {}},
+    {"name": "agy-no-task", "executor": {"id": "agy"}, "task": null, "config": {}, "env": {}},
+    {"name": "default-executor-command-kept", "executor": {"id": "other", "command": "/o"}, "task": "t", "config": {}, "env": {}},
+    {"name": "default-executor-no-command", "executor": {"id": "other"}, "task": null, "config": {}, "env": {}},
+    {"name": "mini-swe-env-and-config", "executor": {"id": "mini-swe", "version": "2.4.6", "command": "/venv/py"},
+     "task": "fix", "config": {"maxTurns": 4, "miniSwe": {"provider": "ollama", "model": "cfg-m", "python": "/cfg/py", "expectedVersion": "2.4.6", "modelConfig": {"temperature": 0}, "providerEnvironmentKeys": ["OLLAMA_HOST"]}},
+     "env": {"SMAG_MINI_SWE_MODEL": "env-m", "SMAG_MINI_SWE_EXPECTED_VERSION": "9.9.9"}},
+    {"name": "mini-swe-env-fallbacks", "executor": {"id": "mini-swe"}, "task": "", "config": {}, "env": {"SMAG_MINI_SWE_MODEL": "env-only"}},
+    {"name": "mini-swe-secret-refused", "executor": {"id": "mini-swe"}, "task": "t", "config": {"miniSwe": {"modelConfig": {"apiKey": "x"}}}, "env": {}},
+    {"name": "swe-agent-config", "executor": {"id": "swe-agent", "command": "/x"}, "task": "t", "config": {"sweAgent": {"provider": "p", "model": "m", "python": "/s", "expectedVersion": "1.0.0"}}, "env": {}},
+    {"name": "swe-agent-env-and-pin", "executor": {"id": "swe-agent"}, "task": "t", "config": {}, "env": {"SMAG_SWE_AGENT_MODEL": "e", "SMAG_SWE_AGENT_EXPECTED_VERSION": "2.0.0"}},
+    {"name": "smag-native-refused", "executor": {"id": "smag-native"}, "task": "t", "config": {}, "env": {}}
+  ],
+  "interactive": [
+    {"name": "no-ready-executors", "discovered": [{"id": "codex", "name": "Codex CLI", "status": "NOT_INSTALLED", "reason": "codex not found", "version": null}, {"id": "agy", "name": "Agy", "status": "INSTALLED", "reason": null, "version": "1"}], "task": "t", "cwd": "/w", "answer": ""},
+    {"name": "no-ready-no-reasons", "discovered": [{"id": "x", "name": "X", "status": "BLOCKED", "reason": "", "version": null}], "task": null, "cwd": "/w", "answer": ""},
+    {"name": "default-answer-picks-first-ready", "discovered": [{"id": "agy", "name": "Agy", "status": "INSTALLED", "reason": null, "version": null}, {"id": "codex", "name": "Codex CLI", "status": "READY", "reason": null, "version": "0.9.1"}], "task": "t", "cwd": "/w", "answer": "\n"},
+    {"name": "explicit-number", "discovered": [{"id": "codex", "name": "Codex CLI", "status": "READY", "reason": null, "version": "0.9.1"}, {"id": "agy", "name": "Agy", "status": "READY", "reason": null, "version": null}], "task": "t", "cwd": "/w", "answer": " 2 \n"},
+    {"name": "out-of-range", "discovered": [{"id": "codex", "name": "Codex CLI", "status": "READY", "reason": null, "version": null}], "task": "t", "cwd": "/w", "answer": "5\n"},
+    {"name": "not-a-number", "discovered": [{"id": "codex", "name": "Codex CLI", "status": "READY", "reason": null, "version": null}], "task": "t", "cwd": "/w", "answer": "abc\n"},
+    {"name": "selected-not-ready", "discovered": [{"id": "codex", "name": "Codex CLI", "status": "READY", "reason": null, "version": null}, {"id": "agy", "name": "Agy", "status": "INSTALLED", "reason": "needs login", "version": null}], "task": "t", "cwd": "/w", "answer": "2\n"}
+  ]
+}

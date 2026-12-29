@@ -1,0 +1,21 @@
+[
+  {"name": "run-dry-codex", "template": "codex", "argv": ["run", "--dry-run", "say hello"], "env": {"PATH": "<BIN>", "FAKE_STDOUT": "codex-cli 0.9.1"}},
+  {"name": "task-without-subcommand", "template": "codex", "argv": ["--dry-run", "say hello"], "env": {"PATH": "<BIN>", "FAKE_STDOUT": "codex-cli 0.9.1"}},
+  {"name": "multiword-task-truncated-like-donor", "template": "codex", "argv": ["--agent", "codex", "--dry-run", "hello", "world"], "env": {"PATH": "<BIN>", "FAKE_STDOUT": "codex-cli 0.9.1"}},
+  {"name": "json-dry-run", "template": "codex", "argv": ["--json", "--dry-run", "hello"], "env": {"PATH": "<BIN>", "FAKE_STDOUT": "codex-cli 0.9.1"}},
+  {"name": "configured-executor-not-on-path", "template": "codex", "argv": ["--dry-run", "hello"], "env": {"PATH": "<EMPTY>"}},
+  {"name": "no-executor-none-ready", "template": "bare", "argv": ["--dry-run", "hello"], "env": {"PATH": "<EMPTY>"}},
+  {"name": "no-executor-first-ready-selected", "template": "bare", "argv": ["--dry-run", "hello"], "env": {"PATH": "<BIN>", "FAKE_STDOUT": "codex-cli 0.9.1"}},
+  {"name": "retry-not-a-number", "template": "codex", "argv": ["--retry", "abc", "--dry-run", "hello"], "env": {"PATH": "<BIN>", "FAKE_STDOUT": "codex-cli 0.9.1"}},
+  {"name": "approve-before-promote-header", "template": "codex", "argv": ["--approve-before-promote", "--dry-run", "hello"], "env": {"PATH": "<BIN>", "FAKE_STDOUT": "codex-cli 0.9.1"}},
+  {"name": "max-turns-and-cost-flags", "template": "codex", "argv": ["--max-turns", "3", "--max-cost", "0.5", "--dry-run", "hello"], "env": {"PATH": "<BIN>", "FAKE_STDOUT": "codex-cli 0.9.1"}},
+  {"name": "agents-ready", "template": "codex", "argv": ["agents"], "env": {"PATH": "<BIN>", "FAKE_STDOUT": "codex-cli 0.9.1"}},
+  {"name": "agents-none-installed", "template": "codex", "argv": ["agents"], "env": {"PATH": "<EMPTY>"}},
+  {"name": "no-args-usage", "template": "codex", "argv": [], "env": {"PATH": "<EMPTY>"}},
+  {"name": "help-usage", "template": "codex", "argv": ["--help"], "env": {"PATH": "<EMPTY>"}},
+  {"name": "run-without-task", "template": "codex", "argv": ["run"], "env": {"PATH": "<EMPTY>"}},
+  {"name": "run-missing-json-file", "template": "codex", "argv": ["run", "missing.json"], "env": {"PATH": "<EMPTY>"}},
+  {"name": "run-joins-text-words", "template": "codex", "argv": ["run", "say", "hello", "--dry-run"], "env": {"PATH": "<BIN>", "FAKE_STDOUT": "codex-cli 0.9.1"}},
+  {"name": "run-task-json-spec", "template": "codex", "argv": ["run", "spec.json"], "env": {"PATH": "<BIN>", "FAKE_STDOUT": "codex-cli 0.9.1"},
+   "files": {"spec.json": {"workUnitId": "wu-e2e", "task": "spec task", "targetWorkspace": ".", "dryRun": true, "policy": {"allow": ["**"], "deny": [], "overrides": [], "ignore": []}, "completion": {"mode": "mutation-or-acceptance"}, "runtime": {"executorName": "codex", "command": "codex", "args": ["exec", "spec task"], "env": {}}}}}
+]

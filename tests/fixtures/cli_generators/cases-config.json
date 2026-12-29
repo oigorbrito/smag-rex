@@ -1,0 +1,170 @@
+{
+  "profiles": [
+    "safe",
+    "docs",
+    "code",
+    "destructive",
+    "strict",
+    "standard",
+    "permissive",
+    "readonly",
+    "nope",
+    "",
+    "constructor",
+    "__proto__",
+    "toString"
+  ],
+  "configs": [
+    {
+      "name": "no-file-defaults",
+      "file": null
+    },
+    {
+      "name": "profile-docs-allow-override",
+      "file": {
+        "profile": "docs",
+        "policy": {
+          "allow": [
+            "notes/**"
+          ]
+        }
+      }
+    },
+    {
+      "name": "policy-null-fields-keep-base",
+      "file": {
+        "policy": {
+          "deny": null,
+          "overrides": null
+        }
+      }
+    },
+    {
+      "name": "policy-override-all-fields",
+      "file": {
+        "policy": {
+          "allow": [
+            "a"
+          ],
+          "deny": [
+            "b"
+          ],
+          "overrides": [
+            {
+              "p": 1
+            }
+          ],
+          "ignore": [
+            "c"
+          ]
+        }
+      }
+    },
+    {
+      "name": "policy-null-object-is-base",
+      "file": {
+        "policy": null
+      }
+    },
+    {
+      "name": "executor-target-acceptance",
+      "file": {
+        "executor": "codex",
+        "targetWorkspace": "work",
+        "acceptance": {
+          "staging": {
+            "command": "npm",
+            "args": [
+              "test"
+            ]
+          }
+        },
+        "completion": {
+          "mode": "x"
+        }
+      }
+    },
+    {
+      "name": "numeric-zero-kept",
+      "file": {
+        "maxTurns": 0,
+        "maxCostUsd": 0
+      }
+    },
+    {
+      "name": "approval-override",
+      "file": {
+        "approval": {
+          "required": true
+        },
+        "promotionApproval": {
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "null-profile-is-safe",
+      "file": {
+        "profile": null
+      }
+    },
+    {
+      "name": "legacy-strict-alias",
+      "file": {
+        "profile": "strict"
+      }
+    },
+    {
+      "name": "unknown-profile-fails-closed",
+      "file": {
+        "profile": "nope"
+      }
+    },
+    {
+      "name": "destructive-profile",
+      "file": {
+        "profile": "destructive",
+        "maxCostUsd": 2.5
+      }
+    },
+    {
+      "name": "passthrough-blocks",
+      "file": {
+        "miniSwe": {
+          "model": "m"
+        },
+        "sweAgent": {
+          "model": "s"
+        },
+        "routing": {
+          "metadata": {
+            "risk": "low"
+          }
+        },
+        "harness": {
+          "requireObservationBeforeMutation": true
+        },
+        "isolation": {
+          "mode": "none"
+        }
+      }
+    },
+    {
+      "name": "prototype-name-constructor",
+      "file": {
+        "profile": "constructor"
+      }
+    },
+    {
+      "name": "prototype-name-tostring",
+      "file": {
+        "profile": "toString"
+      }
+    },
+    {
+      "name": "json-null-file",
+      "file": null,
+      "raw": "null"
+    }
+  ]
+}
