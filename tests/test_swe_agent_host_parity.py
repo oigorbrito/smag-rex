@@ -23,7 +23,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.swe_agent_host import SweAgentHost, default_spawn_sync, run_entry_point  # noqa: E402
+from smag_rex.swe_agent_host import SweAgentHost, default_spawn_sync, run_entry_point  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures"
 FIXTURE = FIXTURES / "swe_agent_bridge_parity.json"

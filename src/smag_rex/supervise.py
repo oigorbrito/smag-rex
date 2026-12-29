@@ -1,11 +1,11 @@
 """Supervisor orchestration, ported from smag-governance/src/supervise.mjs (ADR-0028).
 
 Control flow follows the source step by step. Declared divergences (ADR-0028):
-- D-SUP-1 provenance: the source measures its own package and the host. This port measures the smagx repository and
+- D-SUP-1 provenance: the source measures its own package and the host. This port measures the smag-rex repository and
   the Python host (``collect_provenance_probes``). Provenance values differ by design and are excluded from parity.
 - D-SUP-2 durable approval in parity fixtures: a grant binds the baseline hash, which depends on fingerprints that differ
   by design (ADR-0002/0003). Durable approval is covered by the approval parity fixtures (ADR-0024), not here.
-- D-SUP-1b harness hash manifest: smagx has no pyproject.toml, so the harness hash uses policy/project-state.json.
+- D-SUP-1b harness hash manifest: smag-rex has no pyproject.toml, so the harness hash uses policy/project-state.json.
 - D-SUP-3 executor and acceptance runners are injected. The default runner is ``run_process`` (ADR-0017 onward).
 """
 
@@ -429,8 +429,8 @@ def _provenance(input_: Any) -> Any:
 
 
 def collect_provenance_probes() -> dict:
-    """Probes for the Python host. The harness identity is the smagx repository (D-SUP-1)."""
-    package_name = "smagx"
+    """Probes for the Python host. The harness identity is the smag-rex repository (D-SUP-1)."""
+    package_name = "smag-rex"
     package_version = UNDEFINED
     try:
         with open(REPO_ROOT / "pyproject.toml", "rb") as handle:
@@ -452,7 +452,7 @@ def collect_provenance_probes() -> dict:
         "profile": environment_profile(),
         "package": package,
         "agentInstructionsHash": hash_file_if_present(str(REPO_ROOT / "AGENTS.md")),
-        "harnessSourceHash": hash_harness_sources(str(REPO_ROOT / "src" / "smagx"), str(REPO_ROOT / "policy" / "project-state.json")),
+        "harnessSourceHash": hash_harness_sources(str(REPO_ROOT / "src" / "smag_rex"), str(REPO_ROOT / "policy" / "project-state.json")),
         "commit": probe_commit(str(REPO_ROOT)),
     }
 

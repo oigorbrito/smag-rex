@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.git_baseline import git_baseline_drifted, get_git_baseline, try_git_baseline  # noqa: E402
+from smag_rex.git_baseline import git_baseline_drifted, get_git_baseline, try_git_baseline  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "git_baseline_parity.json"
 GIT_ENV = {
@@ -157,7 +157,7 @@ class GitBaselineContentDigestTests(unittest.TestCase):
             self.assertTrue(git_baseline_drifted(before, get_git_baseline(root)))
 
     def test_rename_origin_side_is_covered(self):
-        from smagx.git_baseline import status_paths
+        from smag_rex.git_baseline import status_paths
 
         self.assertEqual(status_paths(" M src/a.ts\0R  new.ts\0old.ts\0"), ["new.ts", "old.ts", "src/a.ts"])
 
@@ -190,7 +190,7 @@ def _previous_content_digest(root: str, relative: str) -> str:
 
 class ContentDigestEquivalenceTests(unittest.TestCase):
     def test_single_lstat_matches_previous_checks_for_every_path_kind(self):
-        from smagx.git_baseline import _content_digest
+        from smag_rex.git_baseline import _content_digest
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

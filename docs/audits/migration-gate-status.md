@@ -1,6 +1,6 @@
 # Migration gate status (ADR-0001 G1–G5), measured
 
-Measured in the maintenance pass before release, on `smagx` branch `claude/stoic-allen-xepp7w` and on the source
+Measured in the maintenance pass before release, on `smag-rex` branch `claude/stoic-allen-xepp7w` and on the source
 checkouts `/home/user/smag` (Node 24) and `/home/user/smag-rex`. Each number lists the command that produced it.
 Labels follow AGENTS.md: PASS, GAP, UNKNOWN_EXTERNAL, NOT_APPLICABLE. Nothing here is promoted to PASS by
 implementation alone. This file supersedes the earlier measurement; the earlier 773/775 smag figure is not reproduced.
@@ -10,19 +10,19 @@ implementation alone. This file supersedes the earlier measurement; the earlier 
 | Suite | Command | Result | Notes |
 | --- | --- | --- | --- |
 | smag governance (Node 24) | `cd packages/smag-governance && env -u GH_TOKEN -u GITHUB_TOKEN node --test test/*.test.mjs` | 775 run, 775 pass, 0 fail, 0 skipped | Re-measured in this pass in a clean environment. The earlier "774 pass with ambient token" result is an environment effect, not a code defect (github-operator test). |
-| smag-rex governance files | `PYTHONPATH=src pytest tests/test_smag_rex_*.py` | 37 pass, 2 skipped (earlier measurement) | Not re-measured in this pass. |
-| smag-rex whole suite | `PYTHONPATH=src pytest tests` | 102 pass, 21 fail, 2 skipped, 1 xfail (earlier measurement) | Not re-measured in this pass. Breakdown below stands from the earlier run. |
+| old-rex governance files | `PYTHONPATH=src pytest tests/test_smag_rex_*.py` | 37 pass, 2 skipped (earlier measurement) | Not re-measured in this pass. |
+| old-rex whole suite | `PYTHONPATH=src pytest tests` | 102 pass, 21 fail, 2 skipped, 1 xfail (earlier measurement) | Not re-measured in this pass. Breakdown below stands from the earlier run. |
 
-smag-rex breakdown (earlier run): 15 failures in `tests/test_execution.py` depend on the terminal type. With
+old-rex breakdown (earlier run): 15 failures in `tests/test_execution.py` depend on the terminal type. With
 `TERM=dumb` all execution tests pass; with `TERM=xterm` they fail with extra `\r\n` in output. The local runtime relies on
 pty echo behaviour. This is an operational risk for the SWE-ReX port and is not fixed. Six failures need Docker, Fargate
 and Modal credentials; UNKNOWN_EXTERNAL here.
 
-## G2 — smagx side
+## G2 — smag-rex side
 
 - `make verify`: 376 tests, `OK (skipped=1)`. The skip is `CLEANUP_WARNING` (ADR-0009), which is not reproducible as root.
 - Parity replays cover the ported modules; they are not copies of the source suites. G2 requires equivalent suites at
-  least as strong, so equivalence is **GAP** for the whole source test set (775 Node tests and the smag-rex suite).
+  least as strong, so equivalence is **GAP** for the whole source test set (775 Node tests and the old-rex suite).
 - Real executors (Codex, OpenCode, OpenHands, mini-swe-agent, SWE-agent) are not run: each needs its binary and a model
   credential. **UNKNOWN_EXTERNAL**.
 - Static analysis: `pyflakes src tests scripts` reports no findings (run in this pass).
@@ -38,9 +38,9 @@ and the mission runner with operator config (ADR-0032).
 
 Not ported (**GAP**): the GitHub mission intake (`github-mission-intake.mjs`; network-dependent, its live behaviour is
 UNKNOWN_EXTERNAL), the release gate, benchmarks, smag-core and GitHub modules, the Windows taskkill kill tree, worktree
-isolation, the `smag.mjs` supervisor CLI, and the smag-rex SWE-ReX runtime (including the TERM dependency above).
+isolation, the `smag.mjs` supervisor CLI, and the old-rex SWE-ReX runtime (including the TERM dependency above).
 
-Source defects preserved for parity and to be reported upstream before `smag` is archived (not fixed in the port):
+Source defects preserved for parity and to be reported upstream before `old-smag` is archived (not fixed in the port):
 - D-MR-1: `mission-runner.mjs` assigns `wu.result` / `wu.warnings` after saving; the next save fails with
   `Unknown schema key in Work Unit`.
 - Earlier list in ADR-0010, ADR-0015, ADR-0016, ADR-0020, ADR-0025 and ADR-0026 (see those records).
@@ -52,7 +52,7 @@ Module tests exist for each (`test_path_policy.py`, `test_secret_redaction.py`, 
 ported (ADR-0028), so the integrated path is covered by scripted parity. Real promotion on a real target is not run.
 **Partial**: module-level PASS; integrated behaviour with real executors GAP.
 
-## G4 — smag-rex baseline identity
+## G4 — old-rex baseline identity
 
 Decision for the maintainer: promote baseline `afaa0b9…` or not. **UNKNOWN_EXTERNAL** until decided.
 
@@ -67,6 +67,6 @@ Decision for the maintainer: promote baseline `afaa0b9…` or not. **UNKNOWN_EXT
 ## Reproduction
 
 - Node suite: `cd /home/user/smag/packages/smag-governance && env -u GH_TOKEN -u GITHUB_TOKEN /opt/node24/bin/node --test test/*.test.mjs`
-- smagx: `make verify` (Python 3.13, standard library only).
+- smag-rex: `make verify` (Python 3.13, standard library only).
 - Static analysis: `python -m venv V && V/bin/pip install pyflakes && V/bin/python -m pyflakes src tests scripts`.
 - Fixture regeneration: see `tests/fixtures/README.md`.

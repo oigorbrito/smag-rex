@@ -2,12 +2,12 @@
 
 [🇬🇧 English](README.md) · 🇧🇷 Português
 
-`smag-rex` é um port em Python dos módulos de governança e execução do SMAG. Ele consolida o `oigorbrito/smag`
-(Node/TypeScript) e o `oigorbrito/smag-rex` (Python) em uma única base de código, conforme decidido no ADR-0001. Os
-repositórios originais são a referência e ainda não foram arquivados.
+`smag-rex` é um port em Python dos módulos de governança e execução do SMAG. Ele consolida o `oigorbrito/old-smag`
+(Node/TypeScript) e o `oigorbrito/old-rex` (Python) em uma única base de código, conforme decidido no ADR-0001. Os
+repositórios doadores são a referência e ainda não foram arquivados.
 
-> Repositório: `oigorbrito/smag-rex`. Os repositórios doadores são referências: `oigorbrito/old-rex` (antigo
-> `smag-rex`) e `oigorbrito/old-smag` (antigo `smag`). O nome do pacote Python `smagx` ainda depende de uma decisão separada.
+> Repositório: `oigorbrito/smag-rex`. Os repositórios doadores são mantidos como referência: `oigorbrito/old-rex` (antigo
+> `smag-rex`) e `oigorbrito/old-smag` (antigo `smag`). O pacote Python é `smag_rex` (`src/smag_rex/`).
 
 **STATUS: NOT_RELEASED.** Nenhum release foi feito. Ainda não há arquivo de licença versionado (veja
 `LICENSE-SELECT.pt-BR.md`; OSPS-LE-03.01 é uma GAP e uma decisão do mantenedor).
@@ -35,7 +35,7 @@ original em Node só é necessário para regenerar fixtures; veja `tests/fixture
 
 ## Estrutura do repositório
 
-- `src/smagx/` — os módulos portados (o nome do pacote Python depende da mesma decisão de renomeação).
+- `src/smag_rex/` — os módulos portados (pacote Python `smag_rex`).
 - `tests/` — replays de paridade e testes do harness; `tests/fixtures/` — fixtures registrados e seus geradores.
 - `docs/` — arquitetura, testes, maturidade, ADRs, auditorias.
 - `policy/project-state.json` — fatos observáveis do projeto usados pelo harness.

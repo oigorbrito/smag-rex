@@ -14,7 +14,7 @@ against stub executables only.
 - Spawn failures are reported with the Node-style text `spawnSync <command> ENOENT` (or EACCES, ETIMEDOUT), so the
   recorded outcomes match. The text is a compatibility choice; the cause is the same.
 - The managed venv is under each repository's own root. The fixture compares paths relative to the root (smag and
-  smagx differ in location by design).
+  smag-rex differ in location by design).
 
 ## Evidence
 

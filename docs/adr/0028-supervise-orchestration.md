@@ -11,7 +11,7 @@ Until this ADR, every gate had its own port and parity fixture, but nothing comp
 
 ## Decision
 
-`src/smagx/supervise.py` ports the flow step by step, in the source's order. Injected runners, executor adapter and
+`src/smag_rex/supervise.py` ports the flow step by step, in the source's order. Injected runners, executor adapter and
 hooks replace the real processes, as in the source's own options. The fixture is recorded from the source with the
 same injections (`tests/fixtures/supervise_generators/gen-supervise.mjs`, 34 scenarios) and replayed in
 `tests/test_supervise_parity.py`.
@@ -21,10 +21,10 @@ call sequences, the executor-start payload, and the target tree after the run (p
 
 ## Declared divergences
 
-- **D-SUP-1 provenance identity.** The source measures its own package and host. The port measures the smagx
+- **D-SUP-1 provenance identity.** The source measures its own package and host. The port measures the smag-rex
   repository and the Python host (`collect_provenance_probes`). Provenance values differ by design and are excluded
   from parity.
-- **D-SUP-1b harness hash manifest.** smagx has no `pyproject.toml`. The harness hash uses
+- **D-SUP-1b harness hash manifest.** smag-rex has no `pyproject.toml`. The harness hash uses
   `policy/project-state.json` as the manifest. The hash label still says `pyproject.toml`, so it is not comparable
   with a source hash.
 - **D-SUP-2 durable approval.** A grant binds the baseline hash. Baseline fingerprints differ by design (ADR-0002/0003),
@@ -72,4 +72,4 @@ Required faults make the run `BLOCKED`; faults on ignored paths make it `PARTIAL
   for the orchestration. Real executors, real acceptance processes and the durable approval path in the supervise
   flow stay unverified here (G2 and D-SUP-2).
 - Remaining G1 items: `supervise-retry.mjs`, `supervisor-session.mjs`, mission state and runner, release gate,
-  benchmarks, smag-core, GitHub modules, and the smag-rex SWE-ReX runtime.
+  benchmarks, smag-core, GitHub modules, and the old-rex SWE-ReX runtime.

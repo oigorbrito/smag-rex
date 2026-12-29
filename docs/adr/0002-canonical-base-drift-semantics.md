@@ -4,7 +4,7 @@
 
 ## Context
 
-Three implementations of directory fingerprinting exist in `smag`:
+Three implementations of directory fingerprinting exist in `old-smag`:
 
 | Location | Ignore policy | Size in entry | Sorted | Excludes `node_modules` |
 |---|---|---|---|---|
@@ -15,9 +15,9 @@ Three implementations of directory fingerprinting exist in `smag`:
 ## Decision
 
 1. The implementation in `supervise.mjs` is canonical. It is the one that guards promotion.
-2. In `smagx`, entries are sorted by name so the fingerprint is deterministic.
+2. In `smag-rex`, entries are sorted by name so the fingerprint is deterministic.
 3. Paths matched by the ignore policy are not fingerprinted and ignored directories are not walked. Each is recorded as an observation and the baseline is flagged `partialObservation`. Changes under ignored paths do not block promotion. This is an explicit operator decision, not silent omission.
-4. Fixed as a single function: `src/smagx/base_drift.py`.
+4. Fixed as a single function: `src/smag_rex/base_drift.py`.
 
 ## Verified by
 

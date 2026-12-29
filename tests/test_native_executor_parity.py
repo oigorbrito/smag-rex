@@ -1,6 +1,6 @@
 """Replays the native executor recorded from smag-governance/src/native-executor.mjs.
 
-Each scenario runs the Python CLI as a child process (``python -m smagx.native_executor``) in a fresh workspace with the
+Each scenario runs the Python CLI as a child process (``python -m smag_rex.native_executor``) in a fresh workspace with the
 same files as the recording, against a scripted local Responses server with the same script. The recording was made
 the same way with the Node CLI. The test compares exit code, stdout, stderr, every request the server received (method,
 path, authorization, content type, body) and the workspace tree after the run.
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 
-from smagx.provider_layer import normalize_cost, normalize_usage  # noqa: E402
+from smag_rex.provider_layer import normalize_cost, normalize_usage  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "native_executor_parity.json"
 DOC = json.loads(FIXTURE.read_text(encoding="utf-8"))
@@ -111,7 +111,7 @@ def _run_scenario(scenario: dict, ws: Path, port: int) -> tuple:
         for key in scenario.get("dropEnv", []):
             env.pop(key, None)
         completed = subprocess.run(
-            [sys.executable, "-m", "smagx.native_executor", *scenario["argv"]],
+            [sys.executable, "-m", "smag_rex.native_executor", *scenario["argv"]],
             cwd=str(ws), env=env, capture_output=True, text=True, timeout=120)
         return completed.returncode, completed.stdout, completed.stderr, list(handler.requests)
     finally:

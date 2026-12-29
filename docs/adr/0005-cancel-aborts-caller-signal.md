@@ -16,7 +16,7 @@ because cancellation is the mechanism that stops an executor.
 
 1. **Preserve the source behaviour.** Exact parity, but the port carries a known bypass of cancellation.
 2. **Fix only in the source.** Correct, but the source repository is being archived; the fix would have to be
-   redone in smagx anyway.
+   redone in smag-rex anyway.
 3. **Fix in the port and record a declared divergence.** Behaviour changes only in the case the source gets wrong.
    The source value stays in the fixture for evidence.
 

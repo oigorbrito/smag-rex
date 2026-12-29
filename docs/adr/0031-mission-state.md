@@ -10,7 +10,7 @@ atomic file save under `.smag/missions/`. Schema validation is strict: unknown k
 
 ## Decision
 
-`src/smagx/mission_state.py` ports the module. Validation keeps the source's check order, so the first failing check
+`src/smag_rex/mission_state.py` ports the module. Validation keeps the source's check order, so the first failing check
 decides the message. Persistence writes a temporary file, reads it back, validates it, and renames it over the target.
 Time comes from an injected `clock` (D-MS-1). The fixture generator is
 `tests/fixtures/mission_state_generators/gen-mission-state.mjs` with 66 scenarios (49 validation or creation cases and

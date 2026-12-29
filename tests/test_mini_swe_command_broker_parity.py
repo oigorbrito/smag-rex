@@ -16,8 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.capability_boundary import create_smag_capability_boundary  # noqa: E402
-from smagx.mini_swe_command_broker import (  # noqa: E402
+from smag_rex.capability_boundary import create_smag_capability_boundary  # noqa: E402
+from smag_rex.mini_swe_command_broker import (  # noqa: E402
     create_isolated_mini_swe_command_broker,
     create_mini_swe_command_broker,
     parse_command_line,

@@ -1,6 +1,6 @@
 # Audit — Git baseline capture (`git.mjs` getGitBaseline)
 
-Date: 2026-12-28. Source: `smag` at `90a8a4b`. Ported to `src/smagx/git_baseline.py`.
+Date: 2026-12-28. Source: `smag` at `90a8a4b`. Ported to `src/smag_rex/git_baseline.py`.
 
 ## What the source does
 

@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.path_policy import PolicyError, compile_path_policy, evaluate_path_policy, is_ignored_path  # noqa: E402
+from smag_rex.path_policy import PolicyError, compile_path_policy, evaluate_path_policy, is_ignored_path  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "path_policy_null_parity.json"
 

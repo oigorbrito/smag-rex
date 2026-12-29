@@ -7,7 +7,7 @@ Status: accepted, with three declared divergences and one open risk. Source:
 ## Decision
 
 The adapter wires the bridge, the capability boundary (`network: deny`) and the MCP loopback behind the embedded
-contract. The Python port is `src/smagx/openhands_runtime_adapter.py`. Both variants are ported:
+contract. The Python port is `src/smag_rex/openhands_runtime_adapter.py`. Both variants are ported:
 
 - `create_openhands_runtime_adapter`: takes a bridge factory.
 - `create_openhands_agent_server_runtime_adapter`: builds the Agent Server bridge after `assert_loopback_agent_server`.

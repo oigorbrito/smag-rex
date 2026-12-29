@@ -18,8 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx import approval as A  # noqa: E402
-from smagx.provenance import UNDEFINED  # noqa: E402
+from smag_rex import approval as A  # noqa: E402
+from smag_rex.provenance import UNDEFINED  # noqa: E402
 from test_provenance_parity import dec  # noqa: E402  (tests/ is on sys.path under discover)
 
 FIX = Path(__file__).parent / "fixtures" / "approval_parity.json"

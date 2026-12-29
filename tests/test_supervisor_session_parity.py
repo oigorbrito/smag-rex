@@ -19,8 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.js_values import UNDEFINED  # noqa: E402
-from smagx.supervisor_session import SupervisorSessionBuildError, create_supervisor_session  # noqa: E402
+from smag_rex.js_values import UNDEFINED  # noqa: E402
+from smag_rex.supervisor_session import SupervisorSessionBuildError, create_supervisor_session  # noqa: E402
 from test_provenance_parity import dec  # noqa: E402
 
 FIX = Path(__file__).parent / "fixtures" / "supervisor_session_parity.json"

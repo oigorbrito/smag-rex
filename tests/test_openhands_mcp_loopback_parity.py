@@ -18,9 +18,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.capability_boundary import CapabilityBoundary, AbortSignal  # noqa: E402
-from smagx.openhands_mcp_fixture_server import OpenHandsMcpFixtureServer  # noqa: E402
-from smagx.openhands_mcp_loopback import create_smag_mcp_loopback_server  # noqa: E402
+from smag_rex.capability_boundary import CapabilityBoundary, AbortSignal  # noqa: E402
+from smag_rex.openhands_mcp_fixture_server import OpenHandsMcpFixtureServer  # noqa: E402
+from smag_rex.openhands_mcp_loopback import create_smag_mcp_loopback_server  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "openhands_mcp_loopback_parity.json"
 DOC = json.loads(FIXTURE.read_text(encoding="utf-8"))

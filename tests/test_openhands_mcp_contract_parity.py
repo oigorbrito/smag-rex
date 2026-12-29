@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.openhands_mcp_contract import SMAG_OPENHANDS_MCP_TOOLS, OpenHandsMcpDispatcher, classify_action  # noqa: E402
+from smag_rex.openhands_mcp_contract import SMAG_OPENHANDS_MCP_TOOLS, OpenHandsMcpDispatcher, classify_action  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures"
 DISPATCH = FIXTURES / "openhands_mcp_dispatch_parity.json"

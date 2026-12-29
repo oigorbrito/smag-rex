@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.supervisor_decisions import (  # noqa: E402
+from smag_rex.supervisor_decisions import (  # noqa: E402
     SupervisorDefinitionValidationError,
     apply_supervisor_completion_decision,
     derive_child_capability_grant,

@@ -19,8 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.mutation_adequacy import run_mutation_adequacy_gate  # noqa: E402
-from smagx.simple_mutation_provider import SimpleMutationProvider  # noqa: E402
+from smag_rex.mutation_adequacy import run_mutation_adequacy_gate  # noqa: E402
+from smag_rex.simple_mutation_provider import SimpleMutationProvider  # noqa: E402
 
 FIX = Path(__file__).parent / "fixtures" / "mutation_gate_parity.json"
 
@@ -101,7 +101,7 @@ class MutationGateParityTests(unittest.TestCase):
         self.assertEqual(len(_run(scenario, prepared_only=True)), 2)
 
     def test_hash_directory_ignores_git_and_node_modules_and_detects_change(self):
-        from smagx.mutation_adequacy import hash_directory
+        from smag_rex.mutation_adequacy import hash_directory
 
         tmp = tempfile.mkdtemp(prefix="hash-")
         try:
@@ -118,7 +118,7 @@ class MutationGateParityTests(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
     def test_contamination_is_blocked(self):
-        from smagx.mutation_adequacy import MutationAdequacyProvider
+        from smag_rex.mutation_adequacy import MutationAdequacyProvider
 
         class Contaminating(MutationAdequacyProvider):
             def __init__(self, workspace):

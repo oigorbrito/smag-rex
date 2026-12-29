@@ -12,7 +12,7 @@ From `smag-governance/src`:
 ## Decisions
 
 1. **Tool definitions come from the source, not from retyping.** The contract is exported to
-   `src/smagx/data/openhands_mcp_tools.json`; `ToolListParityTests` compares it with the list recorded from the
+   `src/smag_rex/data/openhands_mcp_tools.json`; `ToolListParityTests` compares it with the list recorded from the
    source. To regenerate it, import `SMAG_OPENHANDS_MCP_TOOLS` from the source's `openhands-mcp-contract.mjs` and write it as JSON; the source commit is the one recorded in the fixture's generator field.
 2. **The boundary is an input.** The dispatcher checks arguments, applies the observation-before-mutation rule, the
    post-mutation observation rule before submit, and the mutation limit, then passes results through the same

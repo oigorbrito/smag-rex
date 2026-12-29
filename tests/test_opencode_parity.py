@@ -14,8 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.executor_discovery import probe_external_executor  # noqa: E402
-from smagx.runtime_rebuild import (  # noqa: E402
+from smag_rex.executor_discovery import probe_external_executor  # noqa: E402
+from smag_rex.runtime_rebuild import (  # noqa: E402
     RuntimeRebuildError,
     rebuild_runtime_task_payload,
     strict_equal,

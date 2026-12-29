@@ -18,7 +18,7 @@ from types import MappingProxyType
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.executor_contract import (  # noqa: E402
+from smag_rex.executor_contract import (  # noqa: E402
     SMAG_EXECUTOR_CONTRACT_VERSION,
     EmbeddedRuntimeAdapter,
     ProcessExecutorAdapter,

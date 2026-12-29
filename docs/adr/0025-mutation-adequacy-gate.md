@@ -5,9 +5,9 @@ They should be reported upstream before the source repositories are archived.
 
 ## Scope
 
-- `src/smagx/mutation_adequacy.py` ports `mutation-adequacy.mjs`: `run_mutation_adequacy_gate`, `hash_directory`, and
+- `src/smag_rex/mutation_adequacy.py` ports `mutation-adequacy.mjs`: `run_mutation_adequacy_gate`, `hash_directory`, and
   the provider base class.
-- `src/smagx/simple_mutation_provider.py` ports `simple-mutation-provider.mjs`: a text-level operator replacement for
+- `src/smag_rex/simple_mutation_provider.py` ports `simple-mutation-provider.mjs`: a text-level operator replacement for
   `===`, `!==`, `true`, `false` in `.js`/`.mjs` files.
 
 ## Defects confirmed in the source (run on Node 24 with controlled workspaces)

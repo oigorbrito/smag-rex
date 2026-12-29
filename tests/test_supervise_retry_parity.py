@@ -19,8 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.js_values import UNDEFINED  # noqa: E402
-from smagx.supervise_retry import supervise_with_retry  # noqa: E402
+from smag_rex.js_values import UNDEFINED  # noqa: E402
+from smag_rex.supervise_retry import supervise_with_retry  # noqa: E402
 from test_provenance_parity import dec  # noqa: E402
 
 FIX = Path(__file__).parent / "fixtures" / "supervise_retry_parity.json"
@@ -167,7 +167,7 @@ class SuperviseRetryParityTests(unittest.TestCase):
         self.assertEqual(script.seen_inputs[-1]["runtime"]["env"]["KEEP"], "1")
 
     def test_frozen_replan_view_rejects_mutation(self):
-        from smagx.supervise_retry import _deep_freeze_strict
+        from smag_rex.supervise_retry import _deep_freeze_strict
         frozen = _deep_freeze_strict({"a": {"b": 1}})
         with self.assertRaises(TypeError):
             frozen["a"]["b"] = 2

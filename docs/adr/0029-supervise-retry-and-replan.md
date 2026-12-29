@@ -10,7 +10,7 @@ planning fields only. The trusted runtime rebuild (ADR-0018) may then regenerate
 
 ## Decision
 
-`src/smagx/supervise_retry.py` ports `superviseWithRetry`. It calls the existing ports of `runWithRetry` (ADR-0021),
+`src/smag_rex/supervise_retry.py` ports `superviseWithRetry`. It calls the existing ports of `runWithRetry` (ADR-0021),
 `buildProgressFingerprint` (ADR-0021) and `rebuildRuntimeTaskPayload` (ADR-0018). The parity fixture scripts the
 supervise function and the planner. The clock is scripted, so `elapsedMs` is deterministic.
 34 scenarios are recorded from the source in `tests/fixtures/supervise_retry_generators/` and replayed in
@@ -64,4 +64,4 @@ received.
 
 - G1 items closed by this ADR: `supervise-retry.mjs`.
 - Remaining G1 items: `supervisor-session.mjs`, mission state and runner, release gate, benchmarks, smag-core, GitHub
-  modules, and the smag-rex SWE-ReX runtime.
+  modules, and the old-rex SWE-ReX runtime.

@@ -21,8 +21,8 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.openhands_agent_server_bridge import AbortSignal  # noqa: E402
-from smagx.openhands_runtime_adapter import (  # noqa: E402
+from smag_rex.openhands_agent_server_bridge import AbortSignal  # noqa: E402
+from smag_rex.openhands_runtime_adapter import (  # noqa: E402
     ACTIVE_MESSAGE,
     assert_loopback_agent_server,
     create_openhands_agent_server_runtime_adapter,

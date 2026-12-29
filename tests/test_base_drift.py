@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.base_drift import capture_filesystem_baseline, drifted  # noqa: E402
+from smag_rex.base_drift import capture_filesystem_baseline, drifted  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "base_drift_parity.json"
 

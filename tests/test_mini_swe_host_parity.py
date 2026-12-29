@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.mini_swe_host import MiniSweHost  # noqa: E402
+from smag_rex.mini_swe_host import MiniSweHost  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures"
 FIXTURE = FIXTURES / "mini_swe_bridge_parity.json"

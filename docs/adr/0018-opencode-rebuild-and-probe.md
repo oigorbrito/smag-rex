@@ -6,10 +6,10 @@ is not installed in this container).
 ## Scope
 
 - `executor-discovery.mjs`, OpenCode entry (`probeExternalExecutor`) — ported as `probe_external_executor` in
-  `src/smagx/executor_discovery.py`. It shares one implementation with the Codex probe (`probe_version_executor`), which
+  `src/smag_rex/executor_discovery.py`. It shares one implementation with the Codex probe (`probe_version_executor`), which
   keeps the source's reason text per entry ("codex ..." / "external executor ...").
 - `runtime-rebuild.mjs` (`rebuildRuntimeTaskPayload`, `validateRuntimeTaskPayloadTransition`) — ported as
-  `src/smagx/runtime_rebuild.py`. It supports codex and opencode.
+  `src/smag_rex/runtime_rebuild.py`. It supports codex and opencode.
 - Not ported in this step: the OpenCode process invocation through `process.mjs` (Windows `.CMD`/`.PS1` resolution), the
   readiness barrier in `startup-readiness.mjs` (depends on `process.mjs`), and the `run` argument in `smag-core.mjs`
   (inside the runtime builder).

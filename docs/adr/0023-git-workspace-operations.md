@@ -5,7 +5,7 @@ Status: accepted for POSIX paths. The Windows branch of `copyWorkspaceTree` is *
 
 ## Scope
 
-`src/smagx/git_workspace.py` ports `git.mjs` except `getGitBaseline`, which already lives in
+`src/smag_rex/git_workspace.py` ports `git.mjs` except `getGitBaseline`, which already lives in
 `git_baseline.py` (ADR-0004). It covers:
 
 - `listChangedFiles`, including the per-staging baseline index map consumed once.

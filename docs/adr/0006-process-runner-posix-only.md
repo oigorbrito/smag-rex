@@ -17,7 +17,7 @@ exercised from this Linux environment.
 
 ## Decision
 
-Option 2. `src/smagx/process_runner.py` implements the POSIX path. Ten scenarios (success, non-zero exit, missing
+Option 2. `src/smag_rex/process_runner.py` implements the POSIX path. Ten scenarios (success, non-zero exit, missing
 command, timeout, cancel, minimal and explicit environment, redaction, two invalid policies) are recorded from the
 JavaScript original on real `sh` and replayed by `tests/test_process_runner_parity.py`.
 

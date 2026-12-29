@@ -6,7 +6,7 @@ UNKNOWN_EXTERNAL; none is installed in this container).
 ## Scope
 
 `startup-readiness.mjs`: `createExecutorReadinessProbe` and `resolveExecutable`, ported as
-`src/smagx/startup_readiness.py`. The barrier depends on `runProcess`; the port takes it as an injectable callable and
+`src/smag_rex/startup_readiness.py`. The barrier depends on `runProcess`; the port takes it as an injectable callable and
 its default adapts the request shape to `process_runner.run_process` (POSIX only; see ADR-0019 and ADR-0006).
 
 ## Evidence

@@ -12,7 +12,7 @@ needs execution evidence on Windows still applies.
 - The `win32` branch of `createProcessRunner` — `npm` to `npm.cmd`, `npx` to `npx.cmd`, `.cmd`/`.bat` suffixes to the
   shell, other commands resolved.
 
-Ported in `src/smagx/windows_invocation.py`. `run_process` in `process_runner.py` does **not** call it. Wiring it in
+Ported in `src/smag_rex/windows_invocation.py`. `run_process` in `process_runner.py` does **not** call it. Wiring it in
 would make the Windows branch reachable without any execution evidence, which ADR-0006 forbids. The POSIX runner is
 unchanged.
 

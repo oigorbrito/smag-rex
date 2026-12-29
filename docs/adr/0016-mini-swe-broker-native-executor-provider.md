@@ -5,12 +5,12 @@ Not verified: a live OpenAI endpoint, a real mini-SWE run (G2, UNKNOWN_EXTERNAL)
 
 ## Scope
 
-- `src/smagx/mini_swe_command_broker.py` — ports `mini-swe-command-broker.mjs`: the allowlisted broker, the isolated
+- `src/smag_rex/mini_swe_command_broker.py` — ports `mini-swe-command-broker.mjs`: the allowlisted broker, the isolated
   broker with an isolation attestation, the `smag-*` virtual commands, and the command-line parser.
-- `src/smagx/native_executor.py` — ports the tool loop of `native-executor.mjs` and its CLI (`run`, `--version`, exit
+- `src/smag_rex/native_executor.py` — ports the tool loop of `native-executor.mjs` and its CLI (`run`, `--version`, exit
   codes 0, 1, 2). The tool contract (names, schemas, instructions) is loaded from
-  `src/smagx/data/native_executor_contract.json`, extracted from the source so the model sees the same text.
-- `src/smagx/provider_layer.py` — ports `provider-layer.mjs`: the Responses POST, the cloud/local key rules, the
+  `src/smag_rex/data/native_executor_contract.json`, extracted from the source so the model sees the same text.
+- `src/smag_rex/provider_layer.py` — ports `provider-layer.mjs`: the Responses POST, the cloud/local key rules, the
   source's error messages, and usage/cost normalisation.
 
 ## Evidence

@@ -23,9 +23,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.openhands_env import build_openhands_agent_server_environment, looks_sensitive_environment_key  # noqa: E402
-from smagx.openhands_lifecycle import remove_openhands_temp_directory, stop_child_process  # noqa: E402
-from smagx.openhands_mcp import SmagMcpProtocolHandler, to_mcp_call_tool_result  # noqa: E402
+from smag_rex.openhands_env import build_openhands_agent_server_environment, looks_sensitive_environment_key  # noqa: E402
+from smag_rex.openhands_lifecycle import remove_openhands_temp_directory, stop_child_process  # noqa: E402
+from smag_rex.openhands_mcp import SmagMcpProtocolHandler, to_mcp_call_tool_result  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "openhands_modules_parity.json"
 

@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx import git_workspace as G  # noqa: E402
+from smag_rex import git_workspace as G  # noqa: E402
 
 FIX = Path(__file__).parent / "fixtures"
 ID_ENV = {

@@ -4,10 +4,10 @@ Status: accepted. Ports are exact except where the declared divergences below sa
 
 ## Scope
 
-- `src/smagx/evidence_package.py` ← `evidence-package.mjs` (`buildEvidencePackage`)
-- `src/smagx/reproduction_manifest.py` ← `reproduction-manifest.mjs`
-- `src/smagx/executor_harness.py` ← `executor-harness.mjs` (`buildExecutorHarness`, trajectory guard)
-- `src/smagx/js_values.py` and `src/smagx/js_undefined.py`: JavaScript value semantics (`?.`, `.`, `??`, truthiness,
+- `src/smag_rex/evidence_package.py` ← `evidence-package.mjs` (`buildEvidencePackage`)
+- `src/smag_rex/reproduction_manifest.py` ← `reproduction-manifest.mjs`
+- `src/smag_rex/executor_harness.py` ← `executor-harness.mjs` (`buildExecutorHarness`, trajectory guard)
+- `src/smag_rex/js_values.py` and `src/smag_rex/js_undefined.py`: JavaScript value semantics (`?.`, `.`, `??`, truthiness,
   `String()`, UTF-16 sort, UTF-8 encoding). `UNDEFINED` moved to a leaf module so that `mini_swe_command_broker` can use
   it without an import cycle.
 

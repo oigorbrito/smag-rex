@@ -23,8 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx import executor_harness as H  # noqa: E402
-from smagx.js_values import UNDEFINED  # noqa: E402
+from smag_rex import executor_harness as H  # noqa: E402
+from smag_rex.js_values import UNDEFINED  # noqa: E402
 from test_provenance_parity import dec  # noqa: E402
 
 FIX = Path(__file__).parent / "fixtures" / "executor_harness_parity.json"
@@ -60,7 +60,7 @@ class ExecutorHarnessParityTests(unittest.TestCase):
     def setUpClass(cls):
         cls.data = json.loads(FIX.read_text())
         cls.rows = cls.data["rows"]
-        cls.tmp = tempfile.mkdtemp(prefix="smagx-harness-")
+        cls.tmp = tempfile.mkdtemp(prefix="smag-rex-harness-")
 
     @classmethod
     def tearDownClass(cls):

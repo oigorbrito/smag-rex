@@ -16,8 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx import isolation as I  # noqa: E402
-from smagx.provenance import UNDEFINED  # noqa: E402
+from smag_rex import isolation as I  # noqa: E402
+from smag_rex.provenance import UNDEFINED  # noqa: E402
 from test_provenance_parity import dec  # noqa: E402
 
 FIX = Path(__file__).parent / "fixtures" / "isolation_parity.json"

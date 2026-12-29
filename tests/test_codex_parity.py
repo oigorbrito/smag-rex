@@ -16,13 +16,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.codex_isolation import (  # noqa: E402
+from smag_rex.codex_isolation import (  # noqa: E402
     create_codex_isolation_provider,
     is_codex_runtime,
     prepare_codex_runtime,
     validate_verification,
 )
-from smagx.executor_discovery import (  # noqa: E402
+from smag_rex.executor_discovery import (  # noqa: E402
     build_probe_invocation,
     extract_semantic_version_line,
     probe_codex,

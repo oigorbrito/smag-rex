@@ -26,8 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.js_values import UNDEFINED  # noqa: E402
-from smagx.supervise import supervise  # noqa: E402
+from smag_rex.js_values import UNDEFINED  # noqa: E402
+from smag_rex.supervise import supervise  # noqa: E402
 from test_provenance_parity import dec  # noqa: E402
 
 FIX = Path(__file__).parent / "fixtures" / "supervise_parity.json"
@@ -155,7 +155,7 @@ class SuperviseParityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = json.loads(FIX.read_text())
-        cls.tmp = tempfile.mkdtemp(prefix="smagx-supervise-")
+        cls.tmp = tempfile.mkdtemp(prefix="smag-rex-supervise-")
 
     @classmethod
     def tearDownClass(cls):

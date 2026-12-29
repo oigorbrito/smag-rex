@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx import git_baseline  # noqa: E402
+from smag_rex import git_baseline  # noqa: E402
 
 GIT_ENV = {
     **os.environ,

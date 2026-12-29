@@ -11,7 +11,7 @@ retry history, and the result record. `operator-supervision.mjs` reads `.smag/co
 
 ## Decision
 
-`src/smagx/mission_runner.py` and `src/smagx/operator_supervision.py` port the two modules over ADR-0028 (supervise),
+`src/smag_rex/mission_runner.py` and `src/smag_rex/operator_supervision.py` port the two modules over ADR-0028 (supervise),
 ADR-0029 (retry and REPLAN) and ADR-0031 (mission state). The fixture generator is
 `tests/fixtures/mission_runner_generators/gen-mission-runner.mjs` with 40 scenarios. Scripted collaborators (supervise,
 deliberator, planner, REPLAN, capability resolver) run in both languages. The replay is

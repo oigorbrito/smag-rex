@@ -5,8 +5,8 @@ wired into a supervised run (the CLI supervisor is not ported), so no end-to-end
 
 ## Scope
 
-- `retry-budget.mjs`: `evaluateBudget`, `buildBudgetGate`, `runWithRetry` → `src/smagx/retry_budget.py`.
-- `no-progress.mjs`: `evaluateNoProgress`, `buildProgressFingerprint` → `src/smagx/no_progress.py`.
+- `retry-budget.mjs`: `evaluateBudget`, `buildBudgetGate`, `runWithRetry` → `src/smag_rex/retry_budget.py`.
+- `no-progress.mjs`: `evaluateNoProgress`, `buildProgressFingerprint` → `src/smag_rex/no_progress.py`.
 
 This is the budget that `executor_fallback.py` consults (`budget.status == "EXCEEDED"`). Until this port, the fallback
 parity used a stub budget. The fallback still does not call this module; the wiring belongs to the supervisor port.

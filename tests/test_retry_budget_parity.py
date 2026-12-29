@@ -17,8 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.no_progress import build_progress_fingerprint, evaluate_no_progress  # noqa: E402
-from smagx.retry_budget import build_budget_gate, evaluate_budget, run_with_retry  # noqa: E402
+from smag_rex.no_progress import build_progress_fingerprint, evaluate_no_progress  # noqa: E402
+from smag_rex.retry_budget import build_budget_gate, evaluate_budget, run_with_retry  # noqa: E402
 
 PURE = json.loads((ROOT / "tests" / "fixtures" / "retry_budget_pure_parity.json").read_text(encoding="utf-8"))
 RETRY = json.loads((ROOT / "tests" / "fixtures" / "retry_budget_retry_parity.json").read_text(encoding="utf-8"))
@@ -185,7 +185,7 @@ class FloatIntegerTests(unittest.TestCase):
     """
 
     def test_float_integer_limit_is_a_valid_safe_integer(self):
-        from smagx.no_progress import _is_safe_integer
+        from smag_rex.no_progress import _is_safe_integer
 
         self.assertTrue(_is_safe_integer(2.0))
         self.assertFalse(_is_safe_integer(1.5))

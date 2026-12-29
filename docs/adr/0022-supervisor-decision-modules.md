@@ -15,7 +15,7 @@ block of G1.
 - `supervisor-build-validation.mjs` — validates a supervisor definition before any run: workspace, runtime, executor
   readiness, policy shape, acceptance commands and environment policy.
 
-Ported in `src/smagx/supervisor_decisions.py`.
+Ported in `src/smag_rex/supervisor_decisions.py`.
 
 ## Evidence
 

@@ -11,7 +11,7 @@ the executor adapter, and runs an optional readiness probe. Run calls the superv
 
 ## Decision
 
-`src/smagx/supervisor_session.py` ports the session. It uses the existing `validate_supervisor_definition` and
+`src/smag_rex/supervisor_session.py` ports the session. It uses the existing `validate_supervisor_definition` and
 `apply_supervisor_completion_decision` (both in `supervisor_decisions.py`), and the default `supervise` (ADR-0028).
 The fixture scripts the supervise function, the adapter, the probe and the observers in both languages
 (`tests/fixtures/supervisor_session_generators/gen-supervisor-session.mjs`, 26 scenarios). The replay is
@@ -58,5 +58,5 @@ the final state, the lifecycle snapshot, observer calls, adapter calls, supervis
 ## Consequences
 
 - G1 item closed by this ADR: `supervisor-session.mjs`.
-- Remaining G1 items: mission state and runner, release gate, benchmarks, smag-core, GitHub modules, and the smag-rex
+- Remaining G1 items: mission state and runner, release gate, benchmarks, smag-core, GitHub modules, and the old-rex
   SWE-ReX runtime.

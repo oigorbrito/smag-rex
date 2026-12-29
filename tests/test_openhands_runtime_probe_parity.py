@@ -13,8 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx import openhands_runtime_probe as probe  # noqa: E402
-from smagx import openhands_runtime_spec as spec  # noqa: E402
+from smag_rex import openhands_runtime_probe as probe  # noqa: E402
+from smag_rex import openhands_runtime_spec as spec  # noqa: E402
 
 FIXTURE_DIR = ROOT / "tests" / "fixtures" / "openhands_runtime"
 FIXTURE = ROOT / "tests" / "fixtures" / "openhands_runtime_probe_parity.json"
@@ -55,7 +55,7 @@ class SpecTests(unittest.TestCase):
                 self.assertEqual(value, SCENARIOS[scenario_id]["outcome"])
 
     def test_managed_paths_match_source_relative_to_repo_root(self):
-        # The source lives in smag, the port in smagx; each managed venv is under its own repository root.
+        # The source lives in smag, the port in smag-rex; each managed venv is under its own repository root.
         source_root = "/home/user/smag/"
         for platform, scenario_id in [("linux", "managed-python-linux"), ("win32", "managed-python-win32")]:
             with self.subTest(platform):

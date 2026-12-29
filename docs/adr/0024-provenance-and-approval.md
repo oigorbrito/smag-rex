@@ -5,11 +5,11 @@ against the source's probe values. The supervise loop that calls these modules i
 
 ## Scope
 
-- `src/smagx/provenance.py` ports `provenance.mjs`: `hash_structured` (the canonical string of `stableStringify`),
+- `src/smag_rex/provenance.py` ports `provenance.mjs`: `hash_structured` (the canonical string of `stableStringify`),
   `sanitize_acceptance`, `sanitize_runtime_policy`, the optional-string helpers, `command_identity`, and
   `create_execution_provenance` with injected probes. Real probes: `probe_commit`, `probe_version_line`,
   `hash_file_if_present`, `environment_profile`, `hash_harness_sources`.
-- `src/smagx/approval.py` ports `approval.mjs`: `create_approval_context`, `evaluate_durable_approval`,
+- `src/smag_rex/approval.py` ports `approval.mjs`: `create_approval_context`, `evaluate_durable_approval`,
   `build_approval_grant`, `approval_binding_id`, and the date parser it needs (`js_date_parse`).
 
 ## Evidence

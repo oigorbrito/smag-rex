@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx import provenance as P  # noqa: E402
+from smag_rex import provenance as P  # noqa: E402
 
 FIX = Path(__file__).parent / "fixtures"
 

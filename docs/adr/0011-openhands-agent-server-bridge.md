@@ -9,7 +9,7 @@ From `smag-governance/src/openhands-agent-server-bridge.mjs` (670 lines): readin
 dispose), validation of the SMAG MCP config, the non-secret LLM config and its Ollama normalization, the task renderer,
 and the diagnostics summaries.
 
-The port is `src/smagx/openhands_agent_server_bridge.py`. Transport is injected; the default is urllib in a worker thread.
+The port is `src/smag_rex/openhands_agent_server_bridge.py`. Transport is injected; the default is urllib in a worker thread.
 
 ## Declared divergences (both found by probing the source)
 

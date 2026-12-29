@@ -13,8 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.executor_fallback import run_with_fallback  # noqa: E402
-from smagx.executor_routing import classify_executor_route, resolve_executor_route  # noqa: E402
+from smag_rex.executor_fallback import run_with_fallback  # noqa: E402
+from smag_rex.executor_routing import classify_executor_route, resolve_executor_route  # noqa: E402
 
 ROUTING_FIXTURE = ROOT / "tests" / "fixtures" / "executor_routing_parity.json"
 FALLBACK_FIXTURE = ROOT / "tests" / "fixtures" / "executor_fallback_parity.json"

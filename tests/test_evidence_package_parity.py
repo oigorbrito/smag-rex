@@ -16,9 +16,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.evidence_package import build_evidence_package  # noqa: E402
-from smagx.js_values import UNDEFINED  # noqa: E402
-from smagx.reproduction_manifest import generate_reproduction_manifest  # noqa: E402
+from smag_rex.evidence_package import build_evidence_package  # noqa: E402
+from smag_rex.js_values import UNDEFINED  # noqa: E402
+from smag_rex.reproduction_manifest import generate_reproduction_manifest  # noqa: E402
 from test_provenance_parity import dec  # noqa: E402
 
 FIX = Path(__file__).parent / "fixtures" / "evidence_package_parity.json"

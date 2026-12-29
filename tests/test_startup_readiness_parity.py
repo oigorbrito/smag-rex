@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.startup_readiness import create_executor_readiness_probe, resolve_executable  # noqa: E402
+from smag_rex.startup_readiness import create_executor_readiness_probe, resolve_executable  # noqa: E402
 
 DOC = json.loads((ROOT / "tests" / "fixtures" / "startup_readiness_parity.json").read_text(encoding="utf-8"))
 

@@ -7,9 +7,9 @@ installed in this container, and a run needs credentials).
 
 The Codex executor in the source is not one module. Its pieces are:
 
-- `codex-isolation.mjs` — isolation provider and runtime argument shaping. Ported: `src/smagx/codex_isolation.py`.
+- `codex-isolation.mjs` — isolation provider and runtime argument shaping. Ported: `src/smag_rex/codex_isolation.py`.
 - `executor-discovery.mjs`, Codex entry — the `codex --version` probe, the probe runner (5 s timeout, Windows
-  `cmd.exe` shim), and the version-line helper. Ported: `src/smagx/executor_discovery.py`.
+  `cmd.exe` shim), and the version-line helper. Ported: `src/smag_rex/executor_discovery.py`.
 - `smag-core.mjs` (`codex` case) — the task argument list `["exec", task]`. Not ported in this step; it sits inside the
   executor runtime builder, which depends on the supervisor.
 - `supervise.mjs` — chooses the Codex isolation provider when the request names `codex-native`. Not ported.

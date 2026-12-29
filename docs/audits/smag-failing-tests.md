@@ -1,4 +1,4 @@
-# Audit: the two failing tests in `smag` (`packages/smag-governance`)
+# Audit: the two failing tests in `old-smag` (`packages/smag-governance`)
 
 Status: investigated. Source repository not modified. Gate: ADR-0001 G2 requires these to be investigated.
 
@@ -29,7 +29,7 @@ node --test test/*.test.mjs                                     # Node 22.24.0: 
 
 Explicit App credentials passed to `createGitHubOperator` lose to an ambient `GITHUB_TOKEN`. That precedence is silent. Making explicit `appId`/`privateKey` options win over the environment is a behavior decision for the owner, not something the test investigation can settle. Recorded here, not changed.
 
-## Recommended handling in smagx
+## Recommended handling in smag-rex
 
 - Port the GitHub operator only with an injectable transport, so its token-exchange tests can run without network (this also resolves finding 2's isolation problem).
 - Make the doctor expectation depend on the declared runtime, or run the gate on Node 24 only.

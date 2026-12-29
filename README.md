@@ -3,11 +3,11 @@
 🇬🇧 English · [🇧🇷 Português](README.pt-BR.md)
 
 `smag-rex` is a Python port of the SMAG governance and execution modules. It consolidates the Node/TypeScript
-`oigorbrito/smag` and the Python `oigorbrito/smag-rex` into one codebase, as decided in ADR-0001. The original
+`oigorbrito/old-smag` and the Python `oigorbrito/old-rex` into one codebase, as decided in ADR-0001. The donor
 repositories are the reference and are not archived yet.
 
-> Repository: `oigorbrito/smag-rex`. The donor repositories are archived references: `oigorbrito/old-rex` (former
-> `smag-rex`) and `oigorbrito/old-smag` (former `smag`). The Python package name `smagx` is still pending a separate decision.
+> Repository: `oigorbrito/smag-rex`. The donor repositories are kept as references: `oigorbrito/old-rex` (former
+> `smag-rex`) and `oigorbrito/old-smag` (former `smag`). The Python package is `smag_rex` (`src/smag_rex/`).
 
 **STATUS: NOT_RELEASED.** No release has been made. No license file is committed yet (see `LICENSE-SELECT.md`;
 OSPS-LE-03.01 is a GAP and a maintainer decision).
@@ -35,7 +35,7 @@ original is needed only to regenerate fixtures; see `tests/fixtures/README.md`.
 
 ## Repository layout
 
-- `src/smagx/` — the ported modules (Python package name pending the same rename decision).
+- `src/smag_rex/` — the ported modules (Python package `smag_rex`).
 - `tests/` — parity replays and harness tests; `tests/fixtures/` — recorded fixtures and their generators.
 - `docs/` — architecture, testing, maturity, ADRs, audits.
 - `policy/project-state.json` — observable project facts used by the harness.

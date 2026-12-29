@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smagx.secret_redaction import (  # noqa: E402
+from smag_rex.secret_redaction import (  # noqa: E402
     collect_sensitive_values,
     redact_known_values,
     redact_known_values_deep,

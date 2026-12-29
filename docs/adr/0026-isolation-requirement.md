@@ -4,7 +4,7 @@ Status: accepted. The gate is ported exactly; the trust model is recorded below 
 
 ## Scope
 
-`src/smagx/isolation.py` ports `isolation.mjs`: `prepare_isolation_execution`, `evaluate_isolation_requirement`,
+`src/smag_rex/isolation.py` ports `isolation.mjs`: `prepare_isolation_execution`, `evaluate_isolation_requirement`,
 `normalize_requirement`, the native provider, and the attestation sanitiser.
 
 ## Evidence
