@@ -1,0 +1,1025 @@
+{
+  "profiles": [
+    {
+      "name": "safe",
+      "value": {
+        "resolvedName": "safe",
+        "wasUnknown": false,
+        "wasAlias": false,
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            "dist/**",
+            "build/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        }
+      }
+    },
+    {
+      "name": "docs",
+      "value": {
+        "resolvedName": "docs",
+        "wasUnknown": false,
+        "wasAlias": false,
+        "policy": {
+          "allow": [
+            "docs/**",
+            "*.md",
+            "*.mdx",
+            "*.txt",
+            "*.rst"
+          ],
+          "deny": [
+            "**/*.ts",
+            "**/*.js",
+            "**/*.mjs",
+            "**/*.cjs",
+            "**/*.py",
+            "**/*.go",
+            "**/*.rs",
+            "**/*.cs",
+            ".env",
+            "**/*.key",
+            "**/*.pem",
+            ".git/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        }
+      }
+    },
+    {
+      "name": "code",
+      "value": {
+        "resolvedName": "code",
+        "wasUnknown": false,
+        "wasAlias": false,
+        "policy": {
+          "allow": [
+            "src/**",
+            "lib/**",
+            "test/**",
+            "tests/**",
+            "spec/**",
+            "*.ts",
+            "*.js",
+            "*.mjs"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        }
+      }
+    },
+    {
+      "name": "destructive",
+      "value": {
+        "resolvedName": "destructive",
+        "wasUnknown": false,
+        "wasAlias": false,
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.secret"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        }
+      }
+    },
+    {
+      "name": "strict",
+      "value": {
+        "resolvedName": "code",
+        "wasUnknown": false,
+        "wasAlias": true,
+        "policy": {
+          "allow": [
+            "src/**",
+            "lib/**",
+            "test/**",
+            "tests/**",
+            "spec/**",
+            "*.ts",
+            "*.js",
+            "*.mjs"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        }
+      }
+    },
+    {
+      "name": "standard",
+      "value": {
+        "resolvedName": "safe",
+        "wasUnknown": false,
+        "wasAlias": true,
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            "dist/**",
+            "build/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        }
+      }
+    },
+    {
+      "name": "permissive",
+      "value": {
+        "resolvedName": "destructive",
+        "wasUnknown": false,
+        "wasAlias": true,
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.secret"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        }
+      }
+    },
+    {
+      "name": "readonly",
+      "value": {
+        "resolvedName": "safe",
+        "wasUnknown": false,
+        "wasAlias": true,
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            "dist/**",
+            "build/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        }
+      }
+    },
+    {
+      "name": "nope",
+      "value": {
+        "resolvedName": "safe",
+        "wasUnknown": true,
+        "wasAlias": false,
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            "dist/**",
+            "build/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        }
+      }
+    },
+    {
+      "name": "",
+      "value": {
+        "resolvedName": "safe",
+        "wasUnknown": true,
+        "wasAlias": false,
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            "dist/**",
+            "build/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        }
+      }
+    },
+    {
+      "name": "constructor",
+      "value": {
+        "wasUnknown": false,
+        "wasAlias": true,
+        "policy": null
+      }
+    },
+    {
+      "name": "__proto__",
+      "value": {
+        "resolvedName": {},
+        "wasUnknown": false,
+        "wasAlias": true,
+        "policy": null
+      }
+    },
+    {
+      "name": "toString",
+      "value": {
+        "wasUnknown": false,
+        "wasAlias": true,
+        "policy": null
+      }
+    }
+  ],
+  "configs": [
+    {
+      "name": "no-file-defaults",
+      "value": {
+        "hasConfigFile": false,
+        "configPath": "<WS>/.smag/config.json",
+        "profileName": "safe",
+        "executor": null,
+        "targetWorkspace": ".",
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            "dist/**",
+            "build/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        },
+        "acceptance": null,
+        "completion": {
+          "mode": "mutation-or-acceptance"
+        },
+        "approval": {
+          "required": false
+        },
+        "maxTurns": 30,
+        "maxCostUsd": null,
+        "github": null,
+        "isolation": null,
+        "promotionApproval": null,
+        "miniSwe": null,
+        "sweAgent": null,
+        "routing": null,
+        "harness": null
+      }
+    },
+    {
+      "name": "profile-docs-allow-override",
+      "value": {
+        "hasConfigFile": true,
+        "configPath": "<WS>/.smag/config.json",
+        "profileName": "docs",
+        "executor": null,
+        "targetWorkspace": ".",
+        "policy": {
+          "allow": [
+            "notes/**"
+          ],
+          "deny": [
+            "**/*.ts",
+            "**/*.js",
+            "**/*.mjs",
+            "**/*.cjs",
+            "**/*.py",
+            "**/*.go",
+            "**/*.rs",
+            "**/*.cs",
+            ".env",
+            "**/*.key",
+            "**/*.pem",
+            ".git/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        },
+        "acceptance": null,
+        "completion": {
+          "mode": "mutation-or-acceptance"
+        },
+        "approval": {
+          "required": false
+        },
+        "maxTurns": 20,
+        "maxCostUsd": null,
+        "github": null,
+        "isolation": null,
+        "promotionApproval": null,
+        "miniSwe": null,
+        "sweAgent": null,
+        "routing": null,
+        "harness": null
+      }
+    },
+    {
+      "name": "policy-null-fields-keep-base",
+      "value": {
+        "hasConfigFile": true,
+        "configPath": "<WS>/.smag/config.json",
+        "profileName": "safe",
+        "executor": null,
+        "targetWorkspace": ".",
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            "dist/**",
+            "build/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        },
+        "acceptance": null,
+        "completion": {
+          "mode": "mutation-or-acceptance"
+        },
+        "approval": {
+          "required": false
+        },
+        "maxTurns": 30,
+        "maxCostUsd": null,
+        "github": null,
+        "isolation": null,
+        "promotionApproval": null,
+        "miniSwe": null,
+        "sweAgent": null,
+        "routing": null,
+        "harness": null
+      }
+    },
+    {
+      "name": "policy-override-all-fields",
+      "value": {
+        "hasConfigFile": true,
+        "configPath": "<WS>/.smag/config.json",
+        "profileName": "safe",
+        "executor": null,
+        "targetWorkspace": ".",
+        "policy": {
+          "allow": [
+            "a"
+          ],
+          "deny": [
+            "b"
+          ],
+          "overrides": [
+            {
+              "p": 1
+            }
+          ],
+          "ignore": [
+            "c"
+          ]
+        },
+        "acceptance": null,
+        "completion": {
+          "mode": "mutation-or-acceptance"
+        },
+        "approval": {
+          "required": false
+        },
+        "maxTurns": 30,
+        "maxCostUsd": null,
+        "github": null,
+        "isolation": null,
+        "promotionApproval": null,
+        "miniSwe": null,
+        "sweAgent": null,
+        "routing": null,
+        "harness": null
+      }
+    },
+    {
+      "name": "policy-null-object-is-base",
+      "value": {
+        "hasConfigFile": true,
+        "configPath": "<WS>/.smag/config.json",
+        "profileName": "safe",
+        "executor": null,
+        "targetWorkspace": ".",
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            "dist/**",
+            "build/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        },
+        "acceptance": null,
+        "completion": {
+          "mode": "mutation-or-acceptance"
+        },
+        "approval": {
+          "required": false
+        },
+        "maxTurns": 30,
+        "maxCostUsd": null,
+        "github": null,
+        "isolation": null,
+        "promotionApproval": null,
+        "miniSwe": null,
+        "sweAgent": null,
+        "routing": null,
+        "harness": null
+      }
+    },
+    {
+      "name": "executor-target-acceptance",
+      "value": {
+        "hasConfigFile": true,
+        "configPath": "<WS>/.smag/config.json",
+        "profileName": "safe",
+        "executor": "codex",
+        "targetWorkspace": "work",
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            "dist/**",
+            "build/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        },
+        "acceptance": {
+          "staging": {
+            "command": "npm",
+            "args": [
+              "test"
+            ]
+          }
+        },
+        "completion": {
+          "mode": "x"
+        },
+        "approval": {
+          "required": false
+        },
+        "maxTurns": 30,
+        "maxCostUsd": null,
+        "github": null,
+        "isolation": null,
+        "promotionApproval": null,
+        "miniSwe": null,
+        "sweAgent": null,
+        "routing": null,
+        "harness": null
+      }
+    },
+    {
+      "name": "numeric-zero-kept",
+      "value": {
+        "hasConfigFile": true,
+        "configPath": "<WS>/.smag/config.json",
+        "profileName": "safe",
+        "executor": null,
+        "targetWorkspace": ".",
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            "dist/**",
+            "build/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        },
+        "acceptance": null,
+        "completion": {
+          "mode": "mutation-or-acceptance"
+        },
+        "approval": {
+          "required": false
+        },
+        "maxTurns": 0,
+        "maxCostUsd": 0,
+        "github": null,
+        "isolation": null,
+        "promotionApproval": null,
+        "miniSwe": null,
+        "sweAgent": null,
+        "routing": null,
+        "harness": null
+      }
+    },
+    {
+      "name": "approval-override",
+      "value": {
+        "hasConfigFile": true,
+        "configPath": "<WS>/.smag/config.json",
+        "profileName": "safe",
+        "executor": null,
+        "targetWorkspace": ".",
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            "dist/**",
+            "build/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        },
+        "acceptance": null,
+        "completion": {
+          "mode": "mutation-or-acceptance"
+        },
+        "approval": {
+          "required": true
+        },
+        "maxTurns": 30,
+        "maxCostUsd": null,
+        "github": null,
+        "isolation": null,
+        "promotionApproval": {
+          "required": true
+        },
+        "miniSwe": null,
+        "sweAgent": null,
+        "routing": null,
+        "harness": null
+      }
+    },
+    {
+      "name": "null-profile-is-safe",
+      "value": {
+        "hasConfigFile": true,
+        "configPath": "<WS>/.smag/config.json",
+        "profileName": "safe",
+        "executor": null,
+        "targetWorkspace": ".",
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            "dist/**",
+            "build/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        },
+        "acceptance": null,
+        "completion": {
+          "mode": "mutation-or-acceptance"
+        },
+        "approval": {
+          "required": false
+        },
+        "maxTurns": 30,
+        "maxCostUsd": null,
+        "github": null,
+        "isolation": null,
+        "promotionApproval": null,
+        "miniSwe": null,
+        "sweAgent": null,
+        "routing": null,
+        "harness": null
+      }
+    },
+    {
+      "name": "legacy-strict-alias",
+      "value": {
+        "hasConfigFile": true,
+        "configPath": "<WS>/.smag/config.json",
+        "profileName": "code",
+        "executor": null,
+        "targetWorkspace": ".",
+        "policy": {
+          "allow": [
+            "src/**",
+            "lib/**",
+            "test/**",
+            "tests/**",
+            "spec/**",
+            "*.ts",
+            "*.js",
+            "*.mjs"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        },
+        "acceptance": null,
+        "completion": {
+          "mode": "mutation-or-acceptance"
+        },
+        "approval": {
+          "required": false
+        },
+        "maxTurns": 20,
+        "maxCostUsd": null,
+        "github": null,
+        "isolation": null,
+        "promotionApproval": null,
+        "miniSwe": null,
+        "sweAgent": null,
+        "routing": null,
+        "harness": null
+      }
+    },
+    {
+      "name": "unknown-profile-fails-closed",
+      "value": {
+        "hasConfigFile": true,
+        "configPath": "<WS>/.smag/config.json",
+        "profileName": "safe",
+        "executor": null,
+        "targetWorkspace": ".",
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            "dist/**",
+            "build/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        },
+        "acceptance": null,
+        "completion": {
+          "mode": "mutation-or-acceptance"
+        },
+        "approval": {
+          "required": false
+        },
+        "maxTurns": 30,
+        "maxCostUsd": null,
+        "github": null,
+        "isolation": null,
+        "promotionApproval": null,
+        "miniSwe": null,
+        "sweAgent": null,
+        "routing": null,
+        "harness": null
+      }
+    },
+    {
+      "name": "destructive-profile",
+      "value": {
+        "hasConfigFile": true,
+        "configPath": "<WS>/.smag/config.json",
+        "profileName": "destructive",
+        "executor": null,
+        "targetWorkspace": ".",
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.secret"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        },
+        "acceptance": null,
+        "completion": {
+          "mode": "mutation-or-acceptance"
+        },
+        "approval": {
+          "required": true
+        },
+        "maxTurns": 50,
+        "maxCostUsd": 2.5,
+        "github": null,
+        "isolation": null,
+        "promotionApproval": null,
+        "miniSwe": null,
+        "sweAgent": null,
+        "routing": null,
+        "harness": null
+      }
+    },
+    {
+      "name": "passthrough-blocks",
+      "value": {
+        "hasConfigFile": true,
+        "configPath": "<WS>/.smag/config.json",
+        "profileName": "safe",
+        "executor": null,
+        "targetWorkspace": ".",
+        "policy": {
+          "allow": [
+            "**"
+          ],
+          "deny": [
+            ".git/**",
+            ".env",
+            ".env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.secret",
+            "node_modules/**",
+            "dist/**",
+            "build/**",
+            ".smag/**"
+          ],
+          "overrides": [],
+          "ignore": [
+            ".pytest_cache",
+            "**/.pytest_cache"
+          ]
+        },
+        "acceptance": null,
+        "completion": {
+          "mode": "mutation-or-acceptance"
+        },
+        "approval": {
+          "required": false
+        },
+        "maxTurns": 30,
+        "maxCostUsd": null,
+        "github": null,
+        "isolation": {
+          "mode": "none"
+        },
+        "promotionApproval": null,
+        "miniSwe": {
+          "model": "m"
+        },
+        "sweAgent": {
+          "model": "s"
+        },
+        "routing": {
+          "metadata": {
+            "risk": "low"
+          }
+        },
+        "harness": {
+          "requireObservationBeforeMutation": true
+        }
+      }
+    },
+    {
+      "name": "prototype-name-constructor",
+      "threw": "TypeError"
+    },
+    {
+      "name": "prototype-name-tostring",
+      "threw": "TypeError"
+    },
+    {
+      "name": "json-null-file",
+      "threw": "TypeError"
+    },
+    {
+      "name": "malformed-json",
+      "threw": "SyntaxError"
+    }
+  ]
+}

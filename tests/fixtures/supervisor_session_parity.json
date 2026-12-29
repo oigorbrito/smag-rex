@@ -1,0 +1,4075 @@
+{
+ "generator": "supervisor-session.mjs createSupervisorSession (scripted supervise, adapter, probe and observers)",
+ "rows": [
+  {
+   "id": "build-run-pass",
+   "scenario": {
+    "id": "build-run-pass",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": [
+       "exec"
+      ],
+      "executorName": "codex"
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     },
+     "acceptance": {
+      "staging": {
+       "command": "true"
+      }
+     }
+    },
+    "supervise": {
+     "result": {
+      "finalDecision": "PASS",
+      "reason": "ok",
+      "runtime": {
+       "status": "PASS"
+      },
+      "auditedChanges": [
+       {
+        "path": "a.ts"
+       }
+      ],
+      "promotionResult": {
+       "status": "PASS"
+      }
+     }
+    },
+    "actions": [
+     "build",
+     "run"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "ok": true,
+     "value": "session",
+     "state": "READY"
+    },
+    {
+     "action": "run",
+     "ok": true,
+     "value": {
+      "finalDecision": "PASS",
+      "reason": "ok",
+      "runtime": {
+       "status": "PASS"
+      },
+      "auditedChanges": [
+       {
+        "path": "a.ts"
+       }
+      ],
+      "promotionResult": {
+       "status": "PASS"
+      },
+      "supervisorCompletion": {
+       "satisfied": true,
+       "reason": "material audited changes were promoted",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 1,
+        "promotionStatus": "PASS",
+        "stagingAcceptanceStatus": "NOT_CONFIGURED",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      },
+      "supervisorLifecycle": {
+       "state": "COMPLETED",
+       "events": [
+        {
+         "event": "SUPERVISOR_CREATED",
+         "state": "CREATED"
+        },
+        {
+         "event": "SUPERVISOR_BUILDING",
+         "state": "BUILDING"
+        },
+        {
+         "event": "SUPERVISOR_VALIDATED",
+         "state": "BUILDING",
+         "detail": {
+          "targetWorkspace": "/w",
+          "runtimeCommand": "codex",
+          "executorId": "codex",
+          "policyValidated": true,
+          "acceptanceValidated": true
+         }
+        },
+        {
+         "event": "SUPERVISOR_STARTING",
+         "state": "STARTING"
+        },
+        {
+         "event": "SUPERVISOR_READY",
+         "state": "READY"
+        },
+        {
+         "event": "SUPERVISOR_RUNNING",
+         "state": "RUNNING"
+        },
+        {
+         "event": "SUPERVISOR_COMPLETION_EVALUATED",
+         "state": "RUNNING",
+         "detail": {
+          "satisfied": true,
+          "reason": "material audited changes were promoted",
+          "evidence": {
+           "runtimeOk": true,
+           "auditedChangeCount": 1,
+           "promotionStatus": "PASS",
+           "stagingAcceptanceStatus": "NOT_CONFIGURED",
+           "targetAcceptanceStatus": "NOT_CONFIGURED"
+          }
+         }
+        },
+        {
+         "event": "SUPERVISOR_COMPLETED",
+         "state": "COMPLETED"
+        }
+       ]
+      }
+     },
+     "state": "COMPLETED"
+    }
+   ],
+   "finalState": "COMPLETED",
+   "snapshot": {
+    "state": "COMPLETED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": "codex",
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_READY",
+      "state": "READY"
+     },
+     {
+      "event": "SUPERVISOR_RUNNING",
+      "state": "RUNNING"
+     },
+     {
+      "event": "SUPERVISOR_COMPLETION_EVALUATED",
+      "state": "RUNNING",
+      "detail": {
+       "satisfied": true,
+       "reason": "material audited changes were promoted",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 1,
+        "promotionStatus": "PASS",
+        "stagingAcceptanceStatus": "NOT_CONFIGURED",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      }
+     },
+     {
+      "event": "SUPERVISOR_COMPLETED",
+      "state": "COMPLETED"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": "codex",
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_READY",
+     "state": "READY"
+    },
+    {
+     "event": "SUPERVISOR_RUNNING",
+     "state": "RUNNING"
+    },
+    {
+     "event": "SUPERVISOR_COMPLETION_EVALUATED",
+     "state": "RUNNING",
+     "detail": {
+      "satisfied": true,
+      "reason": "material audited changes were promoted",
+      "evidence": {
+       "runtimeOk": true,
+       "auditedChangeCount": 1,
+       "promotionStatus": "PASS",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    },
+    {
+     "event": "SUPERVISOR_COMPLETED",
+     "state": "COMPLETED"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [
+    {
+     "targetWorkspace": "/w",
+     "optionKeys": [
+      "executorAdapter",
+      "onExecutorStart",
+      "onProcessEvent"
+     ],
+     "hasAdapter": false
+    }
+   ],
+   "upstreamCalls": []
+  },
+  {
+   "id": "build-null-input-failed",
+   "scenario": {
+    "id": "build-null-input-failed",
+    "input": null,
+    "actions": [
+     "build",
+     "snapshot"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "threw": "supervisor input is required",
+     "name": "SupervisorSessionBuildError",
+     "state": "FAILED"
+    },
+    {
+     "action": "snapshot",
+     "ok": true,
+     "value": {
+      "state": "FAILED",
+      "events": [
+       {
+        "event": "SUPERVISOR_CREATED",
+        "state": "CREATED"
+       },
+       {
+        "event": "SUPERVISOR_BUILDING",
+        "state": "BUILDING"
+       },
+       {
+        "event": "SUPERVISOR_FAILED",
+        "state": "FAILED",
+        "detail": "supervisor input is required"
+       }
+      ]
+     },
+     "state": "FAILED"
+    }
+   ],
+   "finalState": "FAILED",
+   "snapshot": {
+    "state": "FAILED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_FAILED",
+      "state": "FAILED",
+      "detail": "supervisor input is required"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_FAILED",
+     "state": "FAILED",
+     "detail": "supervisor input is required"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [],
+   "upstreamCalls": []
+  },
+  {
+   "id": "build-missing-target-failed",
+   "scenario": {
+    "id": "build-missing-target-failed",
+    "input": {
+     "runtime": {
+      "command": "codex",
+      "args": []
+     }
+    },
+    "actions": [
+     "build"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "threw": "targetWorkspace is required before supervisor readiness",
+     "name": "SupervisorSessionBuildError",
+     "state": "FAILED"
+    }
+   ],
+   "finalState": "FAILED",
+   "snapshot": {
+    "state": "FAILED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_FAILED",
+      "state": "FAILED",
+      "detail": "targetWorkspace is required before supervisor readiness"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_FAILED",
+     "state": "FAILED",
+     "detail": "targetWorkspace is required before supervisor readiness"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [],
+   "upstreamCalls": []
+  },
+  {
+   "id": "build-missing-runtime-failed",
+   "scenario": {
+    "id": "build-missing-runtime-failed",
+    "input": {
+     "targetWorkspace": "/w"
+    },
+    "actions": [
+     "build"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "threw": "runtime must be bound before supervisor readiness",
+     "name": "SupervisorSessionBuildError",
+     "state": "FAILED"
+    }
+   ],
+   "finalState": "FAILED",
+   "snapshot": {
+    "state": "FAILED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_FAILED",
+      "state": "FAILED",
+      "detail": "runtime must be bound before supervisor readiness"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_FAILED",
+     "state": "FAILED",
+     "detail": "runtime must be bound before supervisor readiness"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [],
+   "upstreamCalls": []
+  },
+  {
+   "id": "run-before-build-throws",
+   "scenario": {
+    "id": "run-before-build-throws",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "supervise": {
+     "result": {
+      "finalDecision": "PASS"
+     }
+    },
+    "actions": [
+     "run"
+    ]
+   },
+   "actions": [
+    {
+     "action": "run",
+     "threw": "supervisor session is not READY (state=CREATED)",
+     "name": "Error",
+     "state": "CREATED"
+    }
+   ],
+   "finalState": "CREATED",
+   "snapshot": {
+    "state": "CREATED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [],
+   "upstreamCalls": []
+  },
+  {
+   "id": "build-twice-throws",
+   "scenario": {
+    "id": "build-twice-throws",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "actions": [
+     "build",
+     "build"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "ok": true,
+     "value": "session",
+     "state": "READY"
+    },
+    {
+     "action": "build",
+     "threw": "cannot build supervisor session from state READY",
+     "name": "SupervisorSessionBuildError",
+     "state": "READY"
+    }
+   ],
+   "finalState": "READY",
+   "snapshot": {
+    "state": "READY",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_READY",
+      "state": "READY"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_READY",
+     "state": "READY"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [],
+   "upstreamCalls": []
+  },
+  {
+   "id": "adapter-prepare-throws",
+   "scenario": {
+    "id": "adapter-prepare-throws",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "adapter": {
+     "prepare": {
+      "throw": "prepare exploded"
+     }
+    },
+    "actions": [
+     "build"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "threw": "prepare exploded",
+     "name": "Error",
+     "state": "FAILED"
+    }
+   ],
+   "finalState": "FAILED",
+   "snapshot": {
+    "state": "FAILED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_FAILED",
+      "state": "FAILED",
+      "detail": "prepare exploded"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_FAILED",
+     "state": "FAILED",
+     "detail": "prepare exploded"
+    }
+   ],
+   "adapterCalls": [
+    "prepare"
+   ],
+   "superviseCalls": [],
+   "upstreamCalls": []
+  },
+  {
+   "id": "adapter-readiness-blocked",
+   "scenario": {
+    "id": "adapter-readiness-blocked",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "adapter": {
+     "readiness": {
+      "status": "BLOCKED",
+      "reason": "docker is down"
+     }
+    },
+    "actions": [
+     "build"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "threw": "docker is down",
+     "name": "SupervisorSessionBuildError",
+     "state": "FAILED"
+    }
+   ],
+   "finalState": "FAILED",
+   "snapshot": {
+    "state": "FAILED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_FAILED",
+      "state": "FAILED",
+      "detail": "docker is down"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_FAILED",
+     "state": "FAILED",
+     "detail": "docker is down"
+    }
+   ],
+   "adapterCalls": [
+    "prepare",
+    "build",
+    "readiness"
+   ],
+   "superviseCalls": [],
+   "upstreamCalls": []
+  },
+  {
+   "id": "adapter-readiness-no-reason",
+   "scenario": {
+    "id": "adapter-readiness-no-reason",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "adapter": {
+     "readiness": {
+      "status": "MISSING"
+     }
+    },
+    "actions": [
+     "build"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "threw": "executor readiness is MISSING",
+     "name": "SupervisorSessionBuildError",
+     "state": "FAILED"
+    }
+   ],
+   "finalState": "FAILED",
+   "snapshot": {
+    "state": "FAILED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_FAILED",
+      "state": "FAILED",
+      "detail": "executor readiness is MISSING"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_FAILED",
+     "state": "FAILED",
+     "detail": "executor readiness is MISSING"
+    }
+   ],
+   "adapterCalls": [
+    "prepare",
+    "build",
+    "readiness"
+   ],
+   "superviseCalls": [],
+   "upstreamCalls": []
+  },
+  {
+   "id": "adapter-readiness-status-absent",
+   "scenario": {
+    "id": "adapter-readiness-status-absent",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "adapter": {
+     "readiness": {}
+    },
+    "actions": [
+     "build"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "threw": "executor readiness is undefined",
+     "name": "SupervisorSessionBuildError",
+     "state": "FAILED"
+    }
+   ],
+   "finalState": "FAILED",
+   "snapshot": {
+    "state": "FAILED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_FAILED",
+      "state": "FAILED",
+      "detail": "executor readiness is undefined"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_FAILED",
+     "state": "FAILED",
+     "detail": "executor readiness is undefined"
+    }
+   ],
+   "adapterCalls": [
+    "prepare",
+    "build",
+    "readiness"
+   ],
+   "superviseCalls": [],
+   "upstreamCalls": []
+  },
+  {
+   "id": "adapter-ready-with-detail",
+   "scenario": {
+    "id": "adapter-ready-with-detail",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "adapter": {
+     "readiness": {
+      "status": "READY",
+      "version": "1.2"
+     }
+    },
+    "supervise": {
+     "result": {
+      "finalDecision": "PASS",
+      "runtime": {
+       "status": "PASS"
+      },
+      "stagingAcceptance": {
+       "status": "PASS"
+      }
+     }
+    },
+    "actions": [
+     "build",
+     "run"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "ok": true,
+     "value": "session",
+     "state": "READY"
+    },
+    {
+     "action": "run",
+     "ok": true,
+     "value": {
+      "finalDecision": "PASS",
+      "runtime": {
+       "status": "PASS"
+      },
+      "stagingAcceptance": {
+       "status": "PASS"
+      },
+      "supervisorCompletion": {
+       "satisfied": true,
+       "reason": "deterministic acceptance evidence passed",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "PASS",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      },
+      "supervisorLifecycle": {
+       "state": "COMPLETED",
+       "events": [
+        {
+         "event": "SUPERVISOR_CREATED",
+         "state": "CREATED"
+        },
+        {
+         "event": "SUPERVISOR_BUILDING",
+         "state": "BUILDING"
+        },
+        {
+         "event": "SUPERVISOR_VALIDATED",
+         "state": "BUILDING",
+         "detail": {
+          "targetWorkspace": "/w",
+          "runtimeCommand": "codex",
+          "executorId": null,
+          "policyValidated": true,
+          "acceptanceValidated": true
+         }
+        },
+        {
+         "event": "SUPERVISOR_STARTING",
+         "state": "STARTING"
+        },
+        {
+         "event": "SUPERVISOR_READY",
+         "state": "READY",
+         "detail": {
+          "status": "READY",
+          "version": "1.2"
+         }
+        },
+        {
+         "event": "SUPERVISOR_RUNNING",
+         "state": "RUNNING"
+        },
+        {
+         "event": "SUPERVISOR_COMPLETION_EVALUATED",
+         "state": "RUNNING",
+         "detail": {
+          "satisfied": true,
+          "reason": "deterministic acceptance evidence passed",
+          "evidence": {
+           "runtimeOk": true,
+           "auditedChangeCount": 0,
+           "promotionStatus": "NOT_RECORDED",
+           "stagingAcceptanceStatus": "PASS",
+           "targetAcceptanceStatus": "NOT_CONFIGURED"
+          }
+         }
+        },
+        {
+         "event": "SUPERVISOR_COMPLETED",
+         "state": "COMPLETED"
+        }
+       ]
+      }
+     },
+     "state": "COMPLETED"
+    }
+   ],
+   "finalState": "COMPLETED",
+   "snapshot": {
+    "state": "COMPLETED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_READY",
+      "state": "READY",
+      "detail": {
+       "status": "READY",
+       "version": "1.2"
+      }
+     },
+     {
+      "event": "SUPERVISOR_RUNNING",
+      "state": "RUNNING"
+     },
+     {
+      "event": "SUPERVISOR_COMPLETION_EVALUATED",
+      "state": "RUNNING",
+      "detail": {
+       "satisfied": true,
+       "reason": "deterministic acceptance evidence passed",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "PASS",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      }
+     },
+     {
+      "event": "SUPERVISOR_COMPLETED",
+      "state": "COMPLETED"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_READY",
+     "state": "READY",
+     "detail": {
+      "status": "READY",
+      "version": "1.2"
+     }
+    },
+    {
+     "event": "SUPERVISOR_RUNNING",
+     "state": "RUNNING"
+    },
+    {
+     "event": "SUPERVISOR_COMPLETION_EVALUATED",
+     "state": "RUNNING",
+     "detail": {
+      "satisfied": true,
+      "reason": "deterministic acceptance evidence passed",
+      "evidence": {
+       "runtimeOk": true,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "PASS",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    },
+    {
+     "event": "SUPERVISOR_COMPLETED",
+     "state": "COMPLETED"
+    }
+   ],
+   "adapterCalls": [
+    "prepare",
+    "build",
+    "readiness"
+   ],
+   "superviseCalls": [
+    {
+     "targetWorkspace": "/w",
+     "optionKeys": [
+      "executorAdapter",
+      "onExecutorStart",
+      "onProcessEvent"
+     ],
+     "hasAdapter": true
+    }
+   ],
+   "upstreamCalls": []
+  },
+  {
+   "id": "probe-false-blocks",
+   "scenario": {
+    "id": "probe-false-blocks",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "readinessProbe": {
+     "value": false
+    },
+    "actions": [
+     "build"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "threw": "readiness probe failed",
+     "name": "SupervisorSessionBuildError",
+     "state": "FAILED"
+    }
+   ],
+   "finalState": "FAILED",
+   "snapshot": {
+    "state": "FAILED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_FAILED",
+      "state": "FAILED",
+      "detail": "readiness probe failed"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_FAILED",
+     "state": "FAILED",
+     "detail": "readiness probe failed"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [],
+   "upstreamCalls": []
+  },
+  {
+   "id": "probe-ok-false-with-reason",
+   "scenario": {
+    "id": "probe-ok-false-with-reason",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "readinessProbe": {
+     "value": {
+      "ok": false,
+      "reason": "model absent"
+     }
+    },
+    "actions": [
+     "build"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "threw": "model absent",
+     "name": "SupervisorSessionBuildError",
+     "state": "FAILED"
+    }
+   ],
+   "finalState": "FAILED",
+   "snapshot": {
+    "state": "FAILED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_FAILED",
+      "state": "FAILED",
+      "detail": "model absent"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_FAILED",
+     "state": "FAILED",
+     "detail": "model absent"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [],
+   "upstreamCalls": []
+  },
+  {
+   "id": "probe-ok-false-no-reason",
+   "scenario": {
+    "id": "probe-ok-false-no-reason",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "readinessProbe": {
+     "value": {
+      "ok": false
+     }
+    },
+    "actions": [
+     "build"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "threw": "readiness probe failed",
+     "name": "SupervisorSessionBuildError",
+     "state": "FAILED"
+    }
+   ],
+   "finalState": "FAILED",
+   "snapshot": {
+    "state": "FAILED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_FAILED",
+      "state": "FAILED",
+      "detail": "readiness probe failed"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_FAILED",
+     "state": "FAILED",
+     "detail": "readiness probe failed"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [],
+   "upstreamCalls": []
+  },
+  {
+   "id": "probe-object-passes-as-detail",
+   "scenario": {
+    "id": "probe-object-passes-as-detail",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "readinessProbe": {
+     "value": {
+      "ready": true
+     }
+    },
+    "actions": [
+     "build"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "ok": true,
+     "value": "session",
+     "state": "READY"
+    }
+   ],
+   "finalState": "READY",
+   "snapshot": {
+    "state": "READY",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_READY",
+      "state": "READY",
+      "detail": {
+       "ready": true
+      }
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_READY",
+     "state": "READY",
+     "detail": {
+      "ready": true
+     }
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [],
+   "upstreamCalls": []
+  },
+  {
+   "id": "probe-throws-failed",
+   "scenario": {
+    "id": "probe-throws-failed",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "readinessProbe": {
+     "throw": "probe crashed"
+    },
+    "actions": [
+     "build"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "threw": "probe crashed",
+     "name": "Error",
+     "state": "FAILED"
+    }
+   ],
+   "finalState": "FAILED",
+   "snapshot": {
+    "state": "FAILED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_FAILED",
+      "state": "FAILED",
+      "detail": "probe crashed"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_FAILED",
+     "state": "FAILED",
+     "detail": "probe crashed"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [],
+   "upstreamCalls": []
+  },
+  {
+   "id": "run-process-events-recorded",
+   "scenario": {
+    "id": "run-process-events-recorded",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "supervise": {
+     "startEvents": [
+      {
+       "command": "codex"
+      }
+     ],
+     "processEvents": [
+      {
+       "type": "STDOUT",
+       "stream": "stdout",
+       "text": "hello",
+       "bytes": 5,
+       "pid": 7,
+       "at": 1
+      },
+      {
+       "type": "EXIT",
+       "code": 0,
+       "pid": 7,
+       "redacted": true,
+       "at": 2
+      },
+      {
+       "pid": 8,
+       "stream": "stderr",
+       "text": "",
+       "timeoutMs": 100,
+       "signal": "SIGKILL"
+      }
+     ],
+     "result": {
+      "finalDecision": "PASS",
+      "runtime": {
+       "status": "PASS"
+      },
+      "stagingAcceptance": {
+       "status": "PASS"
+      }
+     }
+    },
+    "actions": [
+     "build",
+     "run"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "ok": true,
+     "value": "session",
+     "state": "READY"
+    },
+    {
+     "action": "run",
+     "ok": true,
+     "value": {
+      "finalDecision": "PASS",
+      "runtime": {
+       "status": "PASS"
+      },
+      "stagingAcceptance": {
+       "status": "PASS"
+      },
+      "supervisorCompletion": {
+       "satisfied": true,
+       "reason": "deterministic acceptance evidence passed",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "PASS",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      },
+      "supervisorLifecycle": {
+       "state": "COMPLETED",
+       "events": [
+        {
+         "event": "SUPERVISOR_CREATED",
+         "state": "CREATED"
+        },
+        {
+         "event": "SUPERVISOR_BUILDING",
+         "state": "BUILDING"
+        },
+        {
+         "event": "SUPERVISOR_VALIDATED",
+         "state": "BUILDING",
+         "detail": {
+          "targetWorkspace": "/w",
+          "runtimeCommand": "codex",
+          "executorId": null,
+          "policyValidated": true,
+          "acceptanceValidated": true
+         }
+        },
+        {
+         "event": "SUPERVISOR_STARTING",
+         "state": "STARTING"
+        },
+        {
+         "event": "SUPERVISOR_READY",
+         "state": "READY"
+        },
+        {
+         "event": "SUPERVISOR_RUNNING",
+         "state": "RUNNING"
+        },
+        {
+         "event": "EXECUTOR_START",
+         "state": "RUNNING",
+         "detail": "codex"
+        },
+        {
+         "event": "EXECUTOR_STDOUT",
+         "state": "RUNNING",
+         "detail": {
+          "pid": 7,
+          "stream": "stdout",
+          "bytes": 5
+         }
+        },
+        {
+         "event": "EXECUTOR_EXIT",
+         "state": "RUNNING",
+         "detail": {
+          "pid": 7,
+          "code": 0,
+          "redacted": true
+         }
+        },
+        {
+         "event": "EXECUTOR_PROCESS_EVENT",
+         "state": "RUNNING",
+         "detail": {
+          "pid": 8,
+          "stream": "stderr",
+          "signal": "SIGKILL",
+          "timeoutMs": 100
+         }
+        },
+        {
+         "event": "SUPERVISOR_COMPLETION_EVALUATED",
+         "state": "RUNNING",
+         "detail": {
+          "satisfied": true,
+          "reason": "deterministic acceptance evidence passed",
+          "evidence": {
+           "runtimeOk": true,
+           "auditedChangeCount": 0,
+           "promotionStatus": "NOT_RECORDED",
+           "stagingAcceptanceStatus": "PASS",
+           "targetAcceptanceStatus": "NOT_CONFIGURED"
+          }
+         }
+        },
+        {
+         "event": "SUPERVISOR_COMPLETED",
+         "state": "COMPLETED"
+        }
+       ]
+      }
+     },
+     "state": "COMPLETED"
+    }
+   ],
+   "finalState": "COMPLETED",
+   "snapshot": {
+    "state": "COMPLETED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_READY",
+      "state": "READY"
+     },
+     {
+      "event": "SUPERVISOR_RUNNING",
+      "state": "RUNNING"
+     },
+     {
+      "event": "EXECUTOR_START",
+      "state": "RUNNING",
+      "detail": "codex"
+     },
+     {
+      "event": "EXECUTOR_STDOUT",
+      "state": "RUNNING",
+      "detail": {
+       "pid": 7,
+       "stream": "stdout",
+       "bytes": 5
+      }
+     },
+     {
+      "event": "EXECUTOR_EXIT",
+      "state": "RUNNING",
+      "detail": {
+       "pid": 7,
+       "code": 0,
+       "redacted": true
+      }
+     },
+     {
+      "event": "EXECUTOR_PROCESS_EVENT",
+      "state": "RUNNING",
+      "detail": {
+       "pid": 8,
+       "stream": "stderr",
+       "signal": "SIGKILL",
+       "timeoutMs": 100
+      }
+     },
+     {
+      "event": "SUPERVISOR_COMPLETION_EVALUATED",
+      "state": "RUNNING",
+      "detail": {
+       "satisfied": true,
+       "reason": "deterministic acceptance evidence passed",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "PASS",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      }
+     },
+     {
+      "event": "SUPERVISOR_COMPLETED",
+      "state": "COMPLETED"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_READY",
+     "state": "READY"
+    },
+    {
+     "event": "SUPERVISOR_RUNNING",
+     "state": "RUNNING"
+    },
+    {
+     "event": "EXECUTOR_START",
+     "state": "RUNNING",
+     "detail": "codex"
+    },
+    {
+     "event": "EXECUTOR_STDOUT",
+     "state": "RUNNING",
+     "detail": {
+      "pid": 7,
+      "stream": "stdout",
+      "bytes": 5,
+      "text": "hello"
+     }
+    },
+    {
+     "event": "EXECUTOR_EXIT",
+     "state": "RUNNING",
+     "detail": {
+      "pid": 7,
+      "code": 0,
+      "redacted": true
+     }
+    },
+    {
+     "event": "EXECUTOR_PROCESS_EVENT",
+     "state": "RUNNING",
+     "detail": {
+      "pid": 8,
+      "stream": "stderr",
+      "signal": "SIGKILL",
+      "timeoutMs": 100,
+      "text": ""
+     }
+    },
+    {
+     "event": "SUPERVISOR_COMPLETION_EVALUATED",
+     "state": "RUNNING",
+     "detail": {
+      "satisfied": true,
+      "reason": "deterministic acceptance evidence passed",
+      "evidence": {
+       "runtimeOk": true,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "PASS",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    },
+    {
+     "event": "SUPERVISOR_COMPLETED",
+     "state": "COMPLETED"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [
+    {
+     "targetWorkspace": "/w",
+     "optionKeys": [
+      "executorAdapter",
+      "onExecutorStart",
+      "onProcessEvent"
+     ],
+     "hasAdapter": false
+    }
+   ],
+   "upstreamCalls": []
+  },
+  {
+   "id": "run-upstream-callbacks-called",
+   "scenario": {
+    "id": "run-upstream-callbacks-called",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "supervise": {
+     "startEvents": [
+      {
+       "command": "codex"
+      }
+     ],
+     "processEvents": [
+      {
+       "type": "EXIT",
+       "code": 0,
+       "pid": 9,
+       "at": 3
+      }
+     ],
+     "result": {
+      "finalDecision": "PASS",
+      "runtime": {
+       "status": "PASS"
+      },
+      "stagingAcceptance": {
+       "status": "PASS"
+      }
+     }
+    },
+    "runUpstream": {
+     "start": true,
+     "process": true
+    },
+    "actions": [
+     "build",
+     "runUpstream"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "ok": true,
+     "value": "session",
+     "state": "READY"
+    },
+    {
+     "action": "runUpstream",
+     "ok": true,
+     "value": {
+      "finalDecision": "PASS",
+      "runtime": {
+       "status": "PASS"
+      },
+      "stagingAcceptance": {
+       "status": "PASS"
+      },
+      "supervisorCompletion": {
+       "satisfied": true,
+       "reason": "deterministic acceptance evidence passed",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "PASS",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      },
+      "supervisorLifecycle": {
+       "state": "COMPLETED",
+       "events": [
+        {
+         "event": "SUPERVISOR_CREATED",
+         "state": "CREATED"
+        },
+        {
+         "event": "SUPERVISOR_BUILDING",
+         "state": "BUILDING"
+        },
+        {
+         "event": "SUPERVISOR_VALIDATED",
+         "state": "BUILDING",
+         "detail": {
+          "targetWorkspace": "/w",
+          "runtimeCommand": "codex",
+          "executorId": null,
+          "policyValidated": true,
+          "acceptanceValidated": true
+         }
+        },
+        {
+         "event": "SUPERVISOR_STARTING",
+         "state": "STARTING"
+        },
+        {
+         "event": "SUPERVISOR_READY",
+         "state": "READY"
+        },
+        {
+         "event": "SUPERVISOR_RUNNING",
+         "state": "RUNNING"
+        },
+        {
+         "event": "EXECUTOR_START",
+         "state": "RUNNING",
+         "detail": "codex"
+        },
+        {
+         "event": "EXECUTOR_EXIT",
+         "state": "RUNNING",
+         "detail": {
+          "pid": 9,
+          "code": 0
+         }
+        },
+        {
+         "event": "SUPERVISOR_COMPLETION_EVALUATED",
+         "state": "RUNNING",
+         "detail": {
+          "satisfied": true,
+          "reason": "deterministic acceptance evidence passed",
+          "evidence": {
+           "runtimeOk": true,
+           "auditedChangeCount": 0,
+           "promotionStatus": "NOT_RECORDED",
+           "stagingAcceptanceStatus": "PASS",
+           "targetAcceptanceStatus": "NOT_CONFIGURED"
+          }
+         }
+        },
+        {
+         "event": "SUPERVISOR_COMPLETED",
+         "state": "COMPLETED"
+        }
+       ]
+      }
+     },
+     "state": "COMPLETED"
+    }
+   ],
+   "finalState": "COMPLETED",
+   "snapshot": {
+    "state": "COMPLETED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_READY",
+      "state": "READY"
+     },
+     {
+      "event": "SUPERVISOR_RUNNING",
+      "state": "RUNNING"
+     },
+     {
+      "event": "EXECUTOR_START",
+      "state": "RUNNING",
+      "detail": "codex"
+     },
+     {
+      "event": "EXECUTOR_EXIT",
+      "state": "RUNNING",
+      "detail": {
+       "pid": 9,
+       "code": 0
+      }
+     },
+     {
+      "event": "SUPERVISOR_COMPLETION_EVALUATED",
+      "state": "RUNNING",
+      "detail": {
+       "satisfied": true,
+       "reason": "deterministic acceptance evidence passed",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "PASS",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      }
+     },
+     {
+      "event": "SUPERVISOR_COMPLETED",
+      "state": "COMPLETED"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_READY",
+     "state": "READY"
+    },
+    {
+     "event": "SUPERVISOR_RUNNING",
+     "state": "RUNNING"
+    },
+    {
+     "event": "EXECUTOR_START",
+     "state": "RUNNING",
+     "detail": "codex"
+    },
+    {
+     "event": "EXECUTOR_EXIT",
+     "state": "RUNNING",
+     "detail": {
+      "pid": 9,
+      "code": 0
+     }
+    },
+    {
+     "event": "SUPERVISOR_COMPLETION_EVALUATED",
+     "state": "RUNNING",
+     "detail": {
+      "satisfied": true,
+      "reason": "deterministic acceptance evidence passed",
+      "evidence": {
+       "runtimeOk": true,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "PASS",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    },
+    {
+     "event": "SUPERVISOR_COMPLETED",
+     "state": "COMPLETED"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [
+    {
+     "targetWorkspace": "/w",
+     "optionKeys": [
+      "executorAdapter",
+      "onExecutorStart",
+      "onProcessEvent"
+     ],
+     "hasAdapter": false
+    }
+   ],
+   "upstreamCalls": [
+    {
+     "kind": "start",
+     "info": {
+      "command": "codex"
+     }
+    },
+    {
+     "kind": "process",
+     "ev": {
+      "type": "EXIT",
+      "code": 0,
+      "pid": 9
+     }
+    }
+   ]
+  },
+  {
+   "id": "run-upstream-start-throws-failed",
+   "scenario": {
+    "id": "run-upstream-start-throws-failed",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "supervise": {
+     "startEvents": [
+      {
+       "command": "codex"
+      }
+     ],
+     "result": {
+      "finalDecision": "PASS"
+     }
+    },
+    "runUpstream": {
+     "start": true,
+     "startThrows": "upstream refused start"
+    },
+    "actions": [
+     "build",
+     "runUpstream"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "ok": true,
+     "value": "session",
+     "state": "READY"
+    },
+    {
+     "action": "runUpstream",
+     "threw": "upstream refused start",
+     "name": "Error",
+     "state": "FAILED"
+    }
+   ],
+   "finalState": "FAILED",
+   "snapshot": {
+    "state": "FAILED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_READY",
+      "state": "READY"
+     },
+     {
+      "event": "SUPERVISOR_RUNNING",
+      "state": "RUNNING"
+     },
+     {
+      "event": "EXECUTOR_START",
+      "state": "RUNNING",
+      "detail": "codex"
+     },
+     {
+      "event": "SUPERVISOR_FAILED",
+      "state": "FAILED",
+      "detail": "upstream refused start"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_READY",
+     "state": "READY"
+    },
+    {
+     "event": "SUPERVISOR_RUNNING",
+     "state": "RUNNING"
+    },
+    {
+     "event": "EXECUTOR_START",
+     "state": "RUNNING",
+     "detail": "codex"
+    },
+    {
+     "event": "SUPERVISOR_FAILED",
+     "state": "FAILED",
+     "detail": "upstream refused start"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [
+    {
+     "targetWorkspace": "/w",
+     "optionKeys": [
+      "executorAdapter",
+      "onExecutorStart",
+      "onProcessEvent"
+     ],
+     "hasAdapter": false
+    }
+   ],
+   "upstreamCalls": [
+    {
+     "kind": "start",
+     "info": {
+      "command": "codex"
+     }
+    }
+   ]
+  },
+  {
+   "id": "run-upstream-process-throws-swallowed",
+   "scenario": {
+    "id": "run-upstream-process-throws-swallowed",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "supervise": {
+     "processEvents": [
+      {
+       "type": "EXIT",
+       "code": 0,
+       "pid": 1,
+       "at": 4
+      }
+     ],
+     "result": {
+      "finalDecision": "PASS",
+      "runtime": {
+       "status": "PASS"
+      },
+      "stagingAcceptance": {
+       "status": "PASS"
+      }
+     }
+    },
+    "runUpstream": {
+     "process": true,
+     "processThrows": true
+    },
+    "actions": [
+     "build",
+     "runUpstream"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "ok": true,
+     "value": "session",
+     "state": "READY"
+    },
+    {
+     "action": "runUpstream",
+     "ok": true,
+     "value": {
+      "finalDecision": "PASS",
+      "runtime": {
+       "status": "PASS"
+      },
+      "stagingAcceptance": {
+       "status": "PASS"
+      },
+      "supervisorCompletion": {
+       "satisfied": true,
+       "reason": "deterministic acceptance evidence passed",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "PASS",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      },
+      "supervisorLifecycle": {
+       "state": "COMPLETED",
+       "events": [
+        {
+         "event": "SUPERVISOR_CREATED",
+         "state": "CREATED"
+        },
+        {
+         "event": "SUPERVISOR_BUILDING",
+         "state": "BUILDING"
+        },
+        {
+         "event": "SUPERVISOR_VALIDATED",
+         "state": "BUILDING",
+         "detail": {
+          "targetWorkspace": "/w",
+          "runtimeCommand": "codex",
+          "executorId": null,
+          "policyValidated": true,
+          "acceptanceValidated": true
+         }
+        },
+        {
+         "event": "SUPERVISOR_STARTING",
+         "state": "STARTING"
+        },
+        {
+         "event": "SUPERVISOR_READY",
+         "state": "READY"
+        },
+        {
+         "event": "SUPERVISOR_RUNNING",
+         "state": "RUNNING"
+        },
+        {
+         "event": "EXECUTOR_EXIT",
+         "state": "RUNNING",
+         "detail": {
+          "pid": 1,
+          "code": 0
+         }
+        },
+        {
+         "event": "SUPERVISOR_COMPLETION_EVALUATED",
+         "state": "RUNNING",
+         "detail": {
+          "satisfied": true,
+          "reason": "deterministic acceptance evidence passed",
+          "evidence": {
+           "runtimeOk": true,
+           "auditedChangeCount": 0,
+           "promotionStatus": "NOT_RECORDED",
+           "stagingAcceptanceStatus": "PASS",
+           "targetAcceptanceStatus": "NOT_CONFIGURED"
+          }
+         }
+        },
+        {
+         "event": "SUPERVISOR_COMPLETED",
+         "state": "COMPLETED"
+        }
+       ]
+      }
+     },
+     "state": "COMPLETED"
+    }
+   ],
+   "finalState": "COMPLETED",
+   "snapshot": {
+    "state": "COMPLETED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_READY",
+      "state": "READY"
+     },
+     {
+      "event": "SUPERVISOR_RUNNING",
+      "state": "RUNNING"
+     },
+     {
+      "event": "EXECUTOR_EXIT",
+      "state": "RUNNING",
+      "detail": {
+       "pid": 1,
+       "code": 0
+      }
+     },
+     {
+      "event": "SUPERVISOR_COMPLETION_EVALUATED",
+      "state": "RUNNING",
+      "detail": {
+       "satisfied": true,
+       "reason": "deterministic acceptance evidence passed",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "PASS",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      }
+     },
+     {
+      "event": "SUPERVISOR_COMPLETED",
+      "state": "COMPLETED"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_READY",
+     "state": "READY"
+    },
+    {
+     "event": "SUPERVISOR_RUNNING",
+     "state": "RUNNING"
+    },
+    {
+     "event": "EXECUTOR_EXIT",
+     "state": "RUNNING",
+     "detail": {
+      "pid": 1,
+      "code": 0
+     }
+    },
+    {
+     "event": "SUPERVISOR_COMPLETION_EVALUATED",
+     "state": "RUNNING",
+     "detail": {
+      "satisfied": true,
+      "reason": "deterministic acceptance evidence passed",
+      "evidence": {
+       "runtimeOk": true,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "PASS",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    },
+    {
+     "event": "SUPERVISOR_COMPLETED",
+     "state": "COMPLETED"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [
+    {
+     "targetWorkspace": "/w",
+     "optionKeys": [
+      "executorAdapter",
+      "onExecutorStart",
+      "onProcessEvent"
+     ],
+     "hasAdapter": false
+    }
+   ],
+   "upstreamCalls": [
+    {
+     "kind": "process",
+     "ev": {
+      "type": "EXIT",
+      "code": 0,
+      "pid": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "onevent-throws-swallowed",
+   "scenario": {
+    "id": "onevent-throws-swallowed",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "onEventThrows": true,
+    "supervise": {
+     "startEvents": [
+      {
+       "command": "codex"
+      }
+     ],
+     "result": {
+      "finalDecision": "PASS",
+      "runtime": {
+       "status": "PASS"
+      },
+      "stagingAcceptance": {
+       "status": "PASS"
+      }
+     }
+    },
+    "actions": [
+     "build",
+     "run"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "ok": true,
+     "value": "session",
+     "state": "READY"
+    },
+    {
+     "action": "run",
+     "ok": true,
+     "value": {
+      "finalDecision": "PASS",
+      "runtime": {
+       "status": "PASS"
+      },
+      "stagingAcceptance": {
+       "status": "PASS"
+      },
+      "supervisorCompletion": {
+       "satisfied": true,
+       "reason": "deterministic acceptance evidence passed",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "PASS",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      },
+      "supervisorLifecycle": {
+       "state": "COMPLETED",
+       "events": [
+        {
+         "event": "SUPERVISOR_CREATED",
+         "state": "CREATED"
+        },
+        {
+         "event": "SUPERVISOR_BUILDING",
+         "state": "BUILDING"
+        },
+        {
+         "event": "SUPERVISOR_VALIDATED",
+         "state": "BUILDING",
+         "detail": {
+          "targetWorkspace": "/w",
+          "runtimeCommand": "codex",
+          "executorId": null,
+          "policyValidated": true,
+          "acceptanceValidated": true
+         }
+        },
+        {
+         "event": "SUPERVISOR_STARTING",
+         "state": "STARTING"
+        },
+        {
+         "event": "SUPERVISOR_READY",
+         "state": "READY"
+        },
+        {
+         "event": "SUPERVISOR_RUNNING",
+         "state": "RUNNING"
+        },
+        {
+         "event": "EXECUTOR_START",
+         "state": "RUNNING",
+         "detail": "codex"
+        },
+        {
+         "event": "SUPERVISOR_COMPLETION_EVALUATED",
+         "state": "RUNNING",
+         "detail": {
+          "satisfied": true,
+          "reason": "deterministic acceptance evidence passed",
+          "evidence": {
+           "runtimeOk": true,
+           "auditedChangeCount": 0,
+           "promotionStatus": "NOT_RECORDED",
+           "stagingAcceptanceStatus": "PASS",
+           "targetAcceptanceStatus": "NOT_CONFIGURED"
+          }
+         }
+        },
+        {
+         "event": "SUPERVISOR_COMPLETED",
+         "state": "COMPLETED"
+        }
+       ]
+      }
+     },
+     "state": "COMPLETED"
+    }
+   ],
+   "finalState": "COMPLETED",
+   "snapshot": {
+    "state": "COMPLETED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_READY",
+      "state": "READY"
+     },
+     {
+      "event": "SUPERVISOR_RUNNING",
+      "state": "RUNNING"
+     },
+     {
+      "event": "EXECUTOR_START",
+      "state": "RUNNING",
+      "detail": "codex"
+     },
+     {
+      "event": "SUPERVISOR_COMPLETION_EVALUATED",
+      "state": "RUNNING",
+      "detail": {
+       "satisfied": true,
+       "reason": "deterministic acceptance evidence passed",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "PASS",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      }
+     },
+     {
+      "event": "SUPERVISOR_COMPLETED",
+      "state": "COMPLETED"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_READY",
+     "state": "READY"
+    },
+    {
+     "event": "SUPERVISOR_RUNNING",
+     "state": "RUNNING"
+    },
+    {
+     "event": "EXECUTOR_START",
+     "state": "RUNNING",
+     "detail": "codex"
+    },
+    {
+     "event": "SUPERVISOR_COMPLETION_EVALUATED",
+     "state": "RUNNING",
+     "detail": {
+      "satisfied": true,
+      "reason": "deterministic acceptance evidence passed",
+      "evidence": {
+       "runtimeOk": true,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "PASS",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    },
+    {
+     "event": "SUPERVISOR_COMPLETED",
+     "state": "COMPLETED"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [
+    {
+     "targetWorkspace": "/w",
+     "optionKeys": [
+      "executorAdapter",
+      "onExecutorStart",
+      "onProcessEvent"
+     ],
+     "hasAdapter": false
+    }
+   ],
+   "upstreamCalls": []
+  },
+  {
+   "id": "run-supervise-throws-failed",
+   "scenario": {
+    "id": "run-supervise-throws-failed",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "supervise": {
+     "throw": "supervise exploded"
+    },
+    "actions": [
+     "build",
+     "run"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "ok": true,
+     "value": "session",
+     "state": "READY"
+    },
+    {
+     "action": "run",
+     "threw": "supervise exploded",
+     "name": "Error",
+     "state": "FAILED"
+    }
+   ],
+   "finalState": "FAILED",
+   "snapshot": {
+    "state": "FAILED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_READY",
+      "state": "READY"
+     },
+     {
+      "event": "SUPERVISOR_RUNNING",
+      "state": "RUNNING"
+     },
+     {
+      "event": "SUPERVISOR_FAILED",
+      "state": "FAILED",
+      "detail": "supervise exploded"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_READY",
+     "state": "READY"
+    },
+    {
+     "event": "SUPERVISOR_RUNNING",
+     "state": "RUNNING"
+    },
+    {
+     "event": "SUPERVISOR_FAILED",
+     "state": "FAILED",
+     "detail": "supervise exploded"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [
+    {
+     "targetWorkspace": "/w",
+     "optionKeys": [
+      "executorAdapter",
+      "onExecutorStart",
+      "onProcessEvent"
+     ],
+     "hasAdapter": false
+    }
+   ],
+   "upstreamCalls": []
+  },
+  {
+   "id": "completion-pass-without-evidence-unsatisfied",
+   "scenario": {
+    "id": "completion-pass-without-evidence-unsatisfied",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "supervise": {
+     "result": {
+      "finalDecision": "PASS",
+      "runtime": {
+       "status": "PASS"
+      }
+     }
+    },
+    "actions": [
+     "build",
+     "run"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "ok": true,
+     "value": "session",
+     "state": "READY"
+    },
+    {
+     "action": "run",
+     "ok": true,
+     "value": {
+      "finalDecision": "UNSATISFIED",
+      "runtime": {
+       "status": "PASS"
+      },
+      "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+      "supervisorCompletion": {
+       "satisfied": false,
+       "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "NOT_CONFIGURED",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      },
+      "supervisorLifecycle": {
+       "state": "COMPLETED",
+       "events": [
+        {
+         "event": "SUPERVISOR_CREATED",
+         "state": "CREATED"
+        },
+        {
+         "event": "SUPERVISOR_BUILDING",
+         "state": "BUILDING"
+        },
+        {
+         "event": "SUPERVISOR_VALIDATED",
+         "state": "BUILDING",
+         "detail": {
+          "targetWorkspace": "/w",
+          "runtimeCommand": "codex",
+          "executorId": null,
+          "policyValidated": true,
+          "acceptanceValidated": true
+         }
+        },
+        {
+         "event": "SUPERVISOR_STARTING",
+         "state": "STARTING"
+        },
+        {
+         "event": "SUPERVISOR_READY",
+         "state": "READY"
+        },
+        {
+         "event": "SUPERVISOR_RUNNING",
+         "state": "RUNNING"
+        },
+        {
+         "event": "SUPERVISOR_COMPLETION_EVALUATED",
+         "state": "RUNNING",
+         "detail": {
+          "satisfied": false,
+          "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+          "evidence": {
+           "runtimeOk": true,
+           "auditedChangeCount": 0,
+           "promotionStatus": "NOT_RECORDED",
+           "stagingAcceptanceStatus": "NOT_CONFIGURED",
+           "targetAcceptanceStatus": "NOT_CONFIGURED"
+          }
+         }
+        },
+        {
+         "event": "SUPERVISOR_COMPLETED",
+         "state": "COMPLETED"
+        }
+       ]
+      }
+     },
+     "state": "COMPLETED"
+    }
+   ],
+   "finalState": "COMPLETED",
+   "snapshot": {
+    "state": "COMPLETED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_READY",
+      "state": "READY"
+     },
+     {
+      "event": "SUPERVISOR_RUNNING",
+      "state": "RUNNING"
+     },
+     {
+      "event": "SUPERVISOR_COMPLETION_EVALUATED",
+      "state": "RUNNING",
+      "detail": {
+       "satisfied": false,
+       "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "NOT_CONFIGURED",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      }
+     },
+     {
+      "event": "SUPERVISOR_COMPLETED",
+      "state": "COMPLETED"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_READY",
+     "state": "READY"
+    },
+    {
+     "event": "SUPERVISOR_RUNNING",
+     "state": "RUNNING"
+    },
+    {
+     "event": "SUPERVISOR_COMPLETION_EVALUATED",
+     "state": "RUNNING",
+     "detail": {
+      "satisfied": false,
+      "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+      "evidence": {
+       "runtimeOk": true,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    },
+    {
+     "event": "SUPERVISOR_COMPLETED",
+     "state": "COMPLETED"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [
+    {
+     "targetWorkspace": "/w",
+     "optionKeys": [
+      "executorAdapter",
+      "onExecutorStart",
+      "onProcessEvent"
+     ],
+     "hasAdapter": false
+    }
+   ],
+   "upstreamCalls": []
+  },
+  {
+   "id": "completion-read-only-pass",
+   "scenario": {
+    "id": "completion-read-only-pass",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     },
+     "completion": {
+      "mode": "read-only"
+     }
+    },
+    "supervise": {
+     "result": {
+      "finalDecision": "PASS",
+      "runtime": {
+       "status": "PASS"
+      },
+      "auditResult": {
+       "status": "PASS"
+      }
+     }
+    },
+    "actions": [
+     "build",
+     "run"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "ok": true,
+     "value": "session",
+     "state": "READY"
+    },
+    {
+     "action": "run",
+     "ok": true,
+     "value": {
+      "finalDecision": "PASS",
+      "runtime": {
+       "status": "PASS"
+      },
+      "auditResult": {
+       "status": "PASS"
+      },
+      "supervisorCompletion": {
+       "satisfied": true,
+       "reason": "explicit read-only completion contract satisfied",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "NOT_CONFIGURED",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      },
+      "supervisorLifecycle": {
+       "state": "COMPLETED",
+       "events": [
+        {
+         "event": "SUPERVISOR_CREATED",
+         "state": "CREATED"
+        },
+        {
+         "event": "SUPERVISOR_BUILDING",
+         "state": "BUILDING"
+        },
+        {
+         "event": "SUPERVISOR_VALIDATED",
+         "state": "BUILDING",
+         "detail": {
+          "targetWorkspace": "/w",
+          "runtimeCommand": "codex",
+          "executorId": null,
+          "policyValidated": true,
+          "acceptanceValidated": true
+         }
+        },
+        {
+         "event": "SUPERVISOR_STARTING",
+         "state": "STARTING"
+        },
+        {
+         "event": "SUPERVISOR_READY",
+         "state": "READY"
+        },
+        {
+         "event": "SUPERVISOR_RUNNING",
+         "state": "RUNNING"
+        },
+        {
+         "event": "SUPERVISOR_COMPLETION_EVALUATED",
+         "state": "RUNNING",
+         "detail": {
+          "satisfied": true,
+          "reason": "explicit read-only completion contract satisfied",
+          "evidence": {
+           "runtimeOk": true,
+           "auditedChangeCount": 0,
+           "promotionStatus": "NOT_RECORDED",
+           "stagingAcceptanceStatus": "NOT_CONFIGURED",
+           "targetAcceptanceStatus": "NOT_CONFIGURED"
+          }
+         }
+        },
+        {
+         "event": "SUPERVISOR_COMPLETED",
+         "state": "COMPLETED"
+        }
+       ]
+      }
+     },
+     "state": "COMPLETED"
+    }
+   ],
+   "finalState": "COMPLETED",
+   "snapshot": {
+    "state": "COMPLETED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_READY",
+      "state": "READY"
+     },
+     {
+      "event": "SUPERVISOR_RUNNING",
+      "state": "RUNNING"
+     },
+     {
+      "event": "SUPERVISOR_COMPLETION_EVALUATED",
+      "state": "RUNNING",
+      "detail": {
+       "satisfied": true,
+       "reason": "explicit read-only completion contract satisfied",
+       "evidence": {
+        "runtimeOk": true,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "NOT_CONFIGURED",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      }
+     },
+     {
+      "event": "SUPERVISOR_COMPLETED",
+      "state": "COMPLETED"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_READY",
+     "state": "READY"
+    },
+    {
+     "event": "SUPERVISOR_RUNNING",
+     "state": "RUNNING"
+    },
+    {
+     "event": "SUPERVISOR_COMPLETION_EVALUATED",
+     "state": "RUNNING",
+     "detail": {
+      "satisfied": true,
+      "reason": "explicit read-only completion contract satisfied",
+      "evidence": {
+       "runtimeOk": true,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    },
+    {
+     "event": "SUPERVISOR_COMPLETED",
+     "state": "COMPLETED"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [
+    {
+     "targetWorkspace": "/w",
+     "optionKeys": [
+      "executorAdapter",
+      "onExecutorStart",
+      "onProcessEvent"
+     ],
+     "hasAdapter": false
+    }
+   ],
+   "upstreamCalls": []
+  },
+  {
+   "id": "completion-upstream-decision-preserved",
+   "scenario": {
+    "id": "completion-upstream-decision-preserved",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "supervise": {
+     "result": {
+      "finalDecision": "BLOCKED",
+      "reason": "policy"
+     }
+    },
+    "actions": [
+     "build",
+     "run"
+    ]
+   },
+   "actions": [
+    {
+     "action": "build",
+     "ok": true,
+     "value": "session",
+     "state": "READY"
+    },
+    {
+     "action": "run",
+     "ok": true,
+     "value": {
+      "finalDecision": "BLOCKED",
+      "reason": "policy",
+      "supervisorCompletion": {
+       "satisfied": false,
+       "preserveDecision": true,
+       "reason": "upstream decision is BLOCKED",
+       "evidence": {
+        "runtimeOk": false,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "NOT_CONFIGURED",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      },
+      "supervisorLifecycle": {
+       "state": "COMPLETED",
+       "events": [
+        {
+         "event": "SUPERVISOR_CREATED",
+         "state": "CREATED"
+        },
+        {
+         "event": "SUPERVISOR_BUILDING",
+         "state": "BUILDING"
+        },
+        {
+         "event": "SUPERVISOR_VALIDATED",
+         "state": "BUILDING",
+         "detail": {
+          "targetWorkspace": "/w",
+          "runtimeCommand": "codex",
+          "executorId": null,
+          "policyValidated": true,
+          "acceptanceValidated": true
+         }
+        },
+        {
+         "event": "SUPERVISOR_STARTING",
+         "state": "STARTING"
+        },
+        {
+         "event": "SUPERVISOR_READY",
+         "state": "READY"
+        },
+        {
+         "event": "SUPERVISOR_RUNNING",
+         "state": "RUNNING"
+        },
+        {
+         "event": "SUPERVISOR_COMPLETION_EVALUATED",
+         "state": "RUNNING",
+         "detail": {
+          "satisfied": false,
+          "preserveDecision": true,
+          "reason": "upstream decision is BLOCKED",
+          "evidence": {
+           "runtimeOk": false,
+           "auditedChangeCount": 0,
+           "promotionStatus": "NOT_RECORDED",
+           "stagingAcceptanceStatus": "NOT_CONFIGURED",
+           "targetAcceptanceStatus": "NOT_CONFIGURED"
+          }
+         }
+        },
+        {
+         "event": "SUPERVISOR_COMPLETED",
+         "state": "COMPLETED"
+        }
+       ]
+      }
+     },
+     "state": "COMPLETED"
+    }
+   ],
+   "finalState": "COMPLETED",
+   "snapshot": {
+    "state": "COMPLETED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     },
+     {
+      "event": "SUPERVISOR_BUILDING",
+      "state": "BUILDING"
+     },
+     {
+      "event": "SUPERVISOR_VALIDATED",
+      "state": "BUILDING",
+      "detail": {
+       "targetWorkspace": "/w",
+       "runtimeCommand": "codex",
+       "executorId": null,
+       "policyValidated": true,
+       "acceptanceValidated": true
+      }
+     },
+     {
+      "event": "SUPERVISOR_STARTING",
+      "state": "STARTING"
+     },
+     {
+      "event": "SUPERVISOR_READY",
+      "state": "READY"
+     },
+     {
+      "event": "SUPERVISOR_RUNNING",
+      "state": "RUNNING"
+     },
+     {
+      "event": "SUPERVISOR_COMPLETION_EVALUATED",
+      "state": "RUNNING",
+      "detail": {
+       "satisfied": false,
+       "preserveDecision": true,
+       "reason": "upstream decision is BLOCKED",
+       "evidence": {
+        "runtimeOk": false,
+        "auditedChangeCount": 0,
+        "promotionStatus": "NOT_RECORDED",
+        "stagingAcceptanceStatus": "NOT_CONFIGURED",
+        "targetAcceptanceStatus": "NOT_CONFIGURED"
+       }
+      }
+     },
+     {
+      "event": "SUPERVISOR_COMPLETED",
+      "state": "COMPLETED"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    },
+    {
+     "event": "SUPERVISOR_BUILDING",
+     "state": "BUILDING"
+    },
+    {
+     "event": "SUPERVISOR_VALIDATED",
+     "state": "BUILDING",
+     "detail": {
+      "targetWorkspace": "/w",
+      "runtimeCommand": "codex",
+      "executorId": null,
+      "policyValidated": true,
+      "acceptanceValidated": true
+     }
+    },
+    {
+     "event": "SUPERVISOR_STARTING",
+     "state": "STARTING"
+    },
+    {
+     "event": "SUPERVISOR_READY",
+     "state": "READY"
+    },
+    {
+     "event": "SUPERVISOR_RUNNING",
+     "state": "RUNNING"
+    },
+    {
+     "event": "SUPERVISOR_COMPLETION_EVALUATED",
+     "state": "RUNNING",
+     "detail": {
+      "satisfied": false,
+      "preserveDecision": true,
+      "reason": "upstream decision is BLOCKED",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    },
+    {
+     "event": "SUPERVISOR_COMPLETED",
+     "state": "COMPLETED"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [
+    {
+     "targetWorkspace": "/w",
+     "optionKeys": [
+      "executorAdapter",
+      "onExecutorStart",
+      "onProcessEvent"
+     ],
+     "hasAdapter": false
+    }
+   ],
+   "upstreamCalls": []
+  },
+  {
+   "id": "snapshot-before-build",
+   "scenario": {
+    "id": "snapshot-before-build",
+    "input": {
+     "targetWorkspace": "/w",
+     "runtime": {
+      "command": "codex",
+      "args": []
+     },
+     "policy": {
+      "allow": [
+       "**"
+      ]
+     }
+    },
+    "actions": [
+     "snapshot"
+    ]
+   },
+   "actions": [
+    {
+     "action": "snapshot",
+     "ok": true,
+     "value": {
+      "state": "CREATED",
+      "events": [
+       {
+        "event": "SUPERVISOR_CREATED",
+        "state": "CREATED"
+       }
+      ]
+     },
+     "state": "CREATED"
+    }
+   ],
+   "finalState": "CREATED",
+   "snapshot": {
+    "state": "CREATED",
+    "events": [
+     {
+      "event": "SUPERVISOR_CREATED",
+      "state": "CREATED"
+     }
+    ]
+   },
+   "onEventCalls": [
+    {
+     "event": "SUPERVISOR_CREATED",
+     "state": "CREATED"
+    }
+   ],
+   "adapterCalls": [],
+   "superviseCalls": [],
+   "upstreamCalls": []
+  }
+ ]
+}

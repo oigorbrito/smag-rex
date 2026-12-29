@@ -1,0 +1,2530 @@
+[
+ {
+  "id": "step-pass-object",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "b",
+     "sourceRef": null,
+     "task": "do b",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [
+      "a"
+     ],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {
+   "executorName": "codex"
+  },
+  "scripts": {
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "step-no-eligible",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "COMPLETED",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PASS",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": "2026-01-01T00:00:00Z",
+     "finalDecision": "PASS",
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "supervise": []
+  }
+ },
+ {
+  "id": "step-skip-single",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "deliberator": {
+    "default": {
+     "decision": "SKIP",
+     "reason": "already done"
+    }
+   },
+   "supervise": []
+  }
+ },
+ {
+  "id": "until-skip-then-next-throws",
+  "kind": "until",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "b",
+     "sourceRef": null,
+     "task": "do b",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "deliberator": {
+    "byId": {
+     "a": {
+      "decision": "SKIP"
+     }
+    },
+    "default": {
+     "decision": "PROCEED"
+    }
+   },
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "step-warn-single",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "deliberator": {
+    "default": {
+     "decision": "WARN",
+     "reason": "heads up"
+    }
+   },
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "until-warn-then-next-throws",
+  "kind": "until",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "b",
+     "sourceRef": null,
+     "task": "do b",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "deliberator": {
+    "default": {
+     "decision": "WARN",
+     "reason": "heads up"
+    }
+   },
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "step-escalate-planner-replaces-wu",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "deliberator": {
+    "default": {
+     "decision": "ESCALATE_TO_STRUCTURED_PLANNING"
+    }
+   },
+   "planner": {
+    "mode": "tag"
+   },
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "step-planning-profile-option-no-escalate",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {
+   "planningProfile": "deep"
+  },
+  "scripts": {
+   "planner": {
+    "mode": "tag"
+   },
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "step-planner-throws-propagates",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {
+   "planningProfile": "deep"
+  },
+  "scripts": {
+   "planner": {
+    "mode": "throw",
+    "message": "planner offline"
+   },
+   "supervise": []
+  }
+ },
+ {
+  "id": "step-capability-resolver-throws-blocks",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "capability": {
+    "throw": "registry down"
+   },
+   "supervise": []
+  }
+ },
+ {
+  "id": "step-capability-grant-missing-blocks",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {
+   "requiredCapabilities": [
+    "network"
+   ],
+   "capabilityGrant": {
+    "network": false
+   }
+  },
+  "scripts": {
+   "supervise": []
+  }
+ },
+ {
+  "id": "step-budget-exhausted-blocks",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": {
+      "maxCostUsd": 1,
+      "currentCostUsd": 2
+     },
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "supervise": []
+  }
+ },
+ {
+  "id": "step-missing-target-workspace-throws",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": null,
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "supervise": []
+  }
+ },
+ {
+  "id": "step-supervise-throws-internal-failure",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "supervise": [
+    {
+     "throw": "boom"
+    }
+   ]
+  }
+ },
+ {
+  "id": "until-stops-on-failed",
+  "kind": "until",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "b",
+     "sourceRef": null,
+     "task": "do b",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "supervise": [
+    {
+     "throw": "boom"
+    },
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "until-stops-on-waiting-approval",
+  "kind": "until",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "b",
+     "sourceRef": null,
+     "task": "do b",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "PENDING_APPROVAL"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "until-runs-chain-to-completion",
+  "kind": "until",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "b",
+     "sourceRef": null,
+     "task": "do b",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [
+      "a"
+     ],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "until-max-work-units-one",
+  "kind": "until",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "b",
+     "sourceRef": null,
+     "task": "do b",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {
+   "maxWorkUnits": 1
+  },
+  "scripts": {
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "until-max-work-units-zero",
+  "kind": "until",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {
+   "maxWorkUnits": 0
+  },
+  "scripts": {
+   "supervise": []
+  }
+ },
+ {
+  "id": "until-by-id-reconciliation-blocks",
+  "kind": "until",
+  "target": "id",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "RUNNING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "RUNNING",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "supervise": []
+  }
+ },
+ {
+  "id": "step-by-id-loads-and-passes",
+  "kind": "step",
+  "target": "id",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "config-retry-two-attempts",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "config": {
+   "supervision": {
+    "retry": {
+     "maxAttempts": 2
+    }
+   }
+  },
+  "scripts": {
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "config-retry-invalid-throws",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "config": {
+   "supervision": {
+    "retry": {
+     "maxAttempts": 0
+    }
+   }
+  },
+  "scripts": {
+   "supervise": []
+  }
+ },
+ {
+  "id": "config-retry-unsupported-field-throws",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "config": {
+   "supervision": {
+    "retry": {
+     "maxAttempts": 2,
+     "extra": 1
+    }
+   }
+  },
+  "scripts": {
+   "supervise": []
+  }
+ },
+ {
+  "id": "config-no-progress-block",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "config": {
+   "supervision": {
+    "retry": {
+     "maxAttempts": 5,
+     "noProgress": true
+    }
+   }
+  },
+  "scripts": {
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "config-replan-response-rejected",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "config": {
+   "supervision": {
+    "retry": {
+     "maxAttempts": 3,
+     "noProgress": {
+      "response": "REPLAN"
+     }
+    }
+   }
+  },
+  "scripts": {
+   "supervise": []
+  }
+ },
+ {
+  "id": "retry-option-two-attempts-history",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {
+   "retry": {
+    "maxAttempts": 2
+   }
+  },
+  "scripts": {
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "retry-budget-inherited-from-unit",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": {
+      "maxCostUsd": 5,
+      "currentCostUsd": 1
+     },
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {
+   "retry": {
+    "maxAttempts": 2
+   }
+  },
+  "scripts": {
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "replan-bridge-changes-planning-fields",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null,
+     "requirements": []
+    }
+   ]
+  },
+  "options": {
+   "retry": {
+    "maxAttempts": 3,
+    "noProgress": {
+     "maxConsecutiveIdentical": 2,
+     "response": "REPLAN"
+    }
+   },
+   "planningProfile": "deep"
+  },
+  "scripts": {
+   "planner": {
+    "mode": "tag"
+   },
+   "replan": [
+    {
+     "planned": {
+      "plannedInstructions": "v2",
+      "planningProfile": "deep"
+     }
+    }
+   ],
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "replan-bridge-runtime-mutation-blocked",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {
+   "retry": {
+    "maxAttempts": 3,
+    "noProgress": {
+     "maxConsecutiveIdentical": 2,
+     "response": "REPLAN"
+    }
+   },
+   "planningProfile": "deep"
+  },
+  "scripts": {
+   "planner": {
+    "mode": "tag"
+   },
+   "replan": [
+    {
+     "planned": {
+      "runtime": {
+       "command": "evil"
+      }
+     }
+    }
+   ],
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "replan-bridge-planner-throws",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "do a",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {
+   "retry": {
+    "maxAttempts": 3,
+    "noProgress": {
+     "maxConsecutiveIdentical": 2,
+     "response": "REPLAN"
+    }
+   },
+   "planningProfile": "deep"
+  },
+  "scripts": {
+   "planner": {
+    "mode": "tag"
+   },
+   "replan": [
+    {
+     "throw": "planner rate limited"
+    }
+   ],
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "config-no-progress-false-ignored",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "t",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "config": {
+   "supervision": {
+    "retry": {
+     "maxAttempts": 2,
+     "noProgress": false
+    }
+   }
+  },
+  "scripts": {
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "config-no-progress-min-identical-one-throws",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "t",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "config": {
+   "supervision": {
+    "retry": {
+     "maxAttempts": 2,
+     "noProgress": {
+      "maxConsecutiveIdentical": 1
+     }
+    }
+   }
+  },
+  "scripts": {
+   "supervise": []
+  }
+ },
+ {
+  "id": "config-no-progress-explicit-block-accepted",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "t",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "config": {
+   "supervision": {
+    "retry": {
+     "maxAttempts": 4,
+     "noProgress": {
+      "maxConsecutiveIdentical": 3,
+      "response": "BLOCK"
+     }
+    }
+   }
+  },
+  "scripts": {
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "config-without-supervision-key-no-retry",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "t",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "config": {
+   "other": 1
+  },
+  "scripts": {
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "config-retry-null-no-retry",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "t",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "config": {
+   "supervision": {
+    "retry": null
+   }
+  },
+  "scripts": {
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "until-failed-with-continue-stops",
+  "kind": "until",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": true,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "t",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "b",
+     "sourceRef": null,
+     "task": "t",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "supervise": [
+    {
+     "throw": "boom"
+    },
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "step-skip-default-reason",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "t",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {},
+  "scripts": {
+   "deliberator": {
+    "default": {
+     "decision": "SKIP"
+    }
+   },
+   "supervise": []
+  }
+ },
+ {
+  "id": "step-options-budget-exhausted-blocks",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "t",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {
+   "budget": {
+    "maxCostUsd": 1,
+    "currentCostUsd": 3
+   }
+  },
+  "scripts": {
+   "supervise": []
+  }
+ },
+ {
+  "id": "replan-planner-mutates-frozen-input",
+  "kind": "step",
+  "target": "object",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": "t",
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "targetWorkspace": "/ws",
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "options": {
+   "retry": {
+    "maxAttempts": 3,
+    "noProgress": {
+     "maxConsecutiveIdentical": 2,
+     "response": "REPLAN"
+    }
+   },
+   "planningProfile": "deep"
+  },
+  "scripts": {
+   "planner": {
+    "mode": "tag"
+   },
+   "replan": [
+    {
+     "mutate": true
+    }
+   ],
+   "supervise": [
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "runner crashed"
+     }
+    },
+    {
+     "result": {
+      "finalDecision": "PASS",
+      "evidencePackage": {
+       "evidenceRef": "ev"
+      },
+      "executor": "fake"
+     }
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,19 @@
+{
+ "replay_config": {
+  "env": {
+   "repo": {},
+   "deployment": {}
+  },
+  "agent": {
+   "tools": {
+    "parse_function": {
+     "type": "x"
+    },
+    "bundles": []
+   },
+   "templates": {}
+  },
+  "problem_statement": {},
+  "output_dir": ""
+ }
+}

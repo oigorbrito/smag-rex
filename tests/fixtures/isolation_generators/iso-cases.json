@@ -1,0 +1,499 @@
+[
+ {
+  "id": "undefined-requirement",
+  "op": "evaluate",
+  "requirement": {
+   "$undef": true
+  }
+ },
+ {
+  "id": "null-requirement",
+  "op": "evaluate",
+  "requirement": null
+ },
+ {
+  "id": "string-requirement",
+  "op": "evaluate",
+  "requirement": "yes"
+ },
+ {
+  "id": "array-requirement",
+  "op": "evaluate",
+  "requirement": []
+ },
+ {
+  "id": "required-not-boolean",
+  "op": "evaluate",
+  "requirement": {
+   "required": "true"
+  }
+ },
+ {
+  "id": "provider-empty",
+  "op": "evaluate",
+  "requirement": {
+   "provider": ""
+  }
+ },
+ {
+  "id": "provider-whitespace",
+  "op": "evaluate",
+  "requirement": {
+   "provider": "   "
+  }
+ },
+ {
+  "id": "provider-number",
+  "op": "evaluate",
+  "requirement": {
+   "provider": 5
+  }
+ },
+ {
+  "id": "filesystem-not-boolean",
+  "op": "evaluate",
+  "requirement": {
+   "filesystem": "yes"
+  }
+ },
+ {
+  "id": "all-false-not-required",
+  "op": "evaluate",
+  "requirement": {
+   "filesystem": false,
+   "network": false,
+   "credentials": false
+  }
+ },
+ {
+  "id": "required-without-capability",
+  "op": "evaluate",
+  "requirement": {
+   "required": true
+  }
+ },
+ {
+  "id": "native-filesystem-blocked",
+  "op": "evaluate",
+  "requirement": {
+   "filesystem": true
+  },
+  "provider": "native"
+ },
+ {
+  "id": "native-required-all-blocked-order",
+  "op": "evaluate",
+  "requirement": {
+   "required": true,
+   "credentials": true,
+   "filesystem": true,
+   "network": true
+  },
+  "provider": "native"
+ },
+ {
+  "id": "no-provider-explicit-null",
+  "op": "evaluate",
+  "requirement": {
+   "filesystem": true
+  },
+  "provider": null
+ },
+ {
+  "id": "provider-without-prepare",
+  "op": "evaluate",
+  "requirement": {
+   "filesystem": true
+  },
+  "provider": {
+   "id": "x"
+  }
+ },
+ {
+  "id": "provider-empty-id-without-prepare",
+  "op": "evaluate",
+  "requirement": {
+   "filesystem": true
+  },
+  "provider": {
+   "id": ""
+  }
+ },
+ {
+  "id": "prepare-throws-error",
+  "op": "evaluate",
+  "requirement": {
+   "network": true
+  },
+  "provider": {
+   "id": "p",
+   "prepare": {
+    "throw": "boom"
+   }
+  }
+ },
+ {
+  "id": "prepare-throws-non-error",
+  "op": "evaluate",
+  "requirement": {
+   "network": true
+  },
+  "provider": {
+   "id": "p",
+   "prepare": {
+    "throwValue": "plain"
+   }
+  }
+ },
+ {
+  "id": "prepare-no-runtime",
+  "op": "evaluate",
+  "requirement": {
+   "network": true
+  },
+  "provider": {
+   "id": "p",
+   "prepare": {
+    "return": {
+     "attestation": {
+      "capabilities": {
+       "network": true
+      },
+      "evidenceClass": "EXECUTED"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "prepare-blank-command",
+  "op": "evaluate",
+  "requirement": {
+   "network": true
+  },
+  "provider": {
+   "id": "p",
+   "prepare": {
+    "return": {
+     "runtime": {
+      "command": "   "
+     },
+     "attestation": {
+      "capabilities": {
+       "network": true
+      },
+      "evidenceClass": "EXECUTED"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "prepare-non-string-command",
+  "op": "evaluate",
+  "requirement": {
+   "network": true
+  },
+  "provider": {
+   "id": "p",
+   "prepare": {
+    "return": {
+     "runtime": {
+      "command": 5
+     },
+     "attestation": {
+      "capabilities": {
+       "network": true
+      },
+      "evidenceClass": "EXECUTED"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "provider-id-mismatch",
+  "op": "evaluate",
+  "requirement": {
+   "provider": "other",
+   "network": true
+  },
+  "provider": {
+   "id": "p",
+   "prepare": {
+    "return": {
+     "runtime": {
+      "command": "sh"
+     },
+     "attestation": {
+      "provider": "p",
+      "capabilities": {
+       "network": true
+      },
+      "evidenceClass": "EXECUTED"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "provider-required-matches",
+  "op": "evaluate",
+  "requirement": {
+   "provider": "p",
+   "network": true
+  },
+  "provider": {
+   "id": "p",
+   "prepare": {
+    "return": {
+     "runtime": {
+      "command": "sh"
+     },
+     "attestation": {
+      "capabilities": {
+       "network": true
+      },
+      "evidenceClass": "EXECUTED"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "partial-capabilities-missing",
+  "op": "evaluate",
+  "requirement": {
+   "filesystem": true,
+   "network": true
+  },
+  "provider": {
+   "id": "p",
+   "prepare": {
+    "return": {
+     "runtime": {
+      "command": "sh"
+     },
+     "attestation": {
+      "capabilities": {
+       "filesystem": true,
+       "network": false
+      },
+      "evidenceClass": "MEASURED"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "truthy-capability-is-not-true",
+  "op": "evaluate",
+  "requirement": {
+   "network": true
+  },
+  "provider": {
+   "id": "p",
+   "prepare": {
+    "return": {
+     "runtime": {
+      "command": "sh"
+     },
+     "attestation": {
+      "capabilities": {
+       "network": "yes"
+      },
+      "evidenceClass": "MEASURED"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "code-confirmed-not-strong",
+  "op": "evaluate",
+  "requirement": {
+   "network": true
+  },
+  "provider": {
+   "id": "p",
+   "prepare": {
+    "return": {
+     "runtime": {
+      "command": "sh"
+     },
+     "attestation": {
+      "capabilities": {
+       "network": true
+      },
+      "evidenceClass": "CODE_CONFIRMED"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "evidence-missing-not-established",
+  "op": "evaluate",
+  "requirement": {
+   "network": true
+  },
+  "provider": {
+   "id": "p",
+   "prepare": {
+    "return": {
+     "runtime": {
+      "command": "sh"
+     },
+     "attestation": {
+      "capabilities": {
+       "network": true
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "attestation-missing-blocks",
+  "op": "evaluate",
+  "requirement": {
+   "network": true
+  },
+  "provider": {
+   "id": "p",
+   "prepare": {
+    "return": {
+     "runtime": {
+      "command": "sh"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "executed-pass-returns-prepared-runtime",
+  "op": "evaluate",
+  "requirement": {
+   "filesystem": true,
+   "network": true,
+   "credentials": true,
+   "required": true
+  },
+  "runtime": {
+   "command": "original",
+   "args": []
+  },
+  "provider": {
+   "id": "p",
+   "prepare": {
+    "return": {
+     "runtime": {
+      "command": "wrapped-sh",
+      "args": [
+       "-c"
+      ],
+      "env": {
+       "A": "1"
+      }
+     },
+     "attestation": {
+      "provider": "  p  ",
+      "capabilities": {
+       "filesystem": true,
+       "network": true,
+       "credentials": true
+      },
+      "evidenceClass": "EXECUTED",
+      "reason": "  ok  "
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "measured-pass",
+  "op": "evaluate",
+  "requirement": {
+   "network": true
+  },
+  "provider": {
+   "id": "p",
+   "prepare": {
+    "return": {
+     "runtime": {
+      "command": "sh"
+     },
+     "attestation": {
+      "capabilities": {
+       "network": true
+      },
+      "evidenceClass": "MEASURED"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "provider-id-fallback-when-attestation-silent",
+  "op": "evaluate",
+  "requirement": {
+   "network": true
+  },
+  "provider": {
+   "id": "fallback",
+   "prepare": {
+    "return": {
+     "runtime": {
+      "command": "sh"
+     },
+     "attestation": {
+      "capabilities": {
+       "network": true
+      },
+      "evidenceClass": "EXECUTED"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "empty-provider-id-kept",
+  "op": "evaluate",
+  "requirement": {
+   "network": true
+  },
+  "provider": {
+   "id": "",
+   "prepare": {
+    "return": {
+     "runtime": {
+      "command": "sh"
+     },
+     "attestation": {
+      "capabilities": {
+       "network": true
+      },
+      "evidenceClass": "EXECUTED"
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "decision-only-native",
+  "op": "decisionOnly",
+  "requirement": {
+   "required": true,
+   "filesystem": true
+  },
+  "provider": "native"
+ },
+ {
+  "id": "decision-only-not-required",
+  "op": "decisionOnly",
+  "requirement": {
+   "network": false
+  },
+  "provider": "native"
+ }
+]

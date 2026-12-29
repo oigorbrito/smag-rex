@@ -1,0 +1,5701 @@
+{
+ "generator": "capability-boundary.mjs",
+ "template": {
+  "files": {
+   "a.txt": "alpha\r\nbeta\ngamma\n",
+   "empty.txt": "",
+   "sub/b.txt": "beta line\nalpha again\n",
+   "sub/deep/c.txt": "deep\n",
+   "Upper.txt": "upper\n",
+   "lower.txt": "lower\n",
+   "secrets.env": "TOKEN=abc\n",
+   ".git/config": "x\n",
+   "node_modules/pkg/index.js": "x\n"
+  },
+  "links": {
+   "link-in": "sub",
+   "link-out": "<OUTSIDE>",
+   "alias.txt": "secrets.env"
+  },
+  "outsideFiles": {
+   "secret.txt": "outside secret\n"
+  }
+ },
+ "scenarios": [
+  {
+   "id": "list-root",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "listFiles",
+    "args": [
+     "."
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": ".",
+     "items": [
+      "F a.txt",
+      "F alias.txt",
+      "F empty.txt",
+      "F link-in",
+      "F link-out",
+      "F lower.txt",
+      "F secrets.env",
+      "D sub",
+      "F sub/b.txt",
+      "D sub/deep",
+      "F sub/deep/c.txt",
+      "F Upper.txt"
+     ],
+     "truncated": false
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "list-subdir-depth1",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "listFiles",
+    "args": [
+     "sub",
+     1
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": "sub",
+     "items": [
+      "F sub/b.txt",
+      "D sub/deep",
+      "F sub/deep/c.txt"
+     ],
+     "truncated": false
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "list-depth0",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "listFiles",
+    "args": [
+     ".",
+     0
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": ".",
+     "items": [
+      "F a.txt",
+      "F alias.txt",
+      "F empty.txt",
+      "F link-in",
+      "F link-out",
+      "F lower.txt",
+      "F secrets.env",
+      "D sub",
+      "F Upper.txt"
+     ],
+     "truncated": false
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "list-file-is-not-dir",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "listFiles",
+    "args": [
+     "a.txt"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "ENOTDIR: not a directory, scandir '<WS>/a.txt'"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "list-missing",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "listFiles",
+    "args": [
+     "nope"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "ENOENT: no such file or directory, realpath '<WS>/nope'"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "list-policy-hides-denied",
+   "input": {
+    "policy": {
+     "allow": [
+      "**"
+     ],
+     "deny": [
+      "*.env"
+     ]
+    },
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "listFiles",
+    "args": [
+     "."
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": ".",
+     "items": [
+      "F a.txt",
+      "F alias.txt",
+      "F empty.txt",
+      "F link-in",
+      "F link-out",
+      "F lower.txt",
+      "D sub",
+      "F sub/b.txt",
+      "D sub/deep",
+      "F sub/deep/c.txt",
+      "F Upper.txt"
+     ],
+     "truncated": false
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "list-policy-default-deny",
+   "input": {
+    "policy": {
+     "deny": [
+      "*.env"
+     ]
+    },
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "listFiles",
+    "args": [
+     "."
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": ".",
+     "items": [],
+     "truncated": false
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "read-override-beats-deny",
+   "input": {
+    "policy": {
+     "allow": [
+      "**"
+     ],
+     "deny": [
+      "*.env"
+     ],
+     "overrides": [
+      "secrets.env"
+     ]
+    },
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "readFile",
+    "args": [
+     "secrets.env"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": "secrets.env",
+     "start_line": 1,
+     "end_line": 2,
+     "total_lines": 2,
+     "content": "TOKEN=abc\n"
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "list-symlink-out-escapes",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "listFiles",
+    "args": [
+     "link-out"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "path escapes staging workspace"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "list-symlink-in-allowed",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "listFiles",
+    "args": [
+     "link-in"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": "link-in",
+     "items": [
+      "F link-in/b.txt",
+      "D link-in/deep",
+      "F link-in/deep/c.txt"
+     ],
+     "truncated": false
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "read-full-crlf",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "readFile",
+    "args": [
+     "a.txt"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": "a.txt",
+     "start_line": 1,
+     "end_line": 4,
+     "total_lines": 4,
+     "content": "alpha\nbeta\ngamma\n"
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "read-range",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "readFile",
+    "args": [
+     "a.txt",
+     2,
+     3
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": "a.txt",
+     "start_line": 2,
+     "end_line": 3,
+     "total_lines": 4,
+     "content": "beta\ngamma"
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "read-start-zero-means-one",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "readFile",
+    "args": [
+     "a.txt",
+     0,
+     1
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": "a.txt",
+     "start_line": 1,
+     "end_line": 1,
+     "total_lines": 4,
+     "content": "alpha"
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "read-end-beyond-clamped",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "readFile",
+    "args": [
+     "a.txt",
+     3,
+     99
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": "a.txt",
+     "start_line": 3,
+     "end_line": 4,
+     "total_lines": 4,
+     "content": "gamma\n"
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "read-end-before-start",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "readFile",
+    "args": [
+     "a.txt",
+     3,
+     1
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "end_line must be >= start_line"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "read-directory",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "readFile",
+    "args": [
+     "sub"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "EISDIR: illegal operation on a directory, read"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "read-missing",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "readFile",
+    "args": [
+     "nope.txt"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "ENOENT: no such file or directory, realpath '<WS>/nope.txt'"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "read-dotdot-escape",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "readFile",
+    "args": [
+     "../outside/secret.txt"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "path escapes staging workspace"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "read-absolute-escape",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "readFile",
+    "args": [
+     "/etc/hostname"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "path escapes staging workspace"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "read-empty-path",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "readFile",
+    "args": [
+     "   "
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "path must be a non-empty string"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "read-policy-denied",
+   "input": {
+    "policy": {
+     "allow": [
+      "**"
+     ],
+     "deny": [
+      "*.env"
+     ]
+    },
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "readFile",
+    "args": [
+     "secrets.env"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "path policy denied: secrets.env (deny)"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "read-through-symlink-in",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "readFile",
+    "args": [
+     "link-in/b.txt"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": "link-in/b.txt",
+     "start_line": 1,
+     "end_line": 3,
+     "total_lines": 3,
+     "content": "beta line\nalpha again\n"
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "read-through-symlink-out",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "readFile",
+    "args": [
+     "link-out/secret.txt"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "path escapes staging workspace"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "read-alias-to-denied-file",
+   "input": {
+    "policy": {
+     "allow": [
+      "**"
+     ],
+     "deny": [
+      "*.env"
+     ]
+    },
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "readFile",
+    "args": [
+     "alias.txt"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "path policy denied: secrets.env (deny)"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "write-new-under-denied-symlink-dir",
+   "input": {
+    "policy": {
+     "allow": [
+      "**"
+     ],
+     "deny": [
+      "sub/*"
+     ]
+    },
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "writeFile",
+    "args": [
+     "link-in/new.txt",
+     "x"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "path policy denied: sub/new.txt (deny)"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "write-alias-to-denied-file",
+   "input": {
+    "policy": {
+     "allow": [
+      "**"
+     ],
+     "deny": [
+      "*.env"
+     ]
+    },
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "writeFile",
+    "args": [
+     "alias.txt",
+     "changed"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "path policy denied: secrets.env (deny)"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "replace-alias-to-denied-file",
+   "input": {
+    "policy": {
+     "allow": [
+      "**"
+     ],
+     "deny": [
+      "*.env"
+     ]
+    },
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "replaceText",
+    "args": [
+     "alias.txt",
+     "TOKEN",
+     "X"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "path policy denied: secrets.env (deny)"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "write-new-nested",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "writeFile",
+    "args": [
+     "new/dir/f.txt",
+     "hello"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": "new/dir/f.txt",
+     "bytes": 5
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "new",
+     "DIR"
+    ],
+    [
+     "new/dir",
+     "DIR"
+    ],
+    [
+     "new/dir/f.txt",
+     "hello"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "write-through-symlink-out",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "writeFile",
+    "args": [
+     "link-out/evil.txt",
+     "evil"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "path escapes staging workspace"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "write-policy-denied",
+   "input": {
+    "policy": {
+     "allow": [
+      "**"
+     ],
+     "deny": [
+      "*.env"
+     ]
+    },
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "writeFile",
+    "args": [
+     "secrets.env",
+     "changed"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "path policy denied: secrets.env (deny)"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "write-utf8-bytes",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "writeFile",
+    "args": [
+     "u.txt",
+     "é€"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": "u.txt",
+     "bytes": 5
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ],
+    [
+     "u.txt",
+     "é€"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "write-empty-content",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "writeFile",
+    "args": [
+     "e2.txt",
+     ""
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": "e2.txt",
+     "bytes": 0
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "e2.txt",
+     ""
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "write-dotdot-escape",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "writeFile",
+    "args": [
+     "../outside/new.txt",
+     "x"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "path escapes staging workspace"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "replace-unique",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "replaceText",
+    "args": [
+     "a.txt",
+     "beta",
+     "BETA"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": "a.txt",
+     "replacements": 1
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nBETA\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "replace-ambiguous",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "replaceText",
+    "args": [
+     "a.txt",
+     "a",
+     "A"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "old_text is ambiguous; more than one occurrence found"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "replace-not-found",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "replaceText",
+    "args": [
+     "a.txt",
+     "zzz",
+     "A"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "old_text not found"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "replace-empty-old",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "replaceText",
+    "args": [
+     "a.txt",
+     "",
+     "A"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "old_text must not be empty"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "replace-missing-file",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "replaceText",
+    "args": [
+     "nope.txt",
+     "a",
+     "b"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "ENOENT: no such file or directory, realpath '<WS>/nope.txt'"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "replace-policy-denied",
+   "input": {
+    "policy": {
+     "allow": [
+      "**"
+     ],
+     "deny": [
+      "*.env"
+     ]
+    },
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "replaceText",
+    "args": [
+     "secrets.env",
+     "TOKEN",
+     "X"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "path policy denied: secrets.env (deny)"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "search-simple",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "search",
+    "args": [
+     "alpha"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "matches": [
+      {
+       "path": "a.txt",
+       "line": 1,
+       "text": "alpha"
+      },
+      {
+       "path": "sub/b.txt",
+       "line": 2,
+       "text": "alpha again"
+      }
+     ],
+     "truncated": false
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "search-case-insensitive",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "search",
+    "args": [
+     "ALPHA"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "matches": [
+      {
+       "path": "a.txt",
+       "line": 1,
+       "text": "alpha"
+      },
+      {
+       "path": "sub/b.txt",
+       "line": 2,
+       "text": "alpha again"
+      }
+     ],
+     "truncated": false
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "search-empty-pattern",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "search",
+    "args": [
+     ""
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "search pattern must be a non-empty string"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "search-subdir",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "search",
+    "args": [
+     "deep",
+     "sub"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "matches": [
+      {
+       "path": "sub/deep/c.txt",
+       "line": 1,
+       "text": "deep"
+      }
+     ],
+     "truncated": false
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "search-skips-git-and-node_modules",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "search",
+    "args": [
+     "^x$"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "matches": [],
+     "truncated": false
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "search-policy-hides-denied",
+   "input": {
+    "policy": {
+     "allow": [
+      "**"
+     ],
+     "deny": [
+      "*.env"
+     ]
+    },
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "search",
+    "args": [
+     "TOKEN"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "matches": [],
+     "truncated": false
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "search-missing-dir",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "search",
+    "args": [
+     "a",
+     "nope"
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "ENOENT: no such file or directory, realpath '<WS>/nope'"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "network-denied-default",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "networkRequest",
+    "args": []
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "network capability is not granted by SMAG"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "network-allowed-unsupported",
+   "input": {
+    "policy": null,
+    "network": "allow",
+    "environment": {}
+   },
+   "call": {
+    "method": "networkRequest",
+    "args": []
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "network capability is unsupported by this boundary"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "run-echo",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "runCommand",
+    "args": [
+     "sh",
+     [
+      "-c",
+      "echo hi"
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "command": "sh",
+     "args": [
+      "-c",
+      "echo hi"
+     ],
+     "stdout": "hi\n",
+     "stderr": ""
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "run-nonzero-exit",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "runCommand",
+    "args": [
+     "sh",
+     [
+      "-c",
+      "echo err >&2; exit 3"
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "sh",
+     "args": [
+      "-c",
+      "echo err >&2; exit 3"
+     ],
+     "code": 3,
+     "kind": "failed",
+     "stdout": "",
+     "stderr": "err\n",
+     "error": "Command failed: sh -c echo err >&2; exit 3\nerr\n"
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "run-timeout",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "runCommand",
+    "args": [
+     "sh",
+     [
+      "-c",
+      "sleep 5"
+     ],
+     100
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "sh",
+     "args": [
+      "-c",
+      "sleep 5"
+     ],
+     "code": null,
+     "kind": "timeout",
+     "stdout": "",
+     "stderr": "",
+     "error": "Command failed: sh -c sleep 5\n"
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "run-env-filtered",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {
+     "FOO": "bar",
+     "SERVICE_API_KEY": "x",
+     "DB_PASSWORD": "p"
+    }
+   },
+   "call": {
+    "method": "runCommand",
+    "args": [
+     "sh",
+     [
+      "-c",
+      "echo $FOO:$SERVICE_API_KEY:$DB_PASSWORD"
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "command": "sh",
+     "args": [
+      "-c",
+      "echo $FOO:$SERVICE_API_KEY:$DB_PASSWORD"
+     ],
+     "stdout": "bar::\n",
+     "stderr": ""
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "run-bad-command",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "runCommand",
+    "args": [
+     "  "
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "command must be a non-empty string"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "run-bad-args",
+   "input": {
+    "policy": null,
+    "network": "deny",
+    "environment": {}
+   },
+   "call": {
+    "method": "runCommand",
+    "args": [
+     "sh",
+     [
+      "-c",
+      5
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "args must be an array of strings"
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  },
+  {
+   "id": "run-timeout-descendant",
+   "input": {
+    "timeoutMs": 200
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "sh",
+     "args": [
+      "-c",
+      "sleep 31.337 & wait"
+     ],
+     "code": null,
+     "kind": "timeout",
+     "stdout": "",
+     "stderr": "",
+     "error": "Command failed: sh -c sleep 31.337 & wait\n"
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ],
+   "descendantsAliveAfter": 1
+  },
+  {
+   "id": "run-pre-aborted",
+   "input": {
+    "preAborted": true
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "sh",
+     "args": [
+      "-c",
+      "echo never"
+     ],
+     "code": null,
+     "kind": "cancelled",
+     "stdout": "",
+     "stderr": "",
+     "error": "The operation was aborted"
+    }
+   },
+   "treeAfter": [
+    [
+     ".git",
+     "DIR"
+    ],
+    [
+     ".git/config",
+     "x\n"
+    ],
+    [
+     "Upper.txt",
+     "upper\n"
+    ],
+    [
+     "a.txt",
+     "alpha\r\nbeta\ngamma\n"
+    ],
+    [
+     "alias.txt",
+     "LINK"
+    ],
+    [
+     "empty.txt",
+     ""
+    ],
+    [
+     "link-in",
+     "LINK"
+    ],
+    [
+     "link-out",
+     "LINK"
+    ],
+    [
+     "lower.txt",
+     "lower\n"
+    ],
+    [
+     "node_modules",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg",
+     "DIR"
+    ],
+    [
+     "node_modules/pkg/index.js",
+     "x\n"
+    ],
+    [
+     "secrets.env",
+     "TOKEN=abc\n"
+    ],
+    [
+     "sub",
+     "DIR"
+    ],
+    [
+     "sub/b.txt",
+     "beta line\nalpha again\n"
+    ],
+    [
+     "sub/deep",
+     "DIR"
+    ],
+    [
+     "sub/deep/c.txt",
+     "deep\n"
+    ]
+   ],
+   "outsideAfter": [
+    [
+     "secret.txt",
+     "outside secret\n"
+    ]
+   ]
+  }
+ ]
+}

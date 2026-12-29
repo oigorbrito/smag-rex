@@ -1,0 +1,257 @@
+{
+ "generator": "git.mjs parsePorcelainStatusZ, buildLocalCloneArgs, summarizeChanges",
+ "rows": [
+  {
+   "id": "porc-empty",
+   "kind": "parse",
+   "input": "",
+   "outcome": {
+    "value": []
+   }
+  },
+  {
+   "id": "porc-untracked",
+   "kind": "parse",
+   "input": "?? new file.txt\u0000",
+   "outcome": {
+    "value": [
+     {
+      "kind": "untracked",
+      "status": "??",
+      "path": "new file.txt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "porc-modified-worktree",
+   "kind": "parse",
+   "input": " M src/a.js\u0000",
+   "outcome": {
+    "value": [
+     {
+      "kind": "modified",
+      "status": " M",
+      "path": "src/a.js"
+     }
+    ]
+   }
+  },
+  {
+   "id": "porc-staged-added",
+   "kind": "parse",
+   "input": "A  added.txt\u0000",
+   "outcome": {
+    "value": [
+     {
+      "kind": "added",
+      "status": "A ",
+      "path": "added.txt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "porc-deleted-worktree",
+   "kind": "parse",
+   "input": " D gone.txt\u0000",
+   "outcome": {
+    "value": [
+     {
+      "kind": "deleted",
+      "status": " D",
+      "path": "gone.txt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "porc-rename",
+   "kind": "parse",
+   "input": "R  old name.txt\u0000new name.txt\u0000 M other.txt\u0000",
+   "outcome": {
+    "value": [
+     {
+      "kind": "renamed",
+      "status": "R ",
+      "oldPath": "old name.txt",
+      "newPath": "new name.txt"
+     },
+     {
+      "kind": "modified",
+      "status": " M",
+      "path": "other.txt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "porc-rename-two-records-consumed",
+   "kind": "parse",
+   "input": "R  a\u0000b\u0000?? c\u0000",
+   "outcome": {
+    "value": [
+     {
+      "kind": "renamed",
+      "status": "R ",
+      "oldPath": "a",
+      "newPath": "b"
+     },
+     {
+      "kind": "untracked",
+      "status": "??",
+      "path": "c"
+     }
+    ]
+   }
+  },
+  {
+   "id": "porc-copy-classified-added",
+   "kind": "parse",
+   "input": "C  src.txt\u0000dst.txt\u0000",
+   "outcome": {
+    "value": [
+     {
+      "kind": "added",
+      "status": "C ",
+      "path": "src.txt"
+     },
+     {
+      "kind": "modified",
+      "status": "ds",
+      "path": ".txt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "porc-backslash-normalized",
+   "kind": "parse",
+   "input": " M dir\\sub\\file.txt\u0000",
+   "outcome": {
+    "value": [
+     {
+      "kind": "modified",
+      "status": " M",
+      "path": "dir/sub/file.txt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "porc-unknown-status-modified",
+   "kind": "parse",
+   "input": "XY wat.txt\u0000",
+   "outcome": {
+    "value": [
+     {
+      "kind": "modified",
+      "status": "XY",
+      "path": "wat.txt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "porc-both-A-and-D",
+   "kind": "parse",
+   "input": "AD both.txt\u0000",
+   "outcome": {
+    "value": [
+     {
+      "kind": "deleted",
+      "status": "AD",
+      "path": "both.txt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "porc-rename-missing-new-path",
+   "kind": "parse",
+   "input": "R  only-old\u0000",
+   "outcome": {
+    "value": [
+     {
+      "kind": "renamed",
+      "status": "R ",
+      "oldPath": "only-old",
+      "newPath": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "porc-no-trailing-nul",
+   "kind": "parse",
+   "input": " M x.txt",
+   "outcome": {
+    "value": [
+     {
+      "kind": "modified",
+      "status": " M",
+      "path": "x.txt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "clone-args",
+   "kind": "cloneArgs",
+   "input": [
+    "/src/repo",
+    "/dst/repo"
+   ],
+   "outcome": {
+    "value": [
+     "clone",
+     "--quiet",
+     "--no-checkout",
+     "--local",
+     "--no-hardlinks",
+     "/src/repo",
+     "/dst/repo"
+    ]
+   }
+  },
+  {
+   "id": "summarize",
+   "kind": "summarize",
+   "input": [
+    {
+     "kind": "modified",
+     "status": " M",
+     "path": "a"
+    },
+    {
+     "kind": "renamed",
+     "status": "R ",
+     "oldPath": "o",
+     "newPath": "n"
+    },
+    {
+     "kind": "untracked",
+     "status": "??",
+     "path": "u"
+    }
+   ],
+   "outcome": {
+    "value": [
+     {
+      "kind": "modified",
+      "path": "a"
+     },
+     {
+      "kind": "renamed",
+      "oldPath": "o",
+      "newPath": "n"
+     },
+     {
+      "kind": "untracked",
+      "path": "u"
+     }
+    ]
+   }
+  }
+ ]
+}

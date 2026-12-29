@@ -1,0 +1,1044 @@
+{
+ "harness": [
+  {
+   "id": "basic-symbols",
+   "tree": [
+    {
+     "path": "src/alpha.ts",
+     "content": "export function loadConfig() {}\nclass Store {}\nconst handler = async (x) => x\ninterface Shape {}"
+    },
+    {
+     "path": "src/beta.js",
+     "content": "function renderPage() {}\nvar util = (a) => a"
+    },
+    {
+     "path": "docs/readme.md",
+     "content": "# hello"
+    },
+    {
+     "path": "img/logo.png",
+     "hex": "89504e47"
+    }
+   ],
+   "input": {
+    "task": "fix loadConfig and renderPage in the store"
+   }
+  },
+  {
+   "id": "no-task-symbol-only",
+   "tree": [
+    {
+     "path": "a.py",
+     "content": "def foo():\n    pass\nclass Bar:\n  pass\n"
+    },
+    {
+     "path": "b.ts",
+     "content": "no symbols here"
+    }
+   ],
+   "input": {}
+  },
+  {
+   "id": "task-nullish-and-non-string",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function f() {}"
+    }
+   ],
+   "input": {
+    "task": null
+   }
+  },
+  {
+   "id": "skipped-directories",
+   "tree": [
+    {
+     "path": "node_modules/pkg/x.ts",
+     "content": "function hidden() {}"
+    },
+    {
+     "path": ".git/config.ts",
+     "content": "function hiddenGit() {}"
+    },
+    {
+     "path": "dist/out.js",
+     "content": "function built() {}"
+    },
+    {
+     "path": "build/o.js",
+     "content": "function b() {}"
+    },
+    {
+     "path": ".venv/lib.py",
+     "content": "def venv():\n pass"
+    },
+    {
+     "path": "src/keep.ts",
+     "content": "function keep() {}"
+    }
+   ],
+   "input": {
+    "task": "keep hidden built"
+   }
+  },
+  {
+   "id": "policy-deny-and-allow",
+   "tree": [
+    {
+     "path": "src/a.ts",
+     "content": "function a() {}"
+    },
+    {
+     "path": "src/secret.ts",
+     "content": "function secret() {}"
+    },
+    {
+     "path": "docs/x.md",
+     "content": "# x"
+    }
+   ],
+   "input": {
+    "task": "secret",
+    "policy": {
+     "allow": [
+      "src/"
+     ],
+     "deny": [
+      "src/secret.ts"
+     ]
+    }
+   }
+  },
+  {
+   "id": "policy-overrides-and-glob",
+   "tree": [
+    {
+     "path": "src/a.ts",
+     "content": "function a() {}"
+    },
+    {
+     "path": "src/deep/b.py",
+     "content": "def b():\n pass"
+    },
+    {
+     "path": "lib/c.ts",
+     "content": "function c() {}"
+    }
+   ],
+   "input": {
+    "task": "deep",
+    "policy": {
+     "allow": [
+      "src/**"
+     ],
+     "overrides": [
+      "lib/c.ts"
+     ]
+    }
+   }
+  },
+  {
+   "id": "policy-null-throws",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a() {}"
+    }
+   ],
+   "input": {
+    "policy": null
+   }
+  },
+  {
+   "id": "policy-absolute-pattern-throws",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a() {}"
+    }
+   ],
+   "input": {
+    "policy": {
+     "allow": [
+      "/etc/"
+     ]
+    }
+   }
+  },
+  {
+   "id": "policy-null-allow-accepted",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a() {}"
+    }
+   ],
+   "input": {
+    "policy": {
+     "allow": null
+    }
+   }
+  },
+  {
+   "id": "max-context-chars-truncates",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a1(){}"
+    },
+    {
+     "path": "b.ts",
+     "content": "function b1(){}"
+    },
+    {
+     "path": "c.ts",
+     "content": "function c1(){}"
+    }
+   ],
+   "input": {
+    "task": "a b c",
+    "maxContextChars": 20
+   }
+  },
+  {
+   "id": "max-files-limit",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a1(){}"
+    },
+    {
+     "path": "b.ts",
+     "content": "function b1(){}"
+    },
+    {
+     "path": "c.ts",
+     "content": "function c1(){}"
+    }
+   ],
+   "input": {
+    "maxFiles": 2
+   }
+  },
+  {
+   "id": "max-files-float-accepted",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a1(){}"
+    }
+   ],
+   "input": {
+    "maxFiles": 3.0
+   }
+  },
+  {
+   "id": "max-files-fraction-throws",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a1(){}"
+    }
+   ],
+   "input": {
+    "maxFiles": 2.5
+   }
+  },
+  {
+   "id": "max-files-zero-throws",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a1(){}"
+    }
+   ],
+   "input": {
+    "maxFiles": 0
+   }
+  },
+  {
+   "id": "max-files-null-throws",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a1(){}"
+    }
+   ],
+   "input": {
+    "maxFiles": null
+   }
+  },
+  {
+   "id": "max-scanned-files-truncates",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a(){}"
+    },
+    {
+     "path": "b.ts",
+     "content": "function b(){}"
+    },
+    {
+     "path": "c.ts",
+     "content": "function c(){}"
+    }
+   ],
+   "input": {
+    "maxScannedFiles": 2
+   }
+  },
+  {
+   "id": "max-scanned-bytes-breaks",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function aaaaaaaa(){}"
+    },
+    {
+     "path": "b.ts",
+     "content": "function bbbbbbbb(){}"
+    }
+   ],
+   "input": {
+    "maxScannedBytes": 25
+   }
+  },
+  {
+   "id": "max-file-bytes-skips-large",
+   "tree": [
+    {
+     "path": "small.ts",
+     "content": "function small(){}"
+    },
+    {
+     "path": "big.ts",
+     "fill": {
+      "char": "x",
+      "count": 300
+     }
+    }
+   ],
+   "input": {
+    "maxFileBytes": 100
+   }
+  },
+  {
+   "id": "max-mutations-given",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a(){}"
+    }
+   ],
+   "input": {
+    "maxMutations": 5
+   }
+  },
+  {
+   "id": "max-mutations-zero-throws",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a(){}"
+    }
+   ],
+   "input": {
+    "maxMutations": 0
+   }
+  },
+  {
+   "id": "max-mutations-null-throws",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a(){}"
+    }
+   ],
+   "input": {
+    "maxMutations": null
+   }
+  },
+  {
+   "id": "workspace-root-empty-throws",
+   "tree": [],
+   "input": {
+    "workspaceRoot": "   "
+   }
+  },
+  {
+   "id": "workspace-missing-dir-throws",
+   "tree": [],
+   "input": {
+    "workspaceRoot": "/nonexistent-harness-fixture-root-xyz"
+   }
+  },
+  {
+   "id": "empty-directory",
+   "tree": [],
+   "input": {
+    "task": "anything"
+   }
+  },
+  {
+   "id": "collation-filenames-order",
+   "tree": [
+    {
+     "path": "Beta.ts",
+     "content": "function beta(){}"
+    },
+    {
+     "path": "alpha.ts",
+     "content": "function alpha(){}"
+    },
+    {
+     "path": "a_b.ts",
+     "content": "function ab(){}"
+    },
+    {
+     "path": "a-b.ts",
+     "content": "function anb(){}"
+    },
+    {
+     "path": "a.b.ts",
+     "content": "function adb(){}"
+    },
+    {
+     "path": "A.ts",
+     "content": "function upperA(){}"
+    },
+    {
+     "path": "a.ts",
+     "content": "function lowerA(){}"
+    }
+   ],
+   "input": {
+    "task": "function"
+   }
+  },
+  {
+   "id": "collation-directory-order",
+   "tree": [
+    {
+     "path": "zeta/z.ts",
+     "content": "function z(){}"
+    },
+    {
+     "path": "Alpha/a.ts",
+     "content": "function a(){}"
+    },
+    {
+     "path": "beta/b.ts",
+     "content": "function b(){}"
+    },
+    {
+     "path": "_top.ts",
+     "content": "function t(){}"
+    }
+   ],
+   "input": {
+    "task": "x"
+   }
+  },
+  {
+   "id": "symbols-deduplicated-and-capped",
+   "tree": [
+    {
+     "path": "many.ts",
+     "content": "function f1(){}\nfunction f1(){}\nfunction f2(){}\nfunction f3(){}\nfunction f4(){}\nfunction f5(){}\nfunction f6(){}\nfunction f7(){}\nfunction f8(){}\nfunction f9(){}\nfunction f10(){}\nfunction f11(){}\nfunction f12(){}\nfunction f13(){}\nfunction f14(){}\nfunction f15(){}\nfunction f16(){}\nfunction f17(){}\nfunction f18(){}"
+    }
+   ],
+   "input": {
+    "task": "f1"
+   }
+  },
+  {
+   "id": "invalid-utf8-file",
+   "tree": [
+    {
+     "path": "bad.ts",
+     "hex": "66756e6374696f6e20617a28292c20ff20f0"
+    },
+    {
+     "path": "ok.ts",
+     "content": "function okay(){}"
+    }
+   ],
+   "input": {
+    "task": "okay"
+   }
+  },
+  {
+   "id": "non-ascii-filename-is-declared-divergence",
+   "tree": [
+    {
+     "path": "caf\u00e9.ts",
+     "content": "function cafe(){}"
+    },
+    {
+     "path": "plain.ts",
+     "content": "function plain(){}"
+    }
+   ],
+   "input": {
+    "task": "plain"
+   }
+  },
+  {
+   "id": "symlinks-are-ignored",
+   "tree": [
+    {
+     "path": "real.ts",
+     "content": "function real(){}"
+    },
+    {
+     "path": "link.ts",
+     "symlink": "real.ts"
+    },
+    {
+     "path": "dirlink",
+     "symlink": "."
+    },
+    {
+     "path": "broken.ts",
+     "symlink": "missing.ts"
+    }
+   ],
+   "input": {
+    "task": "real"
+   }
+  },
+  {
+   "id": "acceptance-staging-configured",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a(){}"
+    }
+   ],
+   "input": {
+    "acceptance": {
+     "staging": {
+      "command": "npm test"
+     }
+    }
+   }
+  },
+  {
+   "id": "acceptance-null-not-configured",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a(){}"
+    }
+   ],
+   "input": {
+    "acceptance": null
+   }
+  },
+  {
+   "id": "constraints-sorted-utf16",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a(){}"
+    }
+   ],
+   "input": {
+    "policy": {
+     "allow": [
+      "z/",
+      "a/",
+      "B/",
+      "\u00e9/"
+     ],
+     "deny": [
+      "b/"
+     ]
+    }
+   }
+  },
+  {
+   "id": "policy-list-is-empty-policy",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a(){}"
+    }
+   ],
+   "input": {
+    "policy": [
+     "src/"
+    ]
+   }
+  },
+  {
+   "id": "input-null-throws",
+   "tree": [],
+   "input": null
+  },
+  {
+   "id": "no-policy-default-deny",
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a(){}"
+    }
+   ],
+   "input": {
+    "task": "a"
+   }
+  },
+  {
+   "id": "symbol-file-outranks-plain-file",
+   "tree": [
+    {
+     "path": "a_nosym.md",
+     "content": "plain notes"
+    },
+    {
+     "path": "z.ts",
+     "content": "function zed() {}"
+    }
+   ],
+   "input": {
+    "task": "unrelated words here"
+   }
+  }
+ ],
+ "guard": [
+  {
+   "id": "guard-default-sequence",
+   "steps": [
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-list ."
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-list ."
+     },
+     "result": {
+      "ok": true
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-write-b64 a.ts"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-write-b64 a.ts"
+     },
+     "result": {
+      "ok": true
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-submit"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-read a.ts"
+     },
+     "result": {
+      "ok": true
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-submit"
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard-mutation-before-observation",
+   "steps": [
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-replace-b64 x"
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard-require-false-allows-mutation",
+   "options": {
+    "requireObservationBeforeMutation": false
+   },
+   "steps": [
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-write-b64 x"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-write-b64 x"
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard-require-null-disabled",
+   "options": {
+    "requireObservationBeforeMutation": null
+   },
+   "steps": [
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-write-b64 x"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-write-b64 x"
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard-mutation-limit",
+   "options": {
+    "maxMutations": 1
+   },
+   "steps": [
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-list"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-list"
+     },
+     "result": {
+      "ok": true
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-write-b64 a"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-write-b64 a"
+     },
+     "result": {
+      "ok": true
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-write-b64 b"
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard-max-null-throws-at-first-mutation",
+   "options": {
+    "maxMutations": null
+   },
+   "steps": [
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-list"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-list"
+     },
+     "result": {
+      "ok": true
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-write-b64 a"
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard-failed-results-not-counted",
+   "steps": [
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-list"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-list"
+     },
+     "result": {
+      "ok": false
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-write-b64 a"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-write-b64 a"
+     },
+     "result": {
+      "ok": false
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-submit"
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard-result-null-counts-as-ok",
+   "steps": [
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-read a"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-read a"
+     },
+     "result": null
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-write-b64 a"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-write-b64 a"
+     },
+     "result": {
+      "ok": "no"
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-search x"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-search x"
+     },
+     "result": {
+      "ok": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard-post-mutation-observation-required",
+   "steps": [
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-read a"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-read a"
+     },
+     "result": {
+      "ok": true
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-write-b64 a"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-write-b64 a"
+     },
+     "result": {
+      "ok": true
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "  smag-submit  "
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard-whitespace-command-and-undefined-action",
+   "steps": [
+    {
+     "op": "before",
+     "action": {
+      "command": "   smag-list   foo"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "   smag-list   foo"
+     },
+     "result": {
+      "ok": true
+     }
+    },
+    {
+     "op": "before",
+     "action": {}
+    },
+    {
+     "op": "before",
+     "action": null
+    }
+   ]
+  },
+  {
+   "id": "guard-other-command-is-recorded",
+   "steps": [
+    {
+     "op": "before",
+     "action": {
+      "command": "ls -la"
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-unknown"
+     }
+    }
+   ]
+  },
+  {
+   "id": "guard-reset-after-second-mutation",
+   "steps": [
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-read a"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-read a"
+     },
+     "result": {
+      "ok": true
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-write-b64 a"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-write-b64 a"
+     },
+     "result": {
+      "ok": true
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-read a"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-read a"
+     },
+     "result": {
+      "ok": true
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-write-b64 b"
+     }
+    },
+    {
+     "op": "after",
+     "action": {
+      "command": "smag-write-b64 b"
+     },
+     "result": {
+      "ok": true
+     }
+    },
+    {
+     "op": "before",
+     "action": {
+      "command": "smag-submit"
+     }
+    }
+   ]
+  }
+ ]
+}

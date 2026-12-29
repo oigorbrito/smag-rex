@@ -1,0 +1,64 @@
+{
+  "exit": ["PASS", "PENDING_APPROVAL", "RUNTIME_FAILED", "FAILED_ACCEPTANCE", "UNSATISFIED", "BLOCKED_BASE_DRIFT", "BLOCKED", "BLOCKED_DEPENDENCY", "UNKNOWN", "pass", null],
+  "discovered": [
+    {"id": "codex", "status": "READY", "version": "0.9.1"},
+    {"id": "mini-swe", "status": "NOT_INSTALLED", "reason": "python missing"},
+    {"id": "swe-agent", "status": "BLOCKED"},
+    {"id": "agy", "status": "READY"}
+  ],
+  "resolve": [
+    {"name": "ready-executor", "id": "codex"},
+    {"name": "unknown-executor", "id": "nope"},
+    {"name": "not-installed-with-reason", "id": "mini-swe"},
+    {"name": "blocked-without-reason", "id": "swe-agent"}
+  ],
+  "select": [
+    {"name": "preferred-ready", "preferred": "agy"},
+    {"name": "no-preference-takes-first-ready", "preferred": null},
+    {"name": "empty-preference-is-no-preference", "preferred": ""},
+    {"name": "preferred-not-ready", "preferred": "mini-swe"}
+  ],
+  "selection": [
+    {"name": "no-route-no-executor", "explicitExecutor": null, "routingMetadata": {}},
+    {"name": "explicit-executor-routed", "explicitExecutor": "codex", "routingMetadata": {}},
+    {"name": "explicit-unavailable-routed", "explicitExecutor": "mini-swe", "routingMetadata": {}},
+    {"name": "explicit-unknown-routed", "explicitExecutor": "not-real", "routingMetadata": {}}
+  ],
+  "builder": [
+    {"name": "mini-swe-full-config",
+     "executor": {"id": "mini-swe", "version": "0.1.0", "command": "/usr/bin/python3"}, "runtime": {},
+     "config": {"miniSwe": {"provider": "ollama", "model": "llama3", "modelConfig": {"temperature": 0},
+       "providerEnvironmentKeys": ["OLLAMA_HOST", "OLLAMA_HOST"], "python": "/venv/bin/python",
+       "allowedCommands": ["ls"], "commandTimeoutMs": 5000, "sensitiveEnvironmentKeys": ["TOKEN_X"]}}},
+    {"name": "mini-swe-defaults-model-from-env-no-version",
+     "executor": {"id": "mini-swe"}, "runtime": {}, "config": {}, "env": {"SMAG_MINI_SWE_MODEL": "env-mini"}},
+    {"name": "mini-swe-null-model-falls-back-to-env",
+     "executor": {"id": "mini-swe", "version": "0.2.0"}, "runtime": {}, "config": {"miniSwe": {"model": null}},
+     "env": {"SMAG_MINI_SWE_MODEL": "env-mini-2"}},
+    {"name": "mini-swe-secret-in-model-config-refused",
+     "executor": {"id": "mini-swe"}, "runtime": {}, "config": {"miniSwe": {"modelConfig": {"opts": {"apiKey": "x"}}}}},
+    {"name": "mini-swe-secret-key-case-insensitive-refused",
+     "executor": {"id": "mini-swe"}, "runtime": {}, "config": {"miniSwe": {"modelConfig": {"Access_Token": "x"}}}},
+    {"name": "mini-swe-array-secret-path",
+     "executor": {"id": "mini-swe"}, "runtime": {}, "config": {"miniSwe": {"modelConfig": {"list": [{"password": "p"}]}}}},
+    {"name": "mini-swe-invalid-provider-keys-refused",
+     "executor": {"id": "mini-swe"}, "runtime": {}, "config": {"miniSwe": {"providerEnvironmentKeys": [" "]}}},
+    {"name": "mini-swe-provider-keys-not-array-refused",
+     "executor": {"id": "mini-swe"}, "runtime": {}, "config": {"miniSwe": {"providerEnvironmentKeys": "OLLAMA_HOST"}}},
+    {"name": "swe-agent-runtime-overrides-config",
+     "executor": {"id": "swe-agent", "version": "2.0"},
+     "runtime": {"model": "m1", "provider": "p1", "command": "/rt/python"},
+     "config": {"sweAgent": {"python": "/cfg/python", "apiBase": "http://x:1", "callLimit": 3, "processTimeoutMs": 1000}}},
+    {"name": "swe-agent-defaults-from-env-and-pins",
+     "executor": {"id": "swe-agent"}, "runtime": {}, "config": {}, "env": {"SMAG_SWE_AGENT_MODEL": "env-swe"}},
+    {"name": "smag-native-refused",
+     "executor": {"id": "smag-native", "version": "1"}, "runtime": {}, "config": {}},
+    {"name": "codex-process-identity-from-runtime",
+     "executor": {"id": "codex", "name": "Codex", "version": "0.9.1", "command": "codex"},
+     "runtime": {"provider": "openai", "model": "gpt", "command": "codex"}, "config": {}},
+    {"name": "process-version-empty-kept-unknown-only-when-missing",
+     "executor": {"id": "opencode", "name": "OpenCode", "version": ""}, "runtime": {}, "config": {}},
+    {"name": "process-without-version-is-unknown",
+     "executor": {"id": "opencode", "name": "OpenCode"}, "runtime": {}, "config": {}}
+  ]
+}

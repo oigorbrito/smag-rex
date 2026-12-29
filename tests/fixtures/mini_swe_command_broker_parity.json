@@ -1,0 +1,1200 @@
+{
+ "generator": "mini-swe-command-broker.mjs over the ported capability boundary (environment PATH fixed)",
+ "scenarios": [
+  {
+   "id": "parse:\"a b\"",
+   "outcome": {
+    "kind": "resolved",
+    "value": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "id": "parse:\"  a   b  \"",
+   "outcome": {
+    "kind": "resolved",
+    "value": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "id": "parse:\"\\\"a b\\\" c\"",
+   "outcome": {
+    "kind": "resolved",
+    "value": [
+     "a b",
+     "c"
+    ]
+   }
+  },
+  {
+   "id": "parse:\"'a\\\\'b'\"",
+   "outcome": {
+    "kind": "rejected",
+    "message": "unterminated quote in command"
+   }
+  },
+  {
+   "id": "parse:\"a\\\"b\\\"c\"",
+   "outcome": {
+    "kind": "resolved",
+    "value": [
+     "abc"
+    ]
+   }
+  },
+  {
+   "id": "parse:\"''\"",
+   "outcome": {
+    "kind": "resolved",
+    "value": []
+   }
+  },
+  {
+   "id": "parse:\"a\\\\ b\"",
+   "outcome": {
+    "kind": "resolved",
+    "value": [
+     "a b"
+    ]
+   }
+  },
+  {
+   "id": "parse:\"x y\"",
+   "outcome": {
+    "kind": "resolved",
+    "value": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "id": "parse:\"x﻿y\"",
+   "outcome": {
+    "kind": "resolved",
+    "value": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "id": "parse:\"x​y\"",
+   "outcome": {
+    "kind": "resolved",
+    "value": [
+     "x​y"
+    ]
+   }
+  },
+  {
+   "id": "parse:\"a\\\\\"",
+   "outcome": {
+    "kind": "rejected",
+    "message": "unterminated escape in command"
+   }
+  },
+  {
+   "id": "parse:\"\\\"abc\"",
+   "outcome": {
+    "kind": "rejected",
+    "message": "unterminated quote in command"
+   }
+  },
+  {
+   "id": "parse:\"x\\t\\ny\"",
+   "outcome": {
+    "kind": "resolved",
+    "value": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "id": "parse:\"\\u001cx\\u001dy\"",
+   "outcome": {
+    "kind": "resolved",
+    "value": [
+     "\u001cx\u001dy"
+    ]
+   }
+  },
+  {
+   "id": "request-missing-command",
+   "request": {},
+   "outcome": {
+    "kind": "rejected",
+    "message": "mini-swe command must be a non-empty string"
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "command-blank",
+   "request": {
+    "command": "   \t"
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "mini-swe command must be a non-empty string"
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "command-not-string",
+   "request": {
+    "command": 5
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "mini-swe command must be a non-empty string"
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "cwd-override-refused",
+   "request": {
+    "command": "cat a.txt",
+    "cwd": "sub"
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "mini-swe command cwd override is not authorized"
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "cwd-dot-allowed",
+   "request": {
+    "command": "cat a.txt",
+    "cwd": "."
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "command": "cat",
+     "args": [
+      "a.txt"
+     ],
+     "stdout": "alpha\nbeta\n",
+     "stderr": ""
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "compound-semicolon",
+   "request": {
+    "command": "echo a; rm -rf x"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "echo a; rm -rf x",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "compound shell syntax is not authorized"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "compound-dollar",
+   "request": {
+    "command": "echo $HOME"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "echo $HOME",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "compound shell syntax is not authorized"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "compound-backtick",
+   "request": {
+    "command": "echo `id`"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "echo `id`",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "compound shell syntax is not authorized"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "compound-pipe",
+   "request": {
+    "command": "cat a.txt | cat"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "cat a.txt | cat",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "compound shell syntax is not authorized"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "compound-newline",
+   "request": {
+    "command": "echo a\nb"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "echo a\nb",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "compound shell syntax is not authorized"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "compound-brace",
+   "request": {
+    "command": "echo {x}"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "echo {x}",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "compound shell syntax is not authorized"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "unterminated-quote",
+   "request": {
+    "command": "echo \"abc"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "echo \"abc",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "unterminated quote in command"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "unterminated-escape",
+   "request": {
+    "command": "echo abc\\"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "echo abc\\",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "unterminated escape in command"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "only-quotes-empty",
+   "request": {
+    "command": "''"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "''",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "empty command"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "not-allowlisted",
+   "request": {
+    "command": "rm a.txt"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "rm a.txt",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "command is not allowlisted: rm"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "escape-dotdot-arg",
+   "request": {
+    "command": "cat ../secret"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "cat ../secret",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "argument may escape staging workspace: ../secret"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "escape-absolute-arg",
+   "request": {
+    "command": "cat /etc/hostname"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "cat /etc/hostname",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "argument may escape staging workspace: /etc/hostname"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "escape-embedded-dotdot",
+   "request": {
+    "command": "cat sub/../a.txt"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "cat sub/../a.txt",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "argument may escape staging workspace: sub/../a.txt"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "escape-drive-letter",
+   "request": {
+    "command": "cat C:/x"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "cat C:/x",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "argument may escape staging workspace: C:/x"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "escape-file-url",
+   "request": {
+    "command": "cat file:///etc/x"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "cat file:///etc/x",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "argument may escape staging workspace: file:///etc/x"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "allowlisted-cat",
+   "request": {
+    "command": "cat a.txt"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "command": "cat",
+     "args": [
+      "a.txt"
+     ],
+     "stdout": "alpha\nbeta\n",
+     "stderr": ""
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "allowlisted-quoted-arg",
+   "request": {
+    "command": "echo \"two words\" 'x y'"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "command": "echo",
+     "args": [
+      "two words",
+      "x y"
+     ],
+     "stdout": "two words x y\n",
+     "stderr": ""
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "allowlisted-missing-file",
+   "request": {
+    "command": "cat missing.txt"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "cat",
+     "args": [
+      "missing.txt"
+     ],
+     "code": 1,
+     "kind": "failed",
+     "stdout": "",
+     "stderr": "cat: missing.txt: No such file or directory\n",
+     "error": "Command failed: cat missing.txt\ncat: missing.txt: No such file or directory\n"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "timeout-clamped-to-max",
+   "request": {
+    "command": "sleep 3",
+    "timeoutMs": 99999
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "sleep",
+     "args": [
+      "3"
+     ],
+     "code": null,
+     "kind": "timeout",
+     "stdout": "",
+     "stderr": "",
+     "error": "Command failed: sleep 3\n"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "timeout-zero-floored",
+   "request": {
+    "command": "sleep 3",
+    "timeoutMs": 0
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "sleep",
+     "args": [
+      "3"
+     ],
+     "code": null,
+     "kind": "timeout",
+     "stdout": "",
+     "stderr": "",
+     "error": "Command failed: sleep 3\n"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "timeout-string-ignored",
+   "request": {
+    "command": "echo hi",
+    "timeoutMs": "50"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "command": "echo",
+     "args": [
+      "hi"
+     ],
+     "stdout": "hi\n",
+     "stderr": ""
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-list-default",
+   "request": {
+    "command": "smag-list"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": ".",
+     "items": [
+      "F a.txt",
+      "D sub",
+      "F sub/b.txt"
+     ],
+     "truncated": false
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-list-depth-prefix",
+   "request": {
+    "command": "smag-list . 1abc"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": ".",
+     "items": [
+      "F a.txt",
+      "D sub",
+      "F sub/b.txt"
+     ],
+     "truncated": false
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-list-depth-too-big",
+   "request": {
+    "command": "smag-list . 9"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "smag-list",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "smag-list depth must be an integer between 0 and 8"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-list-depth-nan",
+   "request": {
+    "command": "smag-list . x"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "smag-list",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "smag-list depth must be an integer between 0 and 8"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-read-lines",
+   "request": {
+    "command": "smag-read a.txt 1 1"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": "a.txt",
+     "start_line": 1,
+     "end_line": 1,
+     "total_lines": 3,
+     "content": "alpha"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-read-no-path",
+   "request": {
+    "command": "smag-read"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "smag-read",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "smag-read requires a path"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-read-start-zero",
+   "request": {
+    "command": "smag-read a.txt 0"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "smag-read",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "smag-read start line must be a positive integer"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-read-end-bad",
+   "request": {
+    "command": "smag-read a.txt 1 x"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "smag-read",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "smag-read end line must be a positive integer"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-read-missing-file",
+   "request": {
+    "command": "smag-read nope.txt"
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "ENOENT: no such file or directory, realpath '<WS>/nope.txt'"
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-search",
+   "request": {
+    "command": "smag-search YmV0"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "matches": [
+      {
+       "path": "a.txt",
+       "line": 2,
+       "text": "beta"
+      }
+     ],
+     "truncated": false
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-write",
+   "request": {
+    "command": "smag-write-b64 new/x.txt aGVsbG8K"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": "new/x.txt",
+     "bytes": 6
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "new/",
+    "new/x.txt = \"hello\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-replace",
+   "request": {
+    "command": "smag-replace-b64 a.txt YmV0YQ== QkVUQQ=="
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "path": "a.txt",
+     "replacements": 1
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nBETA\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-replace-absent",
+   "request": {
+    "command": "smag-replace-b64 a.txt emV0YQ== eA=="
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "old_text not found"
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-submit-summary",
+   "request": {
+    "command": "smag-submit ZG9uZQ=="
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "output": "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\ndone",
+     "returncode": 0
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-submit-bare",
+   "request": {
+    "command": "smag-submit"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "output": "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n",
+     "returncode": 0
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-submit-two-args",
+   "request": {
+    "command": "smag-submit AAAA BBBB"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "smag-submit",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "smag-submit accepts at most one base64 summary"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-bad-base64-length",
+   "request": {
+    "command": "smag-write-b64 x.txt abc"
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "invalid base64 payload"
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-bad-base64-middle-pad",
+   "request": {
+    "command": "smag-submit A==="
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "invalid base64 payload"
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "virtual-unknown",
+   "request": {
+    "command": "smag-delete a.txt"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "command": "smag-delete",
+     "args": [],
+     "code": null,
+     "kind": "denied",
+     "stdout": "",
+     "stderr": "",
+     "error": "unknown SMAG virtual command: smag-delete"
+    }
+   },
+   "workspaceAfter": [
+    "a.txt = \"alpha\\nbeta\\n\"",
+    "sub/",
+    "sub/b.txt = \"bravo\\n\""
+   ]
+  },
+  {
+   "id": "isolated-runner-missing",
+   "outcome": {
+    "kind": "rejected",
+    "message": "isolated mini-swe broker requires runner"
+   },
+   "runnerCalls": []
+  },
+  {
+   "id": "isolated-attestation-missing",
+   "outcome": {
+    "kind": "rejected",
+    "message": "isolated mini-swe broker requires isolation attestation"
+   },
+   "runnerCalls": []
+  },
+  {
+   "id": "isolated-evidence-asserted",
+   "outcome": {
+    "kind": "rejected",
+    "message": "mini-swe isolated shell requires executed/measured isolation evidence"
+   },
+   "runnerCalls": []
+  },
+  {
+   "id": "isolated-network-missing",
+   "outcome": {
+    "kind": "rejected",
+    "message": "mini-swe isolated shell requires isolation capability: network"
+   },
+   "runnerCalls": []
+  },
+  {
+   "id": "isolated-credentials-string",
+   "outcome": {
+    "kind": "rejected",
+    "message": "mini-swe isolated shell requires isolation capability: credentials"
+   },
+   "runnerCalls": []
+  },
+  {
+   "id": "isolated-run",
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "echoed": "pytest -q"
+    }
+   },
+   "runnerCalls": [
+    {
+     "command": "pytest -q",
+     "workspaceRoot": "/w",
+     "cwd": ".",
+     "timeoutMs": 30000,
+     "network": "deny",
+     "credentials": "filtered"
+    }
+   ]
+  },
+  {
+   "id": "isolated-cwd-refused",
+   "outcome": {
+    "kind": "rejected",
+    "message": "mini-swe command cwd override is not authorized"
+   },
+   "runnerCalls": []
+  },
+  {
+   "id": "isolated-blank-command",
+   "outcome": {
+    "kind": "rejected",
+    "message": "mini-swe command must be a non-empty string"
+   },
+   "runnerCalls": []
+  }
+ ]
+}

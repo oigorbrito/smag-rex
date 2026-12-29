@@ -1,0 +1,1062 @@
+[
+ {
+  "id": "ctx-basic",
+  "op": "context",
+  "input": {
+   "workUnitId": " wu-1 ",
+   "baselineIdentity": {
+    "head": "abc",
+    "fingerprint": "f"
+   },
+   "policy": {
+    "allow": [
+     "a"
+    ]
+   }
+  }
+ },
+ {
+  "id": "ctx-baseline-not-object",
+  "op": "context",
+  "input": {
+   "workUnitId": "w",
+   "baselineIdentity": "str",
+   "policy": null
+  }
+ },
+ {
+  "id": "ctx-baseline-partial",
+  "op": "context",
+  "input": {
+   "workUnitId": "w",
+   "baselineIdentity": {
+    "head": "x"
+   }
+  }
+ },
+ {
+  "id": "ctx-no-policy",
+  "op": "context",
+  "input": {
+   "workUnitId": "w",
+   "baselineIdentity": {
+    "head": "x",
+    "fingerprint": "y"
+   }
+  }
+ },
+ {
+  "id": "ctx-changes-absent",
+  "op": "context",
+  "input": {
+   "workUnitId": "w"
+  }
+ },
+ {
+  "id": "ctx-changes-null",
+  "op": "context",
+  "input": {
+   "workUnitId": "w",
+   "auditedChanges": null
+  }
+ },
+ {
+  "id": "ctx-changes-nonarray",
+  "op": "context",
+  "input": {
+   "workUnitId": "w",
+   "auditedChanges": "x"
+  }
+ },
+ {
+  "id": "ctx-changes-wrapped",
+  "op": "context",
+  "input": {
+   "workUnitId": "w",
+   "auditedChanges": [
+    {
+     "change": {
+      "kind": "modified",
+      "path": "a",
+      "extra": 1
+     }
+    },
+    {
+     "kind": "renamed",
+     "oldPath": "o",
+     "newPath": "n"
+    },
+    null,
+    {
+     "change": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "ctx-workunit-blank",
+  "op": "context",
+  "input": {
+   "workUnitId": "   "
+  }
+ },
+ {
+  "id": "ctx-workunit-number",
+  "op": "context",
+  "input": {
+   "workUnitId": 5
+  }
+ },
+ {
+  "id": "ev-not-required",
+  "op": "evaluate",
+  "approval": {},
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-not-required-promotion-kind",
+  "op": "evaluate",
+  "approval": {
+   "kind": "promotion"
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-required-no-kind-no-grant",
+  "op": "evaluate",
+  "approval": {
+   "required": true
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-required-true-string",
+  "op": "evaluate",
+  "approval": {
+   "required": "true"
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-unsupported-kind",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "kind": "deploy"
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-pending-promotion",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "kind": "promotion"
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-grant-string",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": "x"
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-grant-array",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": []
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-grant-missing-identity",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-grant-blank-approvalid",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "  ",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-promotion-missing-diff",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "kind": "promotion",
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-valid-execution",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-valid-promotion",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "kind": "promotion",
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z",
+    "diffHashSha256": "D"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-approved-equal-now",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2026-01-01T00:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-approved-future",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2026-06-01T00:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-approvedat-invalid",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "not a date"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-expires-invalid",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z",
+    "expiresAt": "later"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-expired",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z",
+    "expiresAt": "2025-12-31T23:59:59Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-expires-equal-now",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z",
+    "expiresAt": "2026-01-01T00:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-expires-null",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z",
+    "expiresAt": null
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-expires-future",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z",
+    "expiresAt": "2027-01-01T00:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-mismatch-workunit",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "other",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-mismatch-baseline-policy",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "X",
+    "policyHashSha256": "Y",
+    "approvedAt": "2025-12-31T00:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-promotion-diff-mismatch",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "kind": "promotion",
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z",
+    "diffHashSha256": "Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-execution-ignores-diff",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z",
+    "diffHashSha256": "Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-context-without-diff-promotion",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "kind": "promotion",
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z",
+    "diffHashSha256": "D"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": null
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-now-nan",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": {
+    "$num": "NaN"
+   }
+  }
+ },
+ {
+  "id": "ev-now-string",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": "2026"
+  }
+ },
+ {
+  "id": "ev-now-absent-past-grant",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2020-01-01T00:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {}
+ },
+ {
+  "id": "ev-dateparse-rfc2822",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "Tue, 30 Dec 2025 00:00:00 GMT"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-dateparse-day-overflow",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-02-30T00:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-dateparse-date-only",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-dateparse-expanded-year",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "+002025-12-31T00:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-dateparse-offset",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T01:00:00+01:00"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-dateparse-fraction",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00.500Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-dateparse-year-only",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-dateparse-hour-24",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T24:00:00Z"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "ev-dateparse-no-offset-local",
+  "op": "evaluate",
+  "approval": {
+   "required": true,
+   "grant": {
+    "approvalId": "a1",
+    "approverIdentity": "who",
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "approvedAt": "2025-12-31T00:00:00"
+   }
+  },
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  },
+  "options": {
+   "now": 1767225600000
+  }
+ },
+ {
+  "id": "grant-execution",
+  "op": "grant",
+  "input": {
+   "approvalId": " a ",
+   "approverIdentity": "who",
+   "context": {
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "diffHashSha256": "D"
+   },
+   "approvedAt": "2025-12-31T00:00:00Z"
+  }
+ },
+ {
+  "id": "grant-promotion",
+  "op": "grant",
+  "input": {
+   "kind": "promotion",
+   "approvalId": "a",
+   "approverIdentity": "who",
+   "context": {
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "diffHashSha256": "D"
+   },
+   "approvedAt": "2025-12-31T00:00:00Z",
+   "expiresAt": "2027-01-01T00:00:00Z"
+  }
+ },
+ {
+  "id": "grant-promotion-no-diff",
+  "op": "grant",
+  "input": {
+   "kind": "promotion",
+   "approvalId": "a",
+   "approverIdentity": "who",
+   "context": {
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "diffHashSha256": null
+   },
+   "approvedAt": "x"
+  }
+ },
+ {
+  "id": "grant-no-context",
+  "op": "grant",
+  "input": {
+   "approvalId": "a",
+   "approverIdentity": "who"
+  }
+ },
+ {
+  "id": "grant-blank-identity",
+  "op": "grant",
+  "input": {
+   "approvalId": "a",
+   "approverIdentity": " ",
+   "context": {
+    "workUnitId": "wu",
+    "baselineHashSha256": "B",
+    "policyHashSha256": "P",
+    "diffHashSha256": "D"
+   },
+   "approvedAt": "x"
+  }
+ },
+ {
+  "id": "binding-full",
+  "op": "binding",
+  "context": {
+   "workUnitId": "wu",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P",
+   "diffHashSha256": "D"
+  }
+ },
+ {
+  "id": "binding-no-diff",
+  "op": "binding",
+  "context": {
+   "workUnitId": "w",
+   "baselineHashSha256": "B",
+   "policyHashSha256": "P"
+  }
+ }
+]

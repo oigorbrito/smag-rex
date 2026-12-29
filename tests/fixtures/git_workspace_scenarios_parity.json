@@ -1,0 +1,339 @@
+{
+ "generator": "git.mjs (runGit via process.mjs minimal env) on real git 2.43.0 repositories",
+ "rows": [
+  {
+   "id": "list-clean",
+   "results": [
+    {
+     "value": []
+    }
+   ],
+   "src": {
+    ".git": "dir",
+    "a.txt": "file:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7:-"
+   },
+   "dst": {}
+  },
+  {
+   "id": "list-mixed",
+   "results": [
+    {
+     "value": [
+      {
+       "kind": "modified",
+       "status": " M",
+       "path": "a.txt"
+      },
+      {
+       "kind": "deleted",
+       "status": " D",
+       "path": "b.txt"
+      },
+      {
+       "kind": "untracked",
+       "status": "??",
+       "path": "c.txt"
+      }
+     ]
+    }
+   ],
+   "src": {
+    ".git": "dir",
+    "a.txt": "file:7f8b1dfc466b6249f06cbe55c9174df2578e7754da793fded244ef5cba2a38f1:-",
+    "c.txt": "file:7aa7a5359173d05b63cfd682e3c38487f3cb4f7f1d60659fe59fab1505977d4c:-"
+   },
+   "dst": {}
+  },
+  {
+   "id": "list-staged-rename-add",
+   "results": [
+    {
+     "value": [
+      {
+       "kind": "added",
+       "status": "A ",
+       "path": "new.txt"
+      },
+      {
+       "kind": "renamed",
+       "status": "R ",
+       "oldPath": "renamed.txt",
+       "newPath": "a.txt"
+      }
+     ]
+    }
+   ],
+   "src": {
+    ".git": "dir",
+    "new.txt": "file:a4fb621495a0122493b2203591c448903c472e306a1ede54fabad829e01075c0:-",
+    "renamed.txt": "file:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7:-"
+   },
+   "dst": {}
+  },
+  {
+   "id": "list-not-a-repo",
+   "results": [
+    {
+     "error": "fatal: not a git repository (or any of the parent directories): .git"
+    }
+   ],
+   "src": {
+    "a.txt": "file:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7:-"
+   },
+   "dst": {}
+  },
+  {
+   "id": "is-git-repo-true-false",
+   "results": [
+    {
+     "value": true
+    },
+    {
+     "value": false
+    }
+   ],
+   "src": {
+    ".git": "dir",
+    "a.txt": "file:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7:-"
+   },
+   "dst": {}
+  },
+  {
+   "id": "backup-git-then-list-via-index",
+   "results": [
+    {
+     "value": null
+    },
+    {
+     "value": []
+    },
+    {
+     "step": true
+    },
+    {
+     "value": [
+      {
+       "kind": "modified",
+       "status": " M",
+       "path": "a.txt"
+      },
+      {
+       "kind": "untracked",
+       "status": "??",
+       "path": "u.txt"
+      }
+     ]
+    },
+    {
+     "value": [
+      {
+       "kind": "modified",
+       "status": " M",
+       "path": "a.txt"
+      },
+      {
+       "kind": "untracked",
+       "status": "??",
+       "path": "u.txt"
+      }
+     ]
+    }
+   ],
+   "src": {
+    ".git": "dir",
+    ".gitignore": "file:4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97:-",
+    "a.txt": "file:aa0ccb800914024965b2918ce7292aee161d8d5b407d14e6f6329eb5bfc5f266:-",
+    "b.txt": "file:0263829989b6fd954f72baaf2fc64bc2e2f01d692d4de72986ea808f6e99813f:-",
+    "node_modules": "dir",
+    "node_modules/pkg": "dir",
+    "node_modules/pkg/x.js": "file:a6c7e3c5ddd823efc8b7a30853eabc152dac866843bd7a39dc4a29e0a0eb68b3:-",
+    "u.txt": "file:528eee7ba2c0adea12842fd3eab1088d4d8402d115182154b0baef559f2164f2:-"
+   },
+   "dst": {
+    ".git": "dir",
+    ".gitignore": "file:4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97:-",
+    "a.txt": "file:a28383342d525eed69e3b26766ec4b51dccaa5a904c9b8d83da06325920790ba:-",
+    "b.txt": "file:0263829989b6fd954f72baaf2fc64bc2e2f01d692d4de72986ea808f6e99813f:-",
+    "u.txt": "file:528eee7ba2c0adea12842fd3eab1088d4d8402d115182154b0baef559f2164f2:-"
+   }
+  },
+  {
+   "id": "backup-non-git-copies-tree",
+   "results": [
+    {
+     "value": null
+    },
+    {
+     "value": false
+    }
+   ],
+   "src": {
+    "d": "dir",
+    "d/e": "dir",
+    "d/e/f.txt": "file:64896f89fd11190013b70103e603a1c5826e56b7fb7d2197ab279b0690043599:-",
+    "run.sh": "file:86b0c5a1e2b73b08fd54c727f4458649ed9fe3ad1b6e8ac9460c070113509a1e:x",
+    "top.txt": "file:fe8edeeb98cc6d3b93cf2d57000254b84bd9eba34b4df7ce4b87db8b937b7703:-"
+   },
+   "dst": {
+    "d": "dir",
+    "d/e": "dir",
+    "d/e/f.txt": "file:64896f89fd11190013b70103e603a1c5826e56b7fb7d2197ab279b0690043599:-",
+    "run.sh": "file:86b0c5a1e2b73b08fd54c727f4458649ed9fe3ad1b6e8ac9460c070113509a1e:x",
+    "top.txt": "file:fe8edeeb98cc6d3b93cf2d57000254b84bd9eba34b4df7ce4b87db8b937b7703:-"
+   }
+  },
+  {
+   "id": "backup-smag-prefix-exact-copy",
+   "results": [
+    {
+     "value": null
+    }
+   ],
+   "src": {
+    ".git": "dir",
+    ".gitignore": "file:4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97:-",
+    "a.txt": "file:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7:-",
+    "node_modules": "dir",
+    "node_modules/pkg": "dir",
+    "node_modules/pkg/x.js": "file:a6c7e3c5ddd823efc8b7a30853eabc152dac866843bd7a39dc4a29e0a0eb68b3:-"
+   },
+   "dst": {
+    ".git": "dir",
+    ".gitignore": "file:4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97:-",
+    "a.txt": "file:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7:-",
+    "node_modules": "dir",
+    "node_modules/pkg": "dir",
+    "node_modules/pkg/x.js": "file:a6c7e3c5ddd823efc8b7a30853eabc152dac866843bd7a39dc4a29e0a0eb68b3:-"
+   }
+  },
+  {
+   "id": "backup-git-symlink-preserved",
+   "results": [
+    {
+     "value": null
+    }
+   ],
+   "src": {
+    ".git": "dir",
+    "a.txt": "file:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7:-",
+    "link": "link:a.txt"
+   },
+   "dst": {
+    ".git": "dir",
+    "a.txt": "file:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7:-",
+    "link": "link:a.txt"
+   }
+  },
+  {
+   "id": "backup-git-deleted-tracked-removed",
+   "results": [
+    {
+     "value": null
+    }
+   ],
+   "src": {
+    ".git": "dir",
+    "a.txt": "file:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7:-"
+   },
+   "dst": {
+    ".git": "dir",
+    "a.txt": "file:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7:-"
+   }
+  },
+  {
+   "id": "backup-git-no-origin-removed",
+   "results": [
+    {
+     "value": null
+    },
+    {
+     "out": "",
+     "code": 1
+    }
+   ],
+   "src": {
+    ".git": "dir",
+    "a.txt": "file:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7:-"
+   },
+   "dst": {
+    ".git": "dir",
+    "a.txt": "file:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7:-"
+   }
+  },
+  {
+   "id": "backup-git-origin-copied",
+   "results": [
+    {
+     "value": null
+    },
+    {
+     "out": "https://example.invalid/repo.git",
+     "code": 0
+    }
+   ],
+   "src": {
+    ".git": "dir",
+    "a.txt": "file:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7:-"
+   },
+   "dst": {
+    ".git": "dir",
+    "a.txt": "file:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7:-"
+   }
+  },
+  {
+   "id": "apply-promotion",
+   "results": [
+    {
+     "value": null
+    }
+   ],
+   "src": {
+    "a.txt": "file:77981ea7ac834d42c8597b6879cf9e934679a54e817b2cd2ef461160026d7714:-",
+    "new.txt": "file:9841f7cf70d5e5b5ad1f5fab17bf790857a7f03f366deba825e3daa32eebc81d:-",
+    "u": "dir",
+    "u/new.txt": "file:528eee7ba2c0adea12842fd3eab1088d4d8402d115182154b0baef559f2164f2:-"
+   },
+   "dst": {
+    "a.txt": "file:77981ea7ac834d42c8597b6879cf9e934679a54e817b2cd2ef461160026d7714:-",
+    "new.txt": "file:9841f7cf70d5e5b5ad1f5fab17bf790857a7f03f366deba825e3daa32eebc81d:-",
+    "t": "dir",
+    "u": "dir",
+    "u/new.txt": "file:528eee7ba2c0adea12842fd3eab1088d4d8402d115182154b0baef559f2164f2:-"
+   }
+  },
+  {
+   "id": "restore-directory-replaces",
+   "results": [
+    {
+     "value": null
+    }
+   ],
+   "src": {
+    "x": "dir",
+    "x/y.txt": "file:09204dbfbdb8fc121fb2a47988fe1a42a1981ac4e16ea4afc915e2d87b40d324:-"
+   },
+   "dst": {
+    "x": "dir",
+    "x/y.txt": "file:09204dbfbdb8fc121fb2a47988fe1a42a1981ac4e16ea4afc915e2d87b40d324:-"
+   }
+  },
+  {
+   "id": "copy-workspace-tree-linux",
+   "results": [
+    {
+     "value": null
+    }
+   ],
+   "src": {
+    "a": "dir",
+    "a/b.txt": "file:0263829989b6fd954f72baaf2fc64bc2e2f01d692d4de72986ea808f6e99813f:-",
+    "ln": "link:a/b.txt"
+   },
+   "dst": {
+    "a": "dir",
+    "a/b.txt": "file:0263829989b6fd954f72baaf2fc64bc2e2f01d692d4de72986ea808f6e99813f:-",
+    "ln": "link:a/b.txt"
+   }
+  }
+ ]
+}

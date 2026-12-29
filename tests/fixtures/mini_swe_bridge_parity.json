@@ -1,0 +1,475 @@
+{
+ "generator": "mini-swe-process-bridge.mjs",
+ "scenarios": [
+  {
+   "id": "readiness-ready",
+   "input": {
+    "bridge": {
+     "bridgePath": "<SIM>",
+     "environment": {
+      "SIM_MODE": "ready"
+     }
+    },
+    "op": "readiness",
+    "task": null,
+    "cancelAfterMs": null,
+    "abortAfterMs": null,
+    "settleMs": null
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "READY",
+     "version": "sim-0",
+     "model": "sim-model",
+     "mode": "restricted",
+     "allowedCommands": [
+      "ls"
+     ]
+    }
+   },
+   "events": []
+  },
+  {
+   "id": "run-success",
+   "input": {
+    "bridge": {
+     "bridgePath": "<SIM>",
+     "environment": {
+      "SIM_MODE": "ready"
+     }
+    },
+    "op": "execute",
+    "task": "fix it",
+    "cancelAfterMs": null,
+    "abortAfterMs": null,
+    "settleMs": null
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "SUBMITTED",
+     "exitStatus": "ok",
+     "submission": "patch",
+     "sessionId": "mini-swe-1798500267341-b73c7bd4c914f8",
+     "usage": {
+      "tokens": 5
+     },
+     "cost": 0.02
+    }
+   },
+   "events": []
+  },
+  {
+   "id": "run-action-roundtrip",
+   "input": {
+    "bridge": {
+     "bridgePath": "<SIM>",
+     "environment": {
+      "SIM_MODE": "action"
+     }
+    },
+    "op": "execute",
+    "task": "t",
+    "cancelAfterMs": null,
+    "abortAfterMs": null,
+    "settleMs": null
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "SUBMITTED",
+     "exitStatus": "ok",
+     "submission": "{\"id\": \"a1\", \"result\": {\"cwd\": \"/work\", \"echoed\": {\"command\": \"ls\"}, \"ok\": true}, \"type\": \"ACTION_RESULT\"}",
+     "sessionId": "mini-swe-1798500267369-400c558913497",
+     "usage": null,
+     "cost": "UNKNOWN_COST"
+    }
+   },
+   "events": [
+    {
+     "type": "AGENT_STEP",
+     "step": 1
+    },
+    {
+     "type": "MINI_SWE_ACTION_REQUESTED",
+     "action": {
+      "command": "ls"
+     }
+    },
+    {
+     "type": "MINI_SWE_ACTION_COMPLETED",
+     "result": {
+      "ok": true,
+      "echoed": {
+       "command": "ls"
+      },
+      "cwd": "/work"
+     }
+    }
+   ]
+  },
+  {
+   "id": "run-action-failure",
+   "input": {
+    "bridge": {
+     "bridgePath": "<SIM>",
+     "environment": {
+      "SIM_MODE": "action-fail"
+     }
+    },
+    "op": "execute",
+    "task": "t",
+    "cancelAfterMs": null,
+    "abortAfterMs": null,
+    "settleMs": null
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "FAILED",
+     "exitStatus": "ok",
+     "submission": "{\"error\": \"action refused\", \"id\": \"a1\", \"type\": \"ACTION_RESULT\"}",
+     "sessionId": "mini-swe-1798500267400-999bc4dd57221",
+     "usage": null,
+     "cost": "UNKNOWN_COST"
+    }
+   },
+   "events": [
+    {
+     "type": "AGENT_STEP",
+     "step": 1
+    },
+    {
+     "type": "MINI_SWE_ACTION_REQUESTED",
+     "action": {
+      "command": "ls"
+     }
+    },
+    {
+     "type": "MINI_SWE_ACTION_FAILED",
+     "error": "action refused"
+    }
+   ]
+  },
+  {
+   "id": "run-error-message",
+   "input": {
+    "bridge": {
+     "bridgePath": "<SIM>",
+     "environment": {
+      "SIM_MODE": "run-error"
+     }
+    },
+    "op": "execute",
+    "task": "t",
+    "cancelAfterMs": null,
+    "abortAfterMs": null,
+    "settleMs": null
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "boom"
+   },
+   "events": []
+  },
+  {
+   "id": "protocol-text-and-result",
+   "input": {
+    "bridge": {
+     "bridgePath": "<SIM>",
+     "environment": {
+      "SIM_MODE": "text"
+     }
+    },
+    "op": "execute",
+    "task": "t",
+    "cancelAfterMs": null,
+    "abortAfterMs": null,
+    "settleMs": null
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "SUBMITTED",
+     "exitStatus": "ok",
+     "submission": "p",
+     "sessionId": "mini-swe-1798500267456-65e5d8af263708",
+     "usage": {
+      "tokens": 3
+     },
+     "cost": 0.01
+    }
+   },
+   "events": [
+    {
+     "type": "MINI_SWE_PROTOCOL_TEXT",
+     "text": "not json here"
+    }
+   ]
+  },
+  {
+   "id": "stderr-is-observed",
+   "input": {
+    "bridge": {
+     "bridgePath": "<SIM>",
+     "environment": {
+      "SIM_MODE": "stderr"
+     }
+    },
+    "op": "execute",
+    "task": "t",
+    "cancelAfterMs": null,
+    "abortAfterMs": null,
+    "settleMs": null
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "SUBMITTED",
+     "exitStatus": "ok",
+     "submission": "p",
+     "sessionId": "mini-swe-1798500267484-5dd9b727a22ce",
+     "usage": null,
+     "cost": "UNKNOWN_COST"
+    }
+   },
+   "events": [
+    {
+     "type": "MINI_SWE_STDERR",
+     "text": "warn line\n"
+    }
+   ]
+  },
+  {
+   "id": "orphan-action-no-run",
+   "input": {
+    "bridge": {
+     "bridgePath": "<SIM>",
+     "environment": {
+      "SIM_MODE": "orphan-action"
+     }
+    },
+    "op": "readiness",
+    "task": null,
+    "cancelAfterMs": null,
+    "abortAfterMs": null,
+    "settleMs": 300
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "READY",
+     "version": "sim-0",
+     "model": "sim-model",
+     "mode": "restricted",
+     "allowedCommands": [
+      "ls"
+     ]
+    }
+   },
+   "events": []
+  },
+  {
+   "id": "cancel-during-run",
+   "input": {
+    "bridge": {
+     "bridgePath": "<SIM>",
+     "environment": {
+      "SIM_MODE": "hang"
+     }
+    },
+    "op": "execute",
+    "task": "t",
+    "cancelAfterMs": 200,
+    "abortAfterMs": null,
+    "settleMs": null
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "CANCELLED",
+     "usage": null,
+     "cost": "UNKNOWN_COST"
+    }
+   },
+   "events": []
+  },
+  {
+   "id": "abort-signal-during-run",
+   "input": {
+    "bridge": {
+     "bridgePath": "<SIM>",
+     "environment": {
+      "SIM_MODE": "hang"
+     }
+    },
+    "op": "execute",
+    "task": "t",
+    "cancelAfterMs": null,
+    "abortAfterMs": 200,
+    "settleMs": null
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "CANCELLED",
+     "usage": null,
+     "cost": "UNKNOWN_COST"
+    }
+   },
+   "events": []
+  },
+  {
+   "id": "env-filter-drops-unlisted-secret",
+   "input": {
+    "bridge": {
+     "bridgePath": "<SIM>",
+     "environment": {
+      "SIM_MODE": "env-report",
+      "OPENAI_API_KEY": "k-1"
+     }
+    },
+    "op": "execute",
+    "task": "t",
+    "cancelAfterMs": null,
+    "abortAfterMs": null,
+    "settleMs": null
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "SUBMITTED",
+     "exitStatus": "ok",
+     "submission": "{\"hasOpenAIKey\": false}",
+     "sessionId": "mini-swe-1798500268245-ec32d6d54a71f",
+     "usage": null,
+     "cost": "UNKNOWN_COST"
+    }
+   },
+   "events": []
+  },
+  {
+   "id": "env-filter-keeps-listed-secret",
+   "input": {
+    "bridge": {
+     "bridgePath": "<SIM>",
+     "environment": {
+      "SIM_MODE": "env-report",
+      "OPENAI_API_KEY": "k-1"
+     },
+     "providerEnvironmentKeys": [
+      "OPENAI_API_KEY"
+     ]
+    },
+    "op": "execute",
+    "task": "t",
+    "cancelAfterMs": null,
+    "abortAfterMs": null,
+    "settleMs": null
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "SUBMITTED",
+     "exitStatus": "ok",
+     "submission": "{\"hasOpenAIKey\": true}",
+     "sessionId": "mini-swe-1798500268274-5b79ecf255dd",
+     "usage": null,
+     "cost": "UNKNOWN_COST"
+    }
+   },
+   "events": []
+  },
+  {
+   "id": "real-bridge-library-missing",
+   "input": {
+    "bridge": {
+     "bridgePath": "<REAL>"
+    },
+    "op": "readiness",
+    "task": null,
+    "cancelAfterMs": null,
+    "abortAfterMs": null,
+    "settleMs": null
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "mini-swe-agent unavailable: No module named 'minisweagent'"
+   },
+   "events": []
+  },
+  {
+   "id": "rejects-secret-in-model-config",
+   "input": {
+    "bridge": {
+     "bridgePath": "<SIM>",
+     "modelConfig": {
+      "api_key": "x"
+     }
+    },
+    "op": "build",
+    "task": null,
+    "cancelAfterMs": null,
+    "abortAfterMs": null,
+    "settleMs": null
+   },
+   "outcome": {
+    "kind": "constructor-throws",
+    "message": "mini-swe modelConfig must not contain secrets: api_key"
+   },
+   "events": []
+  },
+  {
+   "id": "spawn-failure-then-interpreter-appears",
+   "input": {
+    "bridge": {
+     "python": "<LATE_DIR>/py",
+     "bridgePath": "<SIM>"
+    },
+    "op": "readiness-late-interpreter",
+    "task": null,
+    "cancelAfterMs": null,
+    "abortAfterMs": null,
+    "settleMs": null
+   },
+   "outcome": {
+    "kind": "two-attempts",
+    "first": {
+     "kind": "rejected",
+     "message": "spawn <LATE_DIR>/py ENOENT"
+    },
+    "second": {
+     "kind": "rejected",
+     "message": "spawn <LATE_DIR>/py ENOENT"
+    }
+   },
+   "events": [],
+   "divergence": {
+    "id": "spawn-failure-is-cached",
+    "adr": "ADR-0007",
+    "source": "after a spawn failure the source keeps the rejected readiness; the second attempt never spawns",
+    "port": "the port clears the failed state and spawns again once the interpreter exists",
+    "portOutcome": {
+     "kind": "two-attempts",
+     "first": {
+      "kind": "rejected",
+      "message": "spawn <LATE_DIR>/py ENOENT"
+     },
+     "second": {
+      "kind": "resolved",
+      "value": {
+       "status": "READY",
+       "version": "sim-0",
+       "model": "sim-model",
+       "mode": "restricted",
+       "allowedCommands": [
+        "ls"
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "source": "smag-governance/src/git.mjs getGitBaseline (verbatim, real git repositories)",
+ "note": "Records drift decisions and whether an unborn repository throws. Fingerprint values are not compared (commit hashes vary). Scenarios with a 'divergence' field: expect holds the source value, divergence.canonicalDrift the canonical one (ADR-0004).",
+ "scenarios": [
+  {
+   "name": "clean-no-change",
+   "pre": [],
+   "ops": [],
+   "expect": {
+    "throws": false,
+    "drift": false,
+    "headChanged": false
+   }
+  },
+  {
+   "name": "tracked-edit",
+   "pre": [],
+   "ops": [
+    [
+     "w",
+     "src/a.ts",
+     "b"
+    ]
+   ],
+   "expect": {
+    "throws": false,
+    "drift": true,
+    "headChanged": false
+   }
+  },
+  {
+   "name": "untracked-added",
+   "pre": [],
+   "ops": [
+    [
+     "w",
+     "src/new.ts",
+     "n"
+    ]
+   ],
+   "expect": {
+    "throws": false,
+    "drift": true,
+    "headChanged": false
+   }
+  },
+  {
+   "name": "untracked-content-changed-while-dirty",
+   "pre": [
+    [
+     "w",
+     "src/new.ts",
+     "n1"
+    ]
+   ],
+   "ops": [
+    [
+     "w",
+     "src/new.ts",
+     "n2-different"
+    ]
+   ],
+   "expect": {
+    "throws": false,
+    "drift": false,
+    "headChanged": false
+   },
+   "divergence": {
+    "field": "drift",
+    "reason": "Content digest of changed paths (ADR-0004); source fingerprints status only.",
+    "sourceDrift": false,
+    "canonicalDrift": true
+   }
+  },
+  {
+   "name": "tracked-modified-again-while-dirty",
+   "pre": [
+    [
+     "w",
+     "src/a.ts",
+     "b"
+    ]
+   ],
+   "ops": [
+    [
+     "w",
+     "src/a.ts",
+     "c-different"
+    ]
+   ],
+   "expect": {
+    "throws": false,
+    "drift": false,
+    "headChanged": false
+   },
+   "divergence": {
+    "field": "drift",
+    "reason": "Content digest of changed paths (ADR-0004); source fingerprints status only.",
+    "sourceDrift": false,
+    "canonicalDrift": true
+   }
+  },
+  {
+   "name": "new-commit-head-moves",
+   "pre": [],
+   "ops": [
+    [
+     "w",
+     "src/a.ts",
+     "b"
+    ],
+    [
+     "commit",
+     "next"
+    ]
+   ],
+   "expect": {
+    "throws": false,
+    "drift": true,
+    "headChanged": true
+   }
+  },
+  {
+   "name": "staged-change",
+   "pre": [],
+   "ops": [
+    [
+     "w",
+     "src/a.ts",
+     "b"
+    ],
+    [
+     "add",
+     "src/a.ts"
+    ]
+   ],
+   "expect": {
+    "throws": false,
+    "drift": true,
+    "headChanged": false
+   }
+  },
+  {
+   "name": "exec-bit-change",
+   "pre": [],
+   "ops": [
+    [
+     "chmod",
+     "run.sh",
+     493
+    ]
+   ],
+   "expect": {
+    "throws": false,
+    "drift": true,
+    "headChanged": false
+   }
+  },
+  {
+   "name": "tracked-deleted",
+   "pre": [],
+   "ops": [
+    [
+     "rm",
+     "src/b.ts"
+    ]
+   ],
+   "expect": {
+    "throws": false,
+    "drift": true,
+    "headChanged": false
+   }
+  },
+  {
+   "name": "gitignored-file-added",
+   "pre": [],
+   "ops": [
+    [
+     "w",
+     "dist/bundle.js",
+     "x"
+    ]
+   ],
+   "expect": {
+    "throws": false,
+    "drift": false,
+    "headChanged": false
+   }
+  },
+  {
+   "name": "git-mv-rename",
+   "pre": [],
+   "ops": [
+    [
+     "mv",
+     "src/a.ts",
+     "src/z.ts"
+    ]
+   ],
+   "expect": {
+    "throws": false,
+    "drift": true,
+    "headChanged": false
+   }
+  },
+  {
+   "name": "unborn-repo-throws",
+   "pre": [],
+   "ops": [],
+   "expect": {
+    "throws": true,
+    "drift": null,
+    "headChanged": null
+   }
+  }
+ ]
+}

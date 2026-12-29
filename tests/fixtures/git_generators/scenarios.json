@@ -1,0 +1,563 @@
+[
+ {
+  "kind": "scenario",
+  "id": "list-clean",
+  "setup": [
+   {
+    "op": "write",
+    "path": "a.txt",
+    "content": "a\n"
+   },
+   {
+    "op": "commit"
+   }
+  ],
+  "actions": [
+   {
+    "fn": "listChangedFiles",
+    "args": [
+     "<SRC>"
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "scenario",
+  "id": "list-mixed",
+  "setup": [
+   {
+    "op": "write",
+    "path": "a.txt",
+    "content": "a\n"
+   },
+   {
+    "op": "write",
+    "path": "b.txt",
+    "content": "b\n"
+   },
+   {
+    "op": "commit"
+   },
+   {
+    "op": "write",
+    "path": "a.txt",
+    "content": "changed\n"
+   },
+   {
+    "op": "write",
+    "path": "c.txt",
+    "content": "new\n"
+   },
+   {
+    "op": "delete",
+    "path": "b.txt"
+   }
+  ],
+  "actions": [
+   {
+    "fn": "listChangedFiles",
+    "args": [
+     "<SRC>"
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "scenario",
+  "id": "list-staged-rename-add",
+  "setup": [
+   {
+    "op": "write",
+    "path": "a.txt",
+    "content": "a\n"
+   },
+   {
+    "op": "commit"
+   },
+   {
+    "op": "git",
+    "args": [
+     "mv",
+     "a.txt",
+     "renamed.txt"
+    ]
+   },
+   {
+    "op": "write",
+    "path": "new.txt",
+    "content": "n\n"
+   },
+   {
+    "op": "git",
+    "args": [
+     "add",
+     "new.txt"
+    ]
+   }
+  ],
+  "actions": [
+   {
+    "fn": "listChangedFiles",
+    "args": [
+     "<SRC>"
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "scenario",
+  "id": "list-not-a-repo",
+  "setup": [
+   {
+    "op": "write",
+    "path": "a.txt",
+    "content": "a\n"
+   }
+  ],
+  "actions": [
+   {
+    "fn": "listChangedFiles",
+    "args": [
+     "<SRC>"
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "scenario",
+  "id": "is-git-repo-true-false",
+  "setup": [
+   {
+    "op": "write",
+    "path": "a.txt",
+    "content": "a\n"
+   },
+   {
+    "op": "commit"
+   }
+  ],
+  "actions": [
+   {
+    "fn": "isGitRepo",
+    "args": [
+     "<SRC>"
+    ]
+   },
+   {
+    "fn": "isGitRepo",
+    "args": [
+     "<ROOT>"
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "scenario",
+  "id": "backup-git-then-list-via-index",
+  "setup": [
+   {
+    "op": "write",
+    "path": "a.txt",
+    "content": "a\n"
+   },
+   {
+    "op": "write",
+    "path": "b.txt",
+    "content": "b\n"
+   },
+   {
+    "op": "write",
+    "path": ".gitignore",
+    "content": "node_modules/\n"
+   },
+   {
+    "op": "commit"
+   },
+   {
+    "op": "write",
+    "path": "a.txt",
+    "content": "edited before backup\n"
+   },
+   {
+    "op": "write",
+    "path": "u.txt",
+    "content": "untracked\n"
+   },
+   {
+    "op": "write",
+    "path": "node_modules/pkg/x.js",
+    "content": "ignored\n"
+   }
+  ],
+  "actions": [
+   {
+    "fn": "backupDirectory",
+    "args": [
+     "<SRC>",
+     "<DST>"
+    ]
+   },
+   {
+    "fn": "listChangedFiles",
+    "args": [
+     "<DST>"
+    ]
+   },
+   {
+    "step": {
+     "op": "write",
+     "path": "a.txt",
+     "content": "edited after backup\n"
+    },
+    "in": "dst"
+   },
+   {
+    "fn": "listChangedFiles",
+    "args": [
+     "<DST>"
+    ]
+   },
+   {
+    "fn": "listChangedFiles",
+    "args": [
+     "<DST>"
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "scenario",
+  "id": "backup-non-git-copies-tree",
+  "setup": [
+   {
+    "op": "write",
+    "path": "d/e/f.txt",
+    "content": "deep\n"
+   },
+   {
+    "op": "write",
+    "path": "top.txt",
+    "content": "t\n"
+   },
+   {
+    "op": "write",
+    "path": "run.sh",
+    "content": "echo\n"
+   },
+   {
+    "op": "chmod",
+    "path": "run.sh",
+    "mode": 493
+   }
+  ],
+  "actions": [
+   {
+    "fn": "backupDirectory",
+    "args": [
+     "<SRC>",
+     "<DST>"
+    ]
+   },
+   {
+    "fn": "isGitRepo",
+    "args": [
+     "<DST>"
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "scenario",
+  "id": "backup-smag-prefix-exact-copy",
+  "setup": [
+   {
+    "op": "write",
+    "path": "a.txt",
+    "content": "a\n"
+   },
+   {
+    "op": "write",
+    "path": ".gitignore",
+    "content": "node_modules/\n"
+   },
+   {
+    "op": "commit"
+   },
+   {
+    "op": "write",
+    "path": "node_modules/pkg/x.js",
+    "content": "ignored\n"
+   }
+  ],
+  "actions": [
+   {
+    "fn": "backupDirectory",
+    "args": [
+     "<SRC>",
+     "<DST>"
+    ]
+   }
+  ],
+  "dstOverride": "<ROOT>/smag-backup-1"
+ },
+ {
+  "kind": "scenario",
+  "id": "backup-git-symlink-preserved",
+  "setup": [
+   {
+    "op": "write",
+    "path": "a.txt",
+    "content": "a\n"
+   },
+   {
+    "op": "symlink",
+    "path": "link",
+    "target": "a.txt"
+   },
+   {
+    "op": "commit"
+   }
+  ],
+  "actions": [
+   {
+    "fn": "backupDirectory",
+    "args": [
+     "<SRC>",
+     "<DST>"
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "scenario",
+  "id": "backup-git-deleted-tracked-removed",
+  "setup": [
+   {
+    "op": "write",
+    "path": "a.txt",
+    "content": "a\n"
+   },
+   {
+    "op": "write",
+    "path": "b.txt",
+    "content": "b\n"
+   },
+   {
+    "op": "commit"
+   },
+   {
+    "op": "delete",
+    "path": "b.txt"
+   }
+  ],
+  "actions": [
+   {
+    "fn": "backupDirectory",
+    "args": [
+     "<SRC>",
+     "<DST>"
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "scenario",
+  "id": "backup-git-no-origin-removed",
+  "setup": [
+   {
+    "op": "write",
+    "path": "a.txt",
+    "content": "a\n"
+   },
+   {
+    "op": "commit"
+   }
+  ],
+  "actions": [
+   {
+    "fn": "backupDirectory",
+    "args": [
+     "<SRC>",
+     "<DST>"
+    ]
+   },
+   {
+    "out": true,
+    "cwd": "<DST>",
+    "args": [
+     "config",
+     "--get",
+     "remote.origin.url"
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "scenario",
+  "id": "backup-git-origin-copied",
+  "setup": [
+   {
+    "op": "write",
+    "path": "a.txt",
+    "content": "a\n"
+   },
+   {
+    "op": "commit"
+   },
+   {
+    "op": "git",
+    "args": [
+     "remote",
+     "add",
+     "origin",
+     "https://example.invalid/repo.git"
+    ]
+   }
+  ],
+  "actions": [
+   {
+    "fn": "backupDirectory",
+    "args": [
+     "<SRC>",
+     "<DST>"
+    ]
+   },
+   {
+    "out": true,
+    "cwd": "<DST>",
+    "args": [
+     "config",
+     "--get",
+     "remote.origin.url"
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "scenario",
+  "id": "apply-promotion",
+  "setup": [],
+  "prepare": {
+   "target": [
+    {
+     "op": "write",
+     "path": "t/del.txt",
+     "content": "gone\n"
+    },
+    {
+     "op": "write",
+     "path": "old.txt",
+     "content": "old\n"
+    },
+    {
+     "op": "write",
+     "path": "a.txt",
+     "content": "old a\n"
+    }
+   ],
+   "staging": [
+    {
+     "op": "write",
+     "path": "a.txt",
+     "content": "new a\n"
+    },
+    {
+     "op": "write",
+     "path": "new.txt",
+     "content": "renamed\n"
+    },
+    {
+     "op": "write",
+     "path": "u/new.txt",
+     "content": "untracked\n"
+    }
+   ]
+  },
+  "actions": [
+   {
+    "fn": "applyPromotion",
+    "args": [
+     "<DST>",
+     "<SRC>",
+     [
+      {
+       "kind": "deleted",
+       "path": "t/del.txt"
+      },
+      {
+       "kind": "renamed",
+       "oldPath": "old.txt",
+       "newPath": "new.txt"
+      },
+      {
+       "kind": "modified",
+       "path": "a.txt"
+      },
+      {
+       "kind": "untracked",
+       "path": "u/new.txt"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "scenario",
+  "id": "restore-directory-replaces",
+  "setup": [],
+  "prepare": {
+   "target": [
+    {
+     "op": "write",
+     "path": "keep-me-not.txt",
+     "content": "extra\n"
+    }
+   ],
+   "staging": [
+    {
+     "op": "write",
+     "path": "x/y.txt",
+     "content": "restored\n"
+    }
+   ]
+  },
+  "actions": [
+   {
+    "fn": "restoreDirectory",
+    "args": [
+     "<SRC>",
+     "<DST>"
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "scenario",
+  "id": "copy-workspace-tree-linux",
+  "setup": [
+   {
+    "op": "write",
+    "path": "a/b.txt",
+    "content": "b\n"
+   },
+   {
+    "op": "symlink",
+    "path": "ln",
+    "target": "a/b.txt"
+   }
+  ],
+  "actions": [
+   {
+    "fn": "copyWorkspaceTree",
+    "args": [
+     "<SRC>",
+     "<DST>",
+     {
+      "platform": "linux"
+     }
+    ]
+   }
+  ]
+ }
+]

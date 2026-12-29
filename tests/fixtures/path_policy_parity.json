@@ -1,0 +1,8020 @@
+{
+ "source": "smag-governance/src/path-policy.mjs",
+ "count": 360,
+ "cases": [
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "src/index.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "src/index.ts",
+    "matched": "src/**"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "src/index.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "src/index.ts",
+    "matched": "src/**"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "src/private/secret.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "deny",
+    "path": "src/private/secret.ts",
+    "matched": "src/private/**"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "src/private/secret.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "deny",
+    "path": "src/private/secret.ts",
+    "matched": "src/private/**"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "src/private/allowed.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "override",
+    "path": "src/private/allowed.ts",
+    "matched": "src/private/allowed.ts"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "src/private/allowed.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "override",
+    "path": "src/private/allowed.ts",
+    "matched": "src/private/allowed.ts"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "README.md",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "README.md",
+    "matched": "README.md"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "README.md",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "readme.md",
+    "matched": "README.md"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "docs/guide.md",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "docs/guide.md",
+    "matched": "docs/"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "docs/guide.md",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "docs/guide.md",
+    "matched": "docs/"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "docs/secret.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "deny",
+    "path": "docs/secret.md",
+    "matched": "docs/secret.md"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "docs/secret.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "deny",
+    "path": "docs/secret.md",
+    "matched": "docs/secret.md"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "docs/",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "docs/",
+    "matched": "docs/"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "docs/",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "docs/",
+    "matched": "docs/"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "forbidden.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "forbidden.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "forbidden.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "forbidden.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "dist/app.js",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist/app.js",
+    "matched": null
+   },
+   "ignored": true
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "dist/app.js",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist/app.js",
+    "matched": null
+   },
+   "ignored": true
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "dist",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist",
+    "matched": null
+   },
+   "ignored": true
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "dist",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist",
+    "matched": null
+   },
+   "ignored": true
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "debug.log",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "debug.log",
+    "matched": null
+   },
+   "ignored": true
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "debug.log",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "debug.log",
+    "matched": null
+   },
+   "ignored": true
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "a-b.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "a-b.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "a-b.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "a-b.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "aXb.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "aXb.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "aXb.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "axb.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "x/y/z/y.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y/z/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "x/y/z/y.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y/z/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "x/y.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "x/y.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "pkg",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "pkg",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "pkg/a.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/a.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "pkg/a.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/a.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "pkg/secret/k",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secret/k",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "pkg/secret/k",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secret/k",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "pkg/secretx",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secretx",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "pkg/secretx",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secretx",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "file+1.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "file+1.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "file+1.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "file+1.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "(a)[b]{c}.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "(a)[b]{c}.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "(a)[b]{c}.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "(a)[b]{c}.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "q?.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "q?.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "q?.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "q?.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "qa.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "qa.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "qa.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "qa.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "SRC/INDEX.TS",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "SRC/INDEX.TS",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "SRC/INDEX.TS",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "src/index.ts",
+    "matched": "src/**"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "../escape",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "../escape",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "src/../x",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "src/../x",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "a/./b",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "a/./b",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": ".git/config",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "forbidden-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": ".git/config",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "forbidden-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "C:/x",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "C:/x",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "/abs",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "/abs",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "//srv/s",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "//srv/s",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "bad\u0000p",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "nul-byte",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "bad\u0000p",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "nul-byte",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "empty-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "empty-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "unicodé/arquivo.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "unicodé/arquivo.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "unicodé/arquivo.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "unicodé/arquivo.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "path with spaces",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "path with spaces",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "base",
+   "policyValue": {
+    "allow": [
+     "src/**",
+     "README.md",
+     "docs/"
+    ],
+    "deny": [
+     "src/private/**",
+     "docs/secret.md"
+    ],
+    "overrides": [
+     "src/private/allowed.ts"
+    ],
+    "ignore": [
+     "dist/",
+     "*.log"
+    ]
+   },
+   "path": "path with spaces",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "path with spaces",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "src/index.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/index.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "src/index.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/index.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "src/private/secret.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/private/secret.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "src/private/secret.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/private/secret.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "src/private/allowed.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/private/allowed.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "src/private/allowed.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/private/allowed.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "README.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "README.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "README.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "readme.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "docs/guide.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/guide.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "docs/guide.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/guide.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "docs/secret.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/secret.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "docs/secret.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/secret.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "docs/",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "docs/",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "forbidden.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "forbidden.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "forbidden.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "forbidden.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "dist/app.js",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist/app.js",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "dist/app.js",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist/app.js",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "dist",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "dist",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "debug.log",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "debug.log",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "debug.log",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "debug.log",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "a-b.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "a-b.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "a-b.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "a-b.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "aXb.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "aXb.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "aXb.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "axb.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "x/y/z/y.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y/z/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "x/y/z/y.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y/z/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "x/y.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "x/y.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "pkg",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "pkg",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "pkg/a.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/a.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "pkg/a.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/a.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "pkg/secret/k",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secret/k",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "pkg/secret/k",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secret/k",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "pkg/secretx",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secretx",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "pkg/secretx",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secretx",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "file+1.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "file+1.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "file+1.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "file+1.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "(a)[b]{c}.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "(a)[b]{c}.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "(a)[b]{c}.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "(a)[b]{c}.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "q?.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "q?.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "q?.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "q?.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "qa.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "qa.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "qa.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "qa.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "SRC/INDEX.TS",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "SRC/INDEX.TS",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "SRC/INDEX.TS",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/index.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "../escape",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "../escape",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "src/../x",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "src/../x",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "a/./b",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "a/./b",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": ".git/config",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "forbidden-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": ".git/config",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "forbidden-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "C:/x",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "C:/x",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "/abs",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "/abs",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "//srv/s",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "//srv/s",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "bad\u0000p",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "nul-byte",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "bad\u0000p",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "nul-byte",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "empty-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "empty-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "unicodé/arquivo.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "unicodé/arquivo.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "unicodé/arquivo.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "unicodé/arquivo.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "path with spaces",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "path with spaces",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "empty",
+   "policyValue": {},
+   "path": "path with spaces",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "path with spaces",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "src/index.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "src/index.ts",
+    "matched": "**/*.ts"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "src/index.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "src/index.ts",
+    "matched": "**/*.ts"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "src/private/secret.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "src/private/secret.ts",
+    "matched": "**/*.ts"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "src/private/secret.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "src/private/secret.ts",
+    "matched": "**/*.ts"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "src/private/allowed.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "src/private/allowed.ts",
+    "matched": "**/*.ts"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "src/private/allowed.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "src/private/allowed.ts",
+    "matched": "**/*.ts"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "README.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "README.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "README.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "readme.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "docs/guide.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/guide.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "docs/guide.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/guide.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "docs/secret.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/secret.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "docs/secret.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/secret.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "docs/",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "docs/",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "forbidden.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "forbidden.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "forbidden.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "forbidden.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "dist/app.js",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist/app.js",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "dist/app.js",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist/app.js",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "dist",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "dist",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "debug.log",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "debug.log",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "debug.log",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "debug.log",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "a-b.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "a-b.txt",
+    "matched": "a*b.txt"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "a-b.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "a-b.txt",
+    "matched": "a*b.txt"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "aXb.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "aXb.txt",
+    "matched": "a*b.txt"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "aXb.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "axb.txt",
+    "matched": "a*b.txt"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "x/y/z/y.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "deny",
+    "path": "x/y/z/y.ts",
+    "matched": "x/**/y.ts"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "x/y/z/y.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "deny",
+    "path": "x/y/z/y.ts",
+    "matched": "x/**/y.ts"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "x/y.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "x/y.ts",
+    "matched": "**/*.ts"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "x/y.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "x/y.ts",
+    "matched": "**/*.ts"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "pkg",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "pkg",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "pkg/a.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "pkg/a.ts",
+    "matched": "**/*.ts"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "pkg/a.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "pkg/a.ts",
+    "matched": "**/*.ts"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "pkg/secret/k",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secret/k",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "pkg/secret/k",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secret/k",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "pkg/secretx",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secretx",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "pkg/secretx",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secretx",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "file+1.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "file+1.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "file+1.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "file+1.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "(a)[b]{c}.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "(a)[b]{c}.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "(a)[b]{c}.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "(a)[b]{c}.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "q?.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "q?.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "q?.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "q?.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "qa.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "qa.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "qa.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "qa.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "SRC/INDEX.TS",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "SRC/INDEX.TS",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "SRC/INDEX.TS",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "src/index.ts",
+    "matched": "**/*.ts"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "../escape",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "../escape",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "src/../x",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "src/../x",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "a/./b",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "a/./b",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": ".git/config",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "forbidden-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": ".git/config",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "forbidden-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "C:/x",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "C:/x",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "/abs",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "/abs",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "//srv/s",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "//srv/s",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "bad\u0000p",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "nul-byte",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "bad\u0000p",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "nul-byte",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "empty-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "empty-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "unicodé/arquivo.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "unicodé/arquivo.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "unicodé/arquivo.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "unicodé/arquivo.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "path with spaces",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "path with spaces",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "globs",
+   "policyValue": {
+    "allow": [
+     "**/*.ts",
+     "a*b.txt"
+    ],
+    "deny": [
+     "x/**/y.ts"
+    ]
+   },
+   "path": "path with spaces",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "path with spaces",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "src/index.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/index.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "src/index.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/index.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "src/private/secret.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/private/secret.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "src/private/secret.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/private/secret.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "src/private/allowed.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/private/allowed.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "src/private/allowed.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/private/allowed.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "README.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "README.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "README.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "readme.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "docs/guide.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/guide.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "docs/guide.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/guide.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "docs/secret.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/secret.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "docs/secret.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/secret.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "docs/",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "docs/",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "forbidden.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "forbidden.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "forbidden.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "forbidden.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "dist/app.js",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist/app.js",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "dist/app.js",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist/app.js",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "dist",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "dist",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "debug.log",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "debug.log",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "debug.log",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "debug.log",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "a-b.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "a-b.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "a-b.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "a-b.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "aXb.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "aXb.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "aXb.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "axb.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "x/y/z/y.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y/z/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "x/y/z/y.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y/z/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "x/y.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "x/y.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "pkg",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "pkg",
+    "matched": "pkg/"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "pkg",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "pkg",
+    "matched": "pkg/"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "pkg/a.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "pkg/a.ts",
+    "matched": "pkg/"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "pkg/a.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "pkg/a.ts",
+    "matched": "pkg/"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "pkg/secret/k",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "deny",
+    "path": "pkg/secret/k",
+    "matched": "pkg/secret/"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "pkg/secret/k",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "deny",
+    "path": "pkg/secret/k",
+    "matched": "pkg/secret/"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "pkg/secretx",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "pkg/secretx",
+    "matched": "pkg/"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "pkg/secretx",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "pkg/secretx",
+    "matched": "pkg/"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "file+1.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "file+1.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "file+1.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "file+1.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "(a)[b]{c}.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "(a)[b]{c}.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "(a)[b]{c}.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "(a)[b]{c}.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "q?.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "q?.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "q?.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "q?.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "qa.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "qa.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "qa.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "qa.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "SRC/INDEX.TS",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "SRC/INDEX.TS",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "SRC/INDEX.TS",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/index.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "../escape",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "../escape",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "src/../x",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "src/../x",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "a/./b",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "a/./b",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": ".git/config",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "forbidden-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": ".git/config",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "forbidden-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "C:/x",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "C:/x",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "/abs",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "/abs",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "//srv/s",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "//srv/s",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "bad\u0000p",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "nul-byte",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "bad\u0000p",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "nul-byte",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "empty-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "empty-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "unicodé/arquivo.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "unicodé/arquivo.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "unicodé/arquivo.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "unicodé/arquivo.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "path with spaces",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "path with spaces",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "nested",
+   "policyValue": {
+    "allow": [
+     "pkg/"
+    ],
+    "deny": [
+     "pkg/secret/"
+    ]
+   },
+   "path": "path with spaces",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "path with spaces",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "src/index.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/index.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "src/index.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/index.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "src/private/secret.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/private/secret.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "src/private/secret.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/private/secret.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "src/private/allowed.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/private/allowed.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "src/private/allowed.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/private/allowed.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "README.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "README.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "README.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "readme.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "docs/guide.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/guide.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "docs/guide.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/guide.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "docs/secret.md",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/secret.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "docs/secret.md",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/secret.md",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "docs/",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "docs/",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "docs/",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "forbidden.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "forbidden.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "forbidden.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "forbidden.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "dist/app.js",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist/app.js",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "dist/app.js",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist/app.js",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "dist",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "dist",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "dist",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "debug.log",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "debug.log",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "debug.log",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "debug.log",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "a-b.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "a-b.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "a-b.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "a-b.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "aXb.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "aXb.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "aXb.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "axb.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "x/y/z/y.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y/z/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "x/y/z/y.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y/z/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "x/y.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "x/y.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "x/y.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "pkg",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "pkg",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "pkg/a.ts",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/a.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "pkg/a.ts",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/a.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "pkg/secret/k",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secret/k",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "pkg/secret/k",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secret/k",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "pkg/secretx",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secretx",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "pkg/secretx",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "pkg/secretx",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "file+1.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "file+1.txt",
+    "matched": "file+1.txt"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "file+1.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "file+1.txt",
+    "matched": "file+1.txt"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "(a)[b]{c}.md",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "(a)[b]{c}.md",
+    "matched": "(a)[b]{c}.md"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "(a)[b]{c}.md",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "(a)[b]{c}.md",
+    "matched": "(a)[b]{c}.md"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "q?.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "q?.txt",
+    "matched": "q?.txt"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "q?.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": true,
+    "allowed": true,
+    "reason": "allow",
+    "path": "q?.txt",
+    "matched": "q?.txt"
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "qa.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "qa.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "qa.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "qa.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "SRC/INDEX.TS",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "SRC/INDEX.TS",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "SRC/INDEX.TS",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "src/index.ts",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "../escape",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "../escape",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "src/../x",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "src/../x",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "a/./b",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "a/./b",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "escape-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": ".git/config",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "forbidden-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": ".git/config",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "forbidden-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "C:/x",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "C:/x",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "/abs",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "/abs",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "//srv/s",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "//srv/s",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "absolute-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "bad\u0000p",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "nul-byte",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "bad\u0000p",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "nul-byte",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "empty-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "empty-path",
+    "path": null,
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "unicodé/arquivo.txt",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "unicodé/arquivo.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "unicodé/arquivo.txt",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "unicodé/arquivo.txt",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "path with spaces",
+   "platform": "linux",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "path with spaces",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "evaluate",
+   "policy": "special",
+   "policyValue": {
+    "allow": [
+     "file+1.txt",
+     "(a)[b]{c}.md",
+     "q?.txt"
+    ]
+   },
+   "path": "path with spaces",
+   "platform": "win32",
+   "expect": {
+    "ok": false,
+    "allowed": false,
+    "reason": "default-deny",
+    "path": "path with spaces",
+    "matched": null
+   },
+   "ignored": false
+  },
+  {
+   "kind": "shape",
+   "policyValue": {
+    "allow": [
+     ""
+    ]
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "kind": "shape",
+   "policyValue": {
+    "allow": [
+     "../escape"
+    ]
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "kind": "shape",
+   "policyValue": {
+    "allow": [
+     "C:/escape"
+    ]
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "kind": "shape",
+   "policyValue": {
+    "allow": [
+     "/abs"
+    ]
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "kind": "shape",
+   "policyValue": {
+    "allow": [
+     "a/./b"
+    ]
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "kind": "shape",
+   "policyValue": {
+    "allow": "x"
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "kind": "shape",
+   "policyValue": {
+    "allow": [
+     1
+    ]
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "kind": "shape",
+   "policyValue": {
+    "allow": [
+     "ok/"
+    ]
+   },
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "kind": "shape",
+   "policyValue": {
+    "allow": [
+     "a\u0000b"
+    ]
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "kind": "shape",
+   "policyValue": {},
+   "expect": {
+    "ok": true
+   }
+  }
+ ]
+}

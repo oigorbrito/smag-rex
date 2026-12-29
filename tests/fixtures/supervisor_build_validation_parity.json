@@ -1,0 +1,621 @@
+{
+ "generator": "supervisor-build-validation.mjs (platform linux, parentEnv {})",
+ "rows": [
+  {
+   "id": "b-input-null",
+   "input": null,
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "supervisor input is required",
+     "kind": "INPUT",
+     "field": "input"
+    }
+   }
+  },
+  {
+   "id": "b-input-array",
+   "input": [],
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "supervisor input is required",
+     "kind": "INPUT",
+     "field": "input"
+    }
+   }
+  },
+  {
+   "id": "b-workspace-blank",
+   "input": {
+    "targetWorkspace": "  ",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    }
+   },
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "targetWorkspace is required before supervisor readiness",
+     "kind": "INPUT",
+     "field": "targetWorkspace"
+    }
+   }
+  },
+  {
+   "id": "b-runtime-missing",
+   "input": {
+    "targetWorkspace": "/ws"
+   },
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "runtime must be bound before supervisor readiness",
+     "kind": "RUNTIME",
+     "field": "runtime"
+    }
+   }
+  },
+  {
+   "id": "b-command-blank",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": ""
+    }
+   },
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "runtime command must be bound before supervisor readiness",
+     "kind": "RUNTIME",
+     "field": "runtime.command"
+    }
+   }
+  },
+  {
+   "id": "b-args-not-strings",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "x",
+     "args": [
+      1
+     ]
+    }
+   },
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "runtime.args must be an array of strings",
+     "kind": "RUNTIME",
+     "field": "runtime.args"
+    }
+   }
+  },
+  {
+   "id": "b-timeout-negative",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "x",
+     "timeoutMs": -1
+    }
+   },
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "runtime.timeoutMs must be a finite non-negative number",
+     "kind": "RUNTIME",
+     "field": "runtime.timeoutMs"
+    }
+   }
+  },
+  {
+   "id": "b-timeout-string",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "x",
+     "timeoutMs": "5"
+    }
+   },
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "runtime.timeoutMs must be a finite non-negative number",
+     "kind": "RUNTIME",
+     "field": "runtime.timeoutMs"
+    }
+   }
+  },
+  {
+   "id": "b-timeout-null-ok",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "x",
+     "timeoutMs": null
+    }
+   },
+   "executor": null,
+   "value": {
+    "value": {
+     "targetWorkspace": "/ws",
+     "runtimeCommand": "x",
+     "executorId": null,
+     "policyValidated": true,
+     "acceptanceValidated": true
+    }
+   }
+  },
+  {
+   "id": "b-env-mode-bogus",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "x",
+     "envMode": "bogus"
+    }
+   },
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "runtime environment policy is invalid: unknown environment mode: bogus",
+     "kind": "RUNTIME",
+     "field": "runtime.envMode"
+    }
+   }
+  },
+  {
+   "id": "b-executor-not-ready",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    }
+   },
+   "executor": {
+    "id": "opencode",
+    "status": "INSTALLED",
+    "reason": "non zero"
+   },
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "executor opencode is INSTALLED: non zero",
+     "kind": "EXECUTOR",
+     "field": "executor.status"
+    }
+   }
+  },
+  {
+   "id": "b-executor-unknown-defaults",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    }
+   },
+   "executor": {
+    "id": "agy"
+   },
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "executor agy is UNKNOWN: not ready",
+     "kind": "EXECUTOR",
+     "field": "executor.status"
+    }
+   }
+  },
+  {
+   "id": "b-executor-no-id-status-only",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    }
+   },
+   "executor": {
+    "status": "INSTALLED"
+   },
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "executor unknown is INSTALLED: not ready",
+     "kind": "EXECUTOR",
+     "field": "executor.status"
+    }
+   }
+  },
+  {
+   "id": "b-executor-string",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    }
+   },
+   "executor": "x",
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "executor binding must be an object",
+     "kind": "EXECUTOR",
+     "field": "executor"
+    }
+   }
+  },
+  {
+   "id": "b-executor-null-uses-runtime-name",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    }
+   },
+   "executor": null,
+   "value": {
+    "value": {
+     "targetWorkspace": "/ws",
+     "runtimeCommand": "codex",
+     "executorId": "codex",
+     "policyValidated": true,
+     "acceptanceValidated": true
+    }
+   }
+  },
+  {
+   "id": "b-executor-ready",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    }
+   },
+   "executor": {
+    "id": "codex",
+    "status": "READY"
+   },
+   "value": {
+    "value": {
+     "targetWorkspace": "/ws",
+     "runtimeCommand": "codex",
+     "executorId": "codex",
+     "policyValidated": true,
+     "acceptanceValidated": true
+    }
+   }
+  },
+  {
+   "id": "b-policy-not-array",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    },
+    "policy": {
+     "allow": "x"
+    }
+   },
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "path policy must use array patterns",
+     "kind": "POLICY",
+     "field": "policy"
+    }
+   }
+  },
+  {
+   "id": "b-policy-valid",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    },
+    "policy": {
+     "allow": [
+      "src/**"
+     ],
+     "deny": []
+    }
+   },
+   "executor": null,
+   "value": {
+    "value": {
+     "targetWorkspace": "/ws",
+     "runtimeCommand": "codex",
+     "executorId": "codex",
+     "policyValidated": true,
+     "acceptanceValidated": true
+    }
+   }
+  },
+  {
+   "id": "b-acceptance-not-object",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    },
+    "acceptance": "x"
+   },
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "acceptance must be an object",
+     "kind": "ACCEPTANCE",
+     "field": "acceptance"
+    }
+   }
+  },
+  {
+   "id": "b-acceptance-staging-string",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    },
+    "acceptance": {
+     "staging": "x"
+    }
+   },
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "acceptance.staging must be an object",
+     "kind": "ACCEPTANCE",
+     "field": "acceptance.staging"
+    }
+   }
+  },
+  {
+   "id": "b-acceptance-command-blank",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    },
+    "acceptance": {
+     "staging": {
+      "command": " "
+     }
+    }
+   },
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "acceptance.staging.command must be a non-empty string",
+     "kind": "ACCEPTANCE",
+     "field": "acceptance.staging.command"
+    }
+   }
+  },
+  {
+   "id": "b-acceptance-args-bad",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    },
+    "acceptance": {
+     "target": {
+      "command": "t",
+      "args": [
+       1
+      ]
+     }
+    }
+   },
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "acceptance.target.args must be an array of strings",
+     "kind": "ACCEPTANCE",
+     "field": "acceptance.target.args"
+    }
+   }
+  },
+  {
+   "id": "b-acceptance-timeout-negative",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    },
+    "acceptance": {
+     "staging": {
+      "command": "t",
+      "timeoutMs": -3
+     }
+    }
+   },
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "acceptance.staging.timeoutMs must be a finite non-negative number",
+     "kind": "ACCEPTANCE",
+     "field": "acceptance.staging.timeoutMs"
+    }
+   }
+  },
+  {
+   "id": "b-acceptance-env-bogus",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    },
+    "acceptance": {
+     "target": {
+      "command": "t",
+      "envMode": "bogus"
+     }
+    }
+   },
+   "executor": null,
+   "value": {
+    "error": {
+     "name": "SupervisorDefinitionValidationError",
+     "message": "acceptance.target environment policy is invalid: unknown environment mode: bogus",
+     "kind": "ACCEPTANCE",
+     "field": "acceptance.target.envMode"
+    }
+   }
+  },
+  {
+   "id": "b-acceptance-valid",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    },
+    "acceptance": {
+     "staging": {
+      "command": "t",
+      "args": [
+       "-q"
+      ]
+     },
+     "target": {
+      "command": "u"
+     }
+    }
+   },
+   "executor": null,
+   "value": {
+    "value": {
+     "targetWorkspace": "/ws",
+     "runtimeCommand": "codex",
+     "executorId": "codex",
+     "policyValidated": true,
+     "acceptanceValidated": true
+    }
+   }
+  },
+  {
+   "id": "b-acceptance-null-ok",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "executorName": "codex"
+    },
+    "acceptance": null
+   },
+   "executor": null,
+   "value": {
+    "value": {
+     "targetWorkspace": "/ws",
+     "runtimeCommand": "codex",
+     "executorId": "codex",
+     "policyValidated": true,
+     "acceptanceValidated": true
+    }
+   }
+  },
+  {
+   "id": "b-minimal-no-executor",
+   "input": {
+    "targetWorkspace": "/ws",
+    "runtime": {
+     "command": "tool"
+    }
+   },
+   "executor": null,
+   "value": {
+    "value": {
+     "targetWorkspace": "/ws",
+     "runtimeCommand": "tool",
+     "executorId": null,
+     "policyValidated": true,
+     "acceptanceValidated": true
+    }
+   }
+  }
+ ]
+}

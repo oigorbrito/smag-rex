@@ -1,0 +1,86 @@
+{
+ "generator": "path-policy.mjs compilePathPolicy/evaluatePathPolicy/isIgnoredPath on null and non-array inputs",
+ "rows": [
+  {
+   "id": "null-policy",
+   "input": null,
+   "threw": "Cannot read properties of null (reading 'allow')"
+  },
+  {
+   "id": "null-allow",
+   "input": {
+    "allow": null
+   },
+   "compiled": {
+    "allow": [],
+    "deny": [],
+    "overrides": [],
+    "ignore": []
+   },
+   "evaluate": false,
+   "ignored": false
+  },
+  {
+   "id": "undefined-allow",
+   "input": {},
+   "compiled": {
+    "allow": [],
+    "deny": [],
+    "overrides": [],
+    "ignore": []
+   },
+   "evaluate": false,
+   "ignored": false
+  },
+  {
+   "id": "null-deny-and-ignore",
+   "input": {
+    "deny": null,
+    "ignore": null,
+    "allow": [
+     "src/"
+    ]
+   },
+   "compiled": {
+    "allow": [
+     "src/"
+    ],
+    "deny": [],
+    "overrides": [],
+    "ignore": []
+   },
+   "evaluate": true,
+   "ignored": false
+  },
+  {
+   "id": "list-policy",
+   "input": [
+    "src/"
+   ],
+   "compiled": {
+    "allow": [],
+    "deny": [],
+    "overrides": [],
+    "ignore": []
+   },
+   "evaluate": false,
+   "ignored": false
+  },
+  {
+   "id": "allow-not-array",
+   "input": {
+    "allow": "src/"
+   },
+   "threw": "path policy must use array patterns"
+  },
+  {
+   "id": "allow-empty-string-pattern",
+   "input": {
+    "allow": [
+     ""
+    ]
+   },
+   "threw": "path policy pattern cannot be empty"
+  }
+ ]
+}

@@ -1,0 +1,1158 @@
+[
+  {
+    "id": "no-retry-config-direct",
+    "retry": null,
+    "attempts": [
+      {
+        "finalDecision": "PASS",
+        "reason": "direct"
+      }
+    ]
+  },
+  {
+    "id": "retry-undefined-direct",
+    "retry": "absent",
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "direct fail"
+      }
+    ]
+  },
+  {
+    "id": "retry-not-object",
+    "retry": "bad",
+    "attempts": [
+      {
+        "finalDecision": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "retry-array-invalid",
+    "retry": [],
+    "attempts": [
+      {
+        "finalDecision": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "max-attempts-zero-blocked",
+    "retry": {
+      "maxAttempts": 0,
+      "clock": [
+        0
+      ]
+    },
+    "attempts": [
+      {
+        "finalDecision": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "pass-first-no-retry",
+    "retry": {
+      "maxAttempts": 3,
+      "clock": [
+        0,
+        5
+      ]
+    },
+    "attempts": [
+      {
+        "finalDecision": "PASS",
+        "reason": "ok"
+      }
+    ]
+  },
+  {
+    "id": "runtime-failed-then-pass",
+    "retry": {
+      "maxAttempts": 3,
+      "clock": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ]
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "flaky",
+        "runtime": {
+          "status": "FAILED",
+          "kind": "exit",
+          "code": 1,
+          "stderr": "boom"
+        }
+      },
+      {
+        "finalDecision": "PASS",
+        "reason": "recovered"
+      }
+    ]
+  },
+  {
+    "id": "retry-exhausted",
+    "retry": {
+      "maxAttempts": 3,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "a"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "b"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "c"
+      }
+    ]
+  },
+  {
+    "id": "should-retry-const-false",
+    "retry": {
+      "maxAttempts": 3,
+      "shouldRetry": {
+        "const": false
+      },
+      "clock": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "a"
+      },
+      {
+        "finalDecision": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "budget-elapsed-exceeded",
+    "retry": {
+      "maxAttempts": 5,
+      "budget": {
+        "maxElapsedMs": 12
+      },
+      "clock": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40
+      ]
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "slow"
+      }
+    ]
+  },
+  {
+    "id": "supervise-throw-internal-failure",
+    "retry": {
+      "maxAttempts": 2,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "attempts": [
+      {
+        "throw": "attempt exploded"
+      },
+      {
+        "finalDecision": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "no-progress-blocks-identical",
+    "retry": {
+      "maxAttempts": 5,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "noProgress": true
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": {
+          "status": "FAILED",
+          "kind": "exit",
+          "code": 1,
+          "stderr": "x"
+        }
+      }
+    ]
+  },
+  {
+    "id": "no-progress-custom-values-distinct",
+    "retry": {
+      "maxAttempts": 4,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "noProgress": {
+        "fingerprint": {
+          "values": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        }
+      }
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "r1"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "r2"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "r3"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "r4"
+      }
+    ]
+  },
+  {
+    "id": "no-progress-invalid-fingerprint-value",
+    "retry": {
+      "maxAttempts": 2,
+      "clock": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "noProgress": {
+        "fingerprint": {
+          "values": [
+            42
+          ]
+        }
+      }
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "r"
+      }
+    ]
+  },
+  {
+    "id": "no-progress-fingerprint-not-function",
+    "retry": {
+      "maxAttempts": 2,
+      "clock": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "noProgress": {
+        "fingerprint": "nope"
+      }
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "r"
+      }
+    ]
+  },
+  {
+    "id": "no-progress-not-object-config",
+    "retry": {
+      "maxAttempts": 2,
+      "clock": [
+        0
+      ],
+      "noProgress": 5
+    },
+    "attempts": [
+      {
+        "finalDecision": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "no-progress-bad-response",
+    "retry": {
+      "maxAttempts": 2,
+      "clock": [
+        0
+      ],
+      "noProgress": {
+        "response": "SKIP"
+      }
+    },
+    "attempts": [
+      {
+        "finalDecision": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "replan-max-replans-zero-invalid",
+    "retry": {
+      "maxAttempts": 2,
+      "clock": [
+        0
+      ],
+      "replan": "fn",
+      "noProgress": {
+        "response": "REPLAN",
+        "maxReplans": 0
+      }
+    },
+    "attempts": [
+      {
+        "finalDecision": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "replan-without-function-invalid",
+    "retry": {
+      "maxAttempts": 2,
+      "clock": [
+        0
+      ],
+      "noProgress": {
+        "response": "REPLAN"
+      }
+    },
+    "attempts": [
+      {
+        "finalDecision": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "runtime-rebuild-not-boolean-invalid",
+    "retry": {
+      "maxAttempts": 2,
+      "clock": [
+        0
+      ],
+      "replan": "fn",
+      "runtimeRebuild": "yes",
+      "noProgress": {
+        "response": "REPLAN"
+      }
+    },
+    "attempts": [
+      {
+        "finalDecision": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "replan-applies-planned-instructions",
+    "retry": {
+      "maxAttempts": 4,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "replan": "fn",
+      "noProgress": {
+        "response": "REPLAN",
+        "maxConsecutiveIdentical": 2
+      }
+    },
+    "input": {
+      "plannedInstructions": "old plan",
+      "planningProfile": "lean"
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "PASS",
+        "reason": "after replan"
+      }
+    ],
+    "replan": {
+      "proposals": [
+        {
+          "changes": {
+            "plannedInstructions": "new plan"
+          },
+          "reason": "try again"
+        }
+      ]
+    }
+  },
+  {
+    "id": "replan-authority-violation-blocks",
+    "retry": {
+      "maxAttempts": 4,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "replan": "fn",
+      "noProgress": {
+        "response": "REPLAN"
+      }
+    },
+    "input": {
+      "plannedInstructions": "p"
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      }
+    ],
+    "replan": {
+      "proposals": [
+        {
+          "changes": {
+            "command": "evil"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "replan-no_change-invalid",
+    "retry": {
+      "maxAttempts": 4,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "replan": "fn",
+      "noProgress": {
+        "response": "REPLAN"
+      }
+    },
+    "input": {
+      "plannedInstructions": "p"
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      }
+    ],
+    "replan": {
+      "proposals": [
+        {
+          "changes": {
+            "plannedInstructions": "p"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "replan-empty-changes-invalid",
+    "retry": {
+      "maxAttempts": 4,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "replan": "fn",
+      "noProgress": {
+        "response": "REPLAN"
+      }
+    },
+    "input": {
+      "plannedInstructions": "p"
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      }
+    ],
+    "replan": {
+      "proposals": [
+        {
+          "changes": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "replan-changes-undefined-absent-field-no-change",
+    "retry": {
+      "maxAttempts": 4,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "replan": "fn",
+      "noProgress": {
+        "response": "REPLAN"
+      }
+    },
+    "input": {
+      "plannedInstructions": "p"
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      }
+    ],
+    "replan": {
+      "proposals": [
+        {
+          "changes": {
+            "planningProfile": {
+              "$undef": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "replan-unsupported-top-level",
+    "retry": {
+      "maxAttempts": 4,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "replan": "fn",
+      "noProgress": {
+        "response": "REPLAN"
+      }
+    },
+    "input": {
+      "plannedInstructions": "p"
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      }
+    ],
+    "replan": {
+      "proposals": [
+        {
+          "changes": {
+            "plannedInstructions": "q"
+          },
+          "extra": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "replan-changes-not-object",
+    "retry": {
+      "maxAttempts": 4,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "replan": "fn",
+      "noProgress": {
+        "response": "REPLAN"
+      }
+    },
+    "input": {
+      "plannedInstructions": "p"
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      }
+    ],
+    "replan": {
+      "proposals": [
+        {
+          "changes": "text"
+        }
+      ]
+    }
+  },
+  {
+    "id": "replan-limit-reached-blocks",
+    "retry": {
+      "maxAttempts": 6,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "replan": "fn",
+      "noProgress": {
+        "response": "REPLAN",
+        "maxReplans": 1
+      }
+    },
+    "input": {
+      "plannedInstructions": "p0"
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      }
+    ],
+    "replan": {
+      "proposals": [
+        {
+          "changes": {
+            "plannedInstructions": "p1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "replan-throws-failed",
+    "retry": {
+      "maxAttempts": 4,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "replan": "fn",
+      "noProgress": {
+        "response": "REPLAN"
+      }
+    },
+    "input": {
+      "plannedInstructions": "p"
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      }
+    ],
+    "replan": {
+      "proposals": [
+        {
+          "throw": "planner offline"
+        }
+      ]
+    }
+  },
+  {
+    "id": "replan-mutates-frozen-view-failed",
+    "retry": {
+      "maxAttempts": 4,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "replan": "fn",
+      "noProgress": {
+        "response": "REPLAN"
+      }
+    },
+    "input": {
+      "plannedInstructions": "p"
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      }
+    ],
+    "replan": {
+      "proposals": [
+        {
+          "mutate": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "replan-runtime-rebuild-codex-applies",
+    "retry": {
+      "maxAttempts": 4,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "replan": "fn",
+      "runtimeRebuild": true,
+      "noProgress": {
+        "response": "REPLAN"
+      }
+    },
+    "input": {
+      "plannedInstructions": "p",
+      "runtime": {
+        "executorName": "codex",
+        "command": "codex",
+        "args": [
+          "exec",
+          "p"
+        ],
+        "env": {
+          "KEEP": "1"
+        }
+      }
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "PASS",
+        "reason": "rebuilt"
+      }
+    ],
+    "replan": {
+      "proposals": [
+        {
+          "changes": {
+            "plannedInstructions": "rebuilt plan"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "replan-runtime-rebuild-unsupported-executor-failed",
+    "retry": {
+      "maxAttempts": 4,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "replan": "fn",
+      "runtimeRebuild": true,
+      "noProgress": {
+        "response": "REPLAN"
+      }
+    },
+    "input": {
+      "plannedInstructions": "p",
+      "runtime": {
+        "executorName": "other",
+        "command": "other",
+        "args": []
+      }
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "PASS"
+      }
+    ],
+    "replan": {
+      "proposals": [
+        {
+          "changes": {
+            "plannedInstructions": "q"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "replan-runtime-view-not-object-failed",
+    "retry": {
+      "maxAttempts": 4,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "replan": "fn",
+      "noProgress": {
+        "response": "REPLAN"
+      }
+    },
+    "input": {
+      "plannedInstructions": "p",
+      "runtime": "string-runtime"
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      }
+    ],
+    "replan": {
+      "proposals": [
+        {
+          "changes": {
+            "plannedInstructions": "q"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "fingerprint-sees-replanned-input",
+    "retry": {
+      "maxAttempts": 4,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "replan": "fn",
+      "noProgress": {
+        "response": "REPLAN",
+        "fingerprint": {
+          "plannedFromInput": true
+        }
+      }
+    },
+    "input": {
+      "plannedInstructions": "p",
+      "runtime": {
+        "executorName": "codex",
+        "command": "codex",
+        "args": [
+          "exec",
+          "p"
+        ],
+        "env": {
+          "K": "1"
+        }
+      }
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "PASS"
+      }
+    ],
+    "replan": {
+      "proposals": [
+        {
+          "changes": {
+            "plannedInstructions": "q"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "srr04-planner-runtime-mutation-with-rebuild-blocked",
+    "retry": {
+      "maxAttempts": 5,
+      "clock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "replan": "fn",
+      "runtimeRebuild": true,
+      "noProgress": {
+        "response": "REPLAN",
+        "maxReplans": 1
+      }
+    },
+    "input": {
+      "plannedInstructions": "old",
+      "runtime": {
+        "executorName": "codex",
+        "command": "codex",
+        "args": [
+          "exec",
+          "old"
+        ],
+        "env": {
+          "KEEP": "1",
+          "SMAG_TASK": "old"
+        },
+        "sensitiveValues": [
+          "sentinel"
+        ],
+        "timeoutMs": 5000
+      }
+    },
+    "attempts": [
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      },
+      {
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same"
+      }
+    ],
+    "replan": {
+      "proposals": [
+        {
+          "changes": {
+            "plannedInstructions": "new plan",
+            "runtime": {
+              "command": "other",
+              "args": []
+            }
+          }
+        }
+      ]
+    }
+  }
+]

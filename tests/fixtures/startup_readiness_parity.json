@@ -1,0 +1,1276 @@
+{
+ "generator": "startup-readiness.mjs createExecutorReadinessProbe, resolveExecutable (runProcess and fileExists stubbed; workspaces real under scratchpad)",
+ "rows": [
+  {
+   "id": "unbound-no-command",
+   "runResult": {
+    "ok": false,
+    "kind": "exit",
+    "stdout": "",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {}
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "reason": "runtime command is not bound"
+    }
+   }
+  },
+  {
+   "id": "blank-command",
+   "runResult": {
+    "ok": false,
+    "kind": "exit",
+    "stdout": "",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "  "
+     }
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "reason": "runtime command is not bound"
+    }
+   }
+  },
+  {
+   "id": "no-runtime",
+   "runResult": {
+    "ok": false,
+    "kind": "exit",
+    "stdout": "",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "reason": "runtime command is not bound"
+    }
+   }
+  },
+  {
+   "id": "workspace-missing",
+   "runResult": {
+    "ok": false,
+    "kind": "exit",
+    "stdout": "",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>/missing",
+     "runtime": {
+      "command": "/usr/bin/opencode",
+      "executorName": "opencode"
+     }
+    },
+    "executor": {
+     "id": "opencode"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "reason": "target workspace is not accessible: <WS>/missing: ENOENT: no such file or directory, stat '<WS>/missing'"
+    }
+   }
+  },
+  {
+   "id": "workspace-is-file",
+   "runResult": {
+    "ok": false,
+    "kind": "exit",
+    "stdout": "",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>/file.txt",
+     "runtime": {
+      "command": "/usr/bin/opencode",
+      "executorName": "opencode"
+     }
+    },
+    "executor": {
+     "id": "opencode"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "reason": "target workspace is not a directory: <WS>/file.txt"
+    }
+   }
+  },
+  {
+   "id": "known-ok-first-stdout-line",
+   "runResult": {
+    "ok": true,
+    "kind": "ok",
+    "pid": 42,
+    "stdout": "\n  opencode 2.1.0  \nextra\n",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "/usr/bin/opencode",
+      "executorName": "opencode"
+     }
+    },
+    "executor": {
+     "id": "opencode"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [
+    {
+     "command": "/usr/bin/opencode",
+     "args": [
+      "--version"
+     ],
+     "cwd": "<WS>",
+     "timeoutMs": 5000
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "kind": "operational",
+     "executor": "opencode",
+     "pid": 42,
+     "version": "opencode 2.1.0"
+    }
+   }
+  },
+  {
+   "id": "known-ok-version-from-stderr",
+   "runResult": {
+    "ok": true,
+    "kind": "ok",
+    "pid": 43,
+    "stdout": "",
+    "stderr": "opencode 3.0.0\n"
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "/usr/bin/opencode",
+      "executorName": "opencode"
+     }
+    },
+    "executor": {
+     "id": "opencode"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [
+    {
+     "command": "/usr/bin/opencode",
+     "args": [
+      "--version"
+     ],
+     "cwd": "<WS>",
+     "timeoutMs": 5000
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "kind": "operational",
+     "executor": "opencode",
+     "pid": 43,
+     "version": "opencode 3.0.0"
+    }
+   }
+  },
+  {
+   "id": "known-ok-whitespace-only-version",
+   "runResult": {
+    "ok": true,
+    "kind": "ok",
+    "pid": 44,
+    "stdout": "   \n\t\n",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "/usr/bin/opencode",
+      "executorName": "opencode"
+     }
+    },
+    "executor": {
+     "id": "opencode"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [
+    {
+     "command": "/usr/bin/opencode",
+     "args": [
+      "--version"
+     ],
+     "cwd": "<WS>",
+     "timeoutMs": 5000
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "kind": "operational",
+     "executor": "opencode",
+     "pid": 44,
+     "version": null
+    }
+   }
+  },
+  {
+   "id": "known-fail-stderr-detail",
+   "runResult": {
+    "ok": false,
+    "kind": "exit",
+    "stdout": "",
+    "stderr": "boom: no config"
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "/usr/bin/opencode",
+      "executorName": "opencode"
+     }
+    },
+    "executor": {
+     "id": "opencode"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [
+    {
+     "command": "/usr/bin/opencode",
+     "args": [
+      "--version"
+     ],
+     "cwd": "<WS>",
+     "timeoutMs": 5000
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "reason": "executor opencode failed operational readiness: boom: no config",
+     "kind": "exit"
+    }
+   }
+  },
+  {
+   "id": "known-fail-both-streams-stderr-first",
+   "runResult": {
+    "ok": false,
+    "kind": "exit",
+    "stdout": "out-text",
+    "stderr": "err-text"
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "/usr/bin/opencode",
+      "executorName": "opencode"
+     }
+    },
+    "executor": {
+     "id": "opencode"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [
+    {
+     "command": "/usr/bin/opencode",
+     "args": [
+      "--version"
+     ],
+     "cwd": "<WS>",
+     "timeoutMs": 5000
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "reason": "executor opencode failed operational readiness: err-text",
+     "kind": "exit"
+    }
+   }
+  },
+  {
+   "id": "known-fail-stdout-detail",
+   "runResult": {
+    "ok": false,
+    "kind": "exit",
+    "stdout": "partial out",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "/usr/bin/opencode",
+      "executorName": "opencode"
+     }
+    },
+    "executor": {
+     "id": "opencode"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [
+    {
+     "command": "/usr/bin/opencode",
+     "args": [
+      "--version"
+     ],
+     "cwd": "<WS>",
+     "timeoutMs": 5000
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "reason": "executor opencode failed operational readiness: partial out",
+     "kind": "exit"
+    }
+   }
+  },
+  {
+   "id": "known-fail-error-detail",
+   "runResult": {
+    "ok": false,
+    "kind": "spawn-error",
+    "stdout": "",
+    "stderr": "",
+    "error": {
+     "message": "spawn opencode ENOENT"
+    }
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "/usr/bin/opencode",
+      "executorName": "opencode"
+     }
+    },
+    "executor": {
+     "id": "opencode"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [
+    {
+     "command": "/usr/bin/opencode",
+     "args": [
+      "--version"
+     ],
+     "cwd": "<WS>",
+     "timeoutMs": 5000
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "reason": "executor opencode failed operational readiness: spawn opencode ENOENT",
+     "kind": "spawn-error"
+    }
+   }
+  },
+  {
+   "id": "known-fail-kind-only",
+   "runResult": {
+    "ok": false,
+    "kind": "timeout",
+    "stdout": "",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "/usr/bin/opencode",
+      "executorName": "opencode"
+     }
+    },
+    "executor": {
+     "id": "opencode"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [
+    {
+     "command": "/usr/bin/opencode",
+     "args": [
+      "--version"
+     ],
+     "cwd": "<WS>",
+     "timeoutMs": 5000
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "reason": "executor opencode failed operational readiness: timeout",
+     "kind": "timeout"
+    }
+   }
+  },
+  {
+   "id": "known-fail-nothing",
+   "runResult": {
+    "ok": false,
+    "stdout": "",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "/usr/bin/opencode",
+      "executorName": "opencode"
+     }
+    },
+    "executor": {
+     "id": "opencode"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [
+    {
+     "command": "/usr/bin/opencode",
+     "args": [
+      "--version"
+     ],
+     "cwd": "<WS>",
+     "timeoutMs": 5000
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "reason": "executor opencode failed operational readiness: unknown readiness failure"
+    }
+   }
+  },
+  {
+   "id": "explicit-readiness-args",
+   "runResult": {
+    "ok": true,
+    "kind": "ok",
+    "pid": 7,
+    "stdout": "ok",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "/usr/bin/opencode",
+      "executorName": "opencode",
+      "readinessArgs": [
+       "health",
+       "--json"
+      ],
+      "readinessEnv": {
+       "A": "1"
+      },
+      "env": {
+       "B": "2"
+      }
+     }
+    },
+    "executor": {
+     "id": "custom"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [
+    {
+     "command": "/usr/bin/opencode",
+     "args": [
+      "health",
+      "--json"
+     ],
+     "cwd": "<WS>",
+     "env": {
+      "A": "1"
+     },
+     "timeoutMs": 5000
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "kind": "operational",
+     "executor": "custom",
+     "pid": 7,
+     "version": "ok"
+    }
+   }
+  },
+  {
+   "id": "readiness-args-not-array-falls-back",
+   "runResult": {
+    "ok": true,
+    "kind": "ok",
+    "pid": 8,
+    "stdout": "v",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "/usr/bin/opencode",
+      "executorName": "opencode",
+      "readinessArgs": "--version"
+     }
+    },
+    "executor": {
+     "id": "opencode"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [
+    {
+     "command": "/usr/bin/opencode",
+     "args": [
+      "--version"
+     ],
+     "cwd": "<WS>",
+     "timeoutMs": 5000
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "kind": "operational",
+     "executor": "opencode",
+     "pid": 8,
+     "version": "v"
+    }
+   }
+  },
+  {
+   "id": "env-fallback-when-no-readiness-env",
+   "runResult": {
+    "ok": true,
+    "kind": "ok",
+    "pid": 9,
+    "stdout": "v",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "/usr/bin/opencode",
+      "executorName": "opencode",
+      "env": {
+       "B": "2"
+      },
+      "envMode": "explicit",
+      "envAllow": [
+       "B"
+      ],
+      "sensitiveEnvKeys": [
+       "B"
+      ],
+      "sensitiveValues": [
+       "s"
+      ]
+     }
+    },
+    "executor": {
+     "id": "opencode"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [
+    {
+     "command": "/usr/bin/opencode",
+     "args": [
+      "--version"
+     ],
+     "cwd": "<WS>",
+     "env": {
+      "B": "2"
+     },
+     "envMode": "explicit",
+     "envAllow": [
+      "B"
+     ],
+     "sensitiveEnvKeys": [
+      "B"
+     ],
+     "sensitiveValues": [
+      "s"
+     ],
+     "timeoutMs": 5000
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "kind": "operational",
+     "executor": "opencode",
+     "pid": 9,
+     "version": "v"
+    }
+   }
+  },
+  {
+   "id": "executor-id-from-runtime-name",
+   "runResult": {
+    "ok": true,
+    "kind": "ok",
+    "pid": 10,
+    "stdout": "codex-cli 1",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "codex",
+      "executorName": "codex"
+     }
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": []
+   },
+   "calls": [
+    {
+     "command": "codex",
+     "args": [
+      "--version"
+     ],
+     "cwd": "<WS>",
+     "timeoutMs": 5000
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "kind": "operational",
+     "executor": "codex",
+     "pid": 10,
+     "version": "codex-cli 1"
+    }
+   }
+  },
+  {
+   "id": "unknown-executor-resolvable",
+   "runResult": {
+    "ok": false,
+    "kind": "exit",
+    "stdout": "",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "/opt/bin/custom",
+      "executorName": "custom"
+     }
+    },
+    "executor": {
+     "id": "custom"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": [
+     "/opt/bin/custom"
+    ]
+   },
+   "calls": [],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "kind": "resolved",
+     "command": "/opt/bin/custom"
+    }
+   }
+  },
+  {
+   "id": "unknown-executor-not-resolvable",
+   "runResult": {
+    "ok": false,
+    "kind": "exit",
+    "stdout": "",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "custom",
+      "executorName": "custom"
+     }
+    },
+    "executor": {
+     "id": "custom"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000,
+     "env": {
+      "PATH": "/opt/bin"
+     }
+    },
+    "files": []
+   },
+   "calls": [],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "reason": "runtime command is not resolvable: custom"
+    }
+   }
+  },
+  {
+   "id": "unknown-executor-found-on-path",
+   "runResult": {
+    "ok": false,
+    "kind": "exit",
+    "stdout": "",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "custom",
+      "executorName": "custom"
+     }
+    },
+    "executor": {
+     "id": "custom"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000,
+     "parentEnv": {
+      "PATH": "/a:/opt/bin"
+     }
+    },
+    "files": [
+     "/opt/bin/custom"
+    ]
+   },
+   "calls": [],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "kind": "resolved",
+     "command": "/opt/bin/custom"
+    }
+   }
+  },
+  {
+   "id": "constructor-prototype-key-defect",
+   "runResult": {
+    "ok": true,
+    "kind": "ok",
+    "pid": 11,
+    "stdout": "x",
+    "stderr": ""
+   },
+   "input": {
+    "input": {
+     "targetWorkspace": "<WS>",
+     "runtime": {
+      "command": "/usr/bin/x",
+      "executorName": "constructor"
+     }
+    },
+    "executor": {
+     "id": "constructor"
+    },
+    "options": {
+     "platform": "linux",
+     "timeoutMs": 5000
+    },
+    "files": [
+     "/usr/bin/x"
+    ]
+   },
+   "calls": [
+    {
+     "command": "/usr/bin/x",
+     "args": "<function>",
+     "cwd": "<WS>",
+     "timeoutMs": 5000
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "kind": "operational",
+     "executor": "constructor",
+     "pid": 11,
+     "version": "x"
+    }
+   }
+  },
+  {
+   "id": "resolve-blank",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "  ",
+    "options": {
+     "platform": "linux",
+     "env": {
+      "PATH": "/usr/bin"
+     },
+     "files": [
+      "/usr/bin/  "
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": null
+   }
+  },
+  {
+   "id": "resolve-slash-direct-hit",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "./bin/tool",
+    "options": {
+     "platform": "linux",
+     "env": {
+      "PATH": "/usr/bin"
+     },
+     "files": [
+      "./bin/tool"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "./bin/tool"
+   }
+  },
+  {
+   "id": "resolve-slash-direct-miss",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "./bin/tool",
+    "options": {
+     "platform": "linux",
+     "env": {
+      "PATH": "/usr/bin"
+     },
+     "files": [
+      "/usr/bin/bin/tool"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": null
+   }
+  },
+  {
+   "id": "resolve-extension-direct",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "tool.v2",
+    "options": {
+     "platform": "linux",
+     "env": {
+      "PATH": "/usr/bin"
+     },
+     "files": [
+      "tool.v2",
+      "/usr/bin/tool.v2"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "tool.v2"
+   }
+  },
+  {
+   "id": "resolve-posix-first-entry",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "codex",
+    "options": {
+     "platform": "linux",
+     "env": {
+      "PATH": "/a:/b:/c"
+     },
+     "files": [
+      "/b/codex",
+      "/c/codex"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "/b/codex"
+   }
+  },
+  {
+   "id": "resolve-posix-none",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "codex",
+    "options": {
+     "platform": "linux",
+     "env": {
+      "PATH": "/a:/b"
+     },
+     "files": []
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": null
+   }
+  },
+  {
+   "id": "resolve-posix-no-path",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "codex",
+    "options": {
+     "platform": "linux",
+     "env": {},
+     "files": [
+      "/codex"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": null
+   }
+  },
+  {
+   "id": "resolve-posix-empty-entries",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "codex",
+    "options": {
+     "platform": "linux",
+     "env": {
+      "PATH": "::/z:"
+     },
+     "files": [
+      "/z/codex"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "/z/codex"
+   }
+  },
+  {
+   "id": "resolve-posix-path-precedence-PATH-over-Path",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "codex",
+    "options": {
+     "platform": "linux",
+     "env": {
+      "PATH": "/p",
+      "Path": "/q"
+     },
+     "files": [
+      "/q/codex"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": null
+   }
+  },
+  {
+   "id": "resolve-posix-Path-only-not-used",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "codex",
+    "options": {
+     "platform": "linux",
+     "env": {
+      "Path": "/q"
+     },
+     "files": [
+      "/q/codex"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "/q/codex"
+   }
+  },
+  {
+   "id": "resolve-win-pathext-default-order",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "codex",
+    "options": {
+     "platform": "win32",
+     "env": {
+      "PATH": "C:\\tools"
+     },
+     "files": [
+      "C:\\tools\\codex.CMD",
+      "C:\\tools\\codex.EXE"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "C:\\tools\\codex.EXE"
+   }
+  },
+  {
+   "id": "resolve-win-ps1-first",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "codex",
+    "options": {
+     "platform": "win32",
+     "env": {
+      "PATH": "C:\\tools"
+     },
+     "files": [
+      "C:\\tools\\codex.CMD",
+      "C:\\tools\\codex.PS1"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "C:\\tools\\codex.PS1"
+   }
+  },
+  {
+   "id": "resolve-win-custom-pathext",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "codex",
+    "options": {
+     "platform": "win32",
+     "env": {
+      "PATH": "C:\\tools",
+      "PATHEXT": " .cmd ; .cmd;.zz ;"
+     },
+     "files": [
+      "C:\\tools\\codex.ZZ",
+      "C:\\tools\\codex.CMD"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "C:\\tools\\codex.CMD"
+   }
+  },
+  {
+   "id": "resolve-win-explicit-extension",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "codex.exe",
+    "options": {
+     "platform": "win32",
+     "env": {
+      "PATH": "C:\\tools"
+     },
+     "files": [
+      "codex.exe",
+      "C:\\tools\\codex.exe"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "codex.exe"
+   }
+  },
+  {
+   "id": "resolve-win-Path-only-not-used",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "codex",
+    "options": {
+     "platform": "win32",
+     "env": {
+      "Path": "C:\\tools"
+     },
+     "files": [
+      "C:\\tools\\codex.EXE"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "C:\\tools\\codex.EXE"
+   }
+  },
+  {
+   "id": "resolve-win-PATH-precedence",
+   "kind": "resolveExecutable",
+   "input": {
+    "command": "codex",
+    "options": {
+     "platform": "win32",
+     "env": {
+      "PATH": "D:\\bin",
+      "Path": "C:\\tools"
+     },
+     "files": [
+      "C:\\tools\\codex.EXE"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": null
+   }
+  }
+ ]
+}

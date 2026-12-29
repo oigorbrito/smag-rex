@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "codex 0.0.1"
+exit 3

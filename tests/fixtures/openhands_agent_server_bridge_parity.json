@@ -1,0 +1,4201 @@
+{
+ "generator": "openhands-agent-server-bridge.mjs (scripted fetch, no network)",
+ "scenarios": [
+  {
+   "id": "happy-finished",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "finished",
+      "stats": {
+       "usage_to_metrics": {
+        "agent": {
+         "accumulated_cost": 0.25
+        }
+       }
+      }
+     }
+    ],
+    "eventCalls": [
+     {
+      "items": [
+       {
+        "kind": "ActionEvent",
+        "tool_name": "smag_list",
+        "source": "agent"
+       }
+      ],
+      "next_page_id": null
+     }
+    ],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-BHb4n5/smag-openhands-agent-jPrPdC"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "onEvent": {
+      "kind": "ActionEvent",
+      "source": "agent",
+      "toolName": "smag_list",
+      "messageToolNames": [],
+      "observation": null,
+      "error": null
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "PASS",
+     "kind": "openhands-agent-server",
+     "exitStatus": "finished",
+     "sessionId": "conv-1",
+     "usage": {
+      "agent": {
+       "accumulated_cost": 0.25
+      }
+     },
+     "cost": 0.25,
+     "correctiveTurns": 0,
+     "diagnostics": {
+      "state": {
+       "execution_status": "finished",
+       "error": null,
+       "status_message": null
+      },
+      "events": [
+       {
+        "kind": "ActionEvent",
+        "source": "agent",
+        "toolName": "smag_list",
+        "messageToolNames": [],
+        "observation": null,
+        "error": null
+       }
+      ]
+     }
+    }
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "readiness-not-ready",
+   "kind": "readiness",
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/health",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "status": "NOT_READY",
+    "reason": "OpenHands Agent Server health returned HTTP 503"
+   }
+  },
+  {
+   "id": "readiness-ready",
+   "kind": "readiness",
+   "requests": [
+    {
+     "method": "GET",
+     "path": "/health",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "status": "READY"
+   }
+  },
+  {
+   "id": "create-not-201",
+   "kind": "execute",
+   "script": {
+    "createStatus": 500,
+    "states": [
+     {
+      "execution_status": "running"
+     }
+    ],
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-54GO7f/smag-openhands-agent-M2Ze6z"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    }
+   ],
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "OpenHands conversation create returned HTTP 500"
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "create-missing-id",
+   "kind": "execute",
+   "script": {
+    "createBody": {},
+    "states": [
+     {
+      "execution_status": "running"
+     }
+    ],
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-qUFyjz/smag-openhands-agent-XAdv04"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    }
+   ],
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "OpenHands conversation create response missing id"
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "error-status",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "error",
+      "error": "boom Bearer abc123 token=zzz"
+     }
+    ],
+    "eventCalls": [
+     {
+      "items": [
+       {
+        "kind": "ActionEvent",
+        "tool_name": "smag_list",
+        "source": "agent"
+       }
+      ],
+      "next_page_id": null
+     }
+    ],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-PkKKII/smag-openhands-agent-70iczF"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "onEvent": {
+      "kind": "ActionEvent",
+      "source": "agent",
+      "toolName": "smag_list",
+      "messageToolNames": [],
+      "observation": null,
+      "error": null
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "FAILED",
+     "kind": "openhands-agent-server",
+     "exitStatus": "error",
+     "sessionId": "conv-1",
+     "usage": null,
+     "cost": "UNKNOWN_COST",
+     "diagnostics": {
+      "state": {
+       "execution_status": "error",
+       "error": "boom Bearer [REDACTED] [REDACTED]",
+       "status_message": null
+      },
+      "events": [
+       {
+        "kind": "ActionEvent",
+        "source": "agent",
+        "toolName": "smag_list",
+        "messageToolNames": [],
+        "observation": null,
+        "error": null
+       }
+      ]
+     }
+    }
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "waiting-for-confirmation",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "waiting_for_confirmation"
+     }
+    ],
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-bbvq5s/smag-openhands-agent-Ye6MCZ"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "FAILED",
+     "kind": "waiting-for-confirmation",
+     "sessionId": "conv-1",
+     "usage": null,
+     "cost": "UNKNOWN_COST",
+     "diagnostics": {
+      "state": {
+       "execution_status": "waiting_for_confirmation",
+       "error": null,
+       "status_message": null
+      },
+      "events": []
+     }
+    }
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "stuck-status",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "stuck"
+     }
+    ],
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-iVvpDj/smag-openhands-agent-aNNRC0"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "FAILED",
+     "kind": "openhands-agent-server",
+     "exitStatus": "stuck",
+     "sessionId": "conv-1",
+     "usage": null,
+     "cost": "UNKNOWN_COST",
+     "diagnostics": {
+      "state": {
+       "execution_status": "stuck",
+       "error": null,
+       "status_message": null
+      },
+      "events": []
+     }
+    }
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "finished-then-running-resets-stability",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "finished",
+      "stats": {
+       "usage_to_metrics": {
+        "agent": {
+         "accumulated_cost": 1
+        }
+       }
+      }
+     },
+     {
+      "execution_status": "running"
+     },
+     {
+      "execution_status": "finished",
+      "stats": {
+       "usage_to_metrics": {
+        "agent": {
+         "accumulated_cost": 2
+        }
+       }
+      }
+     }
+    ],
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-A81vG8/smag-openhands-agent-BvmN2W"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "PASS",
+     "kind": "openhands-agent-server",
+     "exitStatus": "finished",
+     "sessionId": "conv-1",
+     "usage": {
+      "agent": {
+       "accumulated_cost": 1
+      }
+     },
+     "cost": 1,
+     "correctiveTurns": 0,
+     "diagnostics": {
+      "state": {
+       "execution_status": "finished",
+       "error": null,
+       "status_message": null
+      },
+      "events": []
+     }
+    }
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "corrective-continuation-then-complete",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "finished",
+      "stats": {
+       "usage_to_metrics": {
+        "agent": {
+         "accumulated_cost": 0.5
+        }
+       }
+      }
+     },
+     {
+      "execution_status": "finished",
+      "stats": {
+       "usage_to_metrics": {
+        "agent": {
+         "accumulated_cost": 0.5
+        }
+       }
+      }
+     }
+    ],
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": "incomplete-once",
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-uIE09C/smag-openhands-agent-hLfaow"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "POST",
+     "path": "/api/conversations/conv-1/events",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "SMAG execution is incomplete. Continue the existing task; do not declare completion yet. Governed progress: observations=2, mutations=1, postMutationObservations=0. Complete the required mutation if still pending, re-observe the changed area, then call smag_submit. Do not return a final prose answer before smag_submit succeeds. Corrective continuation 1 of 2."
+       }
+      ],
+      "run": true
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "PASS",
+     "kind": "openhands-agent-server",
+     "exitStatus": "finished",
+     "sessionId": "conv-1",
+     "usage": {
+      "agent": {
+       "accumulated_cost": 0.5
+      }
+     },
+     "cost": 0.5,
+     "correctiveTurns": 1,
+     "diagnostics": {
+      "state": {
+       "execution_status": "finished",
+       "error": null,
+       "status_message": null
+      },
+      "events": []
+     }
+    }
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "corrective-limit-exhausted-passes",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "finished",
+      "stats": {
+       "usage_to_metrics": {
+        "agent": {
+         "accumulated_cost": 0.1
+        }
+       }
+      }
+     }
+    ],
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 1,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": "always-incomplete",
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-0o4xbS/smag-openhands-agent-7zCiXA"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "POST",
+     "path": "/api/conversations/conv-1/events",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "SMAG execution is incomplete. Continue the existing task; do not declare completion yet. Governed progress: observations=0, mutations=0, postMutationObservations=0. Complete the required mutation if still pending, re-observe the changed area, then call smag_submit. Do not return a final prose answer before smag_submit succeeds. Corrective continuation 1 of 1."
+       }
+      ],
+      "run": true
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "PASS",
+     "kind": "openhands-agent-server",
+     "exitStatus": "finished",
+     "sessionId": "conv-1",
+     "usage": {
+      "agent": {
+       "accumulated_cost": 0.1
+      }
+     },
+     "cost": 0.1,
+     "correctiveTurns": 1,
+     "diagnostics": {
+      "state": {
+       "execution_status": "finished",
+       "error": null,
+       "status_message": null
+      },
+      "events": []
+     }
+    }
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "liveness-timeout",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "running"
+     }
+    ],
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 20,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-bV5Mny/smag-openhands-agent-O1Nfo2"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "POST",
+     "path": "/api/conversations/conv-1/interrupt",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "FAILED",
+     "kind": "liveness-timeout",
+     "exitStatus": "running",
+     "sessionId": "conv-1",
+     "usage": null,
+     "cost": "UNKNOWN_COST",
+     "diagnostics": {
+      "state": {
+       "execution_status": "running",
+       "error": null,
+       "status_message": null
+      },
+      "events": []
+     }
+    }
+   },
+   "leftoverWorkspaces": 0,
+   "timing": "request count depends on the clock; outcome and the interrupt+delete tail are compared"
+  },
+  {
+   "id": "overall-timeout",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "running"
+     }
+    ],
+    "eventCalls": [
+     {
+      "items": [
+       {
+        "kind": "ActionEvent",
+        "tool_name": "smag_list",
+        "source": "agent"
+       }
+      ],
+      "next_page_id": null
+     }
+    ],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 30,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 100000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-IKBKPj/smag-openhands-agent-zCLvXQ"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "onEvent": {
+      "kind": "ActionEvent",
+      "source": "agent",
+      "toolName": "smag_list",
+      "messageToolNames": [],
+      "observation": null,
+      "error": null
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "POST",
+     "path": "/api/conversations/conv-1/interrupt",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "TIMEOUT",
+     "sessionId": "conv-1",
+     "usage": null,
+     "cost": "UNKNOWN_COST"
+    }
+   },
+   "leftoverWorkspaces": 0,
+   "timing": "request count depends on the clock; outcome and the interrupt+delete tail are compared"
+  },
+  {
+   "id": "events-paginated",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "finished",
+      "stats": {
+       "usage_to_metrics": {
+        "agent": {
+         "accumulated_cost": 0
+        }
+       }
+      }
+     }
+    ],
+    "eventCalls": [
+     {
+      "items": [
+       {
+        "kind": "A"
+       }
+      ],
+      "next_page_id": "p2"
+     }
+    ],
+    "eventPages": {
+     "p2": {
+      "events": [
+       {
+        "kind": "B"
+       }
+      ],
+      "next_page_id": null
+     }
+    },
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-dTSwGh/smag-openhands-agent-QNcAtI"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100&page_id=p2",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "onEvent": {
+      "kind": "A",
+      "source": null,
+      "toolName": null,
+      "messageToolNames": [],
+      "observation": null,
+      "error": null
+     }
+    },
+    {
+     "onEvent": {
+      "kind": "B",
+      "source": null,
+      "toolName": null,
+      "messageToolNames": [],
+      "observation": null,
+      "error": null
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "PASS",
+     "kind": "openhands-agent-server",
+     "exitStatus": "finished",
+     "sessionId": "conv-1",
+     "usage": {
+      "agent": {
+       "accumulated_cost": 0
+      }
+     },
+     "cost": 0,
+     "correctiveTurns": 0,
+     "diagnostics": {
+      "state": {
+       "execution_status": "finished",
+       "error": null,
+       "status_message": null
+      },
+      "events": [
+       {
+        "kind": "A",
+        "source": null,
+        "toolName": null,
+        "messageToolNames": [],
+        "observation": null,
+        "error": null
+       },
+       {
+        "kind": "B",
+        "source": null,
+        "toolName": null,
+        "messageToolNames": [],
+        "observation": null,
+        "error": null
+       }
+      ]
+     }
+    }
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "events-search-non-ok-yields-none",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "finished",
+      "stats": {
+       "usage_to_metrics": {
+        "agent": {
+         "accumulated_cost": 0
+        }
+       }
+      }
+     }
+    ],
+    "eventsStatus": 500,
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-JotrDe/smag-openhands-agent-kuPfmc"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "PASS",
+     "kind": "openhands-agent-server",
+     "exitStatus": "finished",
+     "sessionId": "conv-1",
+     "usage": {
+      "agent": {
+       "accumulated_cost": 0
+      }
+     },
+     "cost": 0,
+     "correctiveTurns": 0,
+     "diagnostics": {
+      "state": {
+       "execution_status": "finished",
+       "error": null,
+       "status_message": null
+      },
+      "events": []
+     }
+    }
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "cancel-during-run",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "running"
+     },
+     {
+      "execution_status": "running"
+     },
+     {
+      "execution_status": "running"
+     }
+    ],
+    "cancelOnState": 2,
+    "eventCalls": [],
+    "eventPages": {},
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-JVBc7U/smag-openhands-agent-jMT0jl"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "POST",
+     "path": "/api/conversations/conv-1/interrupt",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "CANCELLED",
+     "sessionId": "conv-1",
+     "usage": null,
+     "cost": "UNKNOWN_COST"
+    }
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "external-signal-abort",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "running"
+     },
+     {
+      "execution_status": "running"
+     }
+    ],
+    "abortOnState": 2,
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-gaQZFE/smag-openhands-agent-xo546i"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "CANCELLED",
+     "sessionId": "conv-1",
+     "usage": null,
+     "cost": "UNKNOWN_COST"
+    }
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "delete-skipped-when-cleanup-off",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "finished",
+      "stats": {
+       "usage_to_metrics": {
+        "agent": {
+         "accumulated_cost": 0
+        }
+       }
+      }
+     }
+    ],
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": false
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-j1YcFe/smag-openhands-agent-KBqm4B"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "PASS",
+     "kind": "openhands-agent-server",
+     "exitStatus": "finished",
+     "sessionId": "conv-1",
+     "usage": {
+      "agent": {
+       "accumulated_cost": 0
+      }
+     },
+     "cost": 0,
+     "correctiveTurns": 0,
+     "diagnostics": {
+      "state": {
+       "execution_status": "finished",
+       "error": null,
+       "status_message": null
+      },
+      "events": []
+     }
+    }
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "llm-ollama-chat-normalized",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "finished",
+      "stats": {
+       "usage_to_metrics": {
+        "agent": {
+         "accumulated_cost": 0
+        }
+       }
+      }
+     }
+    ],
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "ollama_chat/qwen"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "ollama_chat/qwen",
+        "base_url": "http://127.0.0.1:11434",
+        "api_key": "ollama",
+        "reasoning_effort": "none",
+        "api_mode": "chat"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-NUfazD/smag-openhands-agent-PB5uEE"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "PASS",
+     "kind": "openhands-agent-server",
+     "exitStatus": "finished",
+     "sessionId": "conv-1",
+     "usage": {
+      "agent": {
+       "accumulated_cost": 0
+      }
+     },
+     "cost": 0,
+     "correctiveTurns": 0,
+     "diagnostics": {
+      "state": {
+       "execution_status": "finished",
+       "error": null,
+       "status_message": null
+      },
+      "events": []
+     }
+    }
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "llm-ollama-compat-normalized",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "finished",
+      "stats": {
+       "usage_to_metrics": {
+        "agent": {
+         "accumulated_cost": 0
+        }
+       }
+      }
+     }
+    ],
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "ollama/llama3",
+     "ollama_base_url": "http://localhost:11434/api/"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/llama3",
+        "base_url": "http://localhost:11434/v1",
+        "api_key": "local-llm",
+        "api_mode": "chat"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-hkkCKt/smag-openhands-agent-Brd8Ts"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "PASS",
+     "kind": "openhands-agent-server",
+     "exitStatus": "finished",
+     "sessionId": "conv-1",
+     "usage": {
+      "agent": {
+       "accumulated_cost": 0
+      }
+     },
+     "cost": 0,
+     "correctiveTurns": 0,
+     "diagnostics": {
+      "state": {
+       "execution_status": "finished",
+       "error": null,
+       "status_message": null
+      },
+      "events": []
+     }
+    }
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "task-with-repository-map",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "finished",
+      "stats": {
+       "usage_to_metrics": {
+        "agent": {
+         "accumulated_cost": 0
+        }
+       }
+      }
+     }
+    ],
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": {
+     "repository": {
+      "rendered": "src/a.ts"
+     }
+    },
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-jdSElt/smag-openhands-agent-oVO2UT"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug\n\nPolicy-filtered repository map:\nsrc/a.ts"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "PASS",
+     "kind": "openhands-agent-server",
+     "exitStatus": "finished",
+     "sessionId": "conv-1",
+     "usage": {
+      "agent": {
+       "accumulated_cost": 0
+      }
+     },
+     "cost": 0,
+     "correctiveTurns": 0,
+     "diagnostics": {
+      "state": {
+       "execution_status": "finished",
+       "error": null,
+       "status_message": null
+      },
+      "events": []
+     }
+    }
+   },
+   "leftoverWorkspaces": 0
+  },
+  {
+   "id": "pre-aborted-signal-still-runs",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "finished",
+      "stats": {
+       "usage_to_metrics": {
+        "agent": {
+         "accumulated_cost": 0
+        }
+       }
+      }
+     }
+    ],
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": true,
+    "concurrent": false
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-eQbZsh/smag-openhands-agent-hexcL0"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nfix the bug"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "PASS",
+     "kind": "openhands-agent-server",
+     "exitStatus": "finished",
+     "sessionId": "conv-1",
+     "usage": {
+      "agent": {
+       "accumulated_cost": 0
+      }
+     },
+     "cost": 0,
+     "correctiveTurns": 0,
+     "diagnostics": {
+      "state": {
+       "execution_status": "finished",
+       "error": null,
+       "status_message": null
+      },
+      "events": []
+     }
+    }
+   },
+   "leftoverWorkspaces": 0,
+   "divergence": {
+    "id": "pre-aborted-signal",
+    "adr": "ADR-0011",
+    "source": "an already-aborted signal does not fire the abort listener, so a run starts and reaches PASS",
+    "port": "returns CANCELLED before any request and before a workspace is created",
+    "portOutcome": {
+     "kind": "resolved",
+     "value": {
+      "status": "CANCELLED",
+      "sessionId": null,
+      "usage": null,
+      "cost": "UNKNOWN_COST"
+     }
+    }
+   }
+  },
+  {
+   "id": "concurrent-execute-both-run",
+   "kind": "execute",
+   "script": {
+    "states": [
+     {
+      "execution_status": "finished",
+      "stats": {
+       "usage_to_metrics": {
+        "agent": {
+         "accumulated_cost": 0
+        }
+       }
+      }
+     }
+    ],
+    "eventCalls": [],
+    "eventPages": {},
+    "cancelOnState": null,
+    "abortOnState": null
+   },
+   "options": {
+    "pollMs": 1,
+    "timeoutMs": 5000,
+    "finishedStabilityMs": 0,
+    "livenessTimeoutMs": 5000,
+    "maxCorrectiveTurns": 2,
+    "sessionApiKey": "sk-test-session",
+    "cleanupConversation": true
+   },
+   "input": {
+    "task": "fix the bug",
+    "llm": {
+     "model": "openai/test-model"
+    },
+    "harness": null,
+    "completionProbe": null,
+    "preAbort": false,
+    "concurrent": true
+   },
+   "requests": [
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-CUinbB/smag-openhands-agent-IpzgFg"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\none"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "POST",
+     "path": "/api/conversations",
+     "sessionHeader": "sk-test-session",
+     "body": {
+      "agent": {
+       "kind": "Agent",
+       "llm": {
+        "model": "openai/test-model"
+       },
+       "tools": [],
+       "include_default_tools": [],
+       "agent_context": {
+        "skills": [],
+        "load_user_skills": false,
+        "load_public_skills": false,
+        "load_project_skills": false,
+        "load_memory": false,
+        "registered_marketplaces": []
+       },
+       "mcp_config": {
+        "smag": {
+         "transport": "streamable-http",
+         "url": "http://127.0.0.1:9000/mcp",
+         "headers": {
+          "Authorization": "Bearer ephemeral-token-0001"
+         }
+        }
+       }
+      },
+      "workspace": {
+       "kind": "LocalWorkspace",
+       "working_dir": "/tmp/claude-0/s/841383363785/scratchpad/bridge/run-CUinbB/smag-openhands-agent-ZviXA6"
+      },
+      "worktree": false,
+      "max_iterations": 80,
+      "stuck_detection": true,
+      "autotitle": false,
+      "initial_message": {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\ntwo"
+        }
+       ],
+       "run": true
+      }
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1/events/search?limit=100",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "GET",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    },
+    {
+     "method": "DELETE",
+     "path": "/api/conversations/conv-1",
+     "sessionHeader": "sk-test-session"
+    }
+   ],
+   "outcome": [
+    {
+     "kind": "resolved",
+     "value": {
+      "status": "PASS",
+      "kind": "openhands-agent-server",
+      "exitStatus": "finished",
+      "sessionId": "conv-1",
+      "usage": {
+       "agent": {
+        "accumulated_cost": 0
+       }
+      },
+      "cost": 0,
+      "correctiveTurns": 0,
+      "diagnostics": {
+       "state": {
+        "execution_status": "finished",
+        "error": null,
+        "status_message": null
+       },
+       "events": []
+      }
+     }
+    },
+    {
+     "kind": "resolved",
+     "value": {
+      "status": "PASS",
+      "kind": "openhands-agent-server",
+      "exitStatus": "finished",
+      "sessionId": "conv-1",
+      "usage": {
+       "agent": {
+        "accumulated_cost": 0
+       }
+      },
+      "cost": 0,
+      "correctiveTurns": 0,
+      "diagnostics": {
+       "state": {
+        "execution_status": "finished",
+        "error": null,
+        "status_message": null
+       },
+       "events": []
+      }
+     }
+    }
+   ],
+   "leftoverWorkspaces": 0,
+   "divergence": {
+    "id": "concurrent-execute-claim",
+    "adr": "ADR-0011",
+    "source": "both calls start a conversation (two POST create requests); active is set after an await",
+    "port": "the bridge is claimed synchronously; the second call is rejected before any request",
+    "portOutcome": {
+     "first": {
+      "status": "PASS"
+     },
+     "second": {
+      "kind": "rejected",
+      "name": "Error",
+      "message": "OpenHands Agent Server bridge already has an active conversation"
+     }
+    }
+   }
+  },
+  {
+   "id": "validation-empty-task",
+   "kind": "validation",
+   "input": {
+    "mcpConfig": {
+     "smag": {
+      "transport": "streamable-http",
+      "url": "http://127.0.0.1:9000/mcp",
+      "headers": {
+       "Authorization": "Bearer ephemeral-token-0001"
+      }
+     }
+    },
+    "task": "   ",
+    "options": {
+     "pollMs": 1,
+     "timeoutMs": 5000,
+     "finishedStabilityMs": 0,
+     "livenessTimeoutMs": 5000,
+     "maxCorrectiveTurns": 2,
+     "sessionApiKey": "sk-test-session"
+    }
+   },
+   "requests": [],
+   "outcome": {
+    "kind": "rejected",
+    "name": "TypeError",
+    "message": "OpenHands Agent Server execute requires task"
+   }
+  },
+  {
+   "id": "validation-mcp-wrong-name",
+   "kind": "validation",
+   "input": {
+    "mcpConfig": {
+     "other": {
+      "transport": "streamable-http",
+      "url": "http://127.0.0.1:9000/mcp",
+      "headers": {
+       "Authorization": "Bearer ephemeral-token-0001"
+      }
+     }
+    },
+    "task": "fix",
+    "options": {
+     "pollMs": 1,
+     "timeoutMs": 5000,
+     "finishedStabilityMs": 0,
+     "livenessTimeoutMs": 5000,
+     "maxCorrectiveTurns": 2,
+     "sessionApiKey": "sk-test-session"
+    }
+   },
+   "requests": [],
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "OpenHands SMAG authority mode requires exactly one MCP server named smag"
+   }
+  },
+  {
+   "id": "validation-mcp-not-loopback",
+   "kind": "validation",
+   "input": {
+    "mcpConfig": {
+     "smag": {
+      "transport": "streamable-http",
+      "url": "http://10.0.0.5:9000/mcp",
+      "headers": {
+       "Authorization": "Bearer ephemeral-token-0001"
+      }
+     }
+    },
+    "task": "fix",
+    "options": {
+     "pollMs": 1,
+     "timeoutMs": 5000,
+     "finishedStabilityMs": 0,
+     "livenessTimeoutMs": 5000,
+     "maxCorrectiveTurns": 2,
+     "sessionApiKey": "sk-test-session"
+    }
+   },
+   "requests": [],
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "OpenHands SMAG MCP server must bind to 127.0.0.1"
+   }
+  },
+  {
+   "id": "validation-mcp-no-bearer",
+   "kind": "validation",
+   "input": {
+    "mcpConfig": {
+     "smag": {
+      "transport": "streamable-http",
+      "url": "http://127.0.0.1:9000/mcp",
+      "headers": {
+       "Authorization": "Basic xyz"
+      }
+     }
+    },
+    "task": "fix",
+    "options": {
+     "pollMs": 1,
+     "timeoutMs": 5000,
+     "finishedStabilityMs": 0,
+     "livenessTimeoutMs": 5000,
+     "maxCorrectiveTurns": 2,
+     "sessionApiKey": "sk-test-session"
+    }
+   },
+   "requests": [],
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "OpenHands SMAG MCP server requires an ephemeral Bearer token"
+   }
+  },
+  {
+   "id": "validation-mcp-extra-field",
+   "kind": "validation",
+   "input": {
+    "mcpConfig": {
+     "smag": {
+      "transport": "streamable-http",
+      "url": "http://127.0.0.1:9000/mcp",
+      "headers": {
+       "Authorization": "Bearer ephemeral-token-0001"
+      },
+      "extra": 1
+     }
+    },
+    "task": "fix",
+    "options": {
+     "pollMs": 1,
+     "timeoutMs": 5000,
+     "finishedStabilityMs": 0,
+     "livenessTimeoutMs": 5000,
+     "maxCorrectiveTurns": 2,
+     "sessionApiKey": "sk-test-session"
+    }
+   },
+   "requests": [],
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "OpenHands SMAG MCP server config contains unsupported field: extra"
+   }
+  },
+  {
+   "id": "cancel-when-idle",
+   "kind": "cancel",
+   "outcome": {
+    "status": "CANCEL_UNSUPPORTED",
+    "reason": "why"
+   }
+  },
+  {
+   "id": "dispose-when-idle",
+   "kind": "dispose",
+   "outcome": "resolved"
+  },
+  {
+   "id": "idle-made-no-requests",
+   "kind": "requests",
+   "requests": []
+  },
+  {
+   "id": "ctor-missing-baseurl",
+   "kind": "ctor",
+   "input": {
+    "baseUrl": ""
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "TypeError",
+    "message": "OpenHands Agent Server bridge requires baseUrl"
+   }
+  },
+  {
+   "id": "ctor-remote-baseurl",
+   "kind": "ctor",
+   "input": {
+    "baseUrl": "http://example.com:8000"
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "OpenHands Agent Server bridge requires a host-local Agent Server"
+   }
+  },
+  {
+   "id": "ctor-https-baseurl",
+   "kind": "ctor",
+   "input": {
+    "baseUrl": "https://127.0.0.1:8000"
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "OpenHands Agent Server bridge requires host-local http"
+   }
+  },
+  {
+   "id": "ctor-baseurl-credentials",
+   "kind": "ctor",
+   "input": {
+    "baseUrl": "http://user:pw@127.0.0.1:8000"
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "OpenHands Agent Server bridge baseUrl must not contain credentials"
+   }
+  },
+  {
+   "id": "ctor-llm-secret-field",
+   "kind": "ctor",
+   "input": {
+    "llm": {
+     "model": "openai/x",
+     "api_key": "k"
+    }
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "OpenHands Agent Server llm config must not contain secrets: api_key"
+   }
+  },
+  {
+   "id": "ctor-llm-nested-secret",
+   "kind": "ctor",
+   "input": {
+    "llm": {
+     "model": "openai/x",
+     "extra": {
+      "token": "t"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "OpenHands Agent Server llm config must not contain secrets: extra.token"
+   }
+  },
+  {
+   "id": "ctor-llm-array",
+   "kind": "ctor",
+   "input": {
+    "llm": []
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "TypeError",
+    "message": "OpenHands Agent Server bridge requires non-secret llm config"
+   }
+  },
+  {
+   "id": "ctor-negative-finished-stability",
+   "kind": "ctor",
+   "input": {
+    "finishedStabilityMs": -1
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "TypeError",
+    "message": "finishedStabilityMs must be a non-negative integer"
+   }
+  },
+  {
+   "id": "ctor-zero-liveness",
+   "kind": "ctor",
+   "input": {
+    "livenessTimeoutMs": 0
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "TypeError",
+    "message": "livenessTimeoutMs must be a positive integer"
+   }
+  },
+  {
+   "id": "ctor-fractional-corrective",
+   "kind": "ctor",
+   "input": {
+    "maxCorrectiveTurns": 1.5
+   },
+   "outcome": {
+    "kind": "rejected",
+    "name": "TypeError",
+    "message": "maxCorrectiveTurns must be a non-negative integer"
+   }
+  },
+  {
+   "id": "constants",
+   "kind": "constants",
+   "value": {
+    "DEFAULT_POLL_MS": 250,
+    "DEFAULT_TIMEOUT_MS": 120000,
+    "DEFAULT_FINISHED_STABILITY_MS": 30000,
+    "DEFAULT_LIVENESS_TIMEOUT_MS": 30000,
+    "DEFAULT_MAX_CORRECTIVE_TURNS": 2
+   }
+  },
+  {
+   "id": "fn-normalizeOpenHandsLlmConfig-0",
+   "kind": "fn",
+   "fn": "normalizeOpenHandsLlmConfig",
+   "args": [
+    {
+     "model": "ollama_chat/qwen"
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "model": "ollama_chat/qwen",
+     "base_url": "http://127.0.0.1:11434",
+     "api_key": "ollama",
+     "reasoning_effort": "none",
+     "api_mode": "chat"
+    }
+   }
+  },
+  {
+   "id": "fn-normalizeOpenHandsLlmConfig-1",
+   "kind": "fn",
+   "fn": "normalizeOpenHandsLlmConfig",
+   "args": [
+    {
+     "model": "ollama_chat/qwen",
+     "base_url": " http://127.0.0.1:11434/ "
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "model": "ollama_chat/qwen",
+     "base_url": "http://127.0.0.1:11434",
+     "api_key": "ollama",
+     "reasoning_effort": "none",
+     "api_mode": "chat"
+    }
+   }
+  },
+  {
+   "id": "fn-normalizeOpenHandsLlmConfig-2",
+   "kind": "fn",
+   "fn": "normalizeOpenHandsLlmConfig",
+   "args": [
+    {
+     "model": "ollama/llama3",
+     "ollama_base_url": "http://localhost:11434/api/?x=1#f"
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "model": "openai/llama3",
+     "base_url": "http://localhost:11434/v1",
+     "api_key": "local-llm",
+     "api_mode": "chat"
+    }
+   }
+  },
+  {
+   "id": "fn-normalizeOpenHandsLlmConfig-3",
+   "kind": "fn",
+   "fn": "normalizeOpenHandsLlmConfig",
+   "args": [
+    {
+     "model": "ollama/llama3",
+     "base_url": "http://192.168.1.5:11434"
+    }
+   ],
+   "outcome": {
+    "kind": "rejected",
+    "name": "Error",
+    "message": "OpenHands Ollama compatibility endpoint must remain host-local"
+   }
+  },
+  {
+   "id": "fn-normalizeOpenHandsLlmConfig-4",
+   "kind": "fn",
+   "fn": "normalizeOpenHandsLlmConfig",
+   "args": [
+    {
+     "model": "openai/gpt",
+     "base_url": "http://h"
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "model": "openai/gpt",
+     "base_url": "http://h"
+    }
+   }
+  },
+  {
+   "id": "fn-normalizeOpenHandsLlmConfig-5",
+   "kind": "fn",
+   "fn": "normalizeOpenHandsLlmConfig",
+   "args": [
+    {
+     "model": 5
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "model": 5
+    }
+   }
+  },
+  {
+   "id": "fn-normalizeOpenHandsLlmConfig-6",
+   "kind": "fn",
+   "fn": "normalizeOpenHandsLlmConfig",
+   "args": [
+    {
+     "model": "ollama_chat/x",
+     "base_url": "http://[::1]:11434"
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "model": "ollama_chat/x",
+     "base_url": "http://[::1]:11434",
+     "api_key": "ollama",
+     "reasoning_effort": "none",
+     "api_mode": "chat"
+    }
+   }
+  },
+  {
+   "id": "fn-renderTask-7",
+   "kind": "fn",
+   "fn": "renderTask",
+   "args": [
+    "  do it  ",
+    null
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\ndo it"
+   }
+  },
+  {
+   "id": "fn-renderTask-8",
+   "kind": "fn",
+   "fn": "renderTask",
+   "args": [
+    "x",
+    {
+     "repository": {
+      "rendered": ""
+     }
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nx"
+   }
+  },
+  {
+   "id": "fn-renderTask-9",
+   "kind": "fn",
+   "fn": "renderTask",
+   "args": [
+    "x",
+    {
+     "repository": {
+      "rendered": "src/a.ts"
+     }
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": "SMAG execution contract — follow this sequence before solving the task:\n- YOUR FIRST TOOL CALL MUST BE smag_list with path '.'. Do not mutate first.\n- Required order: (1) smag_list '.'; (2) inspect further with smag_read or smag_search if needed; (3) mutate with smag_write or smag_replace; (4) re-observe the changed area with smag_read/list/search; (5) call smag_submit.\n- Never call smag_write or smag_replace before at least one successful SMAG observation.\n- If a SMAG tool returns an error, correct the sequence and continue. Do not stop or answer in prose while the required sequence is incomplete.\n- smag_submit is the only governed completion signal exposed in this mode.\n- Use only the SMAG MCP tools exposed to this agent. SMAG owns audit, acceptance, approval and promotion.\n\nTask:\nx\n\nPolicy-filtered repository map:\nsrc/a.ts"
+   }
+  },
+  {
+   "id": "fn-extractMetrics-10",
+   "kind": "fn",
+   "fn": "extractMetrics",
+   "args": [
+    {
+     "stats": {
+      "usage_to_metrics": {
+       "a": {
+        "accumulated_cost": 0.5
+       },
+       "b": {
+        "accumulated_cost": 0.25
+       },
+       "c": {}
+      }
+     }
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "usage": {
+      "a": {
+       "accumulated_cost": 0.5
+      },
+      "b": {
+       "accumulated_cost": 0.25
+      },
+      "c": {}
+     },
+     "cost": 0.75
+    }
+   }
+  },
+  {
+   "id": "fn-extractMetrics-11",
+   "kind": "fn",
+   "fn": "extractMetrics",
+   "args": [
+    {}
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "usage": null,
+     "cost": "UNKNOWN_COST"
+    }
+   }
+  },
+  {
+   "id": "fn-extractMetrics-12",
+   "kind": "fn",
+   "fn": "extractMetrics",
+   "args": [
+    {
+     "stats": {
+      "usage_to_metrics": {
+       "a": {
+        "accumulated_cost": "1"
+       },
+       "b": {
+        "accumulated_cost": null
+       }
+      }
+     }
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "usage": {
+      "a": {
+       "accumulated_cost": "1"
+      },
+      "b": {
+       "accumulated_cost": null
+      }
+     },
+     "cost": "UNKNOWN_COST"
+    }
+   }
+  },
+  {
+   "id": "fn-normalizeEvents-13",
+   "kind": "fn",
+   "fn": "normalizeEvents",
+   "args": [
+    [
+     1
+    ]
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "fn-normalizeEvents-14",
+   "kind": "fn",
+   "fn": "normalizeEvents",
+   "args": [
+    {
+     "events": [
+      2
+     ]
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "fn-normalizeEvents-15",
+   "kind": "fn",
+   "fn": "normalizeEvents",
+   "args": [
+    {
+     "items": [
+      3
+     ]
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "fn-normalizeEvents-16",
+   "kind": "fn",
+   "fn": "normalizeEvents",
+   "args": [
+    {}
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": []
+   }
+  },
+  {
+   "id": "fn-summarizeOpenHandsEvent-17",
+   "kind": "fn",
+   "fn": "summarizeOpenHandsEvent",
+   "args": [
+    null
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "kind": "object"
+    }
+   }
+  },
+  {
+   "id": "fn-summarizeOpenHandsEvent-18",
+   "kind": "fn",
+   "fn": "summarizeOpenHandsEvent",
+   "args": [
+    "s"
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "kind": "string"
+    }
+   }
+  },
+  {
+   "id": "fn-summarizeOpenHandsEvent-19",
+   "kind": "fn",
+   "fn": "summarizeOpenHandsEvent",
+   "args": [
+    {
+     "kind": "ActionEvent",
+     "source": "agent",
+     "tool": {
+      "name": "smag_read"
+     },
+     "llm_message": {
+      "tool_calls": [
+       {
+        "function": {
+         "name": "smag_list"
+        }
+       },
+       {}
+      ]
+     },
+     "error": {
+      "token": "t-1",
+      "detail": "Bearer zz9"
+     }
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "kind": "ActionEvent",
+     "source": "agent",
+     "toolName": "smag_read",
+     "messageToolNames": [
+      "smag_list"
+     ],
+     "observation": null,
+     "error": "{\"[REDACTED]\",\"detail\":\"Bearer [REDACTED]\"}"
+    }
+   }
+  },
+  {
+   "id": "fn-summarizeOpenHandsEvent-20",
+   "kind": "fn",
+   "fn": "summarizeOpenHandsEvent",
+   "args": [
+    {
+     "type": "Obs",
+     "observation": {
+      "output": "api_key=abc123 done"
+     }
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "kind": "Obs",
+     "source": null,
+     "toolName": null,
+     "messageToolNames": [],
+     "observation": "{\"output\":\"[REDACTED] done\"}",
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "fn-summarizeOpenHandsState-21",
+   "kind": "fn",
+   "fn": "summarizeOpenHandsState",
+   "args": [
+    null
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": null
+   }
+  },
+  {
+   "id": "fn-summarizeOpenHandsState-22",
+   "kind": "fn",
+   "fn": "summarizeOpenHandsState",
+   "args": [
+    {
+     "execution_status": "error",
+     "last_error": "secret=abc def",
+     "status_message": "ok"
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "execution_status": "error",
+     "error": "[REDACTED] def",
+     "status_message": "ok"
+    }
+   }
+  },
+  {
+   "id": "fn-summarizeOpenHandsState-23",
+   "kind": "fn",
+   "fn": "summarizeOpenHandsState",
+   "args": [
+    {
+     "execution_status": "x",
+     "error": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    }
+   ],
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "execution_status": "x",
+     "error": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "status_message": null
+    }
+   }
+  }
+ ]
+}

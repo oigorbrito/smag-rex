@@ -1,0 +1,1113 @@
+{
+ "generator": "codex-isolation.mjs (createCodexIsolationProvider, prepareCodexRuntime, validateVerification, isCodexRuntime)",
+ "rows": [
+  {
+   "id": "non-codex-runtime",
+   "kind": "prepare",
+   "input": {
+    "runtime": {
+     "command": "/usr/bin/python3",
+     "args": [
+      "x"
+     ]
+    },
+    "requirement": {
+     "filesystem": true,
+     "network": true
+    },
+    "verification": {
+     "provider": "codex-native",
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "evidenceClass": "EXECUTED",
+     "filesystem": "PASS",
+     "network": "PASS",
+     "reason": "representative run"
+    },
+    "platform": "linux"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "runtime": {
+      "command": "/usr/bin/python3",
+      "args": [
+       "x"
+      ]
+     },
+     "attestation": {
+      "provider": "codex-native",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": "codex-native provider requires a Codex runtime"
+     }
+    }
+   }
+  },
+  {
+   "id": "codex-no-verification",
+   "kind": "prepare",
+   "input": {
+    "runtime": {
+     "command": "/usr/bin/codex",
+     "args": [
+      "exec",
+      "do the task"
+     ],
+     "executorVersion": "0.9.1"
+    },
+    "requirement": {
+     "filesystem": true,
+     "network": true
+    },
+    "verification": null,
+    "platform": "linux"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "runtime": {
+      "command": "/usr/bin/codex",
+      "args": [
+       "exec",
+       "--sandbox",
+       "workspace-write",
+       "--ask-for-approval",
+       "never",
+       "--config",
+       "sandbox_workspace_write.network_access=false",
+       "do the task"
+      ],
+      "executorVersion": "0.9.1",
+      "executorName": "codex",
+      "isolationPreparedBy": "codex-native"
+     },
+     "attestation": {
+      "provider": "codex-native",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": "Codex sandbox configured but representative verification is not available"
+     }
+    }
+   }
+  },
+  {
+   "id": "codex-verified-full",
+   "kind": "prepare",
+   "input": {
+    "runtime": {
+     "command": "/usr/bin/codex",
+     "args": [
+      "exec",
+      "do the task"
+     ],
+     "executorVersion": "0.9.1"
+    },
+    "requirement": {
+     "filesystem": true,
+     "network": true
+    },
+    "verification": {
+     "provider": "codex-native",
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "evidenceClass": "EXECUTED",
+     "filesystem": "PASS",
+     "network": "PASS",
+     "reason": "representative run"
+    },
+    "platform": "linux"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "runtime": {
+      "command": "/usr/bin/codex",
+      "args": [
+       "exec",
+       "--sandbox",
+       "workspace-write",
+       "--ask-for-approval",
+       "never",
+       "--config",
+       "sandbox_workspace_write.network_access=false",
+       "do the task"
+      ],
+      "executorVersion": "0.9.1",
+      "executorName": "codex",
+      "isolationPreparedBy": "codex-native"
+     },
+     "attestation": {
+      "provider": "codex-native",
+      "capabilities": {
+       "filesystem": true,
+       "network": true,
+       "credentials": false
+      },
+      "evidenceClass": "EXECUTED",
+      "reason": "representative run"
+     }
+    }
+   }
+  },
+  {
+   "id": "codex-platform-mismatch",
+   "kind": "prepare",
+   "input": {
+    "runtime": {
+     "command": "/usr/bin/codex",
+     "args": [
+      "exec",
+      "do the task"
+     ],
+     "executorVersion": "0.9.1"
+    },
+    "requirement": {
+     "filesystem": true,
+     "network": true
+    },
+    "verification": {
+     "provider": "codex-native",
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "evidenceClass": "EXECUTED",
+     "filesystem": "PASS",
+     "network": "PASS",
+     "reason": "representative run"
+    },
+    "platform": "darwin"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "runtime": {
+      "command": "/usr/bin/codex",
+      "args": [
+       "exec",
+       "--sandbox",
+       "workspace-write",
+       "--ask-for-approval",
+       "never",
+       "--config",
+       "sandbox_workspace_write.network_access=false",
+       "do the task"
+      ],
+      "executorVersion": "0.9.1",
+      "executorName": "codex",
+      "isolationPreparedBy": "codex-native"
+     },
+     "attestation": {
+      "provider": "codex-native",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": "verification platform linux does not match darwin"
+     }
+    }
+   }
+  },
+  {
+   "id": "codex-version-mismatch",
+   "kind": "prepare",
+   "input": {
+    "runtime": {
+     "command": "/usr/bin/codex",
+     "args": [
+      "exec",
+      "do the task"
+     ],
+     "executorVersion": "0.10.0"
+    },
+    "requirement": {
+     "filesystem": true,
+     "network": true
+    },
+    "verification": {
+     "provider": "codex-native",
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "evidenceClass": "EXECUTED",
+     "filesystem": "PASS",
+     "network": "PASS",
+     "reason": "representative run"
+    },
+    "platform": "linux"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "runtime": {
+      "command": "/usr/bin/codex",
+      "args": [
+       "exec",
+       "--sandbox",
+       "workspace-write",
+       "--ask-for-approval",
+       "never",
+       "--config",
+       "sandbox_workspace_write.network_access=false",
+       "do the task"
+      ],
+      "executorVersion": "0.10.0",
+      "executorName": "codex",
+      "isolationPreparedBy": "codex-native"
+     },
+     "attestation": {
+      "provider": "codex-native",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": "verification executor version does not match active Codex version"
+     }
+    }
+   }
+  },
+  {
+   "id": "codex-runtime-version-unknown",
+   "kind": "prepare",
+   "input": {
+    "runtime": {
+     "command": "/usr/bin/codex",
+     "args": [
+      "exec",
+      "do the task"
+     ]
+    },
+    "requirement": {
+     "filesystem": true,
+     "network": true
+    },
+    "verification": {
+     "provider": "codex-native",
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "evidenceClass": "EXECUTED",
+     "filesystem": "PASS",
+     "network": "PASS",
+     "reason": "representative run"
+    },
+    "platform": "linux"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "runtime": {
+      "command": "/usr/bin/codex",
+      "args": [
+       "exec",
+       "--sandbox",
+       "workspace-write",
+       "--ask-for-approval",
+       "never",
+       "--config",
+       "sandbox_workspace_write.network_access=false",
+       "do the task"
+      ],
+      "executorName": "codex",
+      "isolationPreparedBy": "codex-native"
+     },
+     "attestation": {
+      "provider": "codex-native",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": "active Codex executor version is not known; verification cannot be bound safely"
+     }
+    }
+   }
+  },
+  {
+   "id": "codex-record-version-missing",
+   "kind": "prepare",
+   "input": {
+    "runtime": {
+     "command": "/usr/bin/codex",
+     "args": [
+      "exec",
+      "do the task"
+     ],
+     "executorVersion": "0.9.1"
+    },
+    "requirement": {
+     "filesystem": true,
+     "network": true
+    },
+    "verification": {
+     "provider": "codex-native",
+     "platform": "linux",
+     "evidenceClass": "EXECUTED",
+     "filesystem": "PASS",
+     "network": "PASS",
+     "reason": "representative run"
+    },
+    "platform": "linux"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "runtime": {
+      "command": "/usr/bin/codex",
+      "args": [
+       "exec",
+       "--sandbox",
+       "workspace-write",
+       "--ask-for-approval",
+       "never",
+       "--config",
+       "sandbox_workspace_write.network_access=false",
+       "do the task"
+      ],
+      "executorVersion": "0.9.1",
+      "executorName": "codex",
+      "isolationPreparedBy": "codex-native"
+     },
+     "attestation": {
+      "provider": "codex-native",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": "verification record does not identify the Codex executor version"
+     }
+    }
+   }
+  },
+  {
+   "id": "codex-provider-mismatch",
+   "kind": "prepare",
+   "input": {
+    "runtime": {
+     "command": "/usr/bin/codex",
+     "args": [
+      "exec",
+      "do the task"
+     ],
+     "executorVersion": "0.9.1"
+    },
+    "requirement": {
+     "filesystem": true,
+     "network": true
+    },
+    "verification": {
+     "provider": "other",
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "evidenceClass": "EXECUTED",
+     "filesystem": "PASS",
+     "network": "PASS",
+     "reason": "representative run"
+    },
+    "platform": "linux"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "runtime": {
+      "command": "/usr/bin/codex",
+      "args": [
+       "exec",
+       "--sandbox",
+       "workspace-write",
+       "--ask-for-approval",
+       "never",
+       "--config",
+       "sandbox_workspace_write.network_access=false",
+       "do the task"
+      ],
+      "executorVersion": "0.9.1",
+      "executorName": "codex",
+      "isolationPreparedBy": "codex-native"
+     },
+     "attestation": {
+      "provider": "codex-native",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": "verification provider does not match codex-native"
+     }
+    }
+   }
+  },
+  {
+   "id": "codex-code-confirmed-only",
+   "kind": "prepare",
+   "input": {
+    "runtime": {
+     "command": "/usr/bin/codex",
+     "args": [
+      "exec",
+      "do the task"
+     ],
+     "executorVersion": "0.9.1"
+    },
+    "requirement": {
+     "filesystem": true,
+     "network": true
+    },
+    "verification": {
+     "provider": "codex-native",
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "evidenceClass": "CODE_CONFIRMED",
+     "filesystem": "PASS",
+     "network": "PASS",
+     "reason": "representative run"
+    },
+    "platform": "linux"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "runtime": {
+      "command": "/usr/bin/codex",
+      "args": [
+       "exec",
+       "--sandbox",
+       "workspace-write",
+       "--ask-for-approval",
+       "never",
+       "--config",
+       "sandbox_workspace_write.network_access=false",
+       "do the task"
+      ],
+      "executorVersion": "0.9.1",
+      "executorName": "codex",
+      "isolationPreparedBy": "codex-native"
+     },
+     "attestation": {
+      "provider": "codex-native",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": "verification evidence is not EXECUTED/MEASURED"
+     }
+    }
+   }
+  },
+  {
+   "id": "codex-network-not-proven",
+   "kind": "prepare",
+   "input": {
+    "runtime": {
+     "command": "/usr/bin/codex",
+     "args": [
+      "exec",
+      "do the task"
+     ],
+     "executorVersion": "0.9.1"
+    },
+    "requirement": {
+     "filesystem": true,
+     "network": true
+    },
+    "verification": {
+     "provider": "codex-native",
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "evidenceClass": "EXECUTED",
+     "filesystem": "PASS",
+     "network": "FAIL",
+     "reason": "representative run"
+    },
+    "platform": "linux"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "runtime": {
+      "command": "/usr/bin/codex",
+      "args": [
+       "exec",
+       "--sandbox",
+       "workspace-write",
+       "--ask-for-approval",
+       "never",
+       "--config",
+       "sandbox_workspace_write.network_access=false",
+       "do the task"
+      ],
+      "executorVersion": "0.9.1",
+      "executorName": "codex",
+      "isolationPreparedBy": "codex-native"
+     },
+     "attestation": {
+      "provider": "codex-native",
+      "capabilities": {
+       "filesystem": true,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": "representative Codex sandbox verification did not prove all required capabilities"
+     }
+    }
+   }
+  },
+  {
+   "id": "codex-no-requirement",
+   "kind": "prepare",
+   "input": {
+    "runtime": {
+     "command": "/usr/bin/codex",
+     "args": [
+      "exec",
+      "do the task"
+     ],
+     "executorVersion": "0.9.1"
+    },
+    "requirement": {},
+    "verification": {
+     "provider": "codex-native",
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "evidenceClass": "EXECUTED",
+     "filesystem": "PASS",
+     "network": "PASS",
+     "reason": "representative run"
+    },
+    "platform": "linux"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "runtime": {
+      "command": "/usr/bin/codex",
+      "args": [
+       "exec",
+       "--sandbox",
+       "workspace-write",
+       "--ask-for-approval",
+       "never",
+       "--config",
+       "sandbox_workspace_write.network_access=false",
+       "do the task"
+      ],
+      "executorVersion": "0.9.1",
+      "executorName": "codex",
+      "isolationPreparedBy": "codex-native"
+     },
+     "attestation": {
+      "provider": "codex-native",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "EXECUTED",
+      "reason": "representative run"
+     }
+    }
+   }
+  },
+  {
+   "id": "codex-filesystem-only-requirement",
+   "kind": "prepare",
+   "input": {
+    "runtime": {
+     "command": "/usr/bin/codex",
+     "args": [
+      "exec",
+      "do the task"
+     ],
+     "executorVersion": "0.9.1"
+    },
+    "requirement": {
+     "filesystem": true
+    },
+    "verification": {
+     "provider": "codex-native",
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "evidenceClass": "EXECUTED",
+     "filesystem": "PASS",
+     "network": "FAIL",
+     "reason": "representative run"
+    },
+    "platform": "linux"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "runtime": {
+      "command": "/usr/bin/codex",
+      "args": [
+       "exec",
+       "--sandbox",
+       "workspace-write",
+       "--ask-for-approval",
+       "never",
+       "--config",
+       "sandbox_workspace_write.network_access=false",
+       "do the task"
+      ],
+      "executorVersion": "0.9.1",
+      "executorName": "codex",
+      "isolationPreparedBy": "codex-native"
+     },
+     "attestation": {
+      "provider": "codex-native",
+      "capabilities": {
+       "filesystem": true,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "EXECUTED",
+      "reason": "representative run"
+     }
+    }
+   }
+  },
+  {
+   "id": "codex-strips-existing-flags",
+   "kind": "prepare",
+   "input": {
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "--sandbox",
+      "read-only",
+      "-s",
+      "x",
+      "--ask-for-approval",
+      "on-request",
+      "exec",
+      "--dangerously-bypass-approvals-and-sandbox",
+      "--full-auto",
+      "--config",
+      "sandbox_workspace_write.network_access=true",
+      "--config",
+      "model=gpt-x",
+      "task text"
+     ],
+     "executorVersion": "0.9.1"
+    },
+    "requirement": {
+     "filesystem": true,
+     "network": true
+    },
+    "verification": null,
+    "platform": "linux"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "runtime": {
+      "command": "codex",
+      "args": [
+       "exec",
+       "--sandbox",
+       "workspace-write",
+       "--ask-for-approval",
+       "never",
+       "--config",
+       "sandbox_workspace_write.network_access=false",
+       "--config",
+       "model=gpt-x",
+       "task text"
+      ],
+      "executorVersion": "0.9.1",
+      "executorName": "codex",
+      "isolationPreparedBy": "codex-native"
+     },
+     "attestation": {
+      "provider": "codex-native",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": "Codex sandbox configured but representative verification is not available"
+     }
+    }
+   }
+  },
+  {
+   "id": "codex-exec-token-in-task-is-stripped",
+   "kind": "prepare",
+   "input": {
+    "runtime": {
+     "command": "codex",
+     "args": [
+      "exec",
+      "exec",
+      "keep this"
+     ],
+     "executorVersion": "0.9.1"
+    },
+    "requirement": {
+     "filesystem": true,
+     "network": true
+    },
+    "verification": null,
+    "platform": "linux"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "runtime": {
+      "command": "codex",
+      "args": [
+       "exec",
+       "--sandbox",
+       "workspace-write",
+       "--ask-for-approval",
+       "never",
+       "--config",
+       "sandbox_workspace_write.network_access=false",
+       "keep this"
+      ],
+      "executorVersion": "0.9.1",
+      "executorName": "codex",
+      "isolationPreparedBy": "codex-native"
+     },
+     "attestation": {
+      "provider": "codex-native",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": "Codex sandbox configured but representative verification is not available"
+     }
+    }
+   }
+  },
+  {
+   "id": "codex-no-args",
+   "kind": "prepare",
+   "input": {
+    "runtime": {
+     "command": "codex"
+    },
+    "requirement": {
+     "filesystem": true,
+     "network": true
+    },
+    "verification": null,
+    "platform": "linux"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "runtime": {
+      "command": "codex",
+      "args": [
+       "exec",
+       "--sandbox",
+       "workspace-write",
+       "--ask-for-approval",
+       "never",
+       "--config",
+       "sandbox_workspace_write.network_access=false"
+      ],
+      "executorName": "codex",
+      "isolationPreparedBy": "codex-native"
+     },
+     "attestation": {
+      "provider": "codex-native",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": "Codex sandbox configured but representative verification is not available"
+     }
+    }
+   }
+  },
+  {
+   "id": "prepare-rejects-non-codex",
+   "kind": "fn",
+   "outcome": {
+    "kind": "rejected",
+    "message": "Codex runtime required"
+   }
+  },
+  {
+   "id": "prepare-codex-defaults",
+   "kind": "fn",
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "codex",
+     "args": [
+      "exec",
+      "--sandbox",
+      "workspace-write",
+      "--ask-for-approval",
+      "never",
+      "--config",
+      "sandbox_workspace_write.network_access=false",
+      "a"
+     ],
+     "executorName": "codex",
+     "isolationPreparedBy": "codex-native"
+    }
+   }
+  },
+  {
+   "id": "is-codex:\"codex\"",
+   "kind": "fn",
+   "input": "codex",
+   "outcome": {
+    "kind": "resolved",
+    "value": true
+   }
+  },
+  {
+   "id": "is-codex:\"CODEX\"",
+   "kind": "fn",
+   "input": "CODEX",
+   "outcome": {
+    "kind": "resolved",
+    "value": true
+   }
+  },
+  {
+   "id": "is-codex:\"codex.exe\"",
+   "kind": "fn",
+   "input": "codex.exe",
+   "outcome": {
+    "kind": "resolved",
+    "value": true
+   }
+  },
+  {
+   "id": "is-codex:\"codex.cmd\"",
+   "kind": "fn",
+   "input": "codex.cmd",
+   "outcome": {
+    "kind": "resolved",
+    "value": true
+   }
+  },
+  {
+   "id": "is-codex:\"/opt/bin/codex\"",
+   "kind": "fn",
+   "input": "/opt/bin/codex",
+   "outcome": {
+    "kind": "resolved",
+    "value": true
+   }
+  },
+  {
+   "id": "is-codex:\"/opt/bin/codex-cli\"",
+   "kind": "fn",
+   "input": "/opt/bin/codex-cli",
+   "outcome": {
+    "kind": "resolved",
+    "value": false
+   }
+  },
+  {
+   "id": "is-codex:\"codex-extra\"",
+   "kind": "fn",
+   "input": "codex-extra",
+   "outcome": {
+    "kind": "resolved",
+    "value": false
+   }
+  },
+  {
+   "id": "is-codex:null",
+   "kind": "fn",
+   "input": null,
+   "outcome": {
+    "kind": "resolved",
+    "value": false
+   }
+  },
+  {
+   "id": "is-codex:5",
+   "kind": "fn",
+   "input": 5,
+   "outcome": {
+    "kind": "resolved",
+    "value": false
+   }
+  },
+  {
+   "id": "vv-no-record",
+   "kind": "fn",
+   "input": [
+    null,
+    {
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "requirement": {
+      "filesystem": true,
+      "network": true
+     }
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "verified": false,
+     "filesystem": false,
+     "network": false,
+     "evidenceClass": "CODE_CONFIRMED",
+     "reason": "Codex sandbox configured but representative verification is not available"
+    }
+   }
+  },
+  {
+   "id": "vv-full",
+   "kind": "fn",
+   "input": [
+    {
+     "provider": "codex-native",
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "evidenceClass": "EXECUTED",
+     "filesystem": "PASS",
+     "network": "PASS",
+     "reason": "representative run"
+    },
+    {
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "requirement": {
+      "filesystem": true,
+      "network": true
+     }
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "verified": true,
+     "filesystem": true,
+     "network": true,
+     "evidenceClass": "EXECUTED",
+     "reason": "representative run"
+    }
+   }
+  },
+  {
+   "id": "vv-reason-absent",
+   "kind": "fn",
+   "input": [
+    {
+     "provider": "codex-native",
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "evidenceClass": "EXECUTED",
+     "filesystem": "PASS",
+     "network": "PASS"
+    },
+    {
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "requirement": {
+      "filesystem": true,
+      "network": true
+     }
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "verified": true,
+     "filesystem": true,
+     "network": true,
+     "evidenceClass": "EXECUTED",
+     "reason": "Codex sandbox capabilities verified for active platform/version"
+    }
+   }
+  },
+  {
+   "id": "vv-no-filesystem-proof",
+   "kind": "fn",
+   "input": [
+    {
+     "provider": "codex-native",
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "evidenceClass": "EXECUTED",
+     "filesystem": "FAIL",
+     "network": "PASS",
+     "reason": "representative run"
+    },
+    {
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "requirement": {
+      "filesystem": true
+     }
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "verified": false,
+     "filesystem": false,
+     "network": true,
+     "evidenceClass": "EXECUTED",
+     "reason": "representative Codex sandbox verification did not prove all required capabilities"
+    }
+   }
+  },
+  {
+   "id": "vv-no-runtime-version",
+   "kind": "fn",
+   "input": [
+    {
+     "provider": "codex-native",
+     "platform": "linux",
+     "executorVersion": "0.9.1",
+     "evidenceClass": "EXECUTED",
+     "filesystem": "PASS",
+     "network": "PASS",
+     "reason": "representative run"
+    },
+    {
+     "platform": "linux",
+     "executorVersion": null,
+     "requirement": {
+      "filesystem": true,
+      "network": true
+     }
+    }
+   ],
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "verified": false,
+     "filesystem": false,
+     "network": false,
+     "evidenceClass": "CODE_CONFIRMED",
+     "reason": "active Codex executor version is not known; verification cannot be bound safely"
+    }
+   }
+  }
+ ]
+}

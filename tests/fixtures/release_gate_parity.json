@@ -1,0 +1,1824 @@
+[
+  {
+    "name": "all-dimensions-pass",
+    "input": {
+      "controls": [
+        {
+          "id": "doc",
+          "dimension": "DOCUMENTATION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "insp",
+          "dimension": "CODE_INSPECTION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "static",
+          "dimension": "STATIC_CHECKS",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "unit",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "integ",
+          "dimension": "INTEGRATION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "sec",
+          "dimension": "SECURITY",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "evid",
+          "dimension": "EVIDENCE_REVIEW",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "repro",
+          "dimension": "REPRODUCIBILITY",
+          "status": "PASS",
+          "executed": true
+        }
+      ]
+    },
+    "value": {
+      "decision": "PASS",
+      "reasons": [],
+      "controls": [
+        {
+          "id": "doc",
+          "dimension": "DOCUMENTATION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "insp",
+          "dimension": "CODE_INSPECTION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "static",
+          "dimension": "STATIC_CHECKS",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "unit",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "integ",
+          "dimension": "INTEGRATION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "sec",
+          "dimension": "SECURITY",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "evid",
+          "dimension": "EVIDENCE_REVIEW",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "repro",
+          "dimension": "REPRODUCIBILITY",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        }
+      ],
+      "releaseBlocking": [],
+      "metrics": {
+        "controlsTotal": 9,
+        "controlsClassified": 9,
+        "applicableControls": 9,
+        "criticalApplicableControls": 9,
+        "criticalExecutedOrExplicitlyBlocked": 9,
+        "criticalFalsePass": 0,
+        "unclassifiedReleaseControls": 0,
+        "applicableControlsClassifiedPct": 100,
+        "criticalExecutedOrExplicitlyBlockedPct": 100
+      },
+      "missingDimensions": []
+    }
+  },
+  {
+    "name": "empty-controls",
+    "input": {
+      "controls": []
+    },
+    "value": {
+      "decision": "FAILED_CONFIGURATION",
+      "reasons": [
+        "missing dimensions: DOCUMENTATION, CODE_INSPECTION, STATIC_CHECKS, UNIT, INTEGRATION, REPRESENTATIVE_E2E, SECURITY, EVIDENCE_REVIEW, REPRODUCIBILITY"
+      ],
+      "controls": [],
+      "releaseBlocking": [],
+      "metrics": {
+        "controlsTotal": 0,
+        "controlsClassified": 0,
+        "applicableControls": 0,
+        "criticalApplicableControls": 0,
+        "criticalExecutedOrExplicitlyBlocked": 0,
+        "criticalFalsePass": 0,
+        "unclassifiedReleaseControls": 0,
+        "applicableControlsClassifiedPct": 100,
+        "criticalExecutedOrExplicitlyBlockedPct": 100
+      },
+      "missingDimensions": [
+        "DOCUMENTATION",
+        "CODE_INSPECTION",
+        "STATIC_CHECKS",
+        "UNIT",
+        "INTEGRATION",
+        "REPRESENTATIVE_E2E",
+        "SECURITY",
+        "EVIDENCE_REVIEW",
+        "REPRODUCIBILITY"
+      ]
+    }
+  },
+  {
+    "name": "external-block-is-release-blocking",
+    "input": {
+      "controls": [
+        {
+          "id": "e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "BLOCKED_EXTERNAL",
+          "reason": "no Codex binary"
+        },
+        {
+          "id": "fill-documentation",
+          "dimension": "DOCUMENTATION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-code_inspection",
+          "dimension": "CODE_INSPECTION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-static_checks",
+          "dimension": "STATIC_CHECKS",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-unit",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-integration",
+          "dimension": "INTEGRATION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-security",
+          "dimension": "SECURITY",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-evidence_review",
+          "dimension": "EVIDENCE_REVIEW",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-reproducibility",
+          "dimension": "REPRODUCIBILITY",
+          "status": "PASS",
+          "executed": true
+        }
+      ]
+    },
+    "value": {
+      "decision": "BLOCKED",
+      "reasons": [
+        "e2e: BLOCKED_EXTERNAL — no Codex binary"
+      ],
+      "controls": [
+        {
+          "id": "e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "BLOCKED_EXTERNAL",
+          "critical": true,
+          "blocking": true,
+          "executed": false,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": "no Codex binary"
+        },
+        {
+          "id": "fill-documentation",
+          "dimension": "DOCUMENTATION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-code_inspection",
+          "dimension": "CODE_INSPECTION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-static_checks",
+          "dimension": "STATIC_CHECKS",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-unit",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-integration",
+          "dimension": "INTEGRATION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-security",
+          "dimension": "SECURITY",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-evidence_review",
+          "dimension": "EVIDENCE_REVIEW",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-reproducibility",
+          "dimension": "REPRODUCIBILITY",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        }
+      ],
+      "releaseBlocking": [
+        {
+          "id": "e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "BLOCKED_EXTERNAL",
+          "critical": true,
+          "blocking": true,
+          "executed": false,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": "no Codex binary"
+        }
+      ],
+      "metrics": {
+        "controlsTotal": 9,
+        "controlsClassified": 9,
+        "applicableControls": 9,
+        "criticalApplicableControls": 9,
+        "criticalExecutedOrExplicitlyBlocked": 9,
+        "criticalFalsePass": 0,
+        "unclassifiedReleaseControls": 0,
+        "applicableControlsClassifiedPct": 100,
+        "criticalExecutedOrExplicitlyBlockedPct": 100
+      },
+      "missingDimensions": []
+    }
+  },
+  {
+    "name": "pass-without-execution-is-config-failure",
+    "input": {
+      "controls": [
+        {
+          "id": "unit",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "executed": false
+        },
+        {
+          "id": "fill-documentation",
+          "dimension": "DOCUMENTATION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-code_inspection",
+          "dimension": "CODE_INSPECTION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-static_checks",
+          "dimension": "STATIC_CHECKS",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-integration",
+          "dimension": "INTEGRATION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-representative_e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-security",
+          "dimension": "SECURITY",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-evidence_review",
+          "dimension": "EVIDENCE_REVIEW",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-reproducibility",
+          "dimension": "REPRODUCIBILITY",
+          "status": "PASS",
+          "executed": true
+        }
+      ]
+    },
+    "value": {
+      "decision": "FAILED_CONFIGURATION",
+      "reasons": [
+        "false PASS controls: unit"
+      ],
+      "controls": [
+        {
+          "id": "unit",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": false,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-documentation",
+          "dimension": "DOCUMENTATION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-code_inspection",
+          "dimension": "CODE_INSPECTION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-static_checks",
+          "dimension": "STATIC_CHECKS",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-integration",
+          "dimension": "INTEGRATION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-representative_e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-security",
+          "dimension": "SECURITY",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-evidence_review",
+          "dimension": "EVIDENCE_REVIEW",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-reproducibility",
+          "dimension": "REPRODUCIBILITY",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        }
+      ],
+      "releaseBlocking": [],
+      "metrics": {
+        "controlsTotal": 9,
+        "controlsClassified": 9,
+        "applicableControls": 9,
+        "criticalApplicableControls": 9,
+        "criticalExecutedOrExplicitlyBlocked": 9,
+        "criticalFalsePass": 1,
+        "unclassifiedReleaseControls": 0,
+        "applicableControlsClassifiedPct": 100,
+        "criticalExecutedOrExplicitlyBlockedPct": 100
+      },
+      "missingDimensions": []
+    }
+  },
+  {
+    "name": "duplicate-ids",
+    "input": {
+      "controls": [
+        {
+          "id": "a",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "a",
+          "dimension": "INTEGRATION",
+          "status": "FAILED"
+        }
+      ]
+    },
+    "value": {
+      "decision": "FAILED_CONFIGURATION",
+      "reasons": [
+        "duplicate control ids: a"
+      ],
+      "controls": [
+        {
+          "id": "a",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "a",
+          "dimension": "INTEGRATION",
+          "status": "FAILED",
+          "critical": true,
+          "blocking": true,
+          "executed": false,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        }
+      ],
+      "releaseBlocking": [],
+      "metrics": {
+        "controlsTotal": 2,
+        "controlsClassified": 0,
+        "applicableControls": 0,
+        "criticalApplicableControls": 0,
+        "criticalExecutedOrExplicitlyBlocked": 0,
+        "criticalFalsePass": 0,
+        "unclassifiedReleaseControls": 2,
+        "applicableControlsClassifiedPct": 0,
+        "criticalExecutedOrExplicitlyBlockedPct": 0
+      },
+      "missingDimensions": [
+        "DOCUMENTATION",
+        "CODE_INSPECTION",
+        "STATIC_CHECKS",
+        "UNIT",
+        "INTEGRATION",
+        "REPRESENTATIVE_E2E",
+        "SECURITY",
+        "EVIDENCE_REVIEW",
+        "REPRODUCIBILITY"
+      ]
+    }
+  },
+  {
+    "name": "unknown-status",
+    "input": {
+      "controls": [
+        {
+          "id": "a",
+          "dimension": "UNIT",
+          "status": "MAYBE"
+        }
+      ]
+    },
+    "value": {
+      "decision": "FAILED_CONFIGURATION",
+      "reasons": [
+        "unclassified controls: a",
+        "missing dimensions: DOCUMENTATION, CODE_INSPECTION, STATIC_CHECKS, INTEGRATION, REPRESENTATIVE_E2E, SECURITY, EVIDENCE_REVIEW, REPRODUCIBILITY"
+      ],
+      "controls": [
+        {
+          "id": "a",
+          "dimension": "UNIT",
+          "status": "MAYBE",
+          "critical": true,
+          "blocking": true,
+          "executed": false,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        }
+      ],
+      "releaseBlocking": [
+        {
+          "id": "a",
+          "dimension": "UNIT",
+          "status": "MAYBE",
+          "critical": true,
+          "blocking": true,
+          "executed": false,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        }
+      ],
+      "metrics": {
+        "controlsTotal": 1,
+        "controlsClassified": 0,
+        "applicableControls": 1,
+        "criticalApplicableControls": 1,
+        "criticalExecutedOrExplicitlyBlocked": 0,
+        "criticalFalsePass": 0,
+        "unclassifiedReleaseControls": 1,
+        "applicableControlsClassifiedPct": 0,
+        "criticalExecutedOrExplicitlyBlockedPct": 0
+      },
+      "missingDimensions": [
+        "DOCUMENTATION",
+        "CODE_INSPECTION",
+        "STATIC_CHECKS",
+        "INTEGRATION",
+        "REPRESENTATIVE_E2E",
+        "SECURITY",
+        "EVIDENCE_REVIEW",
+        "REPRODUCIBILITY"
+      ]
+    }
+  },
+  {
+    "name": "unknown-dimension",
+    "input": {
+      "controls": [
+        {
+          "id": "a",
+          "dimension": "FOO",
+          "status": "PASS",
+          "executed": true
+        }
+      ]
+    },
+    "value": {
+      "decision": "FAILED_CONFIGURATION",
+      "reasons": [
+        "unknown dimensions: a:FOO",
+        "missing dimensions: DOCUMENTATION, CODE_INSPECTION, STATIC_CHECKS, UNIT, INTEGRATION, REPRESENTATIVE_E2E, SECURITY, EVIDENCE_REVIEW, REPRODUCIBILITY"
+      ],
+      "controls": [
+        {
+          "id": "a",
+          "dimension": "FOO",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        }
+      ],
+      "releaseBlocking": [],
+      "metrics": {
+        "controlsTotal": 1,
+        "controlsClassified": 1,
+        "applicableControls": 1,
+        "criticalApplicableControls": 1,
+        "criticalExecutedOrExplicitlyBlocked": 1,
+        "criticalFalsePass": 0,
+        "unclassifiedReleaseControls": 0,
+        "applicableControlsClassifiedPct": 100,
+        "criticalExecutedOrExplicitlyBlockedPct": 100
+      },
+      "missingDimensions": [
+        "DOCUMENTATION",
+        "CODE_INSPECTION",
+        "STATIC_CHECKS",
+        "UNIT",
+        "INTEGRATION",
+        "REPRESENTATIVE_E2E",
+        "SECURITY",
+        "EVIDENCE_REVIEW",
+        "REPRODUCIBILITY"
+      ]
+    }
+  },
+  {
+    "name": "missing-dimensions",
+    "input": {
+      "controls": [
+        {
+          "id": "unit",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "executed": true
+        }
+      ]
+    },
+    "value": {
+      "decision": "FAILED_CONFIGURATION",
+      "reasons": [
+        "missing dimensions: DOCUMENTATION, CODE_INSPECTION, STATIC_CHECKS, INTEGRATION, REPRESENTATIVE_E2E, SECURITY, EVIDENCE_REVIEW, REPRODUCIBILITY"
+      ],
+      "controls": [
+        {
+          "id": "unit",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        }
+      ],
+      "releaseBlocking": [],
+      "metrics": {
+        "controlsTotal": 1,
+        "controlsClassified": 1,
+        "applicableControls": 1,
+        "criticalApplicableControls": 1,
+        "criticalExecutedOrExplicitlyBlocked": 1,
+        "criticalFalsePass": 0,
+        "unclassifiedReleaseControls": 0,
+        "applicableControlsClassifiedPct": 100,
+        "criticalExecutedOrExplicitlyBlockedPct": 100
+      },
+      "missingDimensions": [
+        "DOCUMENTATION",
+        "CODE_INSPECTION",
+        "STATIC_CHECKS",
+        "INTEGRATION",
+        "REPRESENTATIVE_E2E",
+        "SECURITY",
+        "EVIDENCE_REVIEW",
+        "REPRODUCIBILITY"
+      ]
+    }
+  },
+  {
+    "name": "failed-blocking",
+    "input": {
+      "controls": [
+        {
+          "id": "unit",
+          "dimension": "UNIT",
+          "status": "FAILED",
+          "executed": true,
+          "reason": "2 tests failed"
+        },
+        {
+          "id": "fill-documentation",
+          "dimension": "DOCUMENTATION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-code_inspection",
+          "dimension": "CODE_INSPECTION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-static_checks",
+          "dimension": "STATIC_CHECKS",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-integration",
+          "dimension": "INTEGRATION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-representative_e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-security",
+          "dimension": "SECURITY",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-evidence_review",
+          "dimension": "EVIDENCE_REVIEW",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-reproducibility",
+          "dimension": "REPRODUCIBILITY",
+          "status": "PASS",
+          "executed": true
+        }
+      ]
+    },
+    "value": {
+      "decision": "BLOCKED",
+      "reasons": [
+        "unit: FAILED — 2 tests failed"
+      ],
+      "controls": [
+        {
+          "id": "unit",
+          "dimension": "UNIT",
+          "status": "FAILED",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": "2 tests failed"
+        },
+        {
+          "id": "fill-documentation",
+          "dimension": "DOCUMENTATION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-code_inspection",
+          "dimension": "CODE_INSPECTION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-static_checks",
+          "dimension": "STATIC_CHECKS",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-integration",
+          "dimension": "INTEGRATION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-representative_e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-security",
+          "dimension": "SECURITY",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-evidence_review",
+          "dimension": "EVIDENCE_REVIEW",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-reproducibility",
+          "dimension": "REPRODUCIBILITY",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        }
+      ],
+      "releaseBlocking": [
+        {
+          "id": "unit",
+          "dimension": "UNIT",
+          "status": "FAILED",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": "2 tests failed"
+        }
+      ],
+      "metrics": {
+        "controlsTotal": 9,
+        "controlsClassified": 9,
+        "applicableControls": 9,
+        "criticalApplicableControls": 9,
+        "criticalExecutedOrExplicitlyBlocked": 9,
+        "criticalFalsePass": 0,
+        "unclassifiedReleaseControls": 0,
+        "applicableControlsClassifiedPct": 100,
+        "criticalExecutedOrExplicitlyBlockedPct": 100
+      },
+      "missingDimensions": []
+    }
+  },
+  {
+    "name": "failed-non-blocking-does-not-block",
+    "input": {
+      "controls": [
+        {
+          "id": "unit",
+          "dimension": "UNIT",
+          "status": "FAILED",
+          "blocking": false
+        },
+        {
+          "id": "fill-documentation",
+          "dimension": "DOCUMENTATION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-code_inspection",
+          "dimension": "CODE_INSPECTION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-static_checks",
+          "dimension": "STATIC_CHECKS",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-integration",
+          "dimension": "INTEGRATION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-representative_e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-security",
+          "dimension": "SECURITY",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-evidence_review",
+          "dimension": "EVIDENCE_REVIEW",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-reproducibility",
+          "dimension": "REPRODUCIBILITY",
+          "status": "PASS",
+          "executed": true
+        }
+      ]
+    },
+    "value": {
+      "decision": "PASS",
+      "reasons": [],
+      "controls": [
+        {
+          "id": "unit",
+          "dimension": "UNIT",
+          "status": "FAILED",
+          "critical": true,
+          "blocking": false,
+          "executed": false,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-documentation",
+          "dimension": "DOCUMENTATION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-code_inspection",
+          "dimension": "CODE_INSPECTION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-static_checks",
+          "dimension": "STATIC_CHECKS",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-integration",
+          "dimension": "INTEGRATION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-representative_e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-security",
+          "dimension": "SECURITY",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-evidence_review",
+          "dimension": "EVIDENCE_REVIEW",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-reproducibility",
+          "dimension": "REPRODUCIBILITY",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        }
+      ],
+      "releaseBlocking": [],
+      "metrics": {
+        "controlsTotal": 9,
+        "controlsClassified": 9,
+        "applicableControls": 9,
+        "criticalApplicableControls": 9,
+        "criticalExecutedOrExplicitlyBlocked": 9,
+        "criticalFalsePass": 0,
+        "unclassifiedReleaseControls": 0,
+        "applicableControlsClassifiedPct": 100,
+        "criticalExecutedOrExplicitlyBlockedPct": 100
+      },
+      "missingDimensions": []
+    }
+  },
+  {
+    "name": "not-applicable-noncritical-ok",
+    "input": {
+      "controls": [
+        {
+          "id": "doc",
+          "dimension": "DOCUMENTATION",
+          "status": "NOT_APPLICABLE",
+          "critical": false
+        },
+        {
+          "id": "fill-code_inspection",
+          "dimension": "CODE_INSPECTION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-static_checks",
+          "dimension": "STATIC_CHECKS",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-unit",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-integration",
+          "dimension": "INTEGRATION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-representative_e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-security",
+          "dimension": "SECURITY",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-evidence_review",
+          "dimension": "EVIDENCE_REVIEW",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-reproducibility",
+          "dimension": "REPRODUCIBILITY",
+          "status": "PASS",
+          "executed": true
+        }
+      ]
+    },
+    "value": {
+      "decision": "PASS",
+      "reasons": [],
+      "controls": [
+        {
+          "id": "doc",
+          "dimension": "DOCUMENTATION",
+          "status": "NOT_APPLICABLE",
+          "critical": false,
+          "blocking": true,
+          "executed": false,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-code_inspection",
+          "dimension": "CODE_INSPECTION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-static_checks",
+          "dimension": "STATIC_CHECKS",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-unit",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-integration",
+          "dimension": "INTEGRATION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-representative_e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-security",
+          "dimension": "SECURITY",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-evidence_review",
+          "dimension": "EVIDENCE_REVIEW",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-reproducibility",
+          "dimension": "REPRODUCIBILITY",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        }
+      ],
+      "releaseBlocking": [],
+      "metrics": {
+        "controlsTotal": 9,
+        "controlsClassified": 9,
+        "applicableControls": 8,
+        "criticalApplicableControls": 8,
+        "criticalExecutedOrExplicitlyBlocked": 8,
+        "criticalFalsePass": 0,
+        "unclassifiedReleaseControls": 0,
+        "applicableControlsClassifiedPct": 100,
+        "criticalExecutedOrExplicitlyBlockedPct": 100
+      },
+      "missingDimensions": []
+    }
+  },
+  {
+    "name": "controls-not-array",
+    "input": {
+      "controls": "not-an-array"
+    },
+    "threw": "release controls must be an array"
+  },
+  {
+    "name": "control-empty-id",
+    "input": {
+      "controls": [
+        {
+          "id": "  ",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "executed": true
+        }
+      ]
+    },
+    "threw": "release control id must be a non-empty string"
+  },
+  {
+    "name": "control-critical-not-boolean",
+    "input": {
+      "controls": [
+        {
+          "id": "a",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "executed": true,
+          "critical": "yes"
+        }
+      ]
+    },
+    "threw": "release control a critical must be boolean"
+  },
+  {
+    "name": "blocked-dependency-noncritical",
+    "input": {
+      "controls": [
+        {
+          "id": "e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "BLOCKED_DEPENDENCY",
+          "critical": false,
+          "reason": "no network"
+        },
+        {
+          "id": "fill-documentation",
+          "dimension": "DOCUMENTATION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-code_inspection",
+          "dimension": "CODE_INSPECTION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-static_checks",
+          "dimension": "STATIC_CHECKS",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-unit",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-integration",
+          "dimension": "INTEGRATION",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-security",
+          "dimension": "SECURITY",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-evidence_review",
+          "dimension": "EVIDENCE_REVIEW",
+          "status": "PASS",
+          "executed": true
+        },
+        {
+          "id": "fill-reproducibility",
+          "dimension": "REPRODUCIBILITY",
+          "status": "PASS",
+          "executed": true
+        }
+      ]
+    },
+    "value": {
+      "decision": "BLOCKED",
+      "reasons": [
+        "e2e: BLOCKED_DEPENDENCY — no network"
+      ],
+      "controls": [
+        {
+          "id": "e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "BLOCKED_DEPENDENCY",
+          "critical": false,
+          "blocking": true,
+          "executed": false,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": "no network"
+        },
+        {
+          "id": "fill-documentation",
+          "dimension": "DOCUMENTATION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-code_inspection",
+          "dimension": "CODE_INSPECTION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-static_checks",
+          "dimension": "STATIC_CHECKS",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-unit",
+          "dimension": "UNIT",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-integration",
+          "dimension": "INTEGRATION",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-security",
+          "dimension": "SECURITY",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-evidence_review",
+          "dimension": "EVIDENCE_REVIEW",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        },
+        {
+          "id": "fill-reproducibility",
+          "dimension": "REPRODUCIBILITY",
+          "status": "PASS",
+          "critical": true,
+          "blocking": true,
+          "executed": true,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": {
+            "$undef": true
+          }
+        }
+      ],
+      "releaseBlocking": [
+        {
+          "id": "e2e",
+          "dimension": "REPRESENTATIVE_E2E",
+          "status": "BLOCKED_DEPENDENCY",
+          "critical": false,
+          "blocking": true,
+          "executed": false,
+          "evidenceClass": {
+            "$undef": true
+          },
+          "reason": "no network"
+        }
+      ],
+      "metrics": {
+        "controlsTotal": 9,
+        "controlsClassified": 9,
+        "applicableControls": 9,
+        "criticalApplicableControls": 8,
+        "criticalExecutedOrExplicitlyBlocked": 8,
+        "criticalFalsePass": 0,
+        "unclassifiedReleaseControls": 0,
+        "applicableControlsClassifiedPct": 100,
+        "criticalExecutedOrExplicitlyBlockedPct": 100
+      },
+      "missingDimensions": []
+    }
+  }
+]

@@ -1,0 +1,668 @@
+{
+ "generator": "mutation-adequacy.mjs runMutationAdequacyGate + simple-mutation-provider.mjs",
+ "rows": [
+  {
+   "id": "off-mode",
+   "scenario": {
+    "id": "off-mode",
+    "input": {
+     "acceptanceAdequacy": {
+      "mode": "off"
+     }
+    },
+    "files": {
+     "a.mjs": "x===y\n"
+    }
+   },
+   "prepared": [
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "a.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 1
+    }
+   ],
+   "outcome": {
+    "status": "NOT_CONFIGURED",
+    "reason": null,
+    "evidence": []
+   }
+  },
+  {
+   "id": "no-config",
+   "scenario": {
+    "id": "no-config",
+    "input": {},
+    "files": {
+     "a.mjs": "x===y\n"
+    }
+   },
+   "prepared": [
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "a.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 1
+    }
+   ],
+   "outcome": {
+    "status": "NOT_CONFIGURED",
+    "reason": null,
+    "evidence": []
+   }
+  },
+  {
+   "id": "no-provider-required",
+   "scenario": {
+    "id": "no-provider-required",
+    "input": {
+     "acceptanceAdequacy": {
+      "mode": "required"
+     },
+     "acceptance": {
+      "target": {
+       "command": "true"
+      }
+     }
+    },
+    "provider": "none",
+    "files": {
+     "a.mjs": "x===y\n"
+    }
+   },
+   "prepared": null,
+   "outcome": {
+    "status": "BLOCKED",
+    "reason": "provider unavailable when REQUIRED",
+    "evidence": []
+   }
+  },
+  {
+   "id": "no-provider-optional",
+   "scenario": {
+    "id": "no-provider-optional",
+    "input": {
+     "acceptanceAdequacy": {
+      "mode": "optional"
+     },
+     "acceptance": {
+      "target": {
+       "command": "true"
+      }
+     }
+    },
+    "provider": "none",
+    "files": {
+     "a.mjs": "x===y\n"
+    }
+   },
+   "prepared": null,
+   "outcome": {
+    "status": "NOT_EXECUTED",
+    "reason": "provider unavailable when OPTIONAL",
+    "evidence": []
+   }
+  },
+  {
+   "id": "zero-mutations",
+   "scenario": {
+    "id": "zero-mutations",
+    "input": {
+     "acceptanceAdequacy": {
+      "mode": "required"
+     },
+     "acceptance": {
+      "target": {
+       "command": "true"
+      }
+     }
+    },
+    "files": {
+     "a.txt": "nothing\n"
+    }
+   },
+   "prepared": [],
+   "outcome": {
+    "status": "BLOCKED",
+    "reason": "zero mutations cannot produce PASS",
+    "evidence": []
+   }
+  },
+  {
+   "id": "survivor-passing-command",
+   "scenario": {
+    "id": "survivor-passing-command",
+    "input": {
+     "acceptanceAdequacy": {
+      "mode": "required"
+     },
+     "acceptance": {
+      "target": {
+       "command": "true"
+      }
+     }
+    },
+    "files": {
+     "a.mjs": "x===y\n"
+    }
+   },
+   "prepared": [
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "a.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 1
+    }
+   ],
+   "outcome": {
+    "status": "EXECUTED_FAIL",
+    "reason": null,
+    "evidence": [
+     {
+      "mutationClass": "OperatorReplacement",
+      "targetArtifact": "a.mjs",
+      "behaviorClaim": "Equality negated",
+      "acceptanceCheck": "generic",
+      "killed": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "killed-failing-command",
+   "scenario": {
+    "id": "killed-failing-command",
+    "input": {
+     "acceptanceAdequacy": {
+      "mode": "required"
+     },
+     "acceptance": {
+      "target": {
+       "command": "false"
+      }
+     }
+    },
+    "files": {
+     "a.mjs": "x===y\n"
+    }
+   },
+   "prepared": [
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "a.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 1
+    }
+   ],
+   "outcome": {
+    "status": "EXECUTED_PASS",
+    "reason": null,
+    "evidence": [
+     {
+      "mutationClass": "OperatorReplacement",
+      "targetArtifact": "a.mjs",
+      "behaviorClaim": "Equality negated",
+      "acceptanceCheck": "generic",
+      "killed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "missing-command-source-fail-open",
+   "scenario": {
+    "id": "missing-command-source-fail-open",
+    "input": {
+     "acceptanceAdequacy": {
+      "mode": "required"
+     },
+     "acceptance": {
+      "target": {
+       "command": "/no/such/command"
+      }
+     }
+    },
+    "files": {
+     "a.mjs": "x===y\n"
+    }
+   },
+   "prepared": [
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "a.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 1
+    }
+   ],
+   "outcome": {
+    "status": "EXECUTED_PASS",
+    "reason": null,
+    "evidence": [
+     {
+      "mutationClass": "OperatorReplacement",
+      "targetArtifact": "a.mjs",
+      "behaviorClaim": "Equality negated",
+      "acceptanceCheck": "generic",
+      "killed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "no-target-source-fail-open",
+   "scenario": {
+    "id": "no-target-source-fail-open",
+    "input": {
+     "acceptanceAdequacy": {
+      "mode": "required"
+     }
+    },
+    "files": {
+     "a.mjs": "x===y\n"
+    }
+   },
+   "prepared": [
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "a.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 1
+    }
+   ],
+   "outcome": {
+    "status": "EXECUTED_PASS",
+    "reason": null,
+    "evidence": [
+     {
+      "mutationClass": "OperatorReplacement",
+      "targetArtifact": "a.mjs",
+      "behaviorClaim": "Equality negated",
+      "acceptanceCheck": "generic",
+      "killed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cap-across-directories",
+   "scenario": {
+    "id": "cap-across-directories",
+    "input": {
+     "acceptanceAdequacy": {
+      "mode": "required"
+     },
+     "acceptance": {
+      "target": {
+       "command": "false"
+      }
+     }
+    },
+    "files": {
+     "d1/a.mjs": "x===y\nz===w\nq===r\n",
+     "d2/b.mjs": "p===q\nr===s\n",
+     "d3/c.mjs": "t===u\n"
+    }
+   },
+   "prepared": [
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "d1/a.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 1
+    },
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "d1/a.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 7
+    },
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "d2/b.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 1
+    },
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "d3/c.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 1
+    }
+   ],
+   "outcome": {
+    "status": "EXECUTED_PASS",
+    "reason": null,
+    "evidence": [
+     {
+      "mutationClass": "OperatorReplacement",
+      "targetArtifact": "d1/a.mjs",
+      "behaviorClaim": "Equality negated",
+      "acceptanceCheck": "generic",
+      "killed": true
+     },
+     {
+      "mutationClass": "OperatorReplacement",
+      "targetArtifact": "d1/a.mjs",
+      "behaviorClaim": "Equality negated",
+      "acceptanceCheck": "generic",
+      "killed": true
+     },
+     {
+      "mutationClass": "OperatorReplacement",
+      "targetArtifact": "d2/b.mjs",
+      "behaviorClaim": "Equality negated",
+      "acceptanceCheck": "generic",
+      "killed": true
+     },
+     {
+      "mutationClass": "OperatorReplacement",
+      "targetArtifact": "d3/c.mjs",
+      "behaviorClaim": "Equality negated",
+      "acceptanceCheck": "generic",
+      "killed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "max-mutations-one",
+   "scenario": {
+    "id": "max-mutations-one",
+    "input": {
+     "acceptanceAdequacy": {
+      "mode": "required",
+      "maxMutations": 1
+     },
+     "acceptance": {
+      "target": {
+       "command": "true"
+      }
+     }
+    },
+    "files": {
+     "a.mjs": "x===y\nz===w\n"
+    }
+   },
+   "prepared": [
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "a.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 1
+    },
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "a.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 7
+    }
+   ],
+   "outcome": {
+    "status": "EXECUTED_FAIL",
+    "reason": null,
+    "evidence": [
+     {
+      "mutationClass": "OperatorReplacement",
+      "targetArtifact": "a.mjs",
+      "behaviorClaim": "Equality negated",
+      "acceptanceCheck": "generic",
+      "killed": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "comment-and-substring-matches",
+   "scenario": {
+    "id": "comment-and-substring-matches",
+    "input": {
+     "acceptanceAdequacy": {
+      "mode": "required"
+     },
+     "acceptance": {
+      "target": {
+       "command": "false"
+      }
+     }
+    },
+    "files": {
+     "a.mjs": "// a===b in a comment\nconst trueValue = 1\n"
+    }
+   },
+   "prepared": [
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "a.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 4
+    },
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "a.mjs",
+     "behaviorClaim": "Boolean negated",
+     "acceptanceCheck": "generic",
+     "_original": "true",
+     "_replacement": "false",
+     "_position": 28
+    }
+   ],
+   "outcome": {
+    "status": "EXECUTED_PASS",
+    "reason": null,
+    "evidence": [
+     {
+      "mutationClass": "OperatorReplacement",
+      "targetArtifact": "a.mjs",
+      "behaviorClaim": "Equality negated",
+      "acceptanceCheck": "generic",
+      "killed": true
+     },
+     {
+      "mutationClass": "OperatorReplacement",
+      "targetArtifact": "a.mjs",
+      "behaviorClaim": "Boolean negated",
+      "acceptanceCheck": "generic",
+      "killed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ignores-git-and-node-modules",
+   "scenario": {
+    "id": "ignores-git-and-node-modules",
+    "input": {
+     "acceptanceAdequacy": {
+      "mode": "required"
+     },
+     "acceptance": {
+      "target": {
+       "command": "false"
+      }
+     }
+    },
+    "files": {
+     ".git/x.mjs": "a===b\n",
+     "node_modules/p/y.mjs": "a===b\n",
+     "src/z.mjs": "c===d\n"
+    }
+   },
+   "prepared": [
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "src/z.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 1
+    }
+   ],
+   "outcome": {
+    "status": "EXECUTED_PASS",
+    "reason": null,
+    "evidence": [
+     {
+      "mutationClass": "OperatorReplacement",
+      "targetArtifact": "src/z.mjs",
+      "behaviorClaim": "Equality negated",
+      "acceptanceCheck": "generic",
+      "killed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "broken-symlink-source-throws",
+   "scenario": {
+    "id": "broken-symlink-source-throws",
+    "input": {
+     "acceptanceAdequacy": {
+      "mode": "required"
+     },
+     "acceptance": {
+      "target": {
+       "command": "false"
+      }
+     }
+    },
+    "files": {
+     "a.mjs": "x===y\n",
+     "dangling": {
+      "symlink": "/no/such/target"
+     }
+    }
+   },
+   "prepared": [
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "a.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 1
+    }
+   ],
+   "outcome": {
+    "threw": "ENOENT: no such file or directory, stat 'work/broken-symlink-source-throws/dangling'"
+   }
+  },
+  {
+   "id": "nested-dirs-readdir-order",
+   "scenario": {
+    "id": "nested-dirs-readdir-order",
+    "input": {
+     "acceptanceAdequacy": {
+      "mode": "required"
+     },
+     "acceptance": {
+      "target": {
+       "command": "false"
+      }
+     }
+    },
+    "files": {
+     "b/a.mjs": "x===y\n",
+     "a/b.mjs": "x===y\n",
+     "c.mjs": "x===y\n"
+    }
+   },
+   "prepared": [
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "a/b.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 1
+    },
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "b/a.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 1
+    },
+    {
+     "mutationClass": "OperatorReplacement",
+     "targetArtifact": "c.mjs",
+     "behaviorClaim": "Equality negated",
+     "acceptanceCheck": "generic",
+     "_original": "===",
+     "_replacement": "!==",
+     "_position": 1
+    }
+   ],
+   "outcome": {
+    "status": "EXECUTED_PASS",
+    "reason": null,
+    "evidence": [
+     {
+      "mutationClass": "OperatorReplacement",
+      "targetArtifact": "a/b.mjs",
+      "behaviorClaim": "Equality negated",
+      "acceptanceCheck": "generic",
+      "killed": true
+     },
+     {
+      "mutationClass": "OperatorReplacement",
+      "targetArtifact": "b/a.mjs",
+      "behaviorClaim": "Equality negated",
+      "acceptanceCheck": "generic",
+      "killed": true
+     },
+     {
+      "mutationClass": "OperatorReplacement",
+      "targetArtifact": "c.mjs",
+      "behaviorClaim": "Equality negated",
+      "acceptanceCheck": "generic",
+      "killed": true
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,308 @@
+{
+ "generator": "process.mjs",
+ "scenarios": [
+  {
+   "id": "ok-stdout",
+   "input": {
+    "command": "sh",
+    "args": [
+     "-c",
+     "echo hello; exit 0"
+    ],
+    "envMode": "minimal"
+   },
+   "result": {
+    "ok": true,
+    "kind": "ok",
+    "code": 0,
+    "signal": null,
+    "stdout": "hello\n",
+    "stderr": "",
+    "errorName": null
+   },
+   "eventTypes": [
+    "PROCESS_STARTED",
+    "PROCESS_STDOUT",
+    "PROCESS_EXIT"
+   ],
+   "eventsRedacted": [
+    {
+     "type": "PROCESS_STDOUT",
+     "redacted": false,
+     "text": "hello\n"
+    }
+   ]
+  },
+  {
+   "id": "nonzero-exit",
+   "input": {
+    "command": "sh",
+    "args": [
+     "-c",
+     "echo out; echo err 1>&2; exit 3"
+    ],
+    "envMode": "minimal"
+   },
+   "result": {
+    "ok": false,
+    "kind": "exit",
+    "code": 3,
+    "signal": null,
+    "stdout": "out\n",
+    "stderr": "err\n",
+    "errorName": null
+   },
+   "eventTypes": [
+    "PROCESS_STARTED",
+    "PROCESS_STDOUT",
+    "PROCESS_STDERR",
+    "PROCESS_EXIT"
+   ],
+   "eventsRedacted": [
+    {
+     "type": "PROCESS_STDOUT",
+     "redacted": false,
+     "text": "out\n"
+    },
+    {
+     "type": "PROCESS_STDERR",
+     "redacted": false,
+     "text": "err\n"
+    }
+   ]
+  },
+  {
+   "id": "spawn-missing-command",
+   "input": {
+    "command": "smagx-no-such-binary-zz",
+    "args": [],
+    "envMode": "minimal"
+   },
+   "result": {
+    "ok": false,
+    "kind": "spawn-error",
+    "code": null,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "errorName": "Error"
+   },
+   "eventTypes": [
+    "PROCESS_FAILED"
+   ],
+   "eventsRedacted": []
+  },
+  {
+   "id": "timeout-kills",
+   "input": {
+    "command": "sh",
+    "args": [
+     "-c",
+     "sleep 5"
+    ],
+    "envMode": "minimal",
+    "timeoutMs": 200
+   },
+   "result": {
+    "ok": false,
+    "kind": "timeout",
+    "code": null,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "errorName": null
+   },
+   "eventTypes": [
+    "PROCESS_STARTED",
+    "PROCESS_TIMEOUT"
+   ],
+   "eventsRedacted": []
+  },
+  {
+   "id": "cancel-by-signal",
+   "input": {
+    "command": "sh",
+    "args": [
+     "-c",
+     "sleep 5"
+    ],
+    "envMode": "minimal",
+    "cancelAfterMs": 150,
+    "cancelReason": "user-stop"
+   },
+   "result": {
+    "ok": false,
+    "kind": "cancelled",
+    "code": null,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "errorName": null
+   },
+   "eventTypes": [
+    "PROCESS_STARTED",
+    "PROCESS_CANCELLED"
+   ],
+   "eventsRedacted": []
+  },
+  {
+   "id": "minimal-env-drops-unlisted",
+   "input": {
+    "command": "sh",
+    "args": [
+     "-c",
+     "echo \"[$SMAG_PROBE_UNLISTED]\""
+    ],
+    "envMode": "minimal",
+    "parentEnv": {
+     "PATH": "/usr/bin:/bin",
+     "SMAG_PROBE_UNLISTED": "leak"
+    }
+   },
+   "result": {
+    "ok": true,
+    "kind": "ok",
+    "code": 0,
+    "signal": null,
+    "stdout": "[]\n",
+    "stderr": "",
+    "errorName": null
+   },
+   "eventTypes": [
+    "PROCESS_STARTED",
+    "PROCESS_STDOUT",
+    "PROCESS_EXIT"
+   ],
+   "eventsRedacted": [
+    {
+     "type": "PROCESS_STDOUT",
+     "redacted": false,
+     "text": "[]\n"
+    }
+   ]
+  },
+  {
+   "id": "explicit-env-passes",
+   "input": {
+    "command": "sh",
+    "args": [
+     "-c",
+     "echo \"$SMAG_EXPLICIT\""
+    ],
+    "envMode": "minimal",
+    "env": {
+     "SMAG_EXPLICIT": "visible"
+    },
+    "parentEnv": {
+     "PATH": "/usr/bin:/bin"
+    }
+   },
+   "result": {
+    "ok": true,
+    "kind": "ok",
+    "code": 0,
+    "signal": null,
+    "stdout": "visible\n",
+    "stderr": "",
+    "errorName": null
+   },
+   "eventTypes": [
+    "PROCESS_STARTED",
+    "PROCESS_STDOUT",
+    "PROCESS_EXIT"
+   ],
+   "eventsRedacted": [
+    {
+     "type": "PROCESS_STDOUT",
+     "redacted": false,
+     "text": "visible\n"
+    }
+   ]
+  },
+  {
+   "id": "redacts-sensitive-stdout-and-events",
+   "input": {
+    "command": "sh",
+    "args": [
+     "-c",
+     "echo \"token=s3cr3t-value-XYZ\"; echo \"tail s3cr3t-value-XYZ\" 1>&2"
+    ],
+    "envMode": "minimal",
+    "sensitiveValues": [
+     "s3cr3t-value-XYZ"
+    ]
+   },
+   "result": {
+    "ok": true,
+    "kind": "ok",
+    "code": 0,
+    "signal": null,
+    "stdout": "token=[REDACTED]\n",
+    "stderr": "tail [REDACTED]\n",
+    "errorName": null
+   },
+   "eventTypes": [
+    "PROCESS_STARTED",
+    "PROCESS_STDOUT",
+    "PROCESS_STDERR",
+    "PROCESS_EXIT"
+   ],
+   "eventsRedacted": [
+    {
+     "type": "PROCESS_STDOUT",
+     "redacted": true,
+     "text": null
+    },
+    {
+     "type": "PROCESS_STDERR",
+     "redacted": true,
+     "text": null
+    }
+   ]
+  },
+  {
+   "id": "invalid-env-policy",
+   "input": {
+    "command": "sh",
+    "args": [
+     "-c",
+     "true"
+    ],
+    "envMode": "allowlist"
+   },
+   "result": {
+    "ok": false,
+    "kind": "invalid-environment-policy",
+    "code": null,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "errorName": "Error"
+   },
+   "eventTypes": [],
+   "eventsRedacted": []
+  },
+  {
+   "id": "unknown-env-mode",
+   "input": {
+    "command": "sh",
+    "args": [
+     "-c",
+     "true"
+    ],
+    "envMode": "bogus"
+   },
+   "result": {
+    "ok": false,
+    "kind": "invalid-environment-policy",
+    "code": null,
+    "signal": null,
+    "stdout": "",
+    "stderr": "",
+    "errorName": "Error"
+   },
+   "eventTypes": [],
+   "eventsRedacted": []
+  }
+ ]
+}

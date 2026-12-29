@@ -1,0 +1,19 @@
+{
+  "resolve": [
+    {"name": "env-override-wins", "platform": "linux", "env": {"SMAG_MINI_SWE_PYTHON": "/opt/py/bin/python3.11"},
+     "existing": [".smag/runtime/mini-swe/venv/bin/python"]},
+    {"name": "managed-linux-present", "platform": "linux", "env": {},
+     "existing": [".smag/runtime/mini-swe/venv/bin/python"]},
+    {"name": "managed-linux-absent-falls-back", "platform": "linux", "env": {}, "existing": []},
+    {"name": "managed-win32-present", "platform": "win32", "env": {},
+     "existing": [".smag/runtime/mini-swe/venv/Scripts/python.exe"]},
+    {"name": "managed-win32-absent-falls-back", "platform": "win32", "env": {}, "existing": []},
+    {"name": "empty-env-override-is-ignored", "platform": "linux", "env": {"SMAG_MINI_SWE_PYTHON": ""}, "existing": []},
+    {"name": "env-beats-existing-managed", "platform": "linux", "env": {"SMAG_MINI_SWE_PYTHON": "python3.12"},
+     "existing": [".smag/runtime/mini-swe/venv/bin/python"]},
+    {"name": "swe-agent-env-is-not-read", "platform": "linux", "env": {"SMAG_SWE_AGENT_PYTHON": "/x/python"}, "existing": []},
+    {"name": "managed-python-option-present", "platform": "linux", "env": {}, "managedPython": "<REPO_ROOT>/custom/venv/bin/python",
+     "existing": ["custom/venv/bin/python"]}
+  ],
+  "minimum": ["3.10", "3.9", "3.11.4", "4.0", "2.99", "3", "3.10.", " 3.10", "03.10", "3.a", "", null, "__undefined__", "3..10"]
+}

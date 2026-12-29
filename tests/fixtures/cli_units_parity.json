@@ -1,0 +1,1070 @@
+{
+  "argv": [
+    {
+      "argv": [],
+      "parsed": {
+        "subcommand": null,
+        "task": null,
+        "args": [],
+        "flags": {}
+      }
+    },
+    {
+      "argv": [
+        "--help"
+      ],
+      "parsed": {
+        "subcommand": null,
+        "task": null,
+        "args": [],
+        "flags": {
+          "help": true
+        }
+      }
+    },
+    {
+      "argv": [
+        "--version"
+      ],
+      "parsed": {
+        "subcommand": null,
+        "task": null,
+        "args": [],
+        "flags": {
+          "version": true
+        }
+      }
+    },
+    {
+      "argv": [
+        "--dry-run",
+        "hello"
+      ],
+      "parsed": {
+        "subcommand": null,
+        "task": "hello",
+        "args": [],
+        "flags": {
+          "dry-run": true
+        }
+      }
+    },
+    {
+      "argv": [
+        "hello",
+        "world"
+      ],
+      "parsed": {
+        "subcommand": null,
+        "task": "hello",
+        "args": [],
+        "flags": {}
+      }
+    },
+    {
+      "argv": [
+        "--agent",
+        "codex",
+        "--dry-run",
+        "say hello"
+      ],
+      "parsed": {
+        "subcommand": null,
+        "task": "say hello",
+        "args": [],
+        "flags": {
+          "agent": "codex",
+          "dry-run": true
+        }
+      }
+    },
+    {
+      "argv": [
+        "--agent"
+      ],
+      "parsed": {
+        "subcommand": null,
+        "task": null,
+        "args": [],
+        "flags": {
+          "agent": true
+        }
+      }
+    },
+    {
+      "argv": [
+        "--agent",
+        "--dry-run",
+        "task"
+      ],
+      "parsed": {
+        "subcommand": null,
+        "task": "task",
+        "args": [],
+        "flags": {
+          "agent": true,
+          "dry-run": true
+        }
+      }
+    },
+    {
+      "argv": [
+        "--agent",
+        "",
+        "task"
+      ],
+      "parsed": {
+        "subcommand": null,
+        "task": "task",
+        "args": [],
+        "flags": {
+          "agent": true
+        }
+      }
+    },
+    {
+      "argv": [
+        "--approve-before-promote",
+        "task"
+      ],
+      "parsed": {
+        "subcommand": null,
+        "task": "task",
+        "args": [],
+        "flags": {
+          "approve-before-promote": true
+        }
+      }
+    },
+    {
+      "argv": [
+        "--retry",
+        "2",
+        "--max-turns",
+        "9",
+        "--max-cost",
+        "1.25",
+        "task"
+      ],
+      "parsed": {
+        "subcommand": null,
+        "task": "task",
+        "args": [],
+        "flags": {
+          "retry": "2",
+          "max-turns": "9",
+          "max-cost": "1.25"
+        }
+      }
+    },
+    {
+      "argv": [
+        "run",
+        "task.json"
+      ],
+      "parsed": {
+        "subcommand": "run",
+        "task": null,
+        "args": [
+          "task.json"
+        ],
+        "flags": {}
+      }
+    },
+    {
+      "argv": [
+        "run",
+        "say",
+        "hello",
+        "--dry-run"
+      ],
+      "parsed": {
+        "subcommand": "run",
+        "task": null,
+        "args": [
+          "say",
+          "hello"
+        ],
+        "flags": {
+          "dry-run": true
+        }
+      }
+    },
+    {
+      "argv": [
+        "github",
+        "issue",
+        "--repo",
+        "owner/name",
+        "--json"
+      ],
+      "parsed": {
+        "subcommand": "github",
+        "task": null,
+        "args": [
+          "issue",
+          "owner/name"
+        ],
+        "flags": {
+          "repo": "owner/name",
+          "json": true
+        }
+      }
+    },
+    {
+      "argv": [
+        "mission",
+        "run",
+        "--id",
+        "m1",
+        "--approver",
+        "a"
+      ],
+      "parsed": {
+        "subcommand": "mission",
+        "task": null,
+        "args": [
+          "run",
+          "m1",
+          "a"
+        ],
+        "flags": {
+          "id": "m1",
+          "approver": "a"
+        }
+      }
+    },
+    {
+      "argv": [
+        "agents"
+      ],
+      "parsed": {
+        "subcommand": "agents",
+        "task": null,
+        "args": [],
+        "flags": {}
+      }
+    },
+    {
+      "argv": [
+        "reproduce",
+        "t.json",
+        "--repeat",
+        "5",
+        "--output",
+        "out"
+      ],
+      "parsed": {
+        "subcommand": "reproduce",
+        "task": null,
+        "args": [
+          "t.json",
+          "5",
+          "out"
+        ],
+        "flags": {
+          "repeat": "5",
+          "output": "out"
+        }
+      }
+    },
+    {
+      "argv": [
+        "--json",
+        "--profile",
+        "docs",
+        "task"
+      ],
+      "parsed": {
+        "subcommand": null,
+        "task": "task",
+        "args": [],
+        "flags": {
+          "json": true,
+          "profile": "docs"
+        }
+      }
+    },
+    {
+      "argv": [
+        "--",
+        "task"
+      ],
+      "parsed": {
+        "subcommand": null,
+        "task": "task",
+        "args": [],
+        "flags": {
+          "": true
+        }
+      }
+    },
+    {
+      "argv": [
+        "--unknown-flag",
+        "value",
+        "task"
+      ],
+      "parsed": {
+        "subcommand": null,
+        "task": "value",
+        "args": [],
+        "flags": {
+          "unknown-flag": true
+        }
+      }
+    },
+    {
+      "argv": [
+        "init",
+        "--profile",
+        "code",
+        "--force",
+        "--executor",
+        "codex"
+      ],
+      "parsed": {
+        "subcommand": "init",
+        "task": null,
+        "args": [
+          "code",
+          "codex"
+        ],
+        "flags": {
+          "profile": "code",
+          "force": true,
+          "executor": "codex"
+        }
+      }
+    }
+  ],
+  "usage": "\nSMAG — Supervised Machine Agent Governance\n\nUsage:\n  smag \"<task>\"                          Run task with auto executor selection\n  smag --agent <id> \"<task>\"             Run task with specific executor\n  smag --dry-run \"<task>\"                Show plan without executing\n  smag --approve-before-promote \"<task>\" Require approval before promotion\n  smag agents                            List detected executors\n  smag run <task.json>                   Run from task spec file\n  smag reproduce <task.json> --repeat N   Repeat from controlled fresh baselines\n  smag init [--profile <p>] [--force]    Initialize .smag/config.json\n  smag issue <number>                    Run task from GitHub issue\n  smag pr <number>                       Run task from GitHub PR\n  smag mission create                    Persist a mission\n  smag mission show                      Show persisted mission state\n  smag mission run                       Run a persisted mission\n  smag mission actions                   List actions\n  smag mission reconcile                 Reconcile mission state\n  smag mission approve                   Approve mission\n  smag github <action>                   GitHub operations (see smag github --help)\n  smag doctor                            Check environment\n\nOptions:\n  --agent <id>              Use specific executor (codex|opencode|agy)\n  --dry-run                 Plan only, no execution\n  --approve-before-promote  Require human approval gate before promotion\n  --profile <name>          Policy profile (safe|docs|code|destructive)\n  --repo <owner/name>       GitHub repo (for issue/pr/github commands)\n  --repeat <n>              Repetitions for reproduce (2-100; default 3)\n  --output <dir>            Result directory for reproduce\n\n",
+  "lifecycle": [
+    {
+      "event": {
+        "event": "EXECUTOR_PROCESS_STARTED",
+        "detail": {
+          "pid": 42
+        }
+      },
+      "stdout": "EXECUTOR_PROCESS_STARTED pid=42\n"
+    },
+    {
+      "event": {
+        "event": "EXECUTOR_PROCESS_STARTED",
+        "detail": {}
+      },
+      "stdout": "EXECUTOR_PROCESS_STARTED\n"
+    },
+    {
+      "event": {
+        "event": "EXECUTOR_PROCESS_STDOUT",
+        "detail": {
+          "text": "hello"
+        }
+      },
+      "stdout": "EXECUTOR_STDOUT: hello\n"
+    },
+    {
+      "event": {
+        "event": "EXECUTOR_PROCESS_STDERR",
+        "detail": {
+          "text": "warn\n"
+        }
+      },
+      "stdout": "EXECUTOR_STDERR: warn\n"
+    },
+    {
+      "event": {
+        "event": "EXECUTOR_PROCESS_STDOUT",
+        "detail": {
+          "bytes": 12,
+          "redacted": true
+        }
+      },
+      "stdout": "EXECUTOR_STDOUT bytes=12 redacted\n"
+    },
+    {
+      "event": {
+        "event": "EXECUTOR_PROCESS_STDERR",
+        "detail": {
+          "text": ""
+        }
+      },
+      "stdout": "EXECUTOR_STDERR\n"
+    },
+    {
+      "event": {
+        "event": "EXECUTOR_PROCESS_EXIT",
+        "detail": {
+          "code": 0
+        }
+      },
+      "stdout": "EXECUTOR_PROCESS_EXIT code=0\n"
+    },
+    {
+      "event": {
+        "event": "EXECUTOR_PROCESS_EXIT",
+        "detail": {}
+      },
+      "stdout": "EXECUTOR_PROCESS_EXIT code=null\n"
+    },
+    {
+      "event": {
+        "event": "EXECUTOR_PROCESS_TIMEOUT",
+        "detail": {}
+      },
+      "stdout": "EXECUTOR_PROCESS_TIMEOUT\n"
+    },
+    {
+      "event": {
+        "event": "EXECUTOR_PROCESS_FAILED",
+        "detail": {
+          "x": 1
+        }
+      },
+      "stdout": "EXECUTOR_PROCESS_FAILED\n"
+    },
+    {
+      "event": {
+        "event": "SUPERVISOR_STARTING"
+      },
+      "stdout": "SUPERVISOR_STARTING\n"
+    },
+    {
+      "event": {
+        "event": "SUPERVISOR_READY",
+        "detail": {
+          "kind": "operational"
+        }
+      },
+      "stdout": "SUPERVISOR_READY (operational)\n"
+    },
+    {
+      "event": {
+        "event": "SUPERVISOR_READY",
+        "detail": {}
+      },
+      "stdout": "SUPERVISOR_READY\n"
+    },
+    {
+      "event": {
+        "event": "SUPERVISOR_FAILED",
+        "detail": "boom"
+      },
+      "stdout": "SUPERVISOR_FAILED: boom\n"
+    },
+    {
+      "event": {
+        "event": "SUPERVISOR_FAILED",
+        "detail": {
+          "why": "x"
+        }
+      },
+      "stdout": "SUPERVISOR_FAILED: {\"why\":\"x\"}\n"
+    },
+    {
+      "event": {
+        "event": "SOMETHING_ELSE"
+      },
+      "stdout": ""
+    },
+    {
+      "event": null,
+      "stdout": ""
+    }
+  ],
+  "headers": [
+    {
+      "input": {
+        "task": "say hello",
+        "executor": {
+          "id": "codex",
+          "name": "Codex CLI",
+          "version": "0.9.1"
+        },
+        "targetWorkspace": "/w",
+        "approveBeforePromote": false
+      },
+      "stdout": "\nSMAG — Supervised Execution\nWorkspace:  /w\nTask:       say hello\nExecutor:   Codex CLI 0.9.1  [codex]\n\n"
+    },
+    {
+      "input": {
+        "task": null,
+        "executor": {
+          "id": "opencode",
+          "name": "External",
+          "version": null
+        },
+        "targetWorkspace": "/w",
+        "approveBeforePromote": true
+      },
+      "stdout": "\nSMAG — Supervised Execution\nWorkspace:  /w\nTask:       (from stdin)\nExecutor:   External  [opencode]\nApproval:   required before promotion\n\n"
+    }
+  ],
+  "results": [
+    {
+      "input": {
+        "result": {
+          "finalDecision": "PASS",
+          "reason": "ok",
+          "sessionId": "s1",
+          "x": null
+        },
+        "attempts": 1
+      },
+      "stdout": "\nFinal decision: PASS\nReason: ok\nSession: s1\n\n{\n  \"finalDecision\": \"PASS\",\n  \"reason\": \"ok\",\n  \"sessionId\": \"s1\",\n  \"x\": null\n}\n"
+    },
+    {
+      "input": {
+        "result": {
+          "finalDecision": "BLOCKED",
+          "reason": ""
+        },
+        "attempts": 3
+      },
+      "stdout": "\nFinal decision: BLOCKED\nAttempts: 3\n\n{\n  \"finalDecision\": \"BLOCKED\",\n  \"reason\": \"\"\n}\n"
+    },
+    {
+      "input": {
+        "result": {
+          "finalDecision": "PENDING_APPROVAL"
+        },
+        "attempts": 1
+      },
+      "stdout": "\nFinal decision: PENDING_APPROVAL\n\n{\n  \"finalDecision\": \"PENDING_APPROVAL\"\n}\n"
+    }
+  ],
+  "runtimes": [
+    {
+      "name": "codex-task",
+      "input": {
+        "name": "codex-task",
+        "executor": {
+          "id": "codex",
+          "version": "0.9.1",
+          "command": "/bin/codex"
+        },
+        "task": "do it",
+        "config": {
+          "maxTurns": 7
+        },
+        "env": {}
+      },
+      "value": {
+        "executorName": "codex",
+        "executorVersion": "0.9.1",
+        "command": "/bin/codex",
+        "args": [
+          "exec",
+          "do it"
+        ],
+        "env": {
+          "SMAG_MAX_TURNS": "7",
+          "SMAG_TASK": "do it"
+        }
+      }
+    },
+    {
+      "name": "codex-no-task-no-version",
+      "input": {
+        "name": "codex-no-task-no-version",
+        "executor": {
+          "id": "codex"
+        },
+        "task": "",
+        "config": {},
+        "env": {}
+      },
+      "value": {
+        "executorName": "codex",
+        "command": "codex",
+        "args": [
+          "exec"
+        ],
+        "env": {}
+      }
+    },
+    {
+      "name": "codex-float-turns-is-js-string",
+      "input": {
+        "name": "codex-float-turns-is-js-string",
+        "executor": {
+          "id": "codex"
+        },
+        "task": "t",
+        "config": {
+          "maxTurns": 2
+        },
+        "env": {}
+      },
+      "value": {
+        "executorName": "codex",
+        "command": "codex",
+        "args": [
+          "exec",
+          "t"
+        ],
+        "env": {
+          "SMAG_MAX_TURNS": "2",
+          "SMAG_TASK": "t"
+        }
+      }
+    },
+    {
+      "name": "opencode-default-command",
+      "input": {
+        "name": "opencode-default-command",
+        "executor": {
+          "id": "opencode",
+          "version": "1"
+        },
+        "task": "t",
+        "config": {},
+        "env": {}
+      },
+      "value": {
+        "executorName": "opencode",
+        "executorVersion": "1",
+        "command": "opencode",
+        "args": [
+          "run",
+          "t"
+        ],
+        "env": {
+          "SMAG_TASK": "t"
+        }
+      }
+    },
+    {
+      "name": "agy-with-task",
+      "input": {
+        "name": "agy-with-task",
+        "executor": {
+          "id": "agy",
+          "command": "agy-bin"
+        },
+        "task": "go",
+        "config": {},
+        "env": {}
+      },
+      "value": {
+        "executorName": "agy",
+        "command": "agy-bin",
+        "args": [
+          "--print",
+          "go",
+          "--dangerously-skip-permissions"
+        ],
+        "env": {
+          "SMAG_TASK": "go"
+        }
+      }
+    },
+    {
+      "name": "agy-no-task",
+      "input": {
+        "name": "agy-no-task",
+        "executor": {
+          "id": "agy"
+        },
+        "task": null,
+        "config": {},
+        "env": {}
+      },
+      "value": {
+        "executorName": "agy",
+        "command": "agy",
+        "args": [],
+        "env": {}
+      }
+    },
+    {
+      "name": "default-executor-command-kept",
+      "input": {
+        "name": "default-executor-command-kept",
+        "executor": {
+          "id": "other",
+          "command": "/o"
+        },
+        "task": "t",
+        "config": {},
+        "env": {}
+      },
+      "value": {
+        "executorName": "other",
+        "command": "/o",
+        "args": [
+          "t"
+        ],
+        "env": {
+          "SMAG_TASK": "t"
+        }
+      }
+    },
+    {
+      "name": "default-executor-no-command",
+      "input": {
+        "name": "default-executor-no-command",
+        "executor": {
+          "id": "other"
+        },
+        "task": null,
+        "config": {},
+        "env": {}
+      },
+      "value": {
+        "executorName": "other",
+        "args": [],
+        "env": {}
+      }
+    },
+    {
+      "name": "mini-swe-env-and-config",
+      "input": {
+        "name": "mini-swe-env-and-config",
+        "executor": {
+          "id": "mini-swe",
+          "version": "2.4.6",
+          "command": "/venv/py"
+        },
+        "task": "fix",
+        "config": {
+          "maxTurns": 4,
+          "miniSwe": {
+            "provider": "ollama",
+            "model": "cfg-m",
+            "python": "/cfg/py",
+            "expectedVersion": "2.4.6",
+            "modelConfig": {
+              "temperature": 0
+            },
+            "providerEnvironmentKeys": [
+              "OLLAMA_HOST"
+            ]
+          }
+        },
+        "env": {
+          "SMAG_MINI_SWE_MODEL": "env-m",
+          "SMAG_MINI_SWE_EXPECTED_VERSION": "9.9.9"
+        }
+      },
+      "value": {
+        "executorName": "mini-swe",
+        "executorVersion": "2.4.6",
+        "provider": "ollama",
+        "model": "cfg-m",
+        "command": "/cfg/py",
+        "args": [],
+        "env": {
+          "SMAG_MAX_TURNS": "4",
+          "SMAG_TASK": "fix"
+        },
+        "embeddedMode": "restricted",
+        "allowedCommands": [],
+        "expectedExecutorVersion": "2.4.6",
+        "modelConfig": {
+          "temperature": 0
+        },
+        "providerEnvironmentKeys": [
+          "OLLAMA_HOST"
+        ],
+        "donorEnvironmentFingerprintSha256": null
+      }
+    },
+    {
+      "name": "mini-swe-env-fallbacks",
+      "input": {
+        "name": "mini-swe-env-fallbacks",
+        "executor": {
+          "id": "mini-swe"
+        },
+        "task": "",
+        "config": {},
+        "env": {
+          "SMAG_MINI_SWE_MODEL": "env-only"
+        }
+      },
+      "value": {
+        "executorName": "mini-swe",
+        "provider": null,
+        "model": "env-only",
+        "command": "python3",
+        "args": [],
+        "env": {},
+        "embeddedMode": "restricted",
+        "allowedCommands": [],
+        "expectedExecutorVersion": "2.4.6",
+        "modelConfig": {},
+        "providerEnvironmentKeys": [],
+        "donorEnvironmentFingerprintSha256": null
+      }
+    },
+    {
+      "name": "mini-swe-secret-refused",
+      "input": {
+        "name": "mini-swe-secret-refused",
+        "executor": {
+          "id": "mini-swe"
+        },
+        "task": "t",
+        "config": {
+          "miniSwe": {
+            "modelConfig": {
+              "apiKey": "x"
+            }
+          }
+        },
+        "env": {}
+      },
+      "threw": "miniSwe.modelConfig must not contain secrets: apiKey"
+    },
+    {
+      "name": "swe-agent-config",
+      "input": {
+        "name": "swe-agent-config",
+        "executor": {
+          "id": "swe-agent",
+          "command": "/x"
+        },
+        "task": "t",
+        "config": {
+          "sweAgent": {
+            "provider": "p",
+            "model": "m",
+            "python": "/s",
+            "expectedVersion": "1.0.0"
+          }
+        },
+        "env": {}
+      },
+      "value": {
+        "executorName": "swe-agent",
+        "provider": "p",
+        "model": "m",
+        "command": "/s",
+        "args": [],
+        "env": {
+          "SMAG_TASK": "t"
+        },
+        "expectedExecutorVersion": "1.0.0"
+      }
+    },
+    {
+      "name": "swe-agent-env-and-pin",
+      "input": {
+        "name": "swe-agent-env-and-pin",
+        "executor": {
+          "id": "swe-agent"
+        },
+        "task": "t",
+        "config": {},
+        "env": {
+          "SMAG_SWE_AGENT_MODEL": "e",
+          "SMAG_SWE_AGENT_EXPECTED_VERSION": "2.0.0"
+        }
+      },
+      "value": {
+        "executorName": "swe-agent",
+        "provider": "ollama",
+        "model": "e",
+        "command": "python3",
+        "args": [],
+        "env": {
+          "SMAG_TASK": "t"
+        },
+        "expectedExecutorVersion": "2.0.0"
+      }
+    },
+    {
+      "name": "smag-native-refused",
+      "input": {
+        "name": "smag-native-refused",
+        "executor": {
+          "id": "smag-native"
+        },
+        "task": "t",
+        "config": {},
+        "env": {}
+      },
+      "threw": "executor \"smag-native\" is experimental-only and unavailable in the SMAG product runtime"
+    }
+  ],
+  "interactive": [
+    {
+      "name": "no-ready-executors",
+      "input": {
+        "name": "no-ready-executors",
+        "discovered": [
+          {
+            "id": "codex",
+            "name": "Codex CLI",
+            "status": "NOT_INSTALLED",
+            "reason": "codex not found",
+            "version": null
+          },
+          {
+            "id": "agy",
+            "name": "Agy",
+            "status": "INSTALLED",
+            "reason": null,
+            "version": "1"
+          }
+        ],
+        "task": "t",
+        "cwd": "/w",
+        "answer": ""
+      },
+      "selectedId": null,
+      "stdout": "",
+      "stderr": "\nSMAG: No READY executors found.\n  Codex CLI: NOT_INSTALLED — codex not found\n  Agy: INSTALLED\n\nRun: smag doctor  for details.\n\n"
+    },
+    {
+      "name": "no-ready-no-reasons",
+      "input": {
+        "name": "no-ready-no-reasons",
+        "discovered": [
+          {
+            "id": "x",
+            "name": "X",
+            "status": "BLOCKED",
+            "reason": "",
+            "version": null
+          }
+        ],
+        "task": null,
+        "cwd": "/w",
+        "answer": ""
+      },
+      "selectedId": null,
+      "stdout": "",
+      "stderr": "\nSMAG: No READY executors found.\n  X: BLOCKED\n\nRun: smag doctor  for details.\n\n"
+    },
+    {
+      "name": "default-answer-picks-first-ready",
+      "input": {
+        "name": "default-answer-picks-first-ready",
+        "discovered": [
+          {
+            "id": "agy",
+            "name": "Agy",
+            "status": "INSTALLED",
+            "reason": null,
+            "version": null
+          },
+          {
+            "id": "codex",
+            "name": "Codex CLI",
+            "status": "READY",
+            "reason": null,
+            "version": "0.9.1"
+          }
+        ],
+        "task": "t",
+        "cwd": "/w",
+        "answer": "\n"
+      },
+      "selectedId": "codex",
+      "stdout": "\nSMAG\nWorkspace: /w\nTask: t\n\nExecutors detected:\n[1] ⚠ Agy  INSTALLED\n[2] Codex CLI (0.9.1)  READY\nChoose executor [2]: ",
+      "stderr": ""
+    },
+    {
+      "name": "explicit-number",
+      "input": {
+        "name": "explicit-number",
+        "discovered": [
+          {
+            "id": "codex",
+            "name": "Codex CLI",
+            "status": "READY",
+            "reason": null,
+            "version": "0.9.1"
+          },
+          {
+            "id": "agy",
+            "name": "Agy",
+            "status": "READY",
+            "reason": null,
+            "version": null
+          }
+        ],
+        "task": "t",
+        "cwd": "/w",
+        "answer": " 2 \n"
+      },
+      "selectedId": "agy",
+      "stdout": "\nSMAG\nWorkspace: /w\nTask: t\n\nExecutors detected:\n[1] Codex CLI (0.9.1)  READY\n[2] Agy  READY\nChoose executor [1]: ",
+      "stderr": ""
+    },
+    {
+      "name": "out-of-range",
+      "input": {
+        "name": "out-of-range",
+        "discovered": [
+          {
+            "id": "codex",
+            "name": "Codex CLI",
+            "status": "READY",
+            "reason": null,
+            "version": null
+          }
+        ],
+        "task": "t",
+        "cwd": "/w",
+        "answer": "5\n"
+      },
+      "selectedId": null,
+      "stdout": "\nSMAG\nWorkspace: /w\nTask: t\n\nExecutors detected:\n[1] Codex CLI  READY\nChoose executor [1]: ",
+      "stderr": "smag: invalid selection\n"
+    },
+    {
+      "name": "not-a-number",
+      "input": {
+        "name": "not-a-number",
+        "discovered": [
+          {
+            "id": "codex",
+            "name": "Codex CLI",
+            "status": "READY",
+            "reason": null,
+            "version": null
+          }
+        ],
+        "task": "t",
+        "cwd": "/w",
+        "answer": "abc\n"
+      },
+      "selectedId": null,
+      "stdout": "\nSMAG\nWorkspace: /w\nTask: t\n\nExecutors detected:\n[1] Codex CLI  READY\nChoose executor [1]: ",
+      "stderr": "smag: invalid selection\n"
+    },
+    {
+      "name": "selected-not-ready",
+      "input": {
+        "name": "selected-not-ready",
+        "discovered": [
+          {
+            "id": "codex",
+            "name": "Codex CLI",
+            "status": "READY",
+            "reason": null,
+            "version": null
+          },
+          {
+            "id": "agy",
+            "name": "Agy",
+            "status": "INSTALLED",
+            "reason": "needs login",
+            "version": null
+          }
+        ],
+        "task": "t",
+        "cwd": "/w",
+        "answer": "2\n"
+      },
+      "selectedId": null,
+      "stdout": "\nSMAG\nWorkspace: /w\nTask: t\n\nExecutors detected:\n[1] Codex CLI  READY\n[2] ⚠ Agy  INSTALLED\nChoose executor [1]: ",
+      "stderr": "smag: selected executor \"Agy\" is INSTALLED: needs login\n"
+    }
+  ]
+}

@@ -1,0 +1,1035 @@
+{
+ "generator": "supervisor-authority.mjs",
+ "rows": [
+  {
+   "id": "a-none-not-configured",
+   "input": {
+    "requiredCapabilities": []
+   },
+   "eval": {
+    "value": {
+     "status": "PASS",
+     "capabilityResult": {
+      "status": "NOT_CONFIGURED",
+      "allowed": true,
+      "requiredCapabilities": []
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "NOT_CONFIGURED",
+     "allowed": true,
+     "requiredCapabilities": []
+    }
+   }
+  },
+  {
+   "id": "a-required-no-grant",
+   "input": {
+    "requiredCapabilities": [
+     "net"
+    ]
+   },
+   "eval": {
+    "value": {
+     "status": "BLOCK",
+     "finalDecision": "BLOCKED",
+     "reason": "capabilities required but no capability grant configured",
+     "capabilityResult": {
+      "status": "BLOCK",
+      "allowed": false,
+      "reason": "capabilities required but no capability grant configured",
+      "missingCapabilities": [
+       "net"
+      ]
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "BLOCK",
+     "allowed": false,
+     "reason": "capabilities required but no capability grant configured",
+     "missingCapabilities": [
+      "net"
+     ]
+    }
+   }
+  },
+  {
+   "id": "a-grant-mode-invalid",
+   "input": {
+    "requiredCapabilities": [
+     "net"
+    ],
+    "grant": {
+     "mode": "deny-all",
+     "allow": [
+      "net"
+     ]
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "BLOCK",
+     "finalDecision": "BLOCKED",
+     "reason": "capability grant mode must be allowlist",
+     "capabilityResult": {
+      "status": "BLOCK",
+      "allowed": false,
+      "invalidConfiguration": true,
+      "reason": "capability grant mode must be allowlist"
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "BLOCK",
+     "allowed": false,
+     "invalidConfiguration": true,
+     "reason": "capability grant mode must be allowlist"
+    }
+   }
+  },
+  {
+   "id": "a-grant-mode-allowlist-pass",
+   "input": {
+    "requiredCapabilities": [
+     "net"
+    ],
+    "grant": {
+     "mode": "allowlist",
+     "allow": [
+      "net",
+      "fs"
+     ]
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "PASS",
+     "capabilityResult": {
+      "status": "PASS",
+      "allowed": true,
+      "requiredCapabilities": [
+       "net"
+      ],
+      "grantedCapabilities": [
+       "net",
+       "fs"
+      ],
+      "deniedCapabilities": []
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "PASS",
+     "allowed": true,
+     "requiredCapabilities": [
+      "net"
+     ],
+     "grantedCapabilities": [
+      "net",
+      "fs"
+     ],
+     "deniedCapabilities": []
+    }
+   }
+  },
+  {
+   "id": "a-dedupe",
+   "input": {
+    "requiredCapabilities": [
+     "net",
+     "net"
+    ],
+    "grant": {
+     "allow": [
+      "net",
+      "net",
+      "fs"
+     ]
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "PASS",
+     "capabilityResult": {
+      "status": "PASS",
+      "allowed": true,
+      "requiredCapabilities": [
+       "net"
+      ],
+      "grantedCapabilities": [
+       "net",
+       "fs"
+      ],
+      "deniedCapabilities": []
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "PASS",
+     "allowed": true,
+     "requiredCapabilities": [
+      "net"
+     ],
+     "grantedCapabilities": [
+      "net",
+      "fs"
+     ],
+     "deniedCapabilities": []
+    }
+   }
+  },
+  {
+   "id": "a-overlap-invalid",
+   "input": {
+    "requiredCapabilities": [
+     "net"
+    ],
+    "grant": {
+     "allow": [
+      "net"
+     ],
+     "deny": [
+      "net"
+     ]
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "BLOCK",
+     "finalDecision": "BLOCKED",
+     "reason": "capabilities cannot be both allowed and denied: net",
+     "capabilityResult": {
+      "status": "BLOCK",
+      "allowed": false,
+      "invalidConfiguration": true,
+      "reason": "capabilities cannot be both allowed and denied: net"
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "BLOCK",
+     "allowed": false,
+     "invalidConfiguration": true,
+     "reason": "capabilities cannot be both allowed and denied: net"
+    }
+   }
+  },
+  {
+   "id": "a-missing-required",
+   "input": {
+    "requiredCapabilities": [
+     "net",
+     "fs"
+    ],
+    "grant": {
+     "allow": [
+      "net"
+     ]
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "BLOCK",
+     "finalDecision": "BLOCKED",
+     "reason": "required capabilities not granted: fs",
+     "capabilityResult": {
+      "status": "BLOCK",
+      "allowed": false,
+      "reason": "required capabilities not granted: fs",
+      "missingCapabilities": [
+       "fs"
+      ],
+      "grantedCapabilities": [
+       "net"
+      ]
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "BLOCK",
+     "allowed": false,
+     "reason": "required capabilities not granted: fs",
+     "missingCapabilities": [
+      "fs"
+     ],
+     "grantedCapabilities": [
+      "net"
+     ]
+    }
+   }
+  },
+  {
+   "id": "a-required-denied-overlap-first",
+   "input": {
+    "requiredCapabilities": [
+     "net"
+    ],
+    "grant": {
+     "allow": [
+      "net"
+     ],
+     "deny": [
+      "net"
+     ]
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "BLOCK",
+     "finalDecision": "BLOCKED",
+     "reason": "capabilities cannot be both allowed and denied: net",
+     "capabilityResult": {
+      "status": "BLOCK",
+      "allowed": false,
+      "invalidConfiguration": true,
+      "reason": "capabilities cannot be both allowed and denied: net"
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "BLOCK",
+     "allowed": false,
+     "invalidConfiguration": true,
+     "reason": "capabilities cannot be both allowed and denied: net"
+    }
+   }
+  },
+  {
+   "id": "a-allow-empty-entry",
+   "input": {
+    "requiredCapabilities": [],
+    "grant": {
+     "allow": [
+      ""
+     ]
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "BLOCK",
+     "finalDecision": "BLOCKED",
+     "reason": "capabilityGrant.allow entries must be non-empty strings",
+     "capabilityResult": {
+      "status": "BLOCK",
+      "allowed": false,
+      "invalidConfiguration": true,
+      "reason": "capabilityGrant.allow entries must be non-empty strings"
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "BLOCK",
+     "allowed": false,
+     "invalidConfiguration": true,
+     "reason": "capabilityGrant.allow entries must be non-empty strings"
+    }
+   }
+  },
+  {
+   "id": "a-allow-not-array",
+   "input": {
+    "requiredCapabilities": [],
+    "grant": {
+     "allow": "net"
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "BLOCK",
+     "finalDecision": "BLOCKED",
+     "reason": "capabilityGrant.allow must be an array",
+     "capabilityResult": {
+      "status": "BLOCK",
+      "allowed": false,
+      "invalidConfiguration": true,
+      "reason": "capabilityGrant.allow must be an array"
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "BLOCK",
+     "allowed": false,
+     "invalidConfiguration": true,
+     "reason": "capabilityGrant.allow must be an array"
+    }
+   }
+  },
+  {
+   "id": "a-required-not-array",
+   "input": {
+    "requiredCapabilities": "net"
+   },
+   "eval": {
+    "value": {
+     "status": "BLOCK",
+     "finalDecision": "BLOCKED",
+     "reason": "requiredCapabilities must be an array",
+     "capabilityResult": {
+      "status": "BLOCK",
+      "allowed": false,
+      "invalidConfiguration": true,
+      "reason": "requiredCapabilities must be an array"
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "BLOCK",
+     "allowed": false,
+     "invalidConfiguration": true,
+     "reason": "requiredCapabilities must be an array"
+    }
+   }
+  },
+  {
+   "id": "a-required-number-entry",
+   "input": {
+    "requiredCapabilities": [
+     5
+    ]
+   },
+   "eval": {
+    "value": {
+     "status": "BLOCK",
+     "finalDecision": "BLOCKED",
+     "reason": "requiredCapabilities entries must be non-empty strings",
+     "capabilityResult": {
+      "status": "BLOCK",
+      "allowed": false,
+      "invalidConfiguration": true,
+      "reason": "requiredCapabilities entries must be non-empty strings"
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "BLOCK",
+     "allowed": false,
+     "invalidConfiguration": true,
+     "reason": "requiredCapabilities entries must be non-empty strings"
+    }
+   }
+  },
+  {
+   "id": "a-grant-null-lists",
+   "input": {
+    "requiredCapabilities": [],
+    "grant": {
+     "allow": null
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "PASS",
+     "capabilityResult": {
+      "status": "PASS",
+      "allowed": true,
+      "requiredCapabilities": [],
+      "grantedCapabilities": [],
+      "deniedCapabilities": []
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "PASS",
+     "allowed": true,
+     "requiredCapabilities": [],
+     "grantedCapabilities": [],
+     "deniedCapabilities": []
+    }
+   }
+  },
+  {
+   "id": "a-deny-only-no-overlap",
+   "input": {
+    "requiredCapabilities": [
+     "x"
+    ],
+    "grant": {
+     "allow": [
+      "x"
+     ],
+     "deny": [
+      "y"
+     ]
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "PASS",
+     "capabilityResult": {
+      "status": "PASS",
+      "allowed": true,
+      "requiredCapabilities": [
+       "x"
+      ],
+      "grantedCapabilities": [
+       "x"
+      ],
+      "deniedCapabilities": [
+       "y"
+      ]
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "PASS",
+     "allowed": true,
+     "requiredCapabilities": [
+      "x"
+     ],
+     "grantedCapabilities": [
+      "x"
+     ],
+     "deniedCapabilities": [
+      "y"
+     ]
+    }
+   }
+  },
+  {
+   "id": "a-denied-not-in-required-passes",
+   "input": {
+    "requiredCapabilities": [
+     "x"
+    ],
+    "grant": {
+     "allow": [
+      "x",
+      "z"
+     ],
+     "deny": [
+      "y"
+     ]
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "PASS",
+     "capabilityResult": {
+      "status": "PASS",
+      "allowed": true,
+      "requiredCapabilities": [
+       "x"
+      ],
+      "grantedCapabilities": [
+       "x",
+       "z"
+      ],
+      "deniedCapabilities": [
+       "y"
+      ]
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "PASS",
+     "allowed": true,
+     "requiredCapabilities": [
+      "x"
+     ],
+     "grantedCapabilities": [
+      "x",
+      "z"
+     ],
+     "deniedCapabilities": [
+      "y"
+     ]
+    }
+   }
+  },
+  {
+   "id": "a-budget-gate-exceeded",
+   "input": {
+    "requiredCapabilities": [],
+    "budget": {
+     "maxCostUsd": 1,
+     "currentCostUsd": 2
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "BLOCK",
+     "finalDecision": "BLOCKED",
+     "reason": "cost $2.0000 >= limit $1.0000",
+     "capabilityResult": {
+      "status": "NOT_CONFIGURED",
+      "allowed": true,
+      "requiredCapabilities": []
+     },
+     "budgetGate": {
+      "evaluated": true,
+      "passed": false,
+      "reason": "cost $2.0000 >= limit $1.0000",
+      "budgetStatus": "EXCEEDED"
+     }
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "NOT_CONFIGURED",
+     "allowed": true,
+     "requiredCapabilities": []
+    }
+   }
+  },
+  {
+   "id": "a-budget-legacy-blocked-no-reason",
+   "input": {
+    "requiredCapabilities": [],
+    "budget": {
+     "evaluated": true,
+     "passed": false
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "BLOCK",
+     "finalDecision": "BLOCKED",
+     "reason": "budget blocked",
+     "capabilityResult": {
+      "status": "NOT_CONFIGURED",
+      "allowed": true,
+      "requiredCapabilities": []
+     },
+     "budgetGate": {
+      "evaluated": true,
+      "passed": false
+     }
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "NOT_CONFIGURED",
+     "allowed": true,
+     "requiredCapabilities": []
+    }
+   }
+  },
+  {
+   "id": "a-budget-legacy-passed",
+   "input": {
+    "requiredCapabilities": [],
+    "budget": {
+     "evaluated": true,
+     "passed": true
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "PASS",
+     "capabilityResult": {
+      "status": "NOT_CONFIGURED",
+      "allowed": true,
+      "requiredCapabilities": []
+     },
+     "budgetGate": {
+      "evaluated": true,
+      "passed": true
+     }
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "NOT_CONFIGURED",
+     "allowed": true,
+     "requiredCapabilities": []
+    }
+   }
+  },
+  {
+   "id": "a-budget-empty-object",
+   "input": {
+    "requiredCapabilities": [],
+    "budget": {}
+   },
+   "eval": {
+    "value": {
+     "status": "PASS",
+     "capabilityResult": {
+      "status": "NOT_CONFIGURED",
+      "allowed": true,
+      "requiredCapabilities": []
+     },
+     "budgetGate": {}
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "NOT_CONFIGURED",
+     "allowed": true,
+     "requiredCapabilities": []
+    }
+   }
+  },
+  {
+   "id": "a-budget-raw-not-configured",
+   "input": {
+    "requiredCapabilities": [],
+    "budget": {
+     "maxCostUsd": null,
+     "providerCreditState": "NOT_CONFIGURED"
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "PASS",
+     "capabilityResult": {
+      "status": "NOT_CONFIGURED",
+      "allowed": true,
+      "requiredCapabilities": []
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "NOT_CONFIGURED",
+     "allowed": true,
+     "requiredCapabilities": []
+    }
+   }
+  },
+  {
+   "id": "a-budget-provider-exhausted",
+   "input": {
+    "requiredCapabilities": [],
+    "budget": {
+     "providerCreditState": "EXHAUSTED"
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "BLOCK",
+     "finalDecision": "BLOCKED",
+     "reason": "provider credit exhausted",
+     "capabilityResult": {
+      "status": "NOT_CONFIGURED",
+      "allowed": true,
+      "requiredCapabilities": []
+     },
+     "budgetGate": {
+      "evaluated": true,
+      "passed": false,
+      "reason": "provider credit exhausted",
+      "budgetStatus": "EXCEEDED"
+     }
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "NOT_CONFIGURED",
+     "allowed": true,
+     "requiredCapabilities": []
+    }
+   }
+  },
+  {
+   "id": "a-budget-unknown-raw",
+   "input": {
+    "requiredCapabilities": [],
+    "budget": {
+     "maxTokens": 5
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "BLOCK",
+     "finalDecision": "BLOCKED",
+     "reason": "tokens limit configured but measurement is unknown",
+     "capabilityResult": {
+      "status": "NOT_CONFIGURED",
+      "allowed": true,
+      "requiredCapabilities": []
+     },
+     "budgetGate": {
+      "evaluated": true,
+      "passed": false,
+      "reason": "tokens limit configured but measurement is unknown",
+      "budgetStatus": "UNKNOWN"
+     }
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "NOT_CONFIGURED",
+     "allowed": true,
+     "requiredCapabilities": []
+    }
+   }
+  },
+  {
+   "id": "a-budget-nonraw-keys-passthrough",
+   "input": {
+    "requiredCapabilities": [],
+    "budget": {
+     "note": "x"
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "PASS",
+     "capabilityResult": {
+      "status": "NOT_CONFIGURED",
+      "allowed": true,
+      "requiredCapabilities": []
+     },
+     "budgetGate": {
+      "note": "x"
+     }
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "NOT_CONFIGURED",
+     "allowed": true,
+     "requiredCapabilities": []
+    }
+   }
+  },
+  {
+   "id": "a-capability-block-with-budget",
+   "input": {
+    "requiredCapabilities": [
+     "net"
+    ],
+    "budget": {
+     "maxTurns": 1,
+     "usedTurns": 5
+    }
+   },
+   "eval": {
+    "value": {
+     "status": "BLOCK",
+     "finalDecision": "BLOCKED",
+     "reason": "capabilities required but no capability grant configured",
+     "capabilityResult": {
+      "status": "BLOCK",
+      "allowed": false,
+      "reason": "capabilities required but no capability grant configured",
+      "missingCapabilities": [
+       "net"
+      ]
+     },
+     "budgetGate": {
+      "evaluated": true,
+      "passed": false,
+      "reason": "turns 5 >= limit 1",
+      "budgetStatus": "EXCEEDED"
+     }
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "BLOCK",
+     "allowed": false,
+     "reason": "capabilities required but no capability grant configured",
+     "missingCapabilities": [
+      "net"
+     ]
+    }
+   }
+  },
+  {
+   "id": "a-defaults",
+   "input": {},
+   "eval": {
+    "value": {
+     "status": "PASS",
+     "capabilityResult": {
+      "status": "NOT_CONFIGURED",
+      "allowed": true,
+      "requiredCapabilities": []
+     },
+     "budgetGate": null
+    }
+   },
+   "capability": {
+    "value": {
+     "status": "NOT_CONFIGURED",
+     "allowed": true,
+     "requiredCapabilities": []
+    }
+   }
+  },
+  {
+   "id": "a-derive-pass",
+   "kind": "derive",
+   "input": {
+    "parent": {
+     "mode": "allowlist",
+     "allow": [
+      "net",
+      "fs"
+     ]
+    },
+    "requested": [
+     "net"
+    ]
+   },
+   "value": {
+    "value": {
+     "status": "PASS",
+     "allowed": true,
+     "requiredCapabilities": [
+      "net"
+     ],
+     "grantedCapabilities": [
+      "net",
+      "fs"
+     ],
+     "deniedCapabilities": [],
+     "grant": {
+      "mode": "allowlist",
+      "allow": [
+       "net"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "a-derive-blocked",
+   "kind": "derive",
+   "input": {
+    "parent": {
+     "mode": "allowlist",
+     "allow": [
+      "net"
+     ]
+    },
+    "requested": [
+     "fs"
+    ]
+   },
+   "value": {
+    "value": {
+     "status": "BLOCK",
+     "allowed": false,
+     "reason": "required capabilities not granted: fs",
+     "missingCapabilities": [
+      "fs"
+     ],
+     "grantedCapabilities": [
+      "net"
+     ]
+    }
+   }
+  },
+  {
+   "id": "a-derive-no-grant-no-request",
+   "kind": "derive",
+   "input": {
+    "parent": null,
+    "requested": []
+   },
+   "value": {
+    "value": {
+     "status": "NOT_CONFIGURED",
+     "allowed": true,
+     "requiredCapabilities": []
+    }
+   }
+  },
+  {
+   "id": "g-null",
+   "kind": "gate",
+   "input": null,
+   "value": {
+    "value": null
+   }
+  },
+  {
+   "id": "g-empty-object-truthy",
+   "kind": "gate",
+   "input": {},
+   "value": {
+    "value": {}
+   }
+  },
+  {
+   "id": "g-passthrough-evaluated",
+   "kind": "gate",
+   "input": {
+    "evaluated": true,
+    "passed": false,
+    "reason": "r"
+   },
+   "value": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "r"
+    }
+   }
+  },
+  {
+   "id": "g-raw-not-configured",
+   "kind": "gate",
+   "input": {
+    "maxCostUsd": null
+   },
+   "value": {
+    "value": null
+   }
+  },
+  {
+   "id": "g-raw-exceeded",
+   "kind": "gate",
+   "input": {
+    "maxTurns": 1,
+    "usedTurns": 2
+   },
+   "value": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "turns 2 >= limit 1",
+     "budgetStatus": "EXCEEDED"
+    }
+   }
+  },
+  {
+   "id": "g-no-raw-keys",
+   "kind": "gate",
+   "input": {
+    "foo": 1
+   },
+   "value": {
+    "value": {
+     "foo": 1
+    }
+   }
+  }
+ ]
+}

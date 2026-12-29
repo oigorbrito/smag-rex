@@ -1,0 +1,345 @@
+{
+ "generator": "swe-agent-process-bridge.mjs",
+ "pinnedVersion": "1.1.0",
+ "scenarios": [
+  {
+   "id": "readiness-docker-missing",
+   "input": {
+    "kind": "readiness",
+    "model": "qwen2.5:7b",
+    "table": {
+     "docker": {
+      "status": null,
+      "stdout": "",
+      "stderr": "",
+      "error": "spawnSync docker ENOENT"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCKED",
+     "reason": "spawnSync docker ENOENT"
+    }
+   }
+  },
+  {
+   "id": "readiness-docker-down",
+   "input": {
+    "kind": "readiness",
+    "model": "qwen2.5:7b",
+    "table": {
+     "docker": {
+      "status": 1,
+      "stdout": "",
+      "stderr": "Cannot connect to the Docker daemon",
+      "error": null
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCKED",
+     "reason": "Cannot connect to the Docker daemon"
+    }
+   }
+  },
+  {
+   "id": "readiness-ollama-missing",
+   "input": {
+    "kind": "readiness",
+    "model": "qwen2.5:7b",
+    "table": {
+     "docker": {
+      "status": 0,
+      "stdout": "\"27.0.0\"",
+      "stderr": "",
+      "error": null
+     },
+     "ollama": {
+      "status": null,
+      "stdout": "",
+      "stderr": "",
+      "error": "spawnSync ollama ENOENT"
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCKED",
+     "reason": "spawnSync ollama ENOENT"
+    }
+   }
+  },
+  {
+   "id": "readiness-model-absent",
+   "input": {
+    "kind": "readiness",
+    "model": "qwen2.5:7b",
+    "table": {
+     "docker": {
+      "status": 0,
+      "stdout": "\"27.0.0\"",
+      "stderr": "",
+      "error": null
+     },
+     "ollama": {
+      "status": 0,
+      "stdout": "NAME ID SIZE\nllama3.1:8b abc 4GB\n",
+      "stderr": "",
+      "error": null
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCKED",
+     "reason": "required model not installed: qwen2.5:7b"
+    }
+   }
+  },
+  {
+   "id": "readiness-prefix-substring-false-positive",
+   "input": {
+    "kind": "readiness",
+    "model": "llama3",
+    "table": {
+     "docker": {
+      "status": 0,
+      "stdout": "\"27.0.0\"",
+      "stderr": "",
+      "error": null
+     },
+     "ollama": {
+      "status": 0,
+      "stdout": "NAME ID SIZE\nllama3.1:8b abc 4GB\n",
+      "stderr": "",
+      "error": null
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "READY",
+     "version": "1.1.0",
+     "model": "ollama/llama3"
+    }
+   },
+   "divergence": {
+    "id": "model-substring-match",
+    "adr": "ADR-0008",
+    "source": "model installed if the ollama list text contains the bare name, so llama3 matches llama3.1:8b",
+    "port": "exact match on the first column of ollama list, with the implicit :latest tag",
+    "portOutcome": {
+     "kind": "resolved",
+     "value": {
+      "status": "BLOCKED",
+      "reason": "required model not installed: llama3"
+     }
+    }
+   }
+  },
+  {
+   "id": "readiness-ready",
+   "input": {
+    "kind": "readiness",
+    "model": "ollama/qwen2.5:7b",
+    "table": {
+     "docker": {
+      "status": 0,
+      "stdout": "\"27.0.0\"",
+      "stderr": "",
+      "error": null
+     },
+     "ollama": {
+      "status": 0,
+      "stdout": "NAME ID SIZE\nqwen2.5:7b def 4GB\n",
+      "stderr": "",
+      "error": null
+     }
+    }
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "READY",
+     "version": "1.1.0",
+     "model": "ollama/qwen2.5:7b"
+    }
+   }
+  },
+  {
+   "id": "execute-submit",
+   "input": {
+    "kind": "execute",
+    "mode": "submit",
+    "cancelAfterMs": null,
+    "preAbort": false,
+    "snapshotFiles": 1
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "exitStatus": "submitted",
+     "patch": "diff --git a/x b/x\n",
+     "toolCalls": [
+      "smag_view",
+      "submit"
+     ],
+     "trajectory": {
+      "file": "x.traj",
+      "actions": [
+       {
+        "action": "smag_view /smag-governed-repo/a.txt"
+       },
+       {
+        "action": "submit"
+       }
+      ]
+     },
+     "usage": {
+      "instance_cost": 0
+     },
+     "cost": 0
+    }
+   },
+   "invocations": 1
+  },
+  {
+   "id": "execute-exit-error",
+   "input": {
+    "kind": "execute",
+    "mode": "exit2",
+    "cancelAfterMs": null,
+    "preAbort": false,
+    "snapshotFiles": 1
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "exitStatus": "exit_error",
+     "error": "boom\n"
+    }
+   },
+   "invocations": 1
+  },
+  {
+   "id": "execute-no-trajectory",
+   "input": {
+    "kind": "execute",
+    "mode": "no-traj",
+    "cancelAfterMs": null,
+    "preAbort": false,
+    "snapshotFiles": 1
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "exitStatus": "exit_error",
+     "error": "SWE-agent produced no trajectory"
+    }
+   },
+   "invocations": 1
+  },
+  {
+   "id": "execute-cancel-during-run-is-ignored",
+   "input": {
+    "kind": "execute",
+    "mode": "sleep",
+    "cancelAfterMs": 300,
+    "preAbort": false,
+    "snapshotFiles": 1
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "exitStatus": "submitted",
+     "patch": "diff --git a/x b/x\n",
+     "toolCalls": [
+      "smag_view",
+      "submit"
+     ],
+     "trajectory": {
+      "file": "x.traj",
+      "actions": [
+       {
+        "action": "smag_view /smag-governed-repo/a.txt"
+       },
+       {
+        "action": "submit"
+       }
+      ]
+     },
+     "usage": {
+      "instance_cost": 0
+     },
+     "cost": 0
+    }
+   },
+   "invocations": 1,
+   "divergence": {
+    "id": "cancel-stops-run",
+    "adr": "ADR-0008",
+    "source": "spawnSync blocks the loop; cancel() fires after the run and the run completes (submitted)",
+    "port": "cancel() during the run stops the entry point; cancelled, and the run is not waited for",
+    "portOutcome": {
+     "kind": "resolved",
+     "value": {
+      "exitStatus": "cancelled"
+     }
+    },
+    "portInvocations": 1
+   }
+  },
+  {
+   "id": "execute-abort-before-start-still-runs",
+   "input": {
+    "kind": "execute",
+    "mode": "submit",
+    "cancelAfterMs": null,
+    "preAbort": true,
+    "snapshotFiles": 1
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "exitStatus": "cancelled"
+    }
+   },
+   "invocations": 1,
+   "divergence": {
+    "id": "abort-before-start-does-not-spawn",
+    "adr": "ADR-0008",
+    "source": "the entry point runs even when the signal is already aborted; cancelled after the run",
+    "port": "an already-aborted signal returns cancelled without starting the entry point",
+    "portOutcome": {
+     "kind": "resolved",
+     "value": {
+      "exitStatus": "cancelled"
+     }
+    },
+    "portInvocations": 0
+   }
+  },
+  {
+   "id": "execute-rejects-empty-snapshot",
+   "input": {
+    "kind": "execute",
+    "mode": "submit",
+    "cancelAfterMs": null,
+    "preAbort": false,
+    "snapshotFiles": 0
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "SWE-agent bridge requires a non-empty workspace snapshot"
+   },
+   "invocations": 0
+  }
+ ]
+}

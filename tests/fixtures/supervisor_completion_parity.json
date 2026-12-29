@@ -1,0 +1,999 @@
+{
+ "generator": "supervisor-completion.mjs",
+ "rows": [
+  {
+   "id": "c-null-result",
+   "input": null,
+   "result": null,
+   "eval": {
+    "value": {
+     "satisfied": false,
+     "reason": "supervise result is missing",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "UNSATISFIED",
+     "reason": "supervise result is missing",
+     "supervisorCompletion": {
+      "satisfied": false,
+      "reason": "supervise result is missing",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-fail-preserved",
+   "input": {},
+   "result": {
+    "finalDecision": "FAIL"
+   },
+   "eval": {
+    "value": {
+     "satisfied": false,
+     "preserveDecision": true,
+     "reason": "upstream decision is FAIL",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "FAIL",
+     "supervisorCompletion": {
+      "satisfied": false,
+      "preserveDecision": true,
+      "reason": "upstream decision is FAIL",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-no-decision-unknown",
+   "input": {},
+   "result": {},
+   "eval": {
+    "value": {
+     "satisfied": false,
+     "preserveDecision": true,
+     "reason": "upstream decision is UNKNOWN",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "supervisorCompletion": {
+      "satisfied": false,
+      "preserveDecision": true,
+      "reason": "upstream decision is UNKNOWN",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-dry-run",
+   "input": {
+    "dryRun": true
+   },
+   "result": {
+    "finalDecision": "PASS"
+   },
+   "eval": {
+    "value": {
+     "satisfied": true,
+     "reason": "dry-run completion is governed separately",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "PASS",
+     "supervisorCompletion": {
+      "satisfied": true,
+      "reason": "dry-run completion is governed separately",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-promoted-with-changes",
+   "input": {},
+   "result": {
+    "finalDecision": "PASS",
+    "promotionResult": {
+     "status": "PASS"
+    },
+    "auditedChanges": [
+     "a.txt"
+    ]
+   },
+   "eval": {
+    "value": {
+     "satisfied": true,
+     "reason": "material audited changes were promoted",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 1,
+      "promotionStatus": "PASS",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "PASS",
+     "promotionResult": {
+      "status": "PASS"
+     },
+     "auditedChanges": [
+      "a.txt"
+     ],
+     "supervisorCompletion": {
+      "satisfied": true,
+      "reason": "material audited changes were promoted",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 1,
+       "promotionStatus": "PASS",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-promoted-no-changes-staging",
+   "input": {},
+   "result": {
+    "finalDecision": "PASS",
+    "promotionResult": {
+     "status": "PASS"
+    },
+    "auditedChanges": [],
+    "stagingAcceptance": {
+     "status": "PASS"
+    }
+   },
+   "eval": {
+    "value": {
+     "satisfied": true,
+     "reason": "deterministic acceptance evidence passed",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "PASS",
+      "stagingAcceptanceStatus": "PASS",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "PASS",
+     "promotionResult": {
+      "status": "PASS"
+     },
+     "auditedChanges": [],
+     "stagingAcceptance": {
+      "status": "PASS"
+     },
+     "supervisorCompletion": {
+      "satisfied": true,
+      "reason": "deterministic acceptance evidence passed",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "PASS",
+       "stagingAcceptanceStatus": "PASS",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-target-acceptance-only",
+   "input": {},
+   "result": {
+    "finalDecision": "PASS",
+    "targetAcceptance": {
+     "status": "PASS"
+    }
+   },
+   "eval": {
+    "value": {
+     "satisfied": true,
+     "reason": "deterministic acceptance evidence passed",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "PASS"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "PASS",
+     "targetAcceptance": {
+      "status": "PASS"
+     },
+     "supervisorCompletion": {
+      "satisfied": true,
+      "reason": "deterministic acceptance evidence passed",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "PASS"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-nothing-unsatisfied",
+   "input": {},
+   "result": {
+    "finalDecision": "PASS"
+   },
+   "eval": {
+    "value": {
+     "satisfied": false,
+     "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "UNSATISFIED",
+     "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+     "supervisorCompletion": {
+      "satisfied": false,
+      "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-readonly-runtime-ok",
+   "input": {
+    "completion": {
+     "mode": "read-only"
+    }
+   },
+   "result": {
+    "finalDecision": "PASS",
+    "runtime": {
+     "ok": true
+    }
+   },
+   "eval": {
+    "value": {
+     "satisfied": true,
+     "reason": "explicit read-only completion contract satisfied",
+     "evidence": {
+      "runtimeOk": true,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "PASS",
+     "runtime": {
+      "ok": true
+     },
+     "supervisorCompletion": {
+      "satisfied": true,
+      "reason": "explicit read-only completion contract satisfied",
+      "evidence": {
+       "runtimeOk": true,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-readonly-runtime-fail",
+   "input": {
+    "completion": {
+     "mode": "read-only"
+    }
+   },
+   "result": {
+    "finalDecision": "PASS",
+    "runtime": {
+     "status": "FAIL"
+    }
+   },
+   "eval": {
+    "value": {
+     "satisfied": false,
+     "reason": "read-only runtime did not complete successfully",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "UNSATISFIED",
+     "runtime": {
+      "status": "FAIL"
+     },
+     "reason": "read-only runtime did not complete successfully",
+     "supervisorCompletion": {
+      "satisfied": false,
+      "reason": "read-only runtime did not complete successfully",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-readonly-runtime-status-ok-string",
+   "input": {
+    "completion": {
+     "mode": "read-only"
+    }
+   },
+   "result": {
+    "finalDecision": "PASS",
+    "runtime": {
+     "status": "ok"
+    }
+   },
+   "eval": {
+    "value": {
+     "satisfied": false,
+     "reason": "read-only runtime did not complete successfully",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "UNSATISFIED",
+     "runtime": {
+      "status": "ok"
+     },
+     "reason": "read-only runtime did not complete successfully",
+     "supervisorCompletion": {
+      "satisfied": false,
+      "reason": "read-only runtime did not complete successfully",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-readonly-audit-fail",
+   "input": {
+    "completion": {
+     "mode": "read-only"
+    }
+   },
+   "result": {
+    "finalDecision": "PASS",
+    "runtime": {
+     "status": "PASS"
+    },
+    "auditResult": {
+     "status": "FAIL"
+    }
+   },
+   "eval": {
+    "value": {
+     "satisfied": false,
+     "reason": "read-only audit did not pass",
+     "evidence": {
+      "runtimeOk": true,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "UNSATISFIED",
+     "runtime": {
+      "status": "PASS"
+     },
+     "auditResult": {
+      "status": "FAIL"
+     },
+     "reason": "read-only audit did not pass",
+     "supervisorCompletion": {
+      "satisfied": false,
+      "reason": "read-only audit did not pass",
+      "evidence": {
+       "runtimeOk": true,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-readonly-audit-null-ignored",
+   "input": {
+    "completion": {
+     "mode": "read-only"
+    }
+   },
+   "result": {
+    "finalDecision": "PASS",
+    "runtime": {
+     "status": "PASS"
+    },
+    "auditResult": {
+     "status": null
+    }
+   },
+   "eval": {
+    "value": {
+     "satisfied": true,
+     "reason": "explicit read-only completion contract satisfied",
+     "evidence": {
+      "runtimeOk": true,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "PASS",
+     "runtime": {
+      "status": "PASS"
+     },
+     "auditResult": {
+      "status": null
+     },
+     "supervisorCompletion": {
+      "satisfied": true,
+      "reason": "explicit read-only completion contract satisfied",
+      "evidence": {
+       "runtimeOk": true,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-mode-unsupported",
+   "input": {
+    "completion": {
+     "mode": "custom"
+    }
+   },
+   "result": {
+    "finalDecision": "PASS"
+   },
+   "eval": {
+    "value": {
+     "satisfied": false,
+     "reason": "unsupported supervisor completion mode: custom",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "UNSATISFIED",
+     "reason": "unsupported supervisor completion mode: custom",
+     "supervisorCompletion": {
+      "satisfied": false,
+      "reason": "unsupported supervisor completion mode: custom",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-mode-null-default",
+   "input": {
+    "completion": {
+     "mode": null
+    }
+   },
+   "result": {
+    "finalDecision": "PASS",
+    "targetAcceptance": {
+     "status": "PASS"
+    }
+   },
+   "eval": {
+    "value": {
+     "satisfied": true,
+     "reason": "deterministic acceptance evidence passed",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "PASS"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "PASS",
+     "targetAcceptance": {
+      "status": "PASS"
+     },
+     "supervisorCompletion": {
+      "satisfied": true,
+      "reason": "deterministic acceptance evidence passed",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "PASS"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-mode-number",
+   "input": {
+    "completion": {
+     "mode": 7
+    }
+   },
+   "result": {
+    "finalDecision": "PASS"
+   },
+   "eval": {
+    "value": {
+     "satisfied": false,
+     "reason": "unsupported supervisor completion mode: 7",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "UNSATISFIED",
+     "reason": "unsupported supervisor completion mode: 7",
+     "supervisorCompletion": {
+      "satisfied": false,
+      "reason": "unsupported supervisor completion mode: 7",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-promotion-pass-no-changes-unsatisfied",
+   "input": {},
+   "result": {
+    "finalDecision": "PASS",
+    "promotionResult": {
+     "status": "PASS"
+    },
+    "auditedChanges": []
+   },
+   "eval": {
+    "value": {
+     "satisfied": false,
+     "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "PASS",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "UNSATISFIED",
+     "promotionResult": {
+      "status": "PASS"
+     },
+     "auditedChanges": [],
+     "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+     "supervisorCompletion": {
+      "satisfied": false,
+      "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "PASS",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-input-absent",
+   "input": "ABSENT",
+   "result": {
+    "finalDecision": "PASS",
+    "targetAcceptance": {
+     "status": "PASS"
+    }
+   },
+   "eval": {
+    "value": {
+     "satisfied": true,
+     "reason": "deterministic acceptance evidence passed",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "PASS"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "PASS",
+     "targetAcceptance": {
+      "status": "PASS"
+     },
+     "supervisorCompletion": {
+      "satisfied": true,
+      "reason": "deterministic acceptance evidence passed",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "PASS"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-evidence-not-recorded",
+   "input": {},
+   "result": {
+    "finalDecision": "PASS",
+    "promotionResult": {
+     "status": null
+    }
+   },
+   "eval": {
+    "value": {
+     "satisfied": false,
+     "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "UNSATISFIED",
+     "promotionResult": {
+      "status": null
+     },
+     "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+     "supervisorCompletion": {
+      "satisfied": false,
+      "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-runtime-status-ignored-mutation",
+   "input": {},
+   "result": {
+    "finalDecision": "PASS",
+    "runtime": {
+     "status": "PASS"
+    }
+   },
+   "eval": {
+    "value": {
+     "satisfied": false,
+     "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+     "evidence": {
+      "runtimeOk": true,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "UNSATISFIED",
+     "runtime": {
+      "status": "PASS"
+     },
+     "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+     "supervisorCompletion": {
+      "satisfied": false,
+      "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+      "evidence": {
+       "runtimeOk": true,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-readonly-runtime-missing",
+   "input": {
+    "completion": {
+     "mode": "read-only"
+    }
+   },
+   "result": {
+    "finalDecision": "PASS"
+   },
+   "eval": {
+    "value": {
+     "satisfied": false,
+     "reason": "read-only runtime did not complete successfully",
+     "evidence": {
+      "runtimeOk": false,
+      "auditedChangeCount": 0,
+      "promotionStatus": "NOT_RECORDED",
+      "stagingAcceptanceStatus": "NOT_CONFIGURED",
+      "targetAcceptanceStatus": "NOT_CONFIGURED"
+     }
+    }
+   },
+   "apply": {
+    "value": {
+     "finalDecision": "UNSATISFIED",
+     "reason": "read-only runtime did not complete successfully",
+     "supervisorCompletion": {
+      "satisfied": false,
+      "reason": "read-only runtime did not complete successfully",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-apply-preserve-fail",
+   "input": {},
+   "result": {
+    "finalDecision": "FAIL",
+    "runId": 1
+   },
+   "eval": null,
+   "apply": {
+    "value": {
+     "finalDecision": "FAIL",
+     "runId": 1,
+     "supervisorCompletion": {
+      "satisfied": false,
+      "preserveDecision": true,
+      "reason": "upstream decision is FAIL",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-apply-unsatisfied-overrides-pass",
+   "input": {},
+   "result": {
+    "finalDecision": "PASS",
+    "runId": 2
+   },
+   "eval": null,
+   "apply": {
+    "value": {
+     "finalDecision": "UNSATISFIED",
+     "runId": 2,
+     "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+     "supervisorCompletion": {
+      "satisfied": false,
+      "reason": "executor completed but supervisor found no material promoted change or deterministic acceptance evidence",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "NOT_CONFIGURED"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "c-apply-satisfied-keeps",
+   "input": {},
+   "result": {
+    "finalDecision": "PASS",
+    "targetAcceptance": {
+     "status": "PASS"
+    }
+   },
+   "eval": null,
+   "apply": {
+    "value": {
+     "finalDecision": "PASS",
+     "targetAcceptance": {
+      "status": "PASS"
+     },
+     "supervisorCompletion": {
+      "satisfied": true,
+      "reason": "deterministic acceptance evidence passed",
+      "evidence": {
+       "runtimeOk": false,
+       "auditedChangeCount": 0,
+       "promotionStatus": "NOT_RECORDED",
+       "stagingAcceptanceStatus": "NOT_CONFIGURED",
+       "targetAcceptanceStatus": "PASS"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

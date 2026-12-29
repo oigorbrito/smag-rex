@@ -1,4 +1,6 @@
-# Contributing
+# Contributing to smag-rex
+
+🇬🇧 English · [🇧🇷 Português](CONTRIBUTING.pt-BR.md)
 
 ## Contribution process
 

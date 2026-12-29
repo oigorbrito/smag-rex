@@ -1,0 +1,184 @@
+{
+  "constants": {
+    "package": "mini-swe-agent",
+    "pinnedVersion": "2.4.6",
+    "minPython": {
+      "major": 3,
+      "minor": 10
+    },
+    "runtimeRoot": ".smag/runtime/mini-swe",
+    "venvRoot": ".smag/runtime/mini-swe/venv",
+    "runtimeManifest": ".smag/runtime/mini-swe/runtime-manifest.json",
+    "managedPythonLinux": ".smag/runtime/mini-swe/venv/bin/python",
+    "managedPythonWin32": ".smag/runtime/mini-swe/venv/Scripts/python.exe"
+  },
+  "resolve": [
+    {
+      "name": "env-override-wins",
+      "input": {
+        "name": "env-override-wins",
+        "platform": "linux",
+        "env": {
+          "SMAG_MINI_SWE_PYTHON": "/opt/py/bin/python3.11"
+        },
+        "existing": [
+          ".smag/runtime/mini-swe/venv/bin/python"
+        ]
+      },
+      "value": "/opt/py/bin/python3.11"
+    },
+    {
+      "name": "managed-linux-present",
+      "input": {
+        "name": "managed-linux-present",
+        "platform": "linux",
+        "env": {},
+        "existing": [
+          ".smag/runtime/mini-swe/venv/bin/python"
+        ]
+      },
+      "value": "<REPO_ROOT>/.smag/runtime/mini-swe/venv/bin/python"
+    },
+    {
+      "name": "managed-linux-absent-falls-back",
+      "input": {
+        "name": "managed-linux-absent-falls-back",
+        "platform": "linux",
+        "env": {},
+        "existing": []
+      },
+      "value": "python3"
+    },
+    {
+      "name": "managed-win32-present",
+      "input": {
+        "name": "managed-win32-present",
+        "platform": "win32",
+        "env": {},
+        "existing": [
+          ".smag/runtime/mini-swe/venv/Scripts/python.exe"
+        ]
+      },
+      "value": "<REPO_ROOT>/.smag/runtime/mini-swe/venv/Scripts/python.exe"
+    },
+    {
+      "name": "managed-win32-absent-falls-back",
+      "input": {
+        "name": "managed-win32-absent-falls-back",
+        "platform": "win32",
+        "env": {},
+        "existing": []
+      },
+      "value": "python"
+    },
+    {
+      "name": "empty-env-override-is-ignored",
+      "input": {
+        "name": "empty-env-override-is-ignored",
+        "platform": "linux",
+        "env": {
+          "SMAG_MINI_SWE_PYTHON": ""
+        },
+        "existing": []
+      },
+      "value": "python3"
+    },
+    {
+      "name": "env-beats-existing-managed",
+      "input": {
+        "name": "env-beats-existing-managed",
+        "platform": "linux",
+        "env": {
+          "SMAG_MINI_SWE_PYTHON": "python3.12"
+        },
+        "existing": [
+          ".smag/runtime/mini-swe/venv/bin/python"
+        ]
+      },
+      "value": "python3.12"
+    },
+    {
+      "name": "swe-agent-env-is-not-read",
+      "input": {
+        "name": "swe-agent-env-is-not-read",
+        "platform": "linux",
+        "env": {
+          "SMAG_SWE_AGENT_PYTHON": "/x/python"
+        },
+        "existing": []
+      },
+      "value": "python3"
+    },
+    {
+      "name": "managed-python-option-present",
+      "input": {
+        "name": "managed-python-option-present",
+        "platform": "linux",
+        "env": {},
+        "managedPython": "<REPO_ROOT>/custom/venv/bin/python",
+        "existing": [
+          "custom/venv/bin/python"
+        ]
+      },
+      "value": "<REPO_ROOT>/custom/venv/bin/python"
+    }
+  ],
+  "minimum": [
+    {
+      "input": "3.10",
+      "value": true
+    },
+    {
+      "input": "3.9",
+      "value": false
+    },
+    {
+      "input": "3.11.4",
+      "value": true
+    },
+    {
+      "input": "4.0",
+      "value": true
+    },
+    {
+      "input": "2.99",
+      "value": false
+    },
+    {
+      "input": "3",
+      "value": false
+    },
+    {
+      "input": "3.10.",
+      "value": true
+    },
+    {
+      "input": " 3.10",
+      "value": true
+    },
+    {
+      "input": "03.10",
+      "value": true
+    },
+    {
+      "input": "3.a",
+      "value": false
+    },
+    {
+      "input": "",
+      "value": false
+    },
+    {
+      "input": null,
+      "value": false
+    },
+    {
+      "input": "__undefined__",
+      "value": false
+    },
+    {
+      "input": "3..10",
+      "value": false
+    }
+  ]
+}

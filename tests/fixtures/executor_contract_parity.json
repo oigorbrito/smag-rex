@@ -1,0 +1,1860 @@
+{
+ "source": "smag-governance/src/executor-contract.mjs",
+ "contractVersion": "1.0",
+ "scenarios": [
+  {
+   "kind": "identity",
+   "input": {
+    "id": "exec-a",
+    "name": "Exec A",
+    "version": "1.2.3",
+    "provider": "p",
+    "model": "m"
+   },
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "identity",
+   "input": {
+    "id": "x",
+    "version": "1"
+   },
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "id": "x",
+       "name": "x",
+       "version": "1",
+       "provider": null,
+       "model": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "identity",
+   "input": {
+    "id": "  ",
+    "version": "1"
+   },
+   "expect": {
+    "trace": [
+     {
+      "error": "executor identity.id is required"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "identity",
+   "input": {
+    "id": "x"
+   },
+   "expect": {
+    "trace": [
+     {
+      "error": "executor identity.version is required"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "identity",
+   "input": null,
+   "expect": {
+    "trace": [
+     {
+      "error": "executor identity is required"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "identity",
+   "input": "str",
+   "expect": {
+    "trace": [
+     {
+      "error": "executor identity is required"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "identity",
+   "input": {
+    "id": "x",
+    "version": " "
+   },
+   "expect": {
+    "trace": [
+     {
+      "error": "executor identity.version is required"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "outcome",
+   "input": {
+    "ok": true
+   },
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "ok": true,
+       "status": "PASS",
+       "usage": null,
+       "cost": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "outcome",
+   "input": {
+    "ok": false
+   },
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "ok": false,
+       "status": "FAILED",
+       "usage": null,
+       "cost": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "outcome",
+   "input": {
+    "ok": false,
+    "kind": "timeout"
+   },
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "ok": false,
+       "kind": "timeout",
+       "status": "TIMEOUT",
+       "usage": null,
+       "cost": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "outcome",
+   "input": {
+    "ok": false,
+    "kind": "cancelled"
+   },
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "ok": false,
+       "kind": "cancelled",
+       "status": "CANCELLED",
+       "usage": null,
+       "cost": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "outcome",
+   "input": {
+    "status": "FAILED",
+    "usage": 5
+   },
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "FAILED",
+       "usage": 5,
+       "cost": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "outcome",
+   "input": {
+    "status": "PASS",
+    "cost": 0.1,
+    "extra": "keep"
+   },
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "PASS",
+       "cost": 0.1,
+       "extra": "keep",
+       "usage": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "outcome",
+   "input": {
+    "status": "BOGUS"
+   },
+   "expect": {
+    "trace": [
+     {
+      "error": "invalid runtime outcome status: BOGUS"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "outcome",
+   "input": null,
+   "expect": {
+    "trace": [
+     {
+      "error": "runtime outcome is required"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "outcome",
+   "input": 4,
+   "expect": {
+    "trace": [
+     {
+      "error": "runtime outcome is required"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "outcome",
+   "input": {
+    "status": "TIMEOUT",
+    "ok": true
+   },
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "TIMEOUT",
+       "ok": true,
+       "usage": null,
+       "cost": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "process-happy",
+   "def": {
+    "type": "process",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "runtime": {
+     "cmd": "x",
+     "args": [
+      "a"
+     ]
+    },
+    "run": {
+     "emit": [
+      {
+       "type": "tick",
+       "n": 1
+      }
+     ],
+     "outcome": {
+      "status": "PASS",
+      "ok": true
+     }
+    },
+    "readiness": {
+     "status": "READY"
+    }
+   },
+   "ops": [
+    {
+     "op": "prepare"
+    },
+    {
+     "op": "build"
+    },
+    {
+     "op": "readiness"
+    },
+    {
+     "op": "execute",
+     "input": {
+      "task": "t"
+     }
+    },
+    {
+     "op": "dispose"
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "PREPARED",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       },
+       "runtime": {
+        "cmd": "x",
+        "args": [
+         "a"
+        ]
+       }
+      }
+     },
+     {
+      "result": {
+       "status": "BUILT",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       },
+       "runtime": {
+        "cmd": "x",
+        "args": [
+         "a"
+        ]
+       }
+      }
+     },
+     {
+      "result": {
+       "status": "READY"
+      }
+     },
+     {
+      "result": {
+       "status": "PASS",
+       "ok": true,
+       "usage": null,
+       "cost": null
+      }
+     },
+     {
+      "result": {
+       "status": "DISPOSED"
+      }
+     }
+    ],
+    "events": [
+     {
+      "type": "EXECUTOR_EXECUTE_STARTED",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     },
+     {
+      "type": "EXECUTOR_EVENT",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      },
+      "event": {
+       "type": "tick",
+       "n": 1
+      }
+     },
+     {
+      "type": "EXECUTOR_EXECUTE_COMPLETED",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      },
+      "outcome": "PASS"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "process-execute-before-build",
+   "def": {
+    "type": "process",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "runtime": {},
+    "run": {
+     "emit": [
+      {
+       "type": "tick",
+       "n": 1
+      }
+     ],
+     "outcome": {
+      "status": "PASS",
+      "ok": true
+     }
+    }
+   },
+   "ops": [
+    {
+     "op": "execute",
+     "input": {}
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "error": "executor adapter must be built before execute"
+     }
+    ],
+    "events": []
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "process-readiness-before-build",
+   "def": {
+    "type": "process",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "runtime": {},
+    "run": {
+     "emit": [
+      {
+       "type": "tick",
+       "n": 1
+      }
+     ],
+     "outcome": {
+      "status": "PASS",
+      "ok": true
+     }
+    }
+   },
+   "ops": [
+    {
+     "op": "readiness"
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "error": "executor adapter must be built before readiness"
+     }
+    ],
+    "events": []
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "process-double-prepare",
+   "def": {
+    "type": "process",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "runtime": {},
+    "run": {
+     "emit": [
+      {
+       "type": "tick",
+       "n": 1
+      }
+     ],
+     "outcome": {
+      "status": "PASS",
+      "ok": true
+     }
+    }
+   },
+   "ops": [
+    {
+     "op": "prepare"
+    },
+    {
+     "op": "prepare"
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "PREPARED",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       },
+       "runtime": {}
+      }
+     },
+     {
+      "error": "executor adapter already prepared"
+     }
+    ],
+    "events": []
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "process-build-auto-prepares-once",
+   "def": {
+    "type": "process",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "runtime": {},
+    "run": {
+     "emit": [
+      {
+       "type": "tick",
+       "n": 1
+      }
+     ],
+     "outcome": {
+      "status": "PASS",
+      "ok": true
+     }
+    }
+   },
+   "ops": [
+    {
+     "op": "build"
+    },
+    {
+     "op": "build"
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "BUILT",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       },
+       "runtime": {}
+      }
+     },
+     {
+      "error": "executor adapter already built"
+     }
+    ],
+    "events": []
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "process-run-throws",
+   "def": {
+    "type": "process",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "runtime": {},
+    "run": {
+     "throw": "boom"
+    }
+   },
+   "ops": [
+    {
+     "op": "prepare"
+    },
+    {
+     "op": "build"
+    },
+    {
+     "op": "execute",
+     "input": {}
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "PREPARED",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       },
+       "runtime": {}
+      }
+     },
+     {
+      "result": {
+       "status": "BUILT",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       },
+       "runtime": {}
+      }
+     },
+     {
+      "error": "boom"
+     }
+    ],
+    "events": [
+     {
+      "type": "EXECUTOR_EXECUTE_STARTED",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "process-readiness-invalid-status",
+   "def": {
+    "type": "process",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "runtime": {},
+    "run": {
+     "emit": [
+      {
+       "type": "tick",
+       "n": 1
+      }
+     ],
+     "outcome": {
+      "status": "PASS",
+      "ok": true
+     }
+    },
+    "readiness": {
+     "status": "MAYBE"
+    }
+   },
+   "ops": [
+    {
+     "op": "prepare"
+    },
+    {
+     "op": "build"
+    },
+    {
+     "op": "readiness"
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "PREPARED",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       },
+       "runtime": {}
+      }
+     },
+     {
+      "result": {
+       "status": "BUILT",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       },
+       "runtime": {}
+      }
+     },
+     {
+      "error": "invalid readiness status: MAYBE"
+     }
+    ],
+    "events": []
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "process-cancel-idle",
+   "def": {
+    "type": "process",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "runtime": {},
+    "run": {
+     "emit": [
+      {
+       "type": "tick",
+       "n": 1
+      }
+     ],
+     "outcome": {
+      "status": "PASS",
+      "ok": true
+     }
+    }
+   },
+   "ops": [
+    {
+     "op": "cancel",
+     "reason": "later"
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "CANCEL_REQUESTED",
+       "reason": "later"
+      }
+     }
+    ],
+    "events": []
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "process-bad-identity",
+   "def": {
+    "type": "process",
+    "identity": {
+     "id": "",
+     "version": "1"
+    },
+    "runtime": {},
+    "run": {
+     "emit": [
+      {
+       "type": "tick",
+       "n": 1
+      }
+     ],
+     "outcome": {
+      "status": "PASS",
+      "ok": true
+     }
+    }
+   },
+   "ops": [],
+   "expect": {
+    "trace": [
+     {
+      "error": "executor identity.id is required"
+     }
+    ],
+    "events": []
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "process-bad-runtime",
+   "def": {
+    "type": "process",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "runtime": null,
+    "run": {
+     "emit": [
+      {
+       "type": "tick",
+       "n": 1
+      }
+     ],
+     "outcome": {
+      "status": "PASS",
+      "ok": true
+     }
+    }
+   },
+   "ops": [],
+   "expect": {
+    "trace": [
+     {
+      "error": "executor runtime is required"
+     }
+    ],
+    "events": []
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "process-subscribe-then-unsubscribe",
+   "def": {
+    "type": "process",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "runtime": {},
+    "run": {
+     "emit": [
+      {
+       "type": "tick",
+       "n": 1
+      }
+     ],
+     "outcome": {
+      "status": "PASS",
+      "ok": true
+     }
+    }
+   },
+   "ops": [
+    {
+     "op": "prepare"
+    },
+    {
+     "op": "build"
+    },
+    {
+     "op": "unsubscribe"
+    },
+    {
+     "op": "execute",
+     "input": {}
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "PREPARED",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       },
+       "runtime": {}
+      }
+     },
+     {
+      "result": {
+       "status": "BUILT",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       },
+       "runtime": {}
+      }
+     },
+     {
+      "result": null
+     },
+     {
+      "result": {
+       "status": "PASS",
+       "ok": true,
+       "usage": null,
+       "cost": null
+      }
+     }
+    ],
+    "events": [
+     {
+      "type": "EXECUTOR_EXECUTE_STARTED",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     },
+     {
+      "type": "EXECUTOR_EVENT",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      },
+      "event": {
+       "type": "tick",
+       "n": 1
+      }
+     },
+     {
+      "type": "EXECUTOR_EXECUTE_COMPLETED",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      },
+      "outcome": "PASS"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "process-listener-not-function",
+   "def": {
+    "type": "process",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "runtime": {},
+    "run": {
+     "emit": [
+      {
+       "type": "tick",
+       "n": 1
+      }
+     ],
+     "outcome": {
+      "status": "PASS",
+      "ok": true
+     }
+    }
+   },
+   "ops": [
+    {
+     "op": "subscribe_invalid"
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "error": "executor event listener must be a function"
+     }
+    ],
+    "events": []
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "embedded-happy",
+   "def": {
+    "type": "embedded",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "provider": "pp",
+    "model": "mm",
+    "capabilities": [
+     "read"
+    ],
+    "runtime": {
+     "hasBuild": true,
+     "hasCancel": true,
+     "readiness": "READY",
+     "execute": {
+      "outcome": {
+       "status": "PASS",
+       "ok": true
+      }
+     }
+    }
+   },
+   "ops": [
+    {
+     "op": "prepare"
+    },
+    {
+     "op": "build"
+    },
+    {
+     "op": "readiness"
+    },
+    {
+     "op": "execute",
+     "input": {
+      "task": "t"
+     }
+    },
+    {
+     "op": "cancel",
+     "reason": "idle"
+    },
+    {
+     "op": "dispose"
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "PREPARED",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       }
+      }
+     },
+     {
+      "result": {
+       "status": "BUILT",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       }
+      }
+     },
+     {
+      "result": {
+       "status": "READY"
+      }
+     },
+     {
+      "result": {
+       "status": "PASS",
+       "ok": true,
+       "usage": null,
+       "cost": null
+      }
+     },
+     {
+      "result": {
+       "status": "CANCEL_UNSUPPORTED",
+       "reason": "idle"
+      }
+     },
+     {
+      "result": {
+       "status": "DISPOSED"
+      }
+     }
+    ],
+    "events": [
+     {
+      "type": "EMBEDDED_PREPARED",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     },
+     {
+      "type": "EMBEDDED_BUILT",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     },
+     {
+      "type": "EMBEDDED_READINESS",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      },
+      "status": "READY"
+     },
+     {
+      "type": "EMBEDDED_COMPLETED",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      },
+      "status": "PASS"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "embedded-forbidden-field",
+   "def": {
+    "type": "embedded",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "provider": "pp",
+    "model": "mm",
+    "capabilities": [
+     "read"
+    ],
+    "runtime": {
+     "execute": {
+      "outcome": {
+       "status": "PASS",
+       "finalDecision": "PASS"
+      }
+     }
+    }
+   },
+   "ops": [
+    {
+     "op": "prepare"
+    },
+    {
+     "op": "build"
+    },
+    {
+     "op": "execute",
+     "input": {}
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "PREPARED",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       }
+      }
+     },
+     {
+      "result": {
+       "status": "BUILT",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       }
+      }
+     },
+     {
+      "error": "embedded runtime returned forbidden governance field: finalDecision"
+     }
+    ],
+    "events": [
+     {
+      "type": "EMBEDDED_PREPARED",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     },
+     {
+      "type": "EMBEDDED_BUILT",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "embedded-no-execute",
+   "def": {
+    "type": "embedded",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "provider": "pp",
+    "model": "mm",
+    "capabilities": [
+     "read"
+    ],
+    "runtime": {}
+   },
+   "ops": [
+    {
+     "op": "prepare"
+    },
+    {
+     "op": "build"
+    },
+    {
+     "op": "execute",
+     "input": {}
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "PREPARED",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       }
+      }
+     },
+     {
+      "result": {
+       "status": "BUILT",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       }
+      }
+     },
+     {
+      "error": "embedded runtime does not implement execute"
+     }
+    ],
+    "events": [
+     {
+      "type": "EMBEDDED_PREPARED",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     },
+     {
+      "type": "EMBEDDED_BUILT",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "embedded-readiness-before-build",
+   "def": {
+    "type": "embedded",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "provider": "pp",
+    "model": "mm",
+    "capabilities": [
+     "read"
+    ],
+    "runtime": {
+     "readiness": "READY"
+    }
+   },
+   "ops": [
+    {
+     "op": "prepare"
+    },
+    {
+     "op": "readiness"
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "PREPARED",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       }
+      }
+     },
+     {
+      "error": "embedded runtime must be built before readiness"
+     }
+    ],
+    "events": [
+     {
+      "type": "EMBEDDED_PREPARED",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "embedded-double-prepare",
+   "def": {
+    "type": "embedded",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "provider": "pp",
+    "model": "mm",
+    "capabilities": [
+     "read"
+    ],
+    "runtime": {}
+   },
+   "ops": [
+    {
+     "op": "prepare"
+    },
+    {
+     "op": "prepare"
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "PREPARED",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       }
+      }
+     },
+     {
+      "error": "embedded runtime already prepared"
+     }
+    ],
+    "events": [
+     {
+      "type": "EMBEDDED_PREPARED",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "embedded-factory-not-object",
+   "def": {
+    "type": "embedded",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "runtime": "NOT_OBJECT"
+   },
+   "ops": [
+    {
+     "op": "prepare"
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "error": "embedded runtime factory must return an object"
+     }
+    ],
+    "events": []
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "embedded-cancel-when-idle-unsupported",
+   "def": {
+    "type": "embedded",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "provider": "pp",
+    "model": "mm",
+    "capabilities": [
+     "read"
+    ],
+    "runtime": {
+     "hasCancel": true
+    }
+   },
+   "ops": [
+    {
+     "op": "prepare"
+    },
+    {
+     "op": "build"
+    },
+    {
+     "op": "cancel",
+     "reason": "x"
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "PREPARED",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       }
+      }
+     },
+     {
+      "result": {
+       "status": "BUILT",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       }
+      }
+     },
+     {
+      "result": {
+       "status": "CANCEL_UNSUPPORTED",
+       "reason": "x"
+      }
+     }
+    ],
+    "events": [
+     {
+      "type": "EMBEDDED_PREPARED",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     },
+     {
+      "type": "EMBEDDED_BUILT",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "adapter",
+   "name": "embedded-readiness-invalid",
+   "def": {
+    "type": "embedded",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "provider": "pp",
+    "model": "mm",
+    "capabilities": [
+     "read"
+    ],
+    "runtime": {
+     "readiness": "NOPE"
+    }
+   },
+   "ops": [
+    {
+     "op": "prepare"
+    },
+    {
+     "op": "build"
+    },
+    {
+     "op": "readiness"
+    }
+   ],
+   "expect": {
+    "trace": [
+     {
+      "result": {
+       "status": "PREPARED",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       }
+      }
+     },
+     {
+      "result": {
+       "status": "BUILT",
+       "identity": {
+        "id": "exec-a",
+        "name": "Exec A",
+        "version": "1.2.3",
+        "provider": "p",
+        "model": "m"
+       }
+      }
+     },
+     {
+      "error": "invalid readiness status: NOPE"
+     }
+    ],
+    "events": [
+     {
+      "type": "EMBEDDED_PREPARED",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     },
+     {
+      "type": "EMBEDDED_BUILT",
+      "identity": {
+       "id": "exec-a",
+       "name": "Exec A",
+       "version": "1.2.3",
+       "provider": "p",
+       "model": "m"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "conformance": [
+  {
+   "name": "conformance-process",
+   "def": {
+    "type": "process",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "runtime": {
+     "cmd": "y"
+    },
+    "run": {
+     "emit": [
+      {
+       "type": "tick",
+       "n": 1
+      }
+     ],
+     "outcome": {
+      "status": "PASS",
+      "ok": true
+     }
+    }
+   },
+   "expect": {
+    "prepared": {
+     "status": "PREPARED",
+     "identity": {
+      "id": "exec-a",
+      "name": "Exec A",
+      "version": "1.2.3",
+      "provider": "p",
+      "model": "m"
+     },
+     "runtime": {
+      "cmd": "y"
+     }
+    },
+    "built": {
+     "status": "BUILT",
+     "identity": {
+      "id": "exec-a",
+      "name": "Exec A",
+      "version": "1.2.3",
+      "provider": "p",
+      "model": "m"
+     },
+     "runtime": {
+      "cmd": "y"
+     }
+    },
+    "readiness": {
+     "status": "READY"
+    },
+    "outcome": {
+     "status": "PASS",
+     "ok": true,
+     "usage": null,
+     "cost": null
+    },
+    "disposed": {
+     "status": "DISPOSED"
+    },
+    "eventTypes": [
+     "EXECUTOR_EXECUTE_STARTED",
+     "EXECUTOR_EVENT",
+     "EXECUTOR_EXECUTE_COMPLETED"
+    ],
+    "observationTypes": [
+     "tick"
+    ]
+   }
+  },
+  {
+   "name": "conformance-embedded",
+   "def": {
+    "type": "embedded",
+    "identity": {
+     "id": "exec-a",
+     "name": "Exec A",
+     "version": "1.2.3",
+     "provider": "p",
+     "model": "m"
+    },
+    "provider": "pp",
+    "model": "mm",
+    "capabilities": [
+     "read"
+    ],
+    "runtime": {
+     "hasBuild": true,
+     "readiness": "READY",
+     "execute": {
+      "outcome": {
+       "status": "PASS",
+       "ok": true
+      }
+     }
+    }
+   },
+   "expect": {
+    "prepared": {
+     "status": "PREPARED",
+     "identity": {
+      "id": "exec-a",
+      "name": "Exec A",
+      "version": "1.2.3",
+      "provider": "p",
+      "model": "m"
+     }
+    },
+    "built": {
+     "status": "BUILT",
+     "identity": {
+      "id": "exec-a",
+      "name": "Exec A",
+      "version": "1.2.3",
+      "provider": "p",
+      "model": "m"
+     }
+    },
+    "readiness": {
+     "status": "READY"
+    },
+    "outcome": {
+     "status": "PASS",
+     "ok": true,
+     "usage": null,
+     "cost": null
+    },
+    "disposed": {
+     "status": "DISPOSED"
+    },
+    "eventTypes": [
+     "EMBEDDED_PREPARED",
+     "EMBEDDED_BUILT",
+     "EMBEDDED_READINESS",
+     "EMBEDDED_COMPLETED"
+    ],
+    "observationTypes": []
+   }
+  }
+ ],
+ "cancelDefectProbe": {
+  "seen": {
+   "runSignalAborted": false
+  },
+  "status": "CANCELLED",
+  "divergence": {
+   "id": "cancel-caller-signal",
+   "adr": "ADR-0005",
+   "source": "source aborts only the internal controller; caller signal stays unaborted",
+   "port": "port also aborts the caller-supplied signal",
+   "portSeen": {
+    "runSignalAborted": true
+   },
+   "portStatus": "CANCELLED"
+  }
+ }
+}

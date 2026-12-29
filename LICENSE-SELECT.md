@@ -1,6 +1,8 @@
 # License selection gate
 
-This template intentionally does not choose a license on behalf of a new project.
+🇬🇧 English · [🇧🇷 Português](LICENSE-SELECT.pt-BR.md)
+
+This repository intentionally does not choose a license on behalf of the project.
 
 Before considering OSPS Level 1 legal/licensing controls satisfied:
 

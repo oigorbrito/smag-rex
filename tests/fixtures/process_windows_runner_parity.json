@@ -1,0 +1,151 @@
+{
+ "generator": "process.mjs createProcessRunner with platform win32 and a recording spawn",
+ "rows": [
+  {
+   "id": "runner-npm",
+   "input": {
+    "command": "npm",
+    "args": [
+     "install"
+    ]
+   },
+   "outcome": {
+    "spawned": [
+     {
+      "command": "npm.cmd",
+      "args": [
+       "install"
+      ],
+      "shell": true
+     }
+    ],
+    "kind": "ok",
+    "ok": true
+   }
+  },
+  {
+   "id": "runner-npx",
+   "input": {
+    "command": "npx",
+    "args": [
+     "vitest",
+     "run"
+    ]
+   },
+   "outcome": {
+    "spawned": [
+     {
+      "command": "npx.cmd",
+      "args": [
+       "vitest",
+       "run"
+      ],
+      "shell": true
+     }
+    ],
+    "kind": "ok",
+    "ok": true
+   }
+  },
+  {
+   "id": "runner-cmd-suffix",
+   "input": {
+    "command": "tool.cmd",
+    "args": [
+     "x"
+    ]
+   },
+   "outcome": {
+    "spawned": [
+     {
+      "command": "tool.cmd",
+      "args": [
+       "x"
+      ],
+      "shell": true
+     }
+    ],
+    "kind": "ok",
+    "ok": true
+   }
+  },
+  {
+   "id": "runner-bat-suffix",
+   "input": {
+    "command": "tool.bat",
+    "args": [
+     "x"
+    ]
+   },
+   "outcome": {
+    "spawned": [
+     {
+      "command": "tool.bat",
+      "args": [
+       "x"
+      ],
+      "shell": true
+     }
+    ],
+    "kind": "ok",
+    "ok": true
+   }
+  },
+  {
+   "id": "runner-passthrough",
+   "input": {
+    "command": "codex",
+    "args": [
+     "exec",
+     "task"
+    ]
+   },
+   "outcome": {
+    "spawned": [
+     {
+      "command": "codex",
+      "args": [
+       "exec",
+       "task"
+      ],
+      "shell": false
+     }
+    ],
+    "kind": "ok",
+    "ok": true
+   }
+  },
+  {
+   "id": "runner-unsafe-arg",
+   "input": {
+    "command": "npm",
+    "args": [
+     "a&b"
+    ]
+   },
+   "outcome": {
+    "spawned": [],
+    "kind": "unsafe-shell-args",
+    "ok": false
+   }
+  },
+  {
+   "id": "runner-npm-no-args",
+   "input": {
+    "command": "npm",
+    "args": []
+   },
+   "outcome": {
+    "spawned": [
+     {
+      "command": "npm.cmd",
+      "args": [],
+      "shell": true
+     }
+    ],
+    "kind": "ok",
+    "ok": true
+   }
+  }
+ ]
+}

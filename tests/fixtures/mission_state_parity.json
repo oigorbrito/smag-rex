@@ -1,0 +1,6037 @@
+{
+ "generator": "mission-state.mjs (pure rules, atomic save/load, transitions)",
+ "rows": [
+  {
+   "id": "v-valid-empty",
+   "outcome": {
+    "value": "valid"
+   },
+   "scenario": {
+    "id": "v-valid-empty",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": []
+    }
+   }
+  },
+  {
+   "id": "v-valid-pending-units",
+   "outcome": {
+    "value": "valid"
+   },
+   "scenario": {
+    "id": "v-valid-pending-units",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      },
+      {
+       "workUnitId": "b",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [
+        "a"
+       ],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-null-mission",
+   "outcome": {
+    "threw": "Mission must be a non-null object"
+   },
+   "scenario": {
+    "id": "v-null-mission",
+    "validate": null
+   }
+  },
+  {
+   "id": "v-array-mission",
+   "outcome": {
+    "threw": "Mission must be a non-null object"
+   },
+   "scenario": {
+    "id": "v-array-mission",
+    "validate": []
+   }
+  },
+  {
+   "id": "v-unknown-mission-key",
+   "outcome": {
+    "threw": "Unknown schema key at mission level: extra"
+   },
+   "scenario": {
+    "id": "v-unknown-mission-key",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [],
+     "extra": 1
+    }
+   }
+  },
+  {
+   "id": "v-action-history-null",
+   "outcome": {
+    "threw": "actionHistory must be an array"
+   },
+   "scenario": {
+    "id": "v-action-history-null",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [],
+     "actionHistory": null
+    }
+   }
+  },
+  {
+   "id": "v-action-unknown-key",
+   "outcome": {
+    "threw": "Unknown key in action history: bogus"
+   },
+   "scenario": {
+    "id": "v-action-unknown-key",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [],
+     "actionHistory": [
+      {
+       "actionType": "X",
+       "missionId": "m1",
+       "workUnitId": "a",
+       "timestamp": "2026-01-01T00:00:00Z",
+       "previousState": "A",
+       "newState": "B",
+       "bogus": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-action-missing-type",
+   "outcome": {
+    "threw": "Invalid actionType"
+   },
+   "scenario": {
+    "id": "v-action-missing-type",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [],
+     "actionHistory": [
+      {
+       "missionId": "m1",
+       "workUnitId": "a",
+       "timestamp": "2026-01-01T00:00:00Z",
+       "previousState": "A",
+       "newState": "B"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-action-actor-null",
+   "outcome": {
+    "threw": "Invalid actor"
+   },
+   "scenario": {
+    "id": "v-action-actor-null",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [],
+     "actionHistory": [
+      {
+       "actionType": "X",
+       "missionId": "m1",
+       "workUnitId": "a",
+       "timestamp": "2026-01-01T00:00:00Z",
+       "actor": null,
+       "previousState": "A",
+       "newState": "B"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-action-valid",
+   "outcome": {
+    "value": "valid"
+   },
+   "scenario": {
+    "id": "v-action-valid",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [],
+     "actionHistory": [
+      {
+       "actionType": "X",
+       "missionId": "m1",
+       "workUnitId": "a",
+       "timestamp": "2026-01-01T00:00:00Z",
+       "actor": "e",
+       "previousState": "A",
+       "newState": "B",
+       "reason": "r"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-blank-mission-id",
+   "outcome": {
+    "threw": "Invalid or missing missionId"
+   },
+   "scenario": {
+    "id": "v-blank-mission-id",
+    "validate": {
+     "missionId": "   ",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": []
+    }
+   }
+  },
+  {
+   "id": "v-bad-created-at",
+   "outcome": {
+    "threw": "Invalid or missing createdAt timestamp"
+   },
+   "scenario": {
+    "id": "v-bad-created-at",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "not-a-date",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": []
+    }
+   }
+  },
+  {
+   "id": "v-bad-updated-at-month",
+   "outcome": {
+    "threw": "Invalid or missing updatedAt timestamp"
+   },
+   "scenario": {
+    "id": "v-bad-updated-at-month",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-13-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": []
+    }
+   }
+  },
+  {
+   "id": "v-unknown-status",
+   "outcome": {
+    "threw": "Unknown status: DONE"
+   },
+   "scenario": {
+    "id": "v-unknown-status",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "DONE",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": []
+    }
+   }
+  },
+  {
+   "id": "v-status-array-value",
+   "outcome": {
+    "threw": "Unknown status: PENDING"
+   },
+   "scenario": {
+    "id": "v-status-array-value",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": [
+      "PENDING"
+     ],
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": []
+    }
+   }
+  },
+  {
+   "id": "v-continue-on-block-string",
+   "outcome": {
+    "threw": "Invalid or missing continueOnBlock"
+   },
+   "scenario": {
+    "id": "v-continue-on-block-string",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": "no",
+     "workUnits": []
+    }
+   }
+  },
+  {
+   "id": "v-work-units-not-array",
+   "outcome": {
+    "threw": "workUnits must be an array"
+   },
+   "scenario": {
+    "id": "v-work-units-not-array",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": null
+    }
+   }
+  },
+  {
+   "id": "v-unit-not-object",
+   "outcome": {
+    "threw": "Each Work Unit must be a non-null object"
+   },
+   "scenario": {
+    "id": "v-unit-not-object",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      null
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-unit-unknown-key",
+   "outcome": {
+    "threw": "Unknown schema key in Work Unit: weird"
+   },
+   "scenario": {
+    "id": "v-unit-unknown-key",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null,
+       "weird": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-duplicate-unit",
+   "outcome": {
+    "threw": "Duplicate workUnitId: a"
+   },
+   "scenario": {
+    "id": "v-duplicate-unit",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      },
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-attempts-fraction",
+   "outcome": {
+    "threw": "Invalid attempts in Work Unit"
+   },
+   "scenario": {
+    "id": "v-attempts-fraction",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 1.5,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-attempts-negative",
+   "outcome": {
+    "threw": "Invalid attempts in Work Unit"
+   },
+   "scenario": {
+    "id": "v-attempts-negative",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": -1,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-attempts-absent",
+   "outcome": {
+    "threw": "Invalid attempts in Work Unit"
+   },
+   "scenario": {
+    "id": "v-attempts-absent",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-pass-attempts-zero",
+   "outcome": {
+    "threw": "Work Unit a is PASS but attempts is 0"
+   },
+   "scenario": {
+    "id": "v-pass-attempts-zero",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "COMPLETED",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PASS",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": "2026-01-01T00:00:00Z",
+       "finishedAt": "2026-01-01T00:00:00Z",
+       "finalDecision": "PASS",
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-pass-no-timestamps",
+   "outcome": {
+    "threw": "Work Unit a is PASS but lacks timestamps"
+   },
+   "scenario": {
+    "id": "v-pass-no-timestamps",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "COMPLETED",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PASS",
+       "attempts": 1,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": "PASS",
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-pass-wrong-decision",
+   "outcome": {
+    "threw": "Work Unit a is PASS but finalDecision is BLOCKED"
+   },
+   "scenario": {
+    "id": "v-pass-wrong-decision",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "COMPLETED",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PASS",
+       "attempts": 1,
+       "executor": null,
+       "startedAt": "2026-01-01T00:00:00Z",
+       "finishedAt": "2026-01-01T00:00:00Z",
+       "finalDecision": "BLOCKED",
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-failed-pass-decision",
+   "outcome": {
+    "threw": "Work Unit a is FAILED but finalDecision is PASS"
+   },
+   "scenario": {
+    "id": "v-failed-pass-decision",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "FAILED",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "FAILED",
+       "attempts": 1,
+       "executor": null,
+       "startedAt": "2026-01-01T00:00:00Z",
+       "finishedAt": "2026-01-01T00:00:00Z",
+       "finalDecision": "PASS",
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-failed-null-decision",
+   "outcome": {
+    "threw": "Work Unit a is FAILED but finalDecision is null"
+   },
+   "scenario": {
+    "id": "v-failed-null-decision",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "FAILED",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "FAILED",
+       "attempts": 1,
+       "executor": null,
+       "startedAt": "2026-01-01T00:00:00Z",
+       "finishedAt": "2026-01-01T00:00:00Z",
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-blocked-no-reason",
+   "outcome": {
+    "threw": "Work Unit a is BLOCKED but lacks blockerReason"
+   },
+   "scenario": {
+    "id": "v-blocked-no-reason",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "BLOCKED",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "BLOCKED",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-running-no-started",
+   "outcome": {
+    "threw": "Work Unit a is RUNNING but lacks startedAt"
+   },
+   "scenario": {
+    "id": "v-running-no-started",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "RUNNING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "RUNNING",
+       "attempts": 1,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-running-zero-attempts",
+   "outcome": {
+    "threw": "Work Unit a is RUNNING but attempts is 0"
+   },
+   "scenario": {
+    "id": "v-running-zero-attempts",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "RUNNING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "RUNNING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": "2026-01-01T00:00:00Z",
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-dependency-missing",
+   "outcome": {
+    "threw": "Work Unit a has dependency on non-existent Work Unit zz"
+   },
+   "scenario": {
+    "id": "v-dependency-missing",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [
+        "zz"
+       ],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-dependency-non-string",
+   "outcome": {
+    "threw": "dependencies elements must be strings"
+   },
+   "scenario": {
+    "id": "v-dependency-non-string",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [
+        3
+       ],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-completed-with-pending",
+   "outcome": {
+    "threw": "Mission status is COMPLETED but contains non-PASS Work Units"
+   },
+   "scenario": {
+    "id": "v-completed-with-pending",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "COMPLETED",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-failed-without-failed-unit",
+   "outcome": {
+    "threw": "Mission status is FAILED but contains no FAILED Work Units"
+   },
+   "scenario": {
+    "id": "v-failed-without-failed-unit",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "FAILED",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-blockers-without-blocked",
+   "outcome": {
+    "threw": "Mission status is COMPLETED_WITH_BLOCKERS but contains PENDING or RUNNING Work Units"
+   },
+   "scenario": {
+    "id": "v-blockers-without-blocked",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "COMPLETED_WITH_BLOCKERS",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-blockers-with-running",
+   "outcome": {
+    "threw": "Mission status is COMPLETED_WITH_BLOCKERS but contains PENDING or RUNNING Work Units"
+   },
+   "scenario": {
+    "id": "v-blockers-with-running",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "COMPLETED_WITH_BLOCKERS",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "RUNNING",
+       "attempts": 1,
+       "executor": null,
+       "startedAt": "2026-01-01T00:00:00Z",
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      },
+      {
+       "workUnitId": "b",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "BLOCKED",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": "x",
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-runtime-array",
+   "outcome": {
+    "threw": "Invalid runtime in Work Unit"
+   },
+   "scenario": {
+    "id": "v-runtime-array",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": [],
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-trace-without-requirements",
+   "outcome": {
+    "threw": "trace array cannot exist without requirements array"
+   },
+   "scenario": {
+    "id": "v-trace-without-requirements",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null,
+       "trace": [
+        {
+         "requirementId": "r",
+         "acceptanceCriterionId": "c"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-requirement-duplicate",
+   "outcome": {
+    "threw": "Duplicate requirement ID: r"
+   },
+   "scenario": {
+    "id": "v-requirement-duplicate",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null,
+       "requirements": [
+        {
+         "id": "r"
+        },
+        {
+         "id": "r"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-trace-unknown-requirement",
+   "outcome": {
+    "threw": "trace references non-existent requirement: x"
+   },
+   "scenario": {
+    "id": "v-trace-unknown-requirement",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null,
+       "requirements": [
+        {
+         "id": "r",
+         "acceptanceCriteria": [
+          {
+           "id": "c"
+          }
+         ]
+        }
+       ],
+       "trace": [
+        {
+         "requirementId": "x",
+         "acceptanceCriterionId": "c"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-pass-orphan-requirement",
+   "outcome": {
+    "threw": "Work Unit a is PASS but has orphan requirement (no criteria): r"
+   },
+   "scenario": {
+    "id": "v-pass-orphan-requirement",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "COMPLETED",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PASS",
+       "attempts": 1,
+       "executor": null,
+       "startedAt": "2026-01-01T00:00:00Z",
+       "finishedAt": "2026-01-01T00:00:00Z",
+       "finalDecision": "PASS",
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null,
+       "requirements": [
+        {
+         "id": "r"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-pass-missing-required-evidence",
+   "outcome": {
+    "threw": "Work Unit a is PASS but missing required evidence for criterion: c"
+   },
+   "scenario": {
+    "id": "v-pass-missing-required-evidence",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "COMPLETED",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PASS",
+       "attempts": 1,
+       "executor": null,
+       "startedAt": "2026-01-01T00:00:00Z",
+       "finishedAt": "2026-01-01T00:00:00Z",
+       "finalDecision": "PASS",
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null,
+       "requirements": [
+        {
+         "id": "r",
+         "acceptanceCriteria": [
+          {
+           "id": "c",
+           "evidenceRequired": true
+          }
+         ]
+        }
+       ],
+       "trace": [
+        {
+         "requirementId": "r",
+         "acceptanceCriterionId": "c"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-pass-with-evidence",
+   "outcome": {
+    "value": "valid"
+   },
+   "scenario": {
+    "id": "v-pass-with-evidence",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "COMPLETED",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PASS",
+       "attempts": 1,
+       "executor": null,
+       "startedAt": "2026-01-01T00:00:00Z",
+       "finishedAt": "2026-01-01T00:00:00Z",
+       "finalDecision": "PASS",
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null,
+       "requirements": [
+        {
+         "id": "r",
+         "acceptanceCriteria": [
+          {
+           "id": "c",
+           "evidenceRequired": true
+          }
+         ]
+        }
+       ],
+       "trace": [
+        {
+         "requirementId": "r",
+         "acceptanceCriterionId": "c",
+         "evidenceRef": "ev"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "v-pass-orphan-criterion",
+   "outcome": {
+    "threw": "trace references non-existent criterion: c2"
+   },
+   "scenario": {
+    "id": "v-pass-orphan-criterion",
+    "validate": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "COMPLETED",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PASS",
+       "attempts": 1,
+       "executor": null,
+       "startedAt": "2026-01-01T00:00:00Z",
+       "finishedAt": "2026-01-01T00:00:00Z",
+       "finalDecision": "PASS",
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null,
+       "requirements": [
+        {
+         "id": "r",
+         "acceptanceCriteria": [
+          {
+           "id": "c"
+          }
+         ]
+        }
+       ],
+       "trace": [
+        {
+         "requirementId": "r",
+         "acceptanceCriterionId": "c2"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "create-two-units",
+   "outcome": {
+    "value": {
+     "missionId": "m2",
+     "createdAt": "<ts>",
+     "updatedAt": "<ts>",
+     "status": "PENDING",
+     "source": "github:x",
+     "continueOnBlock": false,
+     "actionHistory": [],
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "targetWorkspace": null,
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null,
+       "requirements": {
+        "$undef": true
+       },
+       "trace": {
+        "$undef": true
+       }
+      },
+      {
+       "workUnitId": "b",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [
+        "a"
+       ],
+       "targetWorkspace": null,
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null,
+       "requirements": {
+        "$undef": true
+       },
+       "trace": {
+        "$undef": true
+       }
+      }
+     ]
+    }
+   },
+   "scenario": {
+    "id": "create-two-units",
+    "create": {
+     "missionId": "m2",
+     "source": "github:x",
+     "workUnits": [
+      {
+       "workUnitId": "a"
+      },
+      {
+       "workUnitId": "b",
+       "dependencies": [
+        "a"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "create-missing-unit-id",
+   "outcome": {
+    "threw": "Invalid or missing workUnitId in Work Unit"
+   },
+   "scenario": {
+    "id": "create-missing-unit-id",
+    "create": {
+     "missionId": "m3",
+     "source": "s",
+     "workUnits": [
+      {
+       "task": "t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "create-blank-mission-id",
+   "outcome": {
+    "threw": "Invalid or missing missionId"
+   },
+   "scenario": {
+    "id": "create-blank-mission-id",
+    "create": {
+     "missionId": "  ",
+     "source": "s",
+     "workUnits": []
+    }
+   }
+  },
+  {
+   "id": "create-options-continue",
+   "outcome": {
+    "value": {
+     "missionId": "m4",
+     "createdAt": "<ts>",
+     "updatedAt": "<ts>",
+     "status": "PENDING",
+     "source": "s",
+     "continueOnBlock": true,
+     "actionHistory": [],
+     "workUnits": []
+    }
+   },
+   "scenario": {
+    "id": "create-options-continue",
+    "create": {
+     "missionId": "m4",
+     "source": "s",
+     "workUnits": [],
+     "options": {
+      "continueOnBlock": true
+     }
+    }
+   }
+  },
+  {
+   "id": "tx-pass-chain",
+   "ops": [
+    {
+     "op": "status",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [
+         "a"
+        ],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "next",
+     "ok": true,
+     "value": "a",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [
+         "a"
+        ],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "select",
+     "ok": true,
+     "value": "a",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RUNNING",
+        "attempts": 1,
+        "executor": "codex",
+        "startedAt": "<ts>",
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [
+         "a"
+        ],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "record",
+     "ok": true,
+     "value": {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "PASS",
+      "attempts": 1,
+      "executor": "codex",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "PASS",
+      "evidenceRef": "ev-a",
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PASS",
+        "attempts": 1,
+        "executor": "codex",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "PASS",
+        "evidenceRef": "ev-a",
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [
+         "a"
+        ],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "next",
+     "ok": true,
+     "value": "b",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PASS",
+        "attempts": 1,
+        "executor": "codex",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "PASS",
+        "evidenceRef": "ev-a",
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [
+         "a"
+        ],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "select",
+     "ok": true,
+     "value": "b",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PASS",
+        "attempts": 1,
+        "executor": "codex",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "PASS",
+        "evidenceRef": "ev-a",
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RUNNING",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [
+         "a"
+        ],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "record",
+     "ok": true,
+     "value": {
+      "workUnitId": "b",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "PASS",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "PASS",
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [
+       "a"
+      ],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "COMPLETED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PASS",
+        "attempts": 1,
+        "executor": "codex",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "PASS",
+        "evidenceRef": "ev-a",
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PASS",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "PASS",
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [
+         "a"
+        ],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "status",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "COMPLETED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PASS",
+        "attempts": 1,
+        "executor": "codex",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "PASS",
+        "evidenceRef": "ev-a",
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PASS",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "PASS",
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [
+         "a"
+        ],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "select",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "COMPLETED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PASS",
+        "attempts": 1,
+        "executor": "codex",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "PASS",
+        "evidenceRef": "ev-a",
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PASS",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "PASS",
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [
+         "a"
+        ],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [
+    "m1.json"
+   ],
+   "fileContent": {
+    "missionId": "m1",
+    "createdAt": "<ts>",
+    "updatedAt": "<ts>",
+    "status": "COMPLETED",
+    "source": "test",
+    "continueOnBlock": false,
+    "workUnits": [
+     {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "PASS",
+      "attempts": 1,
+      "executor": "codex",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "PASS",
+      "evidenceRef": "ev-a",
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     {
+      "workUnitId": "b",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "PASS",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "PASS",
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [
+       "a"
+      ],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     }
+    ]
+   },
+   "scenario": {
+    "id": "tx-pass-chain",
+    "mission": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      },
+      {
+       "workUnitId": "b",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [
+        "a"
+       ],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "status"
+     },
+     {
+      "op": "next"
+     },
+     {
+      "op": "select",
+      "executor": "codex"
+     },
+     {
+      "op": "record",
+      "id": "a",
+      "result": {
+       "finalDecision": "PASS",
+       "evidencePackage": {
+        "evidenceRef": "ev-a"
+       },
+       "executor": "codex"
+      }
+     },
+     {
+      "op": "next"
+     },
+     {
+      "op": "select"
+     },
+     {
+      "op": "record",
+      "id": "b",
+      "result": {
+       "finalDecision": "PASS"
+      }
+     },
+     {
+      "op": "status"
+     },
+     {
+      "op": "select"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-blocked-stops-without-continue",
+   "ops": [
+    {
+     "op": "select",
+     "ok": true,
+     "value": "a",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RUNNING",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "record",
+     "ok": true,
+     "value": {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "BLOCKED",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "BLOCKED_BUDGET",
+      "evidenceRef": null,
+      "blockerReason": "over budget",
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "BLOCKED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "BLOCKED",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "BLOCKED_BUDGET",
+        "evidenceRef": null,
+        "blockerReason": "over budget",
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "next",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "BLOCKED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "BLOCKED",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "BLOCKED_BUDGET",
+        "evidenceRef": null,
+        "blockerReason": "over budget",
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "status",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "BLOCKED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "BLOCKED",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "BLOCKED_BUDGET",
+        "evidenceRef": null,
+        "blockerReason": "over budget",
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [
+    "m1.json"
+   ],
+   "fileContent": {
+    "missionId": "m1",
+    "createdAt": "<ts>",
+    "updatedAt": "<ts>",
+    "status": "BLOCKED",
+    "source": "test",
+    "continueOnBlock": false,
+    "workUnits": [
+     {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "BLOCKED",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "BLOCKED_BUDGET",
+      "evidenceRef": null,
+      "blockerReason": "over budget",
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     {
+      "workUnitId": "b",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "PENDING",
+      "attempts": 0,
+      "executor": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "finalDecision": null,
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     }
+    ]
+   },
+   "scenario": {
+    "id": "tx-blocked-stops-without-continue",
+    "mission": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      },
+      {
+       "workUnitId": "b",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "select"
+     },
+     {
+      "op": "record",
+      "id": "a",
+      "result": {
+       "finalDecision": "BLOCKED_BUDGET",
+       "reason": "over budget"
+      }
+     },
+     {
+      "op": "next"
+     },
+     {
+      "op": "status"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-blocked-default-reason",
+   "ops": [
+    {
+     "op": "select",
+     "ok": true,
+     "value": "a",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RUNNING",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "record",
+     "ok": true,
+     "value": {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "BLOCKED",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "BLOCKED",
+      "evidenceRef": null,
+      "blockerReason": "blocked by governance policy",
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "BLOCKED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "BLOCKED",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "BLOCKED",
+        "evidenceRef": null,
+        "blockerReason": "blocked by governance policy",
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [
+    "m1.json"
+   ],
+   "fileContent": {
+    "missionId": "m1",
+    "createdAt": "<ts>",
+    "updatedAt": "<ts>",
+    "status": "BLOCKED",
+    "source": "test",
+    "continueOnBlock": false,
+    "workUnits": [
+     {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "BLOCKED",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "BLOCKED",
+      "evidenceRef": null,
+      "blockerReason": "blocked by governance policy",
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     }
+    ]
+   },
+   "scenario": {
+    "id": "tx-blocked-default-reason",
+    "mission": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "select"
+     },
+     {
+      "op": "record",
+      "id": "a",
+      "result": {
+       "finalDecision": "BLOCKED"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-continue-on-block-completes-with-blockers",
+   "ops": [
+    {
+     "op": "select",
+     "ok": true,
+     "value": "a",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": true,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RUNNING",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "record",
+     "ok": true,
+     "value": {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "BLOCKED",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "BLOCKED",
+      "evidenceRef": null,
+      "blockerReason": "policy",
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "BLOCKED",
+      "source": "test",
+      "continueOnBlock": true,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "BLOCKED",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "BLOCKED",
+        "evidenceRef": null,
+        "blockerReason": "policy",
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "status",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "BLOCKED",
+      "source": "test",
+      "continueOnBlock": true,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "BLOCKED",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "BLOCKED",
+        "evidenceRef": null,
+        "blockerReason": "policy",
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "select",
+     "ok": true,
+     "value": "b",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": true,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "BLOCKED",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "BLOCKED",
+        "evidenceRef": null,
+        "blockerReason": "policy",
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RUNNING",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "record",
+     "ok": true,
+     "value": {
+      "workUnitId": "b",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "PASS",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "PASS",
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "COMPLETED_WITH_BLOCKERS",
+      "source": "test",
+      "continueOnBlock": true,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "BLOCKED",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "BLOCKED",
+        "evidenceRef": null,
+        "blockerReason": "policy",
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PASS",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "PASS",
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "status",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "COMPLETED_WITH_BLOCKERS",
+      "source": "test",
+      "continueOnBlock": true,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "BLOCKED",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "BLOCKED",
+        "evidenceRef": null,
+        "blockerReason": "policy",
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PASS",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "PASS",
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [
+    "m1.json"
+   ],
+   "fileContent": {
+    "missionId": "m1",
+    "createdAt": "<ts>",
+    "updatedAt": "<ts>",
+    "status": "COMPLETED_WITH_BLOCKERS",
+    "source": "test",
+    "continueOnBlock": true,
+    "workUnits": [
+     {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "BLOCKED",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "BLOCKED",
+      "evidenceRef": null,
+      "blockerReason": "policy",
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     {
+      "workUnitId": "b",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "PASS",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "PASS",
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     }
+    ]
+   },
+   "scenario": {
+    "id": "tx-continue-on-block-completes-with-blockers",
+    "mission": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": true,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      },
+      {
+       "workUnitId": "b",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "select"
+     },
+     {
+      "op": "record",
+      "id": "a",
+      "result": {
+       "finalDecision": "BLOCKED",
+       "reason": "policy"
+      }
+     },
+     {
+      "op": "status"
+     },
+     {
+      "op": "select"
+     },
+     {
+      "op": "record",
+      "id": "b",
+      "result": {
+       "finalDecision": "PASS"
+      }
+     },
+     {
+      "op": "status"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-pending-approval",
+   "ops": [
+    {
+     "op": "select",
+     "ok": true,
+     "value": "a",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RUNNING",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "record",
+     "ok": true,
+     "value": {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "PENDING_APPROVAL",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "PENDING_APPROVAL",
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "WAITING_APPROVAL",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING_APPROVAL",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "PENDING_APPROVAL",
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "next",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "WAITING_APPROVAL",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING_APPROVAL",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "PENDING_APPROVAL",
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [
+    "m1.json"
+   ],
+   "fileContent": {
+    "missionId": "m1",
+    "createdAt": "<ts>",
+    "updatedAt": "<ts>",
+    "status": "WAITING_APPROVAL",
+    "source": "test",
+    "continueOnBlock": false,
+    "workUnits": [
+     {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "PENDING_APPROVAL",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "PENDING_APPROVAL",
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     }
+    ]
+   },
+   "scenario": {
+    "id": "tx-pending-approval",
+    "mission": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "select"
+     },
+     {
+      "op": "record",
+      "id": "a",
+      "result": {
+       "finalDecision": "PENDING_APPROVAL"
+      }
+     },
+     {
+      "op": "next"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-internal-failure-marks-failed",
+   "ops": [
+    {
+     "op": "select",
+     "ok": true,
+     "value": "a",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RUNNING",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "record",
+     "ok": true,
+     "value": {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "FAILED",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "INTERNAL_FAILURE",
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "FAILED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "FAILED",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "INTERNAL_FAILURE",
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "status",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "FAILED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "FAILED",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "INTERNAL_FAILURE",
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [
+    "m1.json"
+   ],
+   "fileContent": {
+    "missionId": "m1",
+    "createdAt": "<ts>",
+    "updatedAt": "<ts>",
+    "status": "FAILED",
+    "source": "test",
+    "continueOnBlock": false,
+    "workUnits": [
+     {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "FAILED",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "INTERNAL_FAILURE",
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     {
+      "workUnitId": "b",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "PENDING",
+      "attempts": 0,
+      "executor": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "finalDecision": null,
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     }
+    ]
+   },
+   "scenario": {
+    "id": "tx-internal-failure-marks-failed",
+    "mission": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      },
+      {
+       "workUnitId": "b",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "select"
+     },
+     {
+      "op": "record",
+      "id": "a",
+      "result": {
+       "finalDecision": "INTERNAL_FAILURE",
+       "reason": "boom"
+      }
+     },
+     {
+      "op": "status"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-select-none-eligible",
+   "ops": [
+    {
+     "op": "select",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "COMPLETED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PASS",
+        "attempts": 1,
+        "executor": null,
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "PASS",
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [
+    "m1.json"
+   ],
+   "fileContent": {
+    "missionId": "m1",
+    "createdAt": "<ts>",
+    "updatedAt": "<ts>",
+    "status": "COMPLETED",
+    "source": "test",
+    "continueOnBlock": false,
+    "workUnits": [
+     {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "PASS",
+      "attempts": 1,
+      "executor": null,
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "PASS",
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     }
+    ]
+   },
+   "scenario": {
+    "id": "tx-select-none-eligible",
+    "mission": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "COMPLETED",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PASS",
+       "attempts": 1,
+       "executor": null,
+       "startedAt": "2026-01-01T00:00:00Z",
+       "finishedAt": "2026-01-01T00:00:00Z",
+       "finalDecision": "PASS",
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "select"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-record-unknown-unit",
+   "ops": [
+    {
+     "op": "record",
+     "threw": "Work Unit zz not found in mission",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "PENDING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [],
+   "fileContent": null,
+   "scenario": {
+    "id": "tx-record-unknown-unit",
+    "mission": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "record",
+      "id": "zz",
+      "result": {
+       "finalDecision": "PASS"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-record-missing-decision-throws",
+   "ops": [
+    {
+     "op": "select",
+     "ok": true,
+     "value": "a",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RUNNING",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "record",
+     "threw": "Invalid finalDecision in Work Unit",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "FAILED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "FAILED",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": {
+         "$undef": true
+        },
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [
+    "m1.json"
+   ],
+   "fileContent": {
+    "missionId": "m1",
+    "createdAt": "<ts>",
+    "updatedAt": "<ts>",
+    "status": "RUNNING",
+    "source": "test",
+    "continueOnBlock": false,
+    "workUnits": [
+     {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "RUNNING",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": null,
+      "finalDecision": null,
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     }
+    ]
+   },
+   "scenario": {
+    "id": "tx-record-missing-decision-throws",
+    "mission": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "select"
+     },
+     {
+      "op": "record",
+      "id": "a",
+      "result": {
+       "reason": "x"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-reconcile-retry",
+   "ops": [
+    {
+     "op": "load",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "BLOCKED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RECONCILIATION_REQUIRED",
+        "attempts": 1,
+        "executor": null,
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "status",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "BLOCKED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RECONCILIATION_REQUIRED",
+        "attempts": 1,
+        "executor": null,
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "reconcile",
+     "ok": true,
+     "value": {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "PENDING",
+      "attempts": 1,
+      "executor": null,
+      "startedAt": "<ts>",
+      "finishedAt": null,
+      "finalDecision": null,
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 1,
+        "executor": null,
+        "startedAt": "<ts>",
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "next",
+     "ok": true,
+     "value": "a",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 1,
+        "executor": null,
+        "startedAt": "<ts>",
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [
+    "m1.json"
+   ],
+   "fileContent": null,
+   "scenario": {
+    "id": "tx-reconcile-retry",
+    "seedFile": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "RUNNING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "RUNNING",
+       "attempts": 1,
+       "executor": null,
+       "startedAt": "2026-01-01T00:00:00Z",
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "load",
+      "id": "m1"
+     },
+     {
+      "op": "status"
+     },
+     {
+      "op": "reconcile",
+      "id": "a",
+      "action": "retry"
+     },
+     {
+      "op": "next"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-reconcile-fail",
+   "ops": [
+    {
+     "op": "load",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "BLOCKED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RECONCILIATION_REQUIRED",
+        "attempts": 1,
+        "executor": null,
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "reconcile",
+     "ok": true,
+     "value": {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "FAILED",
+      "attempts": 1,
+      "executor": null,
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "RECONCILIATION_FAILED",
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "FAILED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "FAILED",
+        "attempts": 1,
+        "executor": null,
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "RECONCILIATION_FAILED",
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [
+    "m1.json"
+   ],
+   "fileContent": null,
+   "scenario": {
+    "id": "tx-reconcile-fail",
+    "seedFile": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "RUNNING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "RUNNING",
+       "attempts": 1,
+       "executor": null,
+       "startedAt": "2026-01-01T00:00:00Z",
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "load",
+      "id": "m1"
+     },
+     {
+      "op": "reconcile",
+      "id": "a",
+      "action": "fail"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-reconcile-pass",
+   "ops": [
+    {
+     "op": "load",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "BLOCKED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RECONCILIATION_REQUIRED",
+        "attempts": 1,
+        "executor": null,
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "reconcile",
+     "ok": true,
+     "value": {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "PASS",
+      "attempts": 1,
+      "executor": null,
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "PASS",
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "COMPLETED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PASS",
+        "attempts": 1,
+        "executor": null,
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "PASS",
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [
+    "m1.json"
+   ],
+   "fileContent": null,
+   "scenario": {
+    "id": "tx-reconcile-pass",
+    "seedFile": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "RUNNING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "RUNNING",
+       "attempts": 1,
+       "executor": null,
+       "startedAt": "2026-01-01T00:00:00Z",
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "load",
+      "id": "m1"
+     },
+     {
+      "op": "reconcile",
+      "id": "a",
+      "action": "pass"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-reconcile-invalid-action",
+   "ops": [
+    {
+     "op": "load",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "BLOCKED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RECONCILIATION_REQUIRED",
+        "attempts": 1,
+        "executor": null,
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "reconcile",
+     "threw": "Invalid reconciliation action: yolo",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "BLOCKED",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RECONCILIATION_REQUIRED",
+        "attempts": 1,
+        "executor": null,
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [
+    "m1.json"
+   ],
+   "fileContent": null,
+   "scenario": {
+    "id": "tx-reconcile-invalid-action",
+    "seedFile": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "RUNNING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "RUNNING",
+       "attempts": 1,
+       "executor": null,
+       "startedAt": "2026-01-01T00:00:00Z",
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "load",
+      "id": "m1"
+     },
+     {
+      "op": "reconcile",
+      "id": "a",
+      "action": "yolo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-reconcile-not-in-state",
+   "ops": [
+    {
+     "op": "reconcile",
+     "threw": "Work Unit a is not in RECONCILIATION_REQUIRED state",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "PENDING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [],
+   "fileContent": null,
+   "scenario": {
+    "id": "tx-reconcile-not-in-state",
+    "mission": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "reconcile",
+      "id": "a",
+      "action": "retry"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-load-invalid-id",
+   "ops": [
+    {
+     "op": "load",
+     "threw": "Invalid missionId",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "PENDING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": []
+     }
+    }
+   ],
+   "files": [],
+   "fileContent": null,
+   "scenario": {
+    "id": "tx-load-invalid-id",
+    "mission": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": []
+    },
+    "ops": [
+     {
+      "op": "load",
+      "id": "../escape"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-save-roundtrip-no-temp-left",
+   "ops": [
+    {
+     "op": "save",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "PENDING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "load",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "PENDING",
+      "source": "test",
+      "continueOnBlock": false,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [
+    "m1.json"
+   ],
+   "fileContent": {
+    "missionId": "m1",
+    "createdAt": "<ts>",
+    "updatedAt": "<ts>",
+    "status": "PENDING",
+    "source": "test",
+    "continueOnBlock": false,
+    "workUnits": [
+     {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "PENDING",
+      "attempts": 0,
+      "executor": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "finalDecision": null,
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     }
+    ]
+   },
+   "scenario": {
+    "id": "tx-save-roundtrip-no-temp-left",
+    "mission": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": false,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "save"
+     },
+     {
+      "op": "load",
+      "id": "m1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tx-dependency-not-passed-skipped",
+   "ops": [
+    {
+     "op": "select",
+     "ok": true,
+     "value": "a",
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "RUNNING",
+      "source": "test",
+      "continueOnBlock": true,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "RUNNING",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [
+         "a"
+        ],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "record",
+     "ok": true,
+     "value": {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "BLOCKED",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "BLOCKED",
+      "evidenceRef": null,
+      "blockerReason": "policy",
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "BLOCKED",
+      "source": "test",
+      "continueOnBlock": true,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "BLOCKED",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "BLOCKED",
+        "evidenceRef": null,
+        "blockerReason": "policy",
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [
+         "a"
+        ],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "next",
+     "ok": true,
+     "value": null,
+     "mission": {
+      "missionId": "m1",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "status": "BLOCKED",
+      "source": "test",
+      "continueOnBlock": true,
+      "workUnits": [
+       {
+        "workUnitId": "a",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "BLOCKED",
+        "attempts": 1,
+        "executor": "default-executor",
+        "startedAt": "<ts>",
+        "finishedAt": "<ts>",
+        "finalDecision": "BLOCKED",
+        "evidenceRef": null,
+        "blockerReason": "policy",
+        "dependencies": [],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       },
+       {
+        "workUnitId": "b",
+        "sourceRef": null,
+        "task": null,
+        "summary": null,
+        "status": "PENDING",
+        "attempts": 0,
+        "executor": null,
+        "startedAt": null,
+        "finishedAt": null,
+        "finalDecision": null,
+        "evidenceRef": null,
+        "blockerReason": null,
+        "dependencies": [
+         "a"
+        ],
+        "runtime": null,
+        "policy": null,
+        "budget": null,
+        "risk": null,
+        "approval": null,
+        "acceptance": null,
+        "promotionApproval": null,
+        "isolation": null
+       }
+      ]
+     }
+    }
+   ],
+   "files": [
+    "m1.json"
+   ],
+   "fileContent": {
+    "missionId": "m1",
+    "createdAt": "<ts>",
+    "updatedAt": "<ts>",
+    "status": "BLOCKED",
+    "source": "test",
+    "continueOnBlock": true,
+    "workUnits": [
+     {
+      "workUnitId": "a",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "BLOCKED",
+      "attempts": 1,
+      "executor": "default-executor",
+      "startedAt": "<ts>",
+      "finishedAt": "<ts>",
+      "finalDecision": "BLOCKED",
+      "evidenceRef": null,
+      "blockerReason": "policy",
+      "dependencies": [],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     },
+     {
+      "workUnitId": "b",
+      "sourceRef": null,
+      "task": null,
+      "summary": null,
+      "status": "PENDING",
+      "attempts": 0,
+      "executor": null,
+      "startedAt": null,
+      "finishedAt": null,
+      "finalDecision": null,
+      "evidenceRef": null,
+      "blockerReason": null,
+      "dependencies": [
+       "a"
+      ],
+      "runtime": null,
+      "policy": null,
+      "budget": null,
+      "risk": null,
+      "approval": null,
+      "acceptance": null,
+      "promotionApproval": null,
+      "isolation": null
+     }
+    ]
+   },
+   "scenario": {
+    "id": "tx-dependency-not-passed-skipped",
+    "mission": {
+     "missionId": "m1",
+     "createdAt": "2026-01-01T00:00:00Z",
+     "updatedAt": "2026-01-01T00:00:00Z",
+     "status": "PENDING",
+     "source": "test",
+     "continueOnBlock": true,
+     "workUnits": [
+      {
+       "workUnitId": "a",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      },
+      {
+       "workUnitId": "b",
+       "sourceRef": null,
+       "task": null,
+       "summary": null,
+       "status": "PENDING",
+       "attempts": 0,
+       "executor": null,
+       "startedAt": null,
+       "finishedAt": null,
+       "finalDecision": null,
+       "evidenceRef": null,
+       "blockerReason": null,
+       "dependencies": [
+        "a"
+       ],
+       "runtime": null,
+       "policy": null,
+       "budget": null,
+       "risk": null,
+       "approval": null,
+       "acceptance": null,
+       "promotionApproval": null,
+       "isolation": null
+      }
+     ]
+    },
+    "ops": [
+     {
+      "op": "select"
+     },
+     {
+      "op": "record",
+      "id": "a",
+      "result": {
+       "finalDecision": "BLOCKED",
+       "reason": "policy"
+      }
+     },
+     {
+      "op": "next"
+     }
+    ]
+   }
+  }
+ ]
+}
