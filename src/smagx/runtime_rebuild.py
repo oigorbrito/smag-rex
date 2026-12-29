@@ -10,6 +10,8 @@ from __future__ import annotations
 import copy
 from typing import Any
 
+from .js_undefined import UNDEFINED
+
 SUPPORTED_EXECUTORS = ("codex", "opencode")
 TASK_ENV_KEY = "SMAG_TASK"
 _MUTABLE_RUNTIME_FIELDS = ("args", "env")
@@ -77,6 +79,8 @@ _ABSENT = object()
 def strict_equal(a: Any, b: Any) -> bool:
     """Deep equality with JavaScript strict types: bool, int and float are distinct kinds; absent equals absent."""
     if a is _ABSENT or b is _ABSENT:
+        return a is b
+    if a is UNDEFINED or b is UNDEFINED:  # undefined === undefined; a missing key is not undefined
         return a is b
     if type(a) is bool or type(b) is bool:
         return type(a) is type(b) and a == b

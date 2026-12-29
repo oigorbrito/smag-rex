@@ -1,0 +1,3577 @@
+{
+ "generator": "supervise-retry.mjs superviseWithRetry (scripted supervise and replan)",
+ "rows": [
+  {
+   "id": "no-retry-config-direct",
+   "scenario": {
+    "id": "no-retry-config-direct",
+    "retry": null,
+    "attempts": [
+     {
+      "finalDecision": "PASS",
+      "reason": "direct"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "PASS",
+     "reason": "direct"
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": {
+      "$undef": true
+     },
+     "priorCount": {
+      "$undef": true
+     },
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": []
+  },
+  {
+   "id": "retry-undefined-direct",
+   "scenario": {
+    "id": "retry-undefined-direct",
+    "retry": "absent",
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "direct fail"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "RUNTIME_FAILED",
+     "reason": "direct fail"
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": {
+      "$undef": true
+     },
+     "priorCount": {
+      "$undef": true
+     },
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": []
+  },
+  {
+   "id": "retry-not-object",
+   "scenario": {
+    "id": "retry-not-object",
+    "retry": "bad",
+    "attempts": [
+     {
+      "finalDecision": "PASS"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "retry must be an object when configured",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "retry must be an object when configured",
+      "totalAttempts": 0,
+      "attempts": [],
+      "progressConfigurationInvalid": true
+     }
+    }
+   },
+   "seenInputs": [],
+   "replanCalls": []
+  },
+  {
+   "id": "retry-array-invalid",
+   "scenario": {
+    "id": "retry-array-invalid",
+    "retry": [],
+    "attempts": [
+     {
+      "finalDecision": "PASS"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "retry must be an object when configured",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "retry must be an object when configured",
+      "totalAttempts": 0,
+      "attempts": [],
+      "progressConfigurationInvalid": true
+     }
+    }
+   },
+   "seenInputs": [],
+   "replanCalls": []
+  },
+  {
+   "id": "max-attempts-zero-blocked",
+   "scenario": {
+    "id": "max-attempts-zero-blocked",
+    "retry": {
+     "maxAttempts": 0,
+     "clock": [
+      0
+     ]
+    },
+    "attempts": [
+     {
+      "finalDecision": "PASS"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "maxAttempts must be a finite positive safe integer",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "maxAttempts must be a finite positive safe integer",
+      "totalAttempts": 0,
+      "elapsedMs": {
+       "$undef": true
+      },
+      "attempts": []
+     }
+    }
+   },
+   "seenInputs": [],
+   "replanCalls": []
+  },
+  {
+   "id": "pass-first-no-retry",
+   "scenario": {
+    "id": "pass-first-no-retry",
+    "retry": {
+     "maxAttempts": 3,
+     "clock": [
+      0,
+      5
+     ]
+    },
+    "attempts": [
+     {
+      "finalDecision": "PASS",
+      "reason": "ok"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "PASS",
+     "reason": "ok",
+     "retry": {
+      "finalDecision": "PASS",
+      "reason": {
+       "$undef": true
+      },
+      "totalAttempts": 1,
+      "elapsedMs": 5,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "PASS",
+        "reason": "ok",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 5
+        }
+       }
+      ]
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": []
+  },
+  {
+   "id": "runtime-failed-then-pass",
+   "scenario": {
+    "id": "runtime-failed-then-pass",
+    "retry": {
+     "maxAttempts": 3,
+     "clock": [
+      0,
+      5,
+      10,
+      15,
+      20
+     ]
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "flaky",
+      "runtime": {
+       "status": "FAILED",
+       "kind": "exit",
+       "code": 1,
+       "stderr": "boom"
+      }
+     },
+     {
+      "finalDecision": "PASS",
+      "reason": "recovered"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "PASS",
+     "reason": "recovered",
+     "retry": {
+      "finalDecision": "PASS",
+      "reason": {
+       "$undef": true
+      },
+      "totalAttempts": 2,
+      "elapsedMs": 15,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "flaky",
+        "runtime": {
+         "status": "FAILED",
+         "kind": "exit",
+         "code": 1,
+         "signal": null,
+         "stdout": null,
+         "stderr": "boom",
+         "error": null
+        },
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 5
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "PASS",
+        "reason": "recovered",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 10
+        }
+       }
+      ]
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": []
+  },
+  {
+   "id": "retry-exhausted",
+   "scenario": {
+    "id": "retry-exhausted",
+    "retry": {
+     "maxAttempts": 3,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "a"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "b"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "c"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "RUNTIME_FAILED",
+     "reason": "c",
+     "retry": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": {
+       "$undef": true
+      },
+      "totalAttempts": 3,
+      "elapsedMs": 4,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "a",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "b",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2
+        }
+       },
+       {
+        "attempt": 3,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "c",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 3,
+         "priorAttempts": 2,
+         "elapsedMsAtCompletion": 3
+        }
+       }
+      ]
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 3,
+     "priorCount": 2,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": []
+  },
+  {
+   "id": "should-retry-const-false",
+   "scenario": {
+    "id": "should-retry-const-false",
+    "retry": {
+     "maxAttempts": 3,
+     "shouldRetry": {
+      "const": false
+     },
+     "clock": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "a"
+     },
+     {
+      "finalDecision": "PASS"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "RUNTIME_FAILED",
+     "reason": "a",
+     "retry": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": {
+       "$undef": true
+      },
+      "totalAttempts": 1,
+      "elapsedMs": 2,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "a",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1
+        }
+       }
+      ]
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": []
+  },
+  {
+   "id": "budget-elapsed-exceeded",
+   "scenario": {
+    "id": "budget-elapsed-exceeded",
+    "retry": {
+     "maxAttempts": 5,
+     "budget": {
+      "maxElapsedMs": 12
+     },
+     "clock": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40
+     ]
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "slow"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "budget exceeded before attempt 2: elapsed ms 12ms >= limit 12ms",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "budget exceeded before attempt 2: elapsed ms 12ms >= limit 12ms",
+      "totalAttempts": 1,
+      "elapsedMs": {
+       "$undef": true
+      },
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "slow",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 8
+        }
+       }
+      ],
+      "budgetExceeded": true,
+      "budgetState": {
+       "status": "EXCEEDED",
+       "withinBudget": false,
+       "reason": "elapsed ms 12ms >= limit 12ms"
+      }
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": []
+  },
+  {
+   "id": "supervise-throw-internal-failure",
+   "scenario": {
+    "id": "supervise-throw-internal-failure",
+    "retry": {
+     "maxAttempts": 2,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "attempts": [
+     {
+      "throw": "attempt exploded"
+     },
+     {
+      "finalDecision": "PASS"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "INTERNAL_FAILURE",
+     "reason": "attempt exploded",
+     "retry": {
+      "finalDecision": "INTERNAL_FAILURE",
+      "reason": {
+       "$undef": true
+      },
+      "totalAttempts": 1,
+      "elapsedMs": 2,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "INTERNAL_FAILURE",
+        "reason": "attempt exploded",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1
+        }
+       }
+      ]
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": []
+  },
+  {
+   "id": "no-progress-blocks-identical",
+   "scenario": {
+    "id": "no-progress-blocks-identical",
+    "retry": {
+     "maxAttempts": 5,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "noProgress": true
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same",
+      "runtime": {
+       "status": "FAILED",
+       "kind": "exit",
+       "code": 1,
+       "stderr": "x"
+      }
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "progress no_progress after attempt 2: identical progress fingerprint repeated 2 consecutive times",
+     "runtime": {
+      "status": "FAILED",
+      "kind": "exit",
+      "code": 1,
+      "stderr": "x"
+     },
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "progress no_progress after attempt 2: identical progress fingerprint repeated 2 consecutive times",
+      "totalAttempts": 2,
+      "elapsedMs": 3,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": {
+         "status": "FAILED",
+         "kind": "exit",
+         "code": 1,
+         "signal": null,
+         "stdout": null,
+         "stderr": "x",
+         "error": null
+        },
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "42500f1efedfbdff864ada127b9188f5287eea359037d4824ceecf4c5f18db20"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": {
+         "status": "FAILED",
+         "kind": "exit",
+         "code": 1,
+         "signal": null,
+         "stdout": null,
+         "stderr": "x",
+         "error": null
+        },
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "42500f1efedfbdff864ada127b9188f5287eea359037d4824ceecf4c5f18db20"
+        }
+       }
+      ],
+      "noProgressDetected": true,
+      "progressState": {
+       "status": "NO_PROGRESS",
+       "blocked": true,
+       "reason": "identical progress fingerprint repeated 2 consecutive times",
+       "fingerprint": "42500f1efedfbdff864ada127b9188f5287eea359037d4824ceecf4c5f18db20",
+       "consecutiveIdentical": 2,
+       "maxConsecutiveIdentical": 2
+      }
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": []
+  },
+  {
+   "id": "no-progress-custom-values-distinct",
+   "scenario": {
+    "id": "no-progress-custom-values-distinct",
+    "retry": {
+     "maxAttempts": 4,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "noProgress": {
+      "fingerprint": {
+       "values": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ]
+      }
+     }
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "r1"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "r2"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "r3"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "r4"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "RUNTIME_FAILED",
+     "reason": "r4",
+     "retry": {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": {
+       "$undef": true
+      },
+      "totalAttempts": 4,
+      "elapsedMs": 5,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "r1",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "a"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "r2",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "b"
+        }
+       },
+       {
+        "attempt": 3,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "r3",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 3,
+         "priorAttempts": 2,
+         "elapsedMsAtCompletion": 3,
+         "progressFingerprint": "c"
+        }
+       },
+       {
+        "attempt": 4,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "r4",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 4,
+         "priorAttempts": 3,
+         "elapsedMsAtCompletion": 4
+        }
+       }
+      ]
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 3,
+     "priorCount": 2,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 4,
+     "priorCount": 3,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": []
+  },
+  {
+   "id": "no-progress-invalid-fingerprint-value",
+   "scenario": {
+    "id": "no-progress-invalid-fingerprint-value",
+    "retry": {
+     "maxAttempts": 2,
+     "clock": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "noProgress": {
+      "fingerprint": {
+       "values": [
+        42
+       ]
+      }
+     }
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "r"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "progress unknown after attempt 1: configured progress detector received a missing or invalid fingerprint",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "progress unknown after attempt 1: configured progress detector received a missing or invalid fingerprint",
+      "totalAttempts": 1,
+      "elapsedMs": 2,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "r",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1
+        }
+       }
+      ],
+      "progressUnknown": true,
+      "progressState": {
+       "status": "UNKNOWN",
+       "blocked": true,
+       "reason": "configured progress detector received a missing or invalid fingerprint"
+      }
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": {
+      "$undef": true
+     },
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": []
+  },
+  {
+   "id": "no-progress-fingerprint-not-function",
+   "scenario": {
+    "id": "no-progress-fingerprint-not-function",
+    "retry": {
+     "maxAttempts": 2,
+     "clock": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "noProgress": {
+      "fingerprint": "nope"
+     }
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "r"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "progress.fingerprint must be a function when no-progress detection is configured",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "progress.fingerprint must be a function when no-progress detection is configured",
+      "totalAttempts": 0,
+      "elapsedMs": {
+       "$undef": true
+      },
+      "attempts": [],
+      "progressConfigurationInvalid": true,
+      "progressState": {
+       "status": "INVALID_CONFIGURATION",
+       "blocked": true
+      }
+     }
+    }
+   },
+   "seenInputs": [],
+   "replanCalls": []
+  },
+  {
+   "id": "no-progress-not-object-config",
+   "scenario": {
+    "id": "no-progress-not-object-config",
+    "retry": {
+     "maxAttempts": 2,
+     "clock": [
+      0
+     ],
+     "noProgress": 5
+    },
+    "attempts": [
+     {
+      "finalDecision": "PASS"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "retry.noProgress must be an object, true, or false",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "retry.noProgress must be an object, true, or false",
+      "totalAttempts": 0,
+      "attempts": [],
+      "progressConfigurationInvalid": true
+     }
+    }
+   },
+   "seenInputs": [],
+   "replanCalls": []
+  },
+  {
+   "id": "no-progress-bad-response",
+   "scenario": {
+    "id": "no-progress-bad-response",
+    "retry": {
+     "maxAttempts": 2,
+     "clock": [
+      0
+     ],
+     "noProgress": {
+      "response": "SKIP"
+     }
+    },
+    "attempts": [
+     {
+      "finalDecision": "PASS"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "retry.noProgress.response must be BLOCK or REPLAN",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "retry.noProgress.response must be BLOCK or REPLAN",
+      "totalAttempts": 0,
+      "attempts": [],
+      "progressConfigurationInvalid": true
+     }
+    }
+   },
+   "seenInputs": [],
+   "replanCalls": []
+  },
+  {
+   "id": "replan-max-replans-zero-invalid",
+   "scenario": {
+    "id": "replan-max-replans-zero-invalid",
+    "retry": {
+     "maxAttempts": 2,
+     "clock": [
+      0
+     ],
+     "replan": "fn",
+     "noProgress": {
+      "response": "REPLAN",
+      "maxReplans": 0
+     }
+    },
+    "attempts": [
+     {
+      "finalDecision": "PASS"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "retry.noProgress.maxReplans must be a positive safe integer for REPLAN",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "retry.noProgress.maxReplans must be a positive safe integer for REPLAN",
+      "totalAttempts": 0,
+      "attempts": [],
+      "progressConfigurationInvalid": true
+     }
+    }
+   },
+   "seenInputs": [],
+   "replanCalls": []
+  },
+  {
+   "id": "replan-without-function-invalid",
+   "scenario": {
+    "id": "replan-without-function-invalid",
+    "retry": {
+     "maxAttempts": 2,
+     "clock": [
+      0
+     ],
+     "noProgress": {
+      "response": "REPLAN"
+     }
+    },
+    "attempts": [
+     {
+      "finalDecision": "PASS"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "retry.replan must be a function when retry.noProgress.response is REPLAN",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "retry.replan must be a function when retry.noProgress.response is REPLAN",
+      "totalAttempts": 0,
+      "attempts": [],
+      "progressConfigurationInvalid": true
+     }
+    }
+   },
+   "seenInputs": [],
+   "replanCalls": []
+  },
+  {
+   "id": "runtime-rebuild-not-boolean-invalid",
+   "scenario": {
+    "id": "runtime-rebuild-not-boolean-invalid",
+    "retry": {
+     "maxAttempts": 2,
+     "clock": [
+      0
+     ],
+     "replan": "fn",
+     "runtimeRebuild": "yes",
+     "noProgress": {
+      "response": "REPLAN"
+     }
+    },
+    "attempts": [
+     {
+      "finalDecision": "PASS"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "retry.runtimeRebuild must be true or false when configured",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "retry.runtimeRebuild must be true or false when configured",
+      "totalAttempts": 0,
+      "attempts": [],
+      "progressConfigurationInvalid": true
+     }
+    }
+   },
+   "seenInputs": [],
+   "replanCalls": []
+  },
+  {
+   "id": "replan-applies-planned-instructions",
+   "scenario": {
+    "id": "replan-applies-planned-instructions",
+    "retry": {
+     "maxAttempts": 4,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "replan": "fn",
+     "noProgress": {
+      "response": "REPLAN",
+      "maxConsecutiveIdentical": 2
+     }
+    },
+    "input": {
+     "plannedInstructions": "old plan",
+     "planningProfile": "lean"
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "PASS",
+      "reason": "after replan"
+     }
+    ],
+    "replan": {
+     "proposals": [
+      {
+       "changes": {
+        "plannedInstructions": "new plan"
+       },
+       "reason": "try again"
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "PASS",
+     "reason": "after replan",
+     "retry": {
+      "finalDecision": "PASS",
+      "reason": {
+       "$undef": true
+      },
+      "totalAttempts": 3,
+      "elapsedMs": 4,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "aee4d7b5e61e6fce0a2f85e5fc46099217e14723a0b4edfcf9139a84ee6823b9"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "aee4d7b5e61e6fce0a2f85e5fc46099217e14723a0b4edfcf9139a84ee6823b9",
+         "noProgressResponse": "CONTINUE"
+        }
+       },
+       {
+        "attempt": 3,
+        "finalDecision": "PASS",
+        "reason": "after replan",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 3,
+         "priorAttempts": 2,
+         "elapsedMsAtCompletion": 3
+        }
+       }
+      ],
+      "progressResponses": [
+       {
+        "attempt": 2,
+        "action": "CONTINUE",
+        "reason": "replan 1 applied"
+       }
+      ],
+      "replans": [
+       {
+        "replanNumber": 1,
+        "afterAttempt": 2,
+        "changedFields": [
+         "plannedInstructions"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": "old plan",
+     "planningProfile": "lean",
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": "old plan",
+     "planningProfile": "lean",
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 3,
+     "priorCount": 2,
+     "plannedInstructions": "new plan",
+     "planningProfile": "lean",
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": [
+    {
+     "attempt": 2,
+     "priorCount": 2,
+     "replanNumber": 1,
+     "plannedInstructions": "old plan",
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "aee4d7b5e61e6fce0a2f85e5fc46099217e14723a0b4edfcf9139a84ee6823b9",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "replan-authority-violation-blocks",
+   "scenario": {
+    "id": "replan-authority-violation-blocks",
+    "retry": {
+     "maxAttempts": 4,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "replan": "fn",
+     "noProgress": {
+      "response": "REPLAN"
+     }
+    },
+    "input": {
+     "plannedInstructions": "p"
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     }
+    ],
+    "replan": {
+     "proposals": [
+      {
+       "changes": {
+        "command": "evil"
+       }
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "no-progress response failed after attempt 2: replan attempted to change authority-bearing or unsupported fields: command",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "no-progress response failed after attempt 2: replan attempted to change authority-bearing or unsupported fields: command",
+      "totalAttempts": 2,
+      "elapsedMs": 3,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       }
+      ],
+      "noProgressDetected": true,
+      "progressResponseFailed": true,
+      "progressState": {
+       "status": "NO_PROGRESS",
+       "blocked": true,
+       "reason": "identical progress fingerprint repeated 2 consecutive times",
+       "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+       "consecutiveIdentical": 2,
+       "maxConsecutiveIdentical": 2
+      },
+      "replanAuthorityViolation": true
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": [
+    {
+     "attempt": 2,
+     "priorCount": 2,
+     "replanNumber": 1,
+     "plannedInstructions": "p",
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "replan-no_change-invalid",
+   "scenario": {
+    "id": "replan-no_change-invalid",
+    "retry": {
+     "maxAttempts": 4,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "replan": "fn",
+     "noProgress": {
+      "response": "REPLAN"
+     }
+    },
+    "input": {
+     "plannedInstructions": "p"
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     }
+    ],
+    "replan": {
+     "proposals": [
+      {
+       "changes": {
+        "plannedInstructions": "p"
+       }
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "no-progress response failed after attempt 2: replan proposal did not change the current plan",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "no-progress response failed after attempt 2: replan proposal did not change the current plan",
+      "totalAttempts": 2,
+      "elapsedMs": 3,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       }
+      ],
+      "noProgressDetected": true,
+      "progressResponseFailed": true,
+      "progressState": {
+       "status": "NO_PROGRESS",
+       "blocked": true,
+       "reason": "identical progress fingerprint repeated 2 consecutive times",
+       "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+       "consecutiveIdentical": 2,
+       "maxConsecutiveIdentical": 2
+      },
+      "replanInvalid": true
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": [
+    {
+     "attempt": 2,
+     "priorCount": 2,
+     "replanNumber": 1,
+     "plannedInstructions": "p",
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "replan-empty-changes-invalid",
+   "scenario": {
+    "id": "replan-empty-changes-invalid",
+    "retry": {
+     "maxAttempts": 4,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "replan": "fn",
+     "noProgress": {
+      "response": "REPLAN"
+     }
+    },
+    "input": {
+     "plannedInstructions": "p"
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     }
+    ],
+    "replan": {
+     "proposals": [
+      {
+       "changes": {}
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "no-progress response failed after attempt 2: replan proposal must change at least one planning field",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "no-progress response failed after attempt 2: replan proposal must change at least one planning field",
+      "totalAttempts": 2,
+      "elapsedMs": 3,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       }
+      ],
+      "noProgressDetected": true,
+      "progressResponseFailed": true,
+      "progressState": {
+       "status": "NO_PROGRESS",
+       "blocked": true,
+       "reason": "identical progress fingerprint repeated 2 consecutive times",
+       "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+       "consecutiveIdentical": 2,
+       "maxConsecutiveIdentical": 2
+      },
+      "replanInvalid": true
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": [
+    {
+     "attempt": 2,
+     "priorCount": 2,
+     "replanNumber": 1,
+     "plannedInstructions": "p",
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "replan-changes-undefined-absent-field-no-change",
+   "scenario": {
+    "id": "replan-changes-undefined-absent-field-no-change",
+    "retry": {
+     "maxAttempts": 4,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "replan": "fn",
+     "noProgress": {
+      "response": "REPLAN"
+     }
+    },
+    "input": {
+     "plannedInstructions": "p"
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     }
+    ],
+    "replan": {
+     "proposals": [
+      {
+       "changes": {
+        "planningProfile": {
+         "$undef": true
+        }
+       }
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "no-progress response failed after attempt 2: replan proposal did not change the current plan",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "no-progress response failed after attempt 2: replan proposal did not change the current plan",
+      "totalAttempts": 2,
+      "elapsedMs": 3,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       }
+      ],
+      "noProgressDetected": true,
+      "progressResponseFailed": true,
+      "progressState": {
+       "status": "NO_PROGRESS",
+       "blocked": true,
+       "reason": "identical progress fingerprint repeated 2 consecutive times",
+       "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+       "consecutiveIdentical": 2,
+       "maxConsecutiveIdentical": 2
+      },
+      "replanInvalid": true
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": [
+    {
+     "attempt": 2,
+     "priorCount": 2,
+     "replanNumber": 1,
+     "plannedInstructions": "p",
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "replan-unsupported-top-level",
+   "scenario": {
+    "id": "replan-unsupported-top-level",
+    "retry": {
+     "maxAttempts": 4,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "replan": "fn",
+     "noProgress": {
+      "response": "REPLAN"
+     }
+    },
+    "input": {
+     "plannedInstructions": "p"
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     }
+    ],
+    "replan": {
+     "proposals": [
+      {
+       "changes": {
+        "plannedInstructions": "q"
+       },
+       "extra": 1
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "no-progress response failed after attempt 2: replan proposal contains unsupported top-level fields",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "no-progress response failed after attempt 2: replan proposal contains unsupported top-level fields",
+      "totalAttempts": 2,
+      "elapsedMs": 3,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       }
+      ],
+      "noProgressDetected": true,
+      "progressResponseFailed": true,
+      "progressState": {
+       "status": "NO_PROGRESS",
+       "blocked": true,
+       "reason": "identical progress fingerprint repeated 2 consecutive times",
+       "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+       "consecutiveIdentical": 2,
+       "maxConsecutiveIdentical": 2
+      },
+      "replanInvalid": true
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": [
+    {
+     "attempt": 2,
+     "priorCount": 2,
+     "replanNumber": 1,
+     "plannedInstructions": "p",
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "replan-changes-not-object",
+   "scenario": {
+    "id": "replan-changes-not-object",
+    "retry": {
+     "maxAttempts": 4,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "replan": "fn",
+     "noProgress": {
+      "response": "REPLAN"
+     }
+    },
+    "input": {
+     "plannedInstructions": "p"
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     }
+    ],
+    "replan": {
+     "proposals": [
+      {
+       "changes": "text"
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "no-progress response failed after attempt 2: replan proposal changes must be an object",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "no-progress response failed after attempt 2: replan proposal changes must be an object",
+      "totalAttempts": 2,
+      "elapsedMs": 3,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       }
+      ],
+      "noProgressDetected": true,
+      "progressResponseFailed": true,
+      "progressState": {
+       "status": "NO_PROGRESS",
+       "blocked": true,
+       "reason": "identical progress fingerprint repeated 2 consecutive times",
+       "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+       "consecutiveIdentical": 2,
+       "maxConsecutiveIdentical": 2
+      },
+      "replanInvalid": true
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": [
+    {
+     "attempt": 2,
+     "priorCount": 2,
+     "replanNumber": 1,
+     "plannedInstructions": "p",
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "replan-limit-reached-blocks",
+   "scenario": {
+    "id": "replan-limit-reached-blocks",
+    "retry": {
+     "maxAttempts": 6,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "replan": "fn",
+     "noProgress": {
+      "response": "REPLAN",
+      "maxReplans": 1
+     }
+    },
+    "input": {
+     "plannedInstructions": "p0"
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     }
+    ],
+    "replan": {
+     "proposals": [
+      {
+       "changes": {
+        "plannedInstructions": "p1"
+       }
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "no-progress policy blocked after attempt 4: replan limit reached (1)",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "no-progress policy blocked after attempt 4: replan limit reached (1)",
+      "totalAttempts": 4,
+      "elapsedMs": 5,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "463f7e7924c54ae20e67d9cf1521568d466b29fc99e9898f2d651ca805014ff4"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "463f7e7924c54ae20e67d9cf1521568d466b29fc99e9898f2d651ca805014ff4",
+         "noProgressResponse": "CONTINUE"
+        }
+       },
+       {
+        "attempt": 3,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 3,
+         "priorAttempts": 2,
+         "elapsedMsAtCompletion": 3,
+         "progressFingerprint": "5fc5e400deb6a555fc8a8518b1d82792856b988e3fac132d5fd11779c2cac833"
+        }
+       },
+       {
+        "attempt": 4,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 4,
+         "priorAttempts": 3,
+         "elapsedMsAtCompletion": 4,
+         "progressFingerprint": "5fc5e400deb6a555fc8a8518b1d82792856b988e3fac132d5fd11779c2cac833",
+         "noProgressResponse": "BLOCK"
+        }
+       }
+      ],
+      "noProgressDetected": true,
+      "progressState": {
+       "status": "NO_PROGRESS",
+       "blocked": true,
+       "reason": "identical progress fingerprint repeated 2 consecutive times",
+       "fingerprint": "5fc5e400deb6a555fc8a8518b1d82792856b988e3fac132d5fd11779c2cac833",
+       "consecutiveIdentical": 2,
+       "maxConsecutiveIdentical": 2
+      },
+      "progressResponses": [
+       {
+        "attempt": 2,
+        "action": "CONTINUE",
+        "reason": "replan 1 applied"
+       },
+       {
+        "attempt": 4,
+        "action": "BLOCK",
+        "reason": "replan limit reached (1)"
+       }
+      ],
+      "replans": [
+       {
+        "replanNumber": 1,
+        "afterAttempt": 2,
+        "changedFields": [
+         "plannedInstructions"
+        ]
+       }
+      ],
+      "replanLimitReached": true
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": "p0",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": "p0",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 3,
+     "priorCount": 2,
+     "plannedInstructions": "p1",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 4,
+     "priorCount": 3,
+     "plannedInstructions": "p1",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": [
+    {
+     "attempt": 2,
+     "priorCount": 2,
+     "replanNumber": 1,
+     "plannedInstructions": "p0",
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "463f7e7924c54ae20e67d9cf1521568d466b29fc99e9898f2d651ca805014ff4",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "replan-throws-failed",
+   "scenario": {
+    "id": "replan-throws-failed",
+    "retry": {
+     "maxAttempts": 4,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "replan": "fn",
+     "noProgress": {
+      "response": "REPLAN"
+     }
+    },
+    "input": {
+     "plannedInstructions": "p"
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     }
+    ],
+    "replan": {
+     "proposals": [
+      {
+       "throw": "planner offline"
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "no-progress response failed after attempt 2: replan failed: planner offline",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "no-progress response failed after attempt 2: replan failed: planner offline",
+      "totalAttempts": 2,
+      "elapsedMs": 3,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       }
+      ],
+      "noProgressDetected": true,
+      "progressResponseFailed": true,
+      "progressState": {
+       "status": "NO_PROGRESS",
+       "blocked": true,
+       "reason": "identical progress fingerprint repeated 2 consecutive times",
+       "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+       "consecutiveIdentical": 2,
+       "maxConsecutiveIdentical": 2
+      },
+      "replanFailed": true
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": [
+    {
+     "attempt": 2,
+     "priorCount": 2,
+     "replanNumber": 1,
+     "plannedInstructions": "p",
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "replan-mutates-frozen-view-failed",
+   "scenario": {
+    "id": "replan-mutates-frozen-view-failed",
+    "retry": {
+     "maxAttempts": 4,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "replan": "fn",
+     "noProgress": {
+      "response": "REPLAN"
+     }
+    },
+    "input": {
+     "plannedInstructions": "p"
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     }
+    ],
+    "replan": {
+     "proposals": [
+      {
+       "mutate": true
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "no-progress response failed after attempt 2: replan failed: Cannot assign to read only property 'plannedInstructions' of object '#<Object>'",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "no-progress response failed after attempt 2: replan failed: Cannot assign to read only property 'plannedInstructions' of object '#<Object>'",
+      "totalAttempts": 2,
+      "elapsedMs": 3,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       }
+      ],
+      "noProgressDetected": true,
+      "progressResponseFailed": true,
+      "progressState": {
+       "status": "NO_PROGRESS",
+       "blocked": true,
+       "reason": "identical progress fingerprint repeated 2 consecutive times",
+       "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+       "consecutiveIdentical": 2,
+       "maxConsecutiveIdentical": 2
+      },
+      "replanFailed": true
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "$undef": true
+     }
+    }
+   ],
+   "replanCalls": [
+    {
+     "attempt": 2,
+     "priorCount": 2,
+     "replanNumber": 1,
+     "plannedInstructions": "p",
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "replan-runtime-rebuild-codex-applies",
+   "scenario": {
+    "id": "replan-runtime-rebuild-codex-applies",
+    "retry": {
+     "maxAttempts": 4,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "replan": "fn",
+     "runtimeRebuild": true,
+     "noProgress": {
+      "response": "REPLAN"
+     }
+    },
+    "input": {
+     "plannedInstructions": "p",
+     "runtime": {
+      "executorName": "codex",
+      "command": "codex",
+      "args": [
+       "exec",
+       "p"
+      ],
+      "env": {
+       "KEEP": "1"
+      }
+     }
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "PASS",
+      "reason": "rebuilt"
+     }
+    ],
+    "replan": {
+     "proposals": [
+      {
+       "changes": {
+        "plannedInstructions": "rebuilt plan"
+       }
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "PASS",
+     "reason": "rebuilt",
+     "retry": {
+      "finalDecision": "PASS",
+      "reason": {
+       "$undef": true
+      },
+      "totalAttempts": 3,
+      "elapsedMs": 4,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "eb9f705aced737c0d4a98aa0822fd3dbe2d47bbe174e96d9e930112b8e5749a7"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "eb9f705aced737c0d4a98aa0822fd3dbe2d47bbe174e96d9e930112b8e5749a7",
+         "noProgressResponse": "CONTINUE"
+        }
+       },
+       {
+        "attempt": 3,
+        "finalDecision": "PASS",
+        "reason": "rebuilt",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 3,
+         "priorAttempts": 2,
+         "elapsedMsAtCompletion": 3
+        }
+       }
+      ],
+      "progressResponses": [
+       {
+        "attempt": 2,
+        "action": "CONTINUE",
+        "reason": "replan 1 applied with trusted runtime rebuild"
+       }
+      ],
+      "replans": [
+       {
+        "replanNumber": 1,
+        "afterAttempt": 2,
+        "changedFields": [
+         "plannedInstructions"
+        ],
+        "runtimeRebuilt": true
+       }
+      ]
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "executorName": "codex",
+      "command": "codex",
+      "args": [
+       "exec",
+       "p"
+      ],
+      "env": {
+       "KEEP": "1"
+      }
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "executorName": "codex",
+      "command": "codex",
+      "args": [
+       "exec",
+       "p"
+      ],
+      "env": {
+       "KEEP": "1"
+      }
+     }
+    },
+    {
+     "attempt": 3,
+     "priorCount": 2,
+     "plannedInstructions": "rebuilt plan",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "executorName": "codex",
+      "command": "codex",
+      "args": [
+       "exec",
+       "rebuilt plan"
+      ],
+      "env": {
+       "KEEP": "1",
+       "SMAG_TASK": "rebuilt plan"
+      }
+     }
+    }
+   ],
+   "replanCalls": [
+    {
+     "attempt": 2,
+     "priorCount": 2,
+     "replanNumber": 1,
+     "plannedInstructions": "p",
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "eb9f705aced737c0d4a98aa0822fd3dbe2d47bbe174e96d9e930112b8e5749a7",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "replan-runtime-rebuild-unsupported-executor-failed",
+   "scenario": {
+    "id": "replan-runtime-rebuild-unsupported-executor-failed",
+    "retry": {
+     "maxAttempts": 4,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "replan": "fn",
+     "runtimeRebuild": true,
+     "noProgress": {
+      "response": "REPLAN"
+     }
+    },
+    "input": {
+     "plannedInstructions": "p",
+     "runtime": {
+      "executorName": "other",
+      "command": "other",
+      "args": []
+     }
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "PASS"
+     }
+    ],
+    "replan": {
+     "proposals": [
+      {
+       "changes": {
+        "plannedInstructions": "q"
+       }
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "no-progress response failed after attempt 2: runtime rebuild failed: currentRuntime.executorName must be codex or opencode for runtime rebuild",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "no-progress response failed after attempt 2: runtime rebuild failed: currentRuntime.executorName must be codex or opencode for runtime rebuild",
+      "totalAttempts": 2,
+      "elapsedMs": 3,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "bde2f837a48061ad73a659a96b5b3969fa7e4a14fe755d1a98470b2d9303f4b9"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "bde2f837a48061ad73a659a96b5b3969fa7e4a14fe755d1a98470b2d9303f4b9"
+        }
+       }
+      ],
+      "noProgressDetected": true,
+      "progressResponseFailed": true,
+      "progressState": {
+       "status": "NO_PROGRESS",
+       "blocked": true,
+       "reason": "identical progress fingerprint repeated 2 consecutive times",
+       "fingerprint": "bde2f837a48061ad73a659a96b5b3969fa7e4a14fe755d1a98470b2d9303f4b9",
+       "consecutiveIdentical": 2,
+       "maxConsecutiveIdentical": 2
+      },
+      "runtimeRebuildFailed": true
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "executorName": "other",
+      "command": "other",
+      "args": []
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "executorName": "other",
+      "command": "other",
+      "args": []
+     }
+    }
+   ],
+   "replanCalls": [
+    {
+     "attempt": 2,
+     "priorCount": 2,
+     "replanNumber": 1,
+     "plannedInstructions": "p",
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "bde2f837a48061ad73a659a96b5b3969fa7e4a14fe755d1a98470b2d9303f4b9",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "replan-runtime-view-not-object-failed",
+   "scenario": {
+    "id": "replan-runtime-view-not-object-failed",
+    "retry": {
+     "maxAttempts": 4,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "replan": "fn",
+     "noProgress": {
+      "response": "REPLAN"
+     }
+    },
+    "input": {
+     "plannedInstructions": "p",
+     "runtime": "string-runtime"
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     }
+    ],
+    "replan": {
+     "proposals": [
+      {
+       "changes": {
+        "plannedInstructions": "q"
+       }
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "no-progress response failed after attempt 2: replan failed: replan runtime context must be an object",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "no-progress response failed after attempt 2: replan failed: replan runtime context must be an object",
+      "totalAttempts": 2,
+      "elapsedMs": 3,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5"
+        }
+       }
+      ],
+      "noProgressDetected": true,
+      "progressResponseFailed": true,
+      "progressState": {
+       "status": "NO_PROGRESS",
+       "blocked": true,
+       "reason": "identical progress fingerprint repeated 2 consecutive times",
+       "fingerprint": "bcc9edc30f7a71219bcd9b3fee109b0e065f11868e0b0f7f3f8471e72335c3e5",
+       "consecutiveIdentical": 2,
+       "maxConsecutiveIdentical": 2
+      },
+      "replanFailed": true
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": "string-runtime"
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": "string-runtime"
+    }
+   ],
+   "replanCalls": []
+  },
+  {
+   "id": "fingerprint-sees-replanned-input",
+   "scenario": {
+    "id": "fingerprint-sees-replanned-input",
+    "retry": {
+     "maxAttempts": 4,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "replan": "fn",
+     "noProgress": {
+      "response": "REPLAN",
+      "fingerprint": {
+       "plannedFromInput": true
+      }
+     }
+    },
+    "input": {
+     "plannedInstructions": "p",
+     "runtime": {
+      "executorName": "codex",
+      "command": "codex",
+      "args": [
+       "exec",
+       "p"
+      ],
+      "env": {
+       "K": "1"
+      }
+     }
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "PASS"
+     }
+    ],
+    "replan": {
+     "proposals": [
+      {
+       "changes": {
+        "plannedInstructions": "q"
+       }
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "PASS",
+     "retry": {
+      "finalDecision": "PASS",
+      "reason": {
+       "$undef": true
+      },
+      "totalAttempts": 3,
+      "elapsedMs": 4,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "p|no-env"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "p|no-env",
+         "noProgressResponse": "CONTINUE"
+        }
+       },
+       {
+        "attempt": 3,
+        "finalDecision": "PASS",
+        "reason": null,
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 3,
+         "priorAttempts": 2,
+         "elapsedMsAtCompletion": 3
+        }
+       }
+      ],
+      "progressResponses": [
+       {
+        "attempt": 2,
+        "action": "CONTINUE",
+        "reason": "replan 1 applied"
+       }
+      ],
+      "replans": [
+       {
+        "replanNumber": 1,
+        "afterAttempt": 2,
+        "changedFields": [
+         "plannedInstructions"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "executorName": "codex",
+      "command": "codex",
+      "args": [
+       "exec",
+       "p"
+      ],
+      "env": {
+       "K": "1"
+      }
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": "p",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "executorName": "codex",
+      "command": "codex",
+      "args": [
+       "exec",
+       "p"
+      ],
+      "env": {
+       "K": "1"
+      }
+     }
+    },
+    {
+     "attempt": 3,
+     "priorCount": 2,
+     "plannedInstructions": "q",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "executorName": "codex",
+      "command": "codex",
+      "args": [
+       "exec",
+       "p"
+      ],
+      "env": {
+       "K": "1"
+      }
+     }
+    }
+   ],
+   "replanCalls": [
+    {
+     "attempt": 2,
+     "priorCount": 2,
+     "replanNumber": 1,
+     "plannedInstructions": "p",
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "p|no-env",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   ]
+  }
+ ]
+}
