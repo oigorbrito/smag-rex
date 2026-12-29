@@ -1,0 +1,878 @@
+{
+ "generator": "runtime-rebuild.mjs (rebuildRuntimeTaskPayload, validateRuntimeTaskPayloadTransition)",
+ "rows": [
+  {
+   "id": "rebuild-codex",
+   "input": {
+    "current": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "new task"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "new task"
+     ],
+     "env": {
+      "SMAG_TASK": "new task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    }
+   }
+  },
+  {
+   "id": "rebuild-opencode-no-env",
+   "input": {
+    "current": {
+     "executorName": "opencode",
+     "command": "opencode",
+     "args": [
+      "run",
+      "old"
+     ],
+     "timeoutMs": 5000
+    },
+    "task": "fix bug"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "executorName": "opencode",
+     "command": "opencode",
+     "args": [
+      "run",
+      "fix bug"
+     ],
+     "timeoutMs": 5000,
+     "env": {
+      "SMAG_TASK": "fix bug"
+     }
+    }
+   }
+  },
+  {
+   "id": "rebuild-blank-task",
+   "input": {
+    "current": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "   "
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "plannedInstructions must be a non-empty string for runtime rebuild"
+   }
+  },
+  {
+   "id": "rebuild-unknown-executor",
+   "input": {
+    "current": {
+     "executorName": "agy",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "t"
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "currentRuntime.executorName must be codex or opencode for runtime rebuild"
+   }
+  },
+  {
+   "id": "rebuild-blank-command",
+   "input": {
+    "current": {
+     "executorName": "codex",
+     "command": "  ",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "t"
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "currentRuntime.command must be a non-empty string"
+   }
+  },
+  {
+   "id": "rebuild-args-not-strings",
+   "input": {
+    "current": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      1
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "t"
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "currentRuntime.args must be an array of strings"
+   }
+  },
+  {
+   "id": "rebuild-env-value-number",
+   "input": {
+    "current": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "A": 5
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "t"
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "currentRuntime.env.A must be a string when configured"
+   }
+  },
+  {
+   "id": "rebuild-env-array",
+   "input": {
+    "current": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": [
+      "x"
+     ],
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "t"
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "currentRuntime.env must be an object"
+   }
+  },
+  {
+   "id": "rebuild-null-runtime",
+   "input": {
+    "current": null,
+    "task": "t"
+   },
+   "outcome": {
+    "kind": "rejected",
+    "message": "currentRuntime must be an object"
+   }
+  },
+  {
+   "id": "transition-pass",
+   "input": {
+    "before": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "after": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "new task"
+     ],
+     "env": {
+      "SMAG_TASK": "new task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "new task"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "PASS",
+     "changedFields": [
+      "args",
+      "env.SMAG_TASK"
+     ],
+     "executorName": "codex"
+    }
+   }
+  },
+  {
+   "id": "transition-executor-changed",
+   "input": {
+    "before": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "after": {
+     "executorName": "opencode",
+     "command": "codex",
+     "args": [
+      "exec",
+      "new task"
+     ],
+     "env": {
+      "SMAG_TASK": "new task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "new task"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCK",
+     "reason": "runtime rebuild changed executorName"
+    }
+   }
+  },
+  {
+   "id": "transition-command-changed",
+   "input": {
+    "before": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "after": {
+     "executorName": "codex",
+     "command": "/bin/evil",
+     "args": [
+      "exec",
+      "new task"
+     ],
+     "env": {
+      "SMAG_TASK": "new task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "new task"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCK",
+     "reason": "runtime rebuild changed command"
+    }
+   }
+  },
+  {
+   "id": "transition-args-not-mapping",
+   "input": {
+    "before": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "after": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "other"
+     ],
+     "env": {
+      "SMAG_TASK": "new task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "new task"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCK",
+     "reason": "runtime rebuild args do not match trusted executor task mapping"
+    }
+   }
+  },
+  {
+   "id": "transition-timeout-changed",
+   "input": {
+    "before": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "after": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "new task"
+     ],
+     "env": {
+      "SMAG_TASK": "new task",
+      "LANG": "C"
+     },
+     "timeoutMs": 999999,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "new task"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCK",
+     "reason": "runtime rebuild changed authority-bearing field: timeoutMs"
+    }
+   }
+  },
+  {
+   "id": "transition-sandbox-changed",
+   "input": {
+    "before": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "after": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "new task"
+     ],
+     "env": {
+      "SMAG_TASK": "new task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "danger-full-access"
+     }
+    },
+    "task": "new task"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCK",
+     "reason": "runtime rebuild changed authority-bearing field: sandbox"
+    }
+   }
+  },
+  {
+   "id": "transition-extra-field-added",
+   "input": {
+    "before": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "after": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "new task"
+     ],
+     "env": {
+      "SMAG_TASK": "new task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     },
+     "finalDecision": "PASS"
+    },
+    "task": "new task"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCK",
+     "reason": "runtime rebuild changed authority-bearing field: finalDecision"
+    }
+   }
+  },
+  {
+   "id": "transition-type-changed-true-vs-1",
+   "input": {
+    "before": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     },
+     "flag": true
+    },
+    "after": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "new task"
+     ],
+     "env": {
+      "SMAG_TASK": "new task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     },
+     "flag": 1
+    },
+    "task": "new task"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCK",
+     "reason": "runtime rebuild changed authority-bearing field: flag"
+    }
+   }
+  },
+  {
+   "id": "transition-type-changed-number-vs-string",
+   "input": {
+    "before": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "after": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "new task"
+     ],
+     "env": {
+      "SMAG_TASK": "new task",
+      "LANG": "C"
+     },
+     "timeoutMs": "1000",
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "new task"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCK",
+     "reason": "runtime rebuild changed authority-bearing field: timeoutMs"
+    }
+   }
+  },
+  {
+   "id": "transition-env-other-key-changed",
+   "input": {
+    "before": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "after": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "new task"
+     ],
+     "env": {
+      "SMAG_TASK": "new task",
+      "LANG": "en"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "new task"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCK",
+     "reason": "runtime rebuild changed environment authority outside SMAG_TASK: LANG"
+    }
+   }
+  },
+  {
+   "id": "transition-env-added-other-key",
+   "input": {
+    "before": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "after": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "new task"
+     ],
+     "env": {
+      "SMAG_TASK": "new task",
+      "LANG": "C",
+      "EXTRA": "1"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "new task"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCK",
+     "reason": "runtime rebuild changed environment authority outside SMAG_TASK: EXTRA"
+    }
+   }
+  },
+  {
+   "id": "transition-task-env-mismatch",
+   "input": {
+    "before": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "after": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "new task"
+     ],
+     "env": {
+      "SMAG_TASK": "different",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "new task"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCK",
+     "reason": "SMAG_TASK must equal the validated plannedInstructions"
+    }
+   }
+  },
+  {
+   "id": "transition-before-invalid",
+   "input": {
+    "before": {
+     "executorName": "agy",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "after": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "new task"
+     ],
+     "env": {
+      "SMAG_TASK": "new task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": "new task"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCK",
+     "reason": "beforeRuntime.executorName must be codex or opencode for runtime rebuild"
+    }
+   }
+  },
+  {
+   "id": "transition-task-invalid",
+   "input": {
+    "before": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "old task"
+     ],
+     "env": {
+      "SMAG_TASK": "old task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "after": {
+     "executorName": "codex",
+     "command": "codex",
+     "args": [
+      "exec",
+      "new task"
+     ],
+     "env": {
+      "SMAG_TASK": "new task",
+      "LANG": "C"
+     },
+     "timeoutMs": 1000,
+     "sandbox": {
+      "mode": "workspace-write"
+     }
+    },
+    "task": ""
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "BLOCK",
+     "reason": "plannedInstructions must be a non-empty string for runtime rebuild"
+    }
+   }
+  }
+ ]
+}

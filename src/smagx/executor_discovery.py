@@ -22,12 +22,21 @@ _SEMVER = re.compile(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.\-]+)?")
 
 
 async def probe_codex(command: str, env: Optional[dict] = None) -> dict:
+    return await probe_version_executor(command, "codex", env=env)
+
+
+async def probe_external_executor(command: str, env: Optional[dict] = None) -> dict:
+    """The OpenCode entry (and the generic external adapter): same version probe, its own reason text."""
+    return await probe_version_executor(command, "external executor", env=env)
+
+
+async def probe_version_executor(command: str, label: str, *, env: Optional[dict] = None) -> dict:
     result = run_probe(command, ["--version"], env=env)
     if not result["found"]:
-        return {"status": "NOT_INSTALLED", "reason": "codex not found"}
+        return {"status": "NOT_INSTALLED", "reason": label + " not found"}
     version = js_trim(result["output"]) if result["output"] is not None else None
     if result["exitCode"] != 0:
-        return {"status": "INSTALLED", "version": version, "reason": "codex returned non-zero"}
+        return {"status": "INSTALLED", "version": version, "reason": label + " returned non-zero"}
     return {"status": "READY", "version": version}
 
 

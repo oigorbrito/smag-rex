@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "opencode 0.0.9"
+exit 4

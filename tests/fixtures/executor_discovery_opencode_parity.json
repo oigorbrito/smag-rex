@@ -1,0 +1,41 @@
+{
+ "generator": "executor-discovery.mjs probeExternalExecutor (opencode) via PATH stub executables",
+ "rows": [
+  {
+   "id": "oc-probe-ready",
+   "path": "<STUBS>/opencode-ok",
+   "outcome": {
+    "id": "opencode",
+    "name": "External executor adapter",
+    "command": "opencode",
+    "status": "READY",
+    "version": "opencode 2.1.0",
+    "reason": null
+   }
+  },
+  {
+   "id": "oc-probe-nonzero",
+   "path": "<STUBS>/opencode-nonzero",
+   "outcome": {
+    "id": "opencode",
+    "name": "External executor adapter",
+    "command": "opencode",
+    "status": "INSTALLED",
+    "version": "opencode 0.0.9",
+    "reason": "external executor returned non-zero"
+   }
+  },
+  {
+   "id": "oc-probe-missing",
+   "path": "<STUBS>/opencode-missing",
+   "outcome": {
+    "id": "opencode",
+    "name": "External executor adapter",
+    "command": "opencode",
+    "status": "NOT_INSTALLED",
+    "version": null,
+    "reason": "external executor not found"
+   }
+  }
+ ]
+}
