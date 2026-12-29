@@ -1,0 +1,680 @@
+{
+ "generator": "openhands-runtime-adapter.mjs (createOpenHandsRuntimeAdapter), scripted bridges, real MCP HTTP for submit",
+ "scenarios": [
+  {
+   "id": "factory-requires-createBridge",
+   "outcome": {
+    "kind": "rejected",
+    "message": "OpenHands adapter requires createBridge"
+   }
+  },
+  {
+   "id": "identity",
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "identity": {
+      "id": "openhands",
+      "name": "OpenHands V1",
+      "version": "1.49.2",
+      "provider": "prov",
+      "model": "mdl"
+     },
+     "contractVersion": "1.0"
+    }
+   }
+  },
+  {
+   "id": "bridge-without-execute",
+   "outcome": {
+    "kind": "rejected",
+    "message": "OpenHands bridge must implement execute"
+   }
+  },
+  {
+   "id": "readiness-default",
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "READY"
+    }
+   }
+  },
+  {
+   "id": "readiness-not-ready",
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "NOT_READY",
+     "reason": "health 503"
+    }
+   }
+  },
+  {
+   "id": "execute-before-build",
+   "outcome": {
+    "kind": "rejected",
+    "message": "embedded runtime must be built before execute"
+   }
+  },
+  {
+   "id": "execute-requires-cwd",
+   "outcome": {
+    "kind": "rejected",
+    "message": "OpenHands execution requires SMAG staging cwd"
+   }
+  },
+  {
+   "id": "execute-blank-cwd",
+   "outcome": {
+    "kind": "rejected",
+    "message": "OpenHands execution requires SMAG staging cwd"
+   }
+  },
+  {
+   "id": "submit-pass",
+   "behaviour": "submit",
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "status": "PASS",
+     "usage": null,
+     "cost": "UNKNOWN_COST",
+     "harnessTrajectory": {
+      "observations": 0,
+      "mutations": 0,
+      "postMutationObservations": 0,
+      "events": [
+       {
+        "kind": "terminal",
+        "command": "smag-submit"
+       }
+      ]
+     },
+     "mcpDiagnostics": {
+      "requestCount": 3,
+      "initializeCount": 1,
+      "toolsListCount": 0,
+      "toolCallCount": 1,
+      "toolCalls": [
+       {
+        "name": "smag_submit",
+        "ok": true,
+        "isError": false
+       }
+      ]
+     },
+     "smagSubmitObserved": true
+    }
+   },
+   "bridge": {
+    "executeCalls": 1,
+    "cancelReasons": [],
+    "disposeCalls": 0,
+    "signalAbortedAtStart": false,
+    "hasHarness": true,
+    "task": "task text",
+    "maxStatuses": null,
+    "mcpKeys": [
+     "smag"
+    ]
+   }
+  },
+  {
+   "id": "submit-usage-kept",
+   "behaviour": "submit-usage",
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "status": "PASS",
+     "usage": {
+      "input_tokens": 3
+     },
+     "cost": "0.01",
+     "harnessTrajectory": {
+      "observations": 0,
+      "mutations": 0,
+      "postMutationObservations": 0,
+      "events": [
+       {
+        "kind": "terminal",
+        "command": "smag-submit"
+       }
+      ]
+     },
+     "mcpDiagnostics": {
+      "requestCount": 3,
+      "initializeCount": 1,
+      "toolsListCount": 0,
+      "toolCallCount": 1,
+      "toolCalls": [
+       {
+        "name": "smag_submit",
+        "ok": true,
+        "isError": false
+       }
+      ]
+     },
+     "smagSubmitObserved": true
+    }
+   },
+   "bridge": {
+    "executeCalls": 1,
+    "cancelReasons": [],
+    "disposeCalls": 0,
+    "signalAbortedAtStart": false,
+    "hasHarness": true,
+    "task": "task text",
+    "maxStatuses": null,
+    "mcpKeys": [
+     "smag"
+    ]
+   }
+  },
+  {
+   "id": "no-submit-downgrades-pass",
+   "behaviour": "no-submit",
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "status": "FAILED",
+     "usage": null,
+     "cost": "UNKNOWN_COST",
+     "harnessTrajectory": {
+      "observations": 0,
+      "mutations": 0,
+      "postMutationObservations": 0,
+      "events": []
+     },
+     "mcpDiagnostics": {
+      "requestCount": 0,
+      "initializeCount": 0,
+      "toolsListCount": 0,
+      "toolCallCount": 0,
+      "toolCalls": []
+     },
+     "smagSubmitObserved": false
+    }
+   },
+   "bridge": {
+    "executeCalls": 1,
+    "cancelReasons": [],
+    "disposeCalls": 0,
+    "signalAbortedAtStart": false,
+    "hasHarness": true,
+    "task": "task text",
+    "maxStatuses": null,
+    "mcpKeys": [
+     "smag"
+    ]
+   }
+  },
+  {
+   "id": "bridge-cancelled-status",
+   "behaviour": "cancel-report",
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "cancelled": true,
+     "status": "CANCELLED",
+     "usage": null,
+     "cost": "UNKNOWN_COST",
+     "harnessTrajectory": {
+      "observations": 0,
+      "mutations": 0,
+      "postMutationObservations": 0,
+      "events": []
+     },
+     "mcpDiagnostics": {
+      "requestCount": 0,
+      "initializeCount": 0,
+      "toolsListCount": 0,
+      "toolCallCount": 0,
+      "toolCalls": []
+     },
+     "smagSubmitObserved": false
+    }
+   },
+   "bridge": {
+    "executeCalls": 1,
+    "cancelReasons": [],
+    "disposeCalls": 0,
+    "signalAbortedAtStart": false,
+    "hasHarness": true,
+    "task": "task text",
+    "maxStatuses": null,
+    "mcpKeys": [
+     "smag"
+    ]
+   }
+  },
+  {
+   "id": "bridge-timeout-status",
+   "behaviour": "timeout",
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "timeout": true,
+     "status": "TIMEOUT",
+     "usage": null,
+     "cost": "UNKNOWN_COST",
+     "harnessTrajectory": {
+      "observations": 0,
+      "mutations": 0,
+      "postMutationObservations": 0,
+      "events": []
+     },
+     "mcpDiagnostics": {
+      "requestCount": 0,
+      "initializeCount": 0,
+      "toolsListCount": 0,
+      "toolCallCount": 0,
+      "toolCalls": []
+     },
+     "smagSubmitObserved": false
+    }
+   },
+   "bridge": {
+    "executeCalls": 1,
+    "cancelReasons": [],
+    "disposeCalls": 0,
+    "signalAbortedAtStart": false,
+    "hasHarness": true,
+    "task": "task text",
+    "maxStatuses": null,
+    "mcpKeys": [
+     "smag"
+    ]
+   }
+  },
+  {
+   "id": "bridge-failed-status",
+   "behaviour": "failed",
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": false,
+     "status": "FAILED",
+     "usage": null,
+     "cost": "UNKNOWN_COST",
+     "harnessTrajectory": {
+      "observations": 0,
+      "mutations": 0,
+      "postMutationObservations": 0,
+      "events": []
+     },
+     "mcpDiagnostics": {
+      "requestCount": 0,
+      "initializeCount": 0,
+      "toolsListCount": 0,
+      "toolCallCount": 0,
+      "toolCalls": []
+     },
+     "smagSubmitObserved": false
+    }
+   },
+   "bridge": {
+    "executeCalls": 1,
+    "cancelReasons": [],
+    "disposeCalls": 0,
+    "signalAbortedAtStart": false,
+    "hasHarness": true,
+    "task": "task text",
+    "maxStatuses": null,
+    "mcpKeys": [
+     "smag"
+    ]
+   }
+  },
+  {
+   "id": "bridge-throws-twice",
+   "behaviour": "throw",
+   "outcome": {
+    "first": {
+     "kind": "rejected",
+     "message": "boom"
+    },
+    "second": {
+     "kind": "rejected",
+     "message": "boom"
+    }
+   },
+   "bridge": {
+    "executeCalls": 1,
+    "cancelReasons": [],
+    "disposeCalls": 0,
+    "signalAbortedAtStart": false,
+    "hasHarness": true,
+    "task": "t2",
+    "maxStatuses": null,
+    "mcpKeys": [
+     "smag"
+    ]
+   }
+  },
+  {
+   "id": "cancel-while-running",
+   "behaviour": "hang",
+   "timing": "poll-until-started",
+   "cancelRequested": {
+    "status": "CANCEL_REQUESTED",
+    "reason": "user-stop"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "CANCELLED",
+     "kind": "cancelled",
+     "usage": null,
+     "cost": "UNKNOWN_COST",
+     "harnessTrajectory": {
+      "observations": 0,
+      "mutations": 0,
+      "postMutationObservations": 0,
+      "events": []
+     },
+     "mcpDiagnostics": {
+      "requestCount": 0,
+      "initializeCount": 0,
+      "toolsListCount": 0,
+      "toolCallCount": 0,
+      "toolCalls": []
+     },
+     "smagSubmitObserved": false
+    }
+   },
+   "bridge": {
+    "executeCalls": 1,
+    "cancelReasons": [
+     "user-stop"
+    ],
+    "disposeCalls": 0,
+    "signalAbortedAtStart": false,
+    "hasHarness": true,
+    "task": "t",
+    "maxStatuses": null,
+    "mcpKeys": [
+     "smag"
+    ]
+   }
+  },
+  {
+   "id": "cancel-when-idle",
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "CANCEL_UNSUPPORTED",
+     "reason": "x"
+    }
+   }
+  },
+  {
+   "id": "dispose-while-running",
+   "behaviour": "hang",
+   "timing": "poll-until-started",
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "status": "CANCELLED",
+     "kind": "disposed",
+     "usage": null,
+     "cost": "UNKNOWN_COST",
+     "harnessTrajectory": {
+      "observations": 0,
+      "mutations": 0,
+      "postMutationObservations": 0,
+      "events": []
+     },
+     "mcpDiagnostics": {
+      "requestCount": 0,
+      "initializeCount": 0,
+      "toolsListCount": 0,
+      "toolCallCount": 0,
+      "toolCalls": []
+     },
+     "smagSubmitObserved": false
+    }
+   },
+   "bridge": {
+    "executeCalls": 1,
+    "cancelReasons": [],
+    "disposeCalls": 1,
+    "signalAbortedAtStart": false,
+    "hasHarness": true,
+    "task": "t",
+    "maxStatuses": null,
+    "mcpKeys": [
+     "smag"
+    ]
+   }
+  },
+  {
+   "id": "external-abort-cooperative-bridge",
+   "behaviour": "wait-for-signal",
+   "timing": "poll-until-started",
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "cancelled": true,
+     "status": "CANCELLED",
+     "usage": null,
+     "cost": "UNKNOWN_COST",
+     "harnessTrajectory": {
+      "observations": 0,
+      "mutations": 0,
+      "postMutationObservations": 0,
+      "events": []
+     },
+     "mcpDiagnostics": {
+      "requestCount": 0,
+      "initializeCount": 0,
+      "toolsListCount": 0,
+      "toolCallCount": 0,
+      "toolCalls": []
+     },
+     "smagSubmitObserved": false
+    }
+   },
+   "bridge": {
+    "executeCalls": 1,
+    "cancelReasons": [],
+    "disposeCalls": 0,
+    "signalAbortedAtStart": false,
+    "hasHarness": true,
+    "task": "t",
+    "maxStatuses": null,
+    "mcpKeys": [
+     "smag"
+    ]
+   }
+  },
+  {
+   "id": "pre-aborted-external-signal",
+   "behaviour": "respect-signal-submit",
+   "divergence": {
+    "id": "ADR-0015-pre-aborted",
+    "adr": "0015",
+    "source": "bridge runs; external abort not propagated",
+    "port": "controller aborted before bridge run"
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "ok": true,
+     "status": "PASS",
+     "usage": null,
+     "cost": "UNKNOWN_COST",
+     "harnessTrajectory": {
+      "observations": 0,
+      "mutations": 0,
+      "postMutationObservations": 0,
+      "events": [
+       {
+        "kind": "terminal",
+        "command": "smag-submit"
+       }
+      ]
+     },
+     "mcpDiagnostics": {
+      "requestCount": 3,
+      "initializeCount": 1,
+      "toolsListCount": 0,
+      "toolCallCount": 1,
+      "toolCalls": [
+       {
+        "name": "smag_submit",
+        "ok": true,
+        "isError": false
+       }
+      ]
+     },
+     "smagSubmitObserved": true
+    }
+   },
+   "bridge": {
+    "executeCalls": 1,
+    "cancelReasons": [],
+    "disposeCalls": 0,
+    "signalAbortedAtStart": false,
+    "hasHarness": true,
+    "task": "t",
+    "maxStatuses": null,
+    "mcpKeys": [
+     "smag"
+    ]
+   }
+  },
+  {
+   "id": "concurrent-execute-window",
+   "behaviour": "submit",
+   "divergence": {
+    "id": "ADR-0015-concurrent",
+    "adr": "0015",
+    "source": "second execute also starts inside the await window",
+    "port": "second execute rejected while active"
+   },
+   "outcomes": [
+    {
+     "kind": "resolved",
+     "value": {
+      "ok": true,
+      "status": "PASS",
+      "usage": null,
+      "cost": "UNKNOWN_COST",
+      "harnessTrajectory": {
+       "observations": 0,
+       "mutations": 0,
+       "postMutationObservations": 0,
+       "events": [
+        {
+         "kind": "terminal",
+         "command": "smag-submit"
+        }
+       ]
+      },
+      "mcpDiagnostics": {
+       "requestCount": 3,
+       "initializeCount": 1,
+       "toolsListCount": 0,
+       "toolCallCount": 1,
+       "toolCalls": [
+        {
+         "name": "smag_submit",
+         "ok": true,
+         "isError": false
+        }
+       ]
+      },
+      "smagSubmitObserved": true
+     }
+    },
+    {
+     "kind": "resolved",
+     "value": {
+      "ok": true,
+      "status": "PASS",
+      "usage": null,
+      "cost": "UNKNOWN_COST",
+      "harnessTrajectory": {
+       "observations": 0,
+       "mutations": 0,
+       "postMutationObservations": 0,
+       "events": [
+        {
+         "kind": "terminal",
+         "command": "smag-submit"
+        }
+       ]
+      },
+      "mcpDiagnostics": {
+       "requestCount": 3,
+       "initializeCount": 1,
+       "toolsListCount": 0,
+       "toolCallCount": 1,
+       "toolCalls": [
+        {
+         "name": "smag_submit",
+         "ok": true,
+         "isError": false
+        }
+       ]
+      },
+      "smagSubmitObserved": true
+     }
+    }
+   ],
+   "bridge": {
+    "executeCalls": 2,
+    "cancelReasons": [],
+    "disposeCalls": 0,
+    "signalAbortedAtStart": false,
+    "hasHarness": true,
+    "task": "two",
+    "maxStatuses": null,
+    "mcpKeys": [
+     "smag"
+    ]
+   }
+  },
+  {
+   "id": "agent-server-identity",
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "identity": {
+      "id": "openhands",
+      "name": "OpenHands V1",
+      "version": "1.49.2",
+      "provider": null,
+      "model": "openai/gpt-x"
+     },
+     "contractVersion": "1.0"
+    }
+   }
+  },
+  {
+   "id": "agent-server-remote-refused",
+   "outcome": {
+    "kind": "rejected",
+    "message": "OpenHands B1 loopback MCP mode requires a host-local Agent Server; remote/container Agent Server needs a separately qualified reachable MCP transport"
+   }
+  },
+  {
+   "id": "agent-server-missing-url",
+   "outcome": {
+    "kind": "rejected",
+    "message": "OpenHands Agent Server runtime requires agentServerUrl"
+   }
+  },
+  {
+   "id": "agent-server-invalid-url",
+   "outcome": {
+    "kind": "rejected",
+    "message": "OpenHands agentServerUrl must be a valid URL"
+   }
+  }
+ ]
+}
