@@ -1,0 +1,17 @@
+[
+ {"id":"off-mode","input":{"acceptanceAdequacy":{"mode":"off"}},"files":{"a.mjs":"x===y\n"}},
+ {"id":"no-config","input":{},"files":{"a.mjs":"x===y\n"}},
+ {"id":"no-provider-required","input":{"acceptanceAdequacy":{"mode":"required"},"acceptance":{"target":{"command":"true"}}},"provider":"none","files":{"a.mjs":"x===y\n"}},
+ {"id":"no-provider-optional","input":{"acceptanceAdequacy":{"mode":"optional"},"acceptance":{"target":{"command":"true"}}},"provider":"none","files":{"a.mjs":"x===y\n"}},
+ {"id":"zero-mutations","input":{"acceptanceAdequacy":{"mode":"required"},"acceptance":{"target":{"command":"true"}}},"files":{"a.txt":"nothing\n"}},
+ {"id":"survivor-passing-command","input":{"acceptanceAdequacy":{"mode":"required"},"acceptance":{"target":{"command":"true"}}},"files":{"a.mjs":"x===y\n"}},
+ {"id":"killed-failing-command","input":{"acceptanceAdequacy":{"mode":"required"},"acceptance":{"target":{"command":"false"}}},"files":{"a.mjs":"x===y\n"}},
+ {"id":"missing-command-source-fail-open","input":{"acceptanceAdequacy":{"mode":"required"},"acceptance":{"target":{"command":"/no/such/command"}}},"files":{"a.mjs":"x===y\n"}},
+ {"id":"no-target-source-fail-open","input":{"acceptanceAdequacy":{"mode":"required"}},"files":{"a.mjs":"x===y\n"}},
+ {"id":"cap-across-directories","input":{"acceptanceAdequacy":{"mode":"required"},"acceptance":{"target":{"command":"false"}}},"files":{"d1/a.mjs":"x===y\nz===w\nq===r\n","d2/b.mjs":"p===q\nr===s\n","d3/c.mjs":"t===u\n"}},
+ {"id":"max-mutations-one","input":{"acceptanceAdequacy":{"mode":"required","maxMutations":1},"acceptance":{"target":{"command":"true"}}},"files":{"a.mjs":"x===y\nz===w\n"}},
+ {"id":"comment-and-substring-matches","input":{"acceptanceAdequacy":{"mode":"required"},"acceptance":{"target":{"command":"false"}}},"files":{"a.mjs":"// a===b in a comment\nconst trueValue = 1\n"}},
+ {"id":"ignores-git-and-node-modules","input":{"acceptanceAdequacy":{"mode":"required"},"acceptance":{"target":{"command":"false"}}},"files":{".git/x.mjs":"a===b\n","node_modules/p/y.mjs":"a===b\n","src/z.mjs":"c===d\n"}},
+ {"id":"broken-symlink-source-throws","input":{"acceptanceAdequacy":{"mode":"required"},"acceptance":{"target":{"command":"false"}}},"files":{"a.mjs":"x===y\n","dangling":{"symlink":"/no/such/target"}}},
+ {"id":"nested-dirs-readdir-order","input":{"acceptanceAdequacy":{"mode":"required"},"acceptance":{"target":{"command":"false"}}},"files":{"b/a.mjs":"x===y\n","a/b.mjs":"x===y\n","c.mjs":"x===y\n"}}
+]
