@@ -41,6 +41,8 @@ the supervised push (`supervised-push.mjs`).
 Ported since this record (ADR-0035): the mini-SWE and SWE-agent runtime adapter composition (fixture-tested with scripted
 bridges; real runs UNKNOWN_EXTERNAL). The SWE-agent adapter is bound to `SweAgentHost` and tested end to end with the
 stand-in entry point (ADR-0036).
+The SWE-agent runtime specification (versions, managed paths, Python selection, minimum version) is ported with parity
+evidence (ADR-0037). Its defaults are not yet wired into `SweAgentHost` (GAP).
 
 Not ported (**GAP**): the GitHub mission intake (`github-mission-intake.mjs`; network-dependent, its live behaviour is
 UNKNOWN_EXTERNAL), benchmarks, smag-core and GitHub modules, the Windows taskkill kill tree, worktree

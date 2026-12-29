@@ -29,7 +29,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-SWE_AGENT_PINNED_VERSION = "1.1.0"
+from .swe_agent_runtime_spec import SWE_AGENT_PINNED_VERSION  # single definition (ADR-0037)
 DEFAULT_SOURCE_ROOT = Path(os.environ.get("SMAG_SWE_AGENT_SOURCE_ROOT", "."))
 FIXTURE_TRAJECTORY_DIR = (
     "tests/test_data/trajectories/"
