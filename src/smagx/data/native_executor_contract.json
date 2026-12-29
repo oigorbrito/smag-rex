@@ -1,0 +1,155 @@
+{
+  "VERSION": "0.1.0",
+  "DEFAULT_API_URL": "https://api.openai.com/v1/responses",
+  "DEFAULT_MODEL": "gpt-5.6",
+  "MAX_OUTPUT_CHARS": 20000,
+  "TOOLS": [
+    {
+      "type": "function",
+      "strict": false,
+      "name": "list_files",
+      "description": "List files under a workspace-relative directory. Use this to understand repository structure before editing.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Workspace-relative directory, defaults to ."
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "strict": false,
+      "name": "search",
+      "description": "Search text in workspace-relative files without leaving the staging workspace.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "description": "Workspace-relative directory, defaults to ."
+          }
+        },
+        "required": [
+          "pattern"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "strict": false,
+      "name": "read_file",
+      "description": "Read a UTF-8 text file from the workspace with optional 1-based line bounds.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "strict": false,
+      "name": "write_file",
+      "description": "Write complete UTF-8 content to a workspace-relative file, creating parent directories when required.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "strict": false,
+      "name": "replace_text",
+      "description": "Replace one exact text occurrence in a workspace-relative UTF-8 file. Fails if the old text is absent or ambiguous.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "old_text": {
+            "type": "string"
+          },
+          "new_text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "old_text",
+          "new_text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "strict": false,
+      "name": "run_command",
+      "description": "Run a command directly in the workspace without a shell. Use for tests, formatters, linters, git inspection, and other repository-local commands.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "timeout_ms": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 120000
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "INSTRUCTIONS": "You are the SMAG native coding executor.\nWork only on the requested coding task inside the current staging workspace.\nInspect before editing. Prefer minimal, reviewable changes.\nUse workspace-relative filesystem paths.\nRun focused validation when practical.\nDo not claim governance approval, promotion, or acceptance; the SMAG supervisor owns those decisions.\nDo not ask for interactive input. If blocked, explain the blocker in the final message.\nWhen the task is complete, stop calling tools and provide a concise completion summary."
+}
