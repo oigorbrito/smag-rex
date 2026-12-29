@@ -1,0 +1,685 @@
+{
+ "generator": "process.mjs resolveWindowsRuntimeInvocation, validateShellInvocation (fileExists stubbed)",
+ "rows": [
+  {
+   "id": "passthrough-with-extension",
+   "input": {
+    "command": "tool.exe",
+    "args": [
+     "a"
+    ],
+    "env": {
+     "Path": "C:\\tools;D:\\bin"
+    },
+    "files": [
+     "C:\\tools\\tool.exe.ps1"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "tool.exe",
+     "args": [
+      "a"
+     ],
+     "useShell": false
+    }
+   }
+  },
+  {
+   "id": "passthrough-with-path-separator-slash",
+   "input": {
+    "command": "sub/tool",
+    "args": [
+     "a"
+    ],
+    "env": {
+     "Path": "C:\\tools;D:\\bin"
+    },
+    "files": [
+     "C:\\tools\\sub\\tool.ps1"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "sub/tool",
+     "args": [
+      "a"
+     ],
+     "useShell": false
+    }
+   }
+  },
+  {
+   "id": "passthrough-with-path-separator-backslash",
+   "input": {
+    "command": "C:\\x\\tool",
+    "args": [
+     "a"
+    ],
+    "env": {
+     "Path": "C:\\tools;D:\\bin"
+    },
+    "files": []
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "C:\\x\\tool",
+     "args": [
+      "a"
+     ],
+     "useShell": false
+    }
+   }
+  },
+  {
+   "id": "passthrough-empty-command",
+   "input": {
+    "command": "",
+    "args": [
+     "a"
+    ],
+    "env": {
+     "Path": "C:\\tools;D:\\bin"
+    },
+    "files": []
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "",
+     "args": [
+      "a"
+     ],
+     "useShell": false
+    }
+   }
+  },
+  {
+   "id": "no-match-on-path",
+   "input": {
+    "command": "codex",
+    "args": [
+     "exec"
+    ],
+    "env": {
+     "Path": "C:\\tools;D:\\bin"
+    },
+    "files": [
+     "C:\\elsewhere\\codex.ps1"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "useShell": false
+    }
+   }
+  },
+  {
+   "id": "ps1-resolves-to-powershell",
+   "input": {
+    "command": "codex",
+    "args": [
+     "exec",
+     "task one"
+    ],
+    "env": {
+     "Path": "C:\\tools;D:\\bin"
+    },
+    "files": [
+     "C:\\tools\\codex.ps1"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+     "args": [
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\tools\\codex.ps1",
+      "exec",
+      "task one"
+     ],
+     "useShell": false
+    }
+   }
+  },
+  {
+   "id": "ps1-custom-systemroot",
+   "input": {
+    "command": "codex",
+    "args": [
+     "exec"
+    ],
+    "env": {
+     "Path": "C:\\tools",
+     "SystemRoot": "D:\\WinRoot"
+    },
+    "files": [
+     "C:\\tools\\codex.ps1"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "D:\\WinRoot\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+     "args": [
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\tools\\codex.ps1",
+      "exec"
+     ],
+     "useShell": false
+    }
+   }
+  },
+  {
+   "id": "ps1-uppercase-systemroot",
+   "input": {
+    "command": "codex",
+    "args": [
+     "exec"
+    ],
+    "env": {
+     "Path": "C:\\tools",
+     "SYSTEMROOT": "E:\\WinRoot"
+    },
+    "files": [
+     "C:\\tools\\codex.ps1"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "E:\\WinRoot\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+     "args": [
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\tools\\codex.ps1",
+      "exec"
+     ],
+     "useShell": false
+    }
+   }
+  },
+  {
+   "id": "cmd-shim-resolves-shell",
+   "input": {
+    "command": "opencode",
+    "args": [
+     "run",
+     "t"
+    ],
+    "env": {
+     "Path": "C:\\tools;D:\\bin"
+    },
+    "files": [
+     "D:\\bin\\opencode.cmd"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "D:\\bin\\opencode.cmd",
+     "args": [
+      "run",
+      "t"
+     ],
+     "useShell": true
+    }
+   }
+  },
+  {
+   "id": "bat-shim-uppercase-BAT",
+   "input": {
+    "command": "agy",
+    "args": [
+     "x"
+    ],
+    "env": {
+     "Path": "C:\\tools;D:\\bin"
+    },
+    "files": [
+     "D:\\bin\\agy.BAT"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "D:\\bin\\agy.BAT",
+     "args": [
+      "x"
+     ],
+     "useShell": true
+    }
+   }
+  },
+  {
+   "id": "CMD-shim-before-bat",
+   "input": {
+    "command": "agy",
+    "args": [
+     "x"
+    ],
+    "env": {
+     "Path": "C:\\tools;D:\\bin"
+    },
+    "files": [
+     "D:\\bin\\agy.CMD",
+     "D:\\bin\\agy.bat"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "D:\\bin\\agy.CMD",
+     "args": [
+      "x"
+     ],
+     "useShell": true
+    }
+   }
+  },
+  {
+   "id": "ps1-beats-cmd-same-entry",
+   "input": {
+    "command": "codex",
+    "args": [
+     "exec"
+    ],
+    "env": {
+     "Path": "C:\\tools;D:\\bin"
+    },
+    "files": [
+     "C:\\tools\\codex.ps1",
+     "C:\\tools\\codex.cmd"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+     "args": [
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\tools\\codex.ps1",
+      "exec"
+     ],
+     "useShell": false
+    }
+   }
+  },
+  {
+   "id": "earlier-entry-wins",
+   "input": {
+    "command": "codex",
+    "args": [
+     "exec"
+    ],
+    "env": {
+     "Path": "C:\\tools;D:\\bin"
+    },
+    "files": [
+     "D:\\bin\\codex.cmd",
+     "C:\\tools\\codex.ps1"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+     "args": [
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\tools\\codex.ps1",
+      "exec"
+     ],
+     "useShell": false
+    }
+   }
+  },
+  {
+   "id": "Path-preferred-over-PATH",
+   "input": {
+    "command": "codex",
+    "args": [
+     "exec"
+    ],
+    "env": {
+     "Path": "C:\\tools",
+     "PATH": "D:\\bin"
+    },
+    "files": [
+     "D:\\bin\\codex.cmd",
+     "C:\\tools\\codex.ps1"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+     "args": [
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\tools\\codex.ps1",
+      "exec"
+     ],
+     "useShell": false
+    }
+   }
+  },
+  {
+   "id": "PATH-used-when-Path-absent",
+   "input": {
+    "command": "codex",
+    "args": [
+     "exec"
+    ],
+    "env": {
+     "PATH": "D:\\bin"
+    },
+    "files": [
+     "D:\\bin\\codex.cmd"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "D:\\bin\\codex.cmd",
+     "args": [
+      "exec"
+     ],
+     "useShell": true
+    }
+   }
+  },
+  {
+   "id": "empty-path-entries-skipped",
+   "input": {
+    "command": "codex",
+    "args": [
+     "exec"
+    ],
+    "env": {
+     "Path": ";;C:\\tools;;"
+    },
+    "files": [
+     "C:\\tools\\codex.ps1"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+     "args": [
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\tools\\codex.ps1",
+      "exec"
+     ],
+     "useShell": false
+    }
+   }
+  },
+  {
+   "id": "no-path-variable",
+   "input": {
+    "command": "codex",
+    "args": [
+     "exec"
+    ],
+    "env": {},
+    "files": [
+     "C:\\tools\\codex.ps1"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "codex",
+     "args": [
+      "exec"
+     ],
+     "useShell": false
+    }
+   }
+  },
+  {
+   "id": "ps1-with-empty-args",
+   "input": {
+    "command": "codex",
+    "args": [],
+    "env": {
+     "Path": "C:\\tools;D:\\bin"
+    },
+    "files": [
+     "C:\\tools\\codex.ps1"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+     "args": [
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\tools\\codex.ps1"
+     ],
+     "useShell": false
+    }
+   }
+  },
+  {
+   "id": "non-string-command",
+   "input": {
+    "command": null,
+    "args": [
+     "a"
+    ],
+    "env": {
+     "Path": "C:\\tools;D:\\bin"
+    },
+    "files": []
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": {
+     "command": null,
+     "args": [
+      "a"
+     ],
+     "useShell": false
+    }
+   }
+  },
+  {
+   "id": "shell-safe",
+   "kind": "fn",
+   "input": {
+    "command": "codex",
+    "args": [
+     "exec",
+     "fix the bug"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": null
+   }
+  },
+  {
+   "id": "shell-empty-command",
+   "kind": "fn",
+   "input": {
+    "command": "",
+    "args": []
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "shell command must be a non-empty string"
+   }
+  },
+  {
+   "id": "shell-command-ampersand",
+   "kind": "fn",
+   "input": {
+    "command": "a&b",
+    "args": []
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "shell command contains unsafe metacharacters"
+   }
+  },
+  {
+   "id": "shell-command-newline",
+   "kind": "fn",
+   "input": {
+    "command": "a\nb",
+    "args": []
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "shell command contains unsafe metacharacters"
+   }
+  },
+  {
+   "id": "shell-command-percent",
+   "kind": "fn",
+   "input": {
+    "command": "%PATH%",
+    "args": []
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "shell command contains unsafe metacharacters"
+   }
+  },
+  {
+   "id": "shell-arg-paren",
+   "kind": "fn",
+   "input": {
+    "command": "codex",
+    "args": [
+     "exec",
+     "(x)"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "shell argument contains unsafe metacharacters"
+   }
+  },
+  {
+   "id": "shell-arg-quote",
+   "kind": "fn",
+   "input": {
+    "command": "codex",
+    "args": [
+     "say \"hi\""
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "shell argument contains unsafe metacharacters"
+   }
+  },
+  {
+   "id": "shell-arg-caret",
+   "kind": "fn",
+   "input": {
+    "command": "codex",
+    "args": [
+     "a^b"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "shell argument contains unsafe metacharacters"
+   }
+  },
+  {
+   "id": "shell-arg-non-string",
+   "kind": "fn",
+   "input": {
+    "command": "codex",
+    "args": [
+     "a",
+     3
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "shell arguments must be strings"
+   }
+  },
+  {
+   "id": "shell-arg-bang",
+   "kind": "fn",
+   "input": {
+    "command": "codex",
+    "args": [
+     "hello!"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "shell argument contains unsafe metacharacters"
+   }
+  },
+  {
+   "id": "shell-arg-redirect",
+   "kind": "fn",
+   "input": {
+    "command": "codex",
+    "args": [
+     "a>b"
+    ]
+   },
+   "outcome": {
+    "kind": "resolved",
+    "value": "shell argument contains unsafe metacharacters"
+   }
+  }
+ ]
+}
