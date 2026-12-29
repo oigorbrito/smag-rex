@@ -1,0 +1,139 @@
+[
+  {
+    "name": "smag_list",
+    "description": "Observe the active SMAG staging workspace by listing files. A successful observation is required before any mutation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Relative path inside staging.",
+          "default": "."
+        },
+        "depth": {
+          "type": "integer",
+          "description": "Maximum recursion depth.",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 8
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "smag_read",
+    "description": "Observe UTF-8 content in the active SMAG staging workspace. Use observation before mutation and again after mutation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Relative file path."
+        },
+        "start_line": {
+          "type": "integer",
+          "description": "Optional 1-based start line.",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "description": "Optional 1-based end line.",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "smag_search",
+    "description": "Observe the active SMAG staging workspace by searching text. A successful observation can satisfy the pre-mutation guard.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "description": "Regular expression pattern."
+        },
+        "path": {
+          "type": "string",
+          "description": "Relative path inside staging.",
+          "default": "."
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "smag_write",
+    "description": "Mutate a staged file. REQUIRES a successful smag_list/smag_read/smag_search first; after writing, re-observe before smag_submit.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Relative file path."
+        },
+        "content": {
+          "type": "string",
+          "description": "Complete UTF-8 file content."
+        }
+      },
+      "required": [
+        "path",
+        "content"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "smag_replace",
+    "description": "Mutate one staged text occurrence. REQUIRES a successful observation first; after replacement, re-observe before smag_submit.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Relative file path."
+        },
+        "old_text": {
+          "type": "string",
+          "description": "Exact text expected to occur once."
+        },
+        "new_text": {
+          "type": "string",
+          "description": "Replacement text."
+        }
+      },
+      "required": [
+        "path",
+        "old_text",
+        "new_text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "smag_submit",
+    "description": "Required executor terminal step after successful mutation and post-mutation observation. Call this before FinishTool. SMAG still owns acceptance and promotion.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string",
+          "description": "Optional completion summary.",
+          "default": ""
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+]

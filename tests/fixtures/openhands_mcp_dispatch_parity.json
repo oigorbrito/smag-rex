@@ -1,0 +1,967 @@
+{
+ "generator": "openhands-mcp-contract.mjs + executor-harness.mjs",
+ "scenarios": [
+  {
+   "id": "observe-then-read",
+   "input": {
+    "boundary": "full",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_list",
+      {
+       "path": "src",
+       "depth": 2
+      }
+     ],
+     [
+      "smag_read",
+      {
+       "path": "a.txt",
+       "start_line": 1,
+       "end_line": 3
+      }
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "files": [
+        "src",
+        2
+       ]
+      }
+     },
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "path": "a.txt",
+       "start": 1,
+       "end": 3
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "listFiles",
+     "src",
+     2
+    ],
+    [
+     "readFile",
+     "a.txt",
+     1,
+     3
+    ]
+   ],
+   "snapshot": {
+    "observations": 2,
+    "mutations": 0,
+    "postMutationObservations": 0,
+    "events": [
+     {
+      "kind": "observation",
+      "command": "smag-list"
+     },
+     {
+      "kind": "observation",
+      "command": "smag-read"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mutation-before-observation-rejected",
+   "input": {
+    "boundary": "full",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_write",
+      {
+       "path": "a.txt",
+       "content": "x"
+      }
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "rejected",
+      "message": "harness guard: repository observation is required before mutation"
+     }
+    ]
+   },
+   "calls": [],
+   "snapshot": {
+    "observations": 0,
+    "mutations": 0,
+    "postMutationObservations": 0,
+    "events": []
+   }
+  },
+  {
+   "id": "submit-after-mutation-needs-post-observation",
+   "input": {
+    "boundary": "full",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_list",
+      {}
+     ],
+     [
+      "smag_write",
+      {
+       "path": "a.txt",
+       "content": "x"
+      }
+     ],
+     [
+      "smag_submit",
+      {
+       "summary": "done"
+      }
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "files": [
+        ".",
+        3
+       ]
+      }
+     },
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "bytes": 1
+      }
+     },
+     {
+      "kind": "rejected",
+      "message": "harness guard: post-mutation observation is required before submit"
+     }
+    ]
+   },
+   "calls": [
+    [
+     "listFiles",
+     ".",
+     3
+    ],
+    [
+     "writeFile",
+     "a.txt",
+     "x"
+    ]
+   ],
+   "snapshot": {
+    "observations": 1,
+    "mutations": 1,
+    "postMutationObservations": 0,
+    "events": [
+     {
+      "kind": "observation",
+      "command": "smag-list"
+     },
+     {
+      "kind": "mutation",
+      "command": "smag-write-b64"
+     }
+    ]
+   }
+  },
+  {
+   "id": "observe-write-observe-submit",
+   "input": {
+    "boundary": "full",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_list",
+      {}
+     ],
+     [
+      "smag_write",
+      {
+       "path": "a.txt",
+       "content": "x"
+      }
+     ],
+     [
+      "smag_search",
+      {
+       "pattern": "x"
+      }
+     ],
+     [
+      "smag_submit",
+      {}
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "files": [
+        ".",
+        3
+       ]
+      }
+     },
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "bytes": 1
+      }
+     },
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "matches": []
+      }
+     },
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "terminal": true,
+       "summary": ""
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "listFiles",
+     ".",
+     3
+    ],
+    [
+     "writeFile",
+     "a.txt",
+     "x"
+    ],
+    [
+     "search",
+     "x",
+     "."
+    ]
+   ],
+   "snapshot": {
+    "observations": 2,
+    "mutations": 1,
+    "postMutationObservations": 1,
+    "events": [
+     {
+      "kind": "observation",
+      "command": "smag-list"
+     },
+     {
+      "kind": "mutation",
+      "command": "smag-write-b64"
+     },
+     {
+      "kind": "observation",
+      "command": "smag-search"
+     },
+     {
+      "kind": "terminal",
+      "command": "smag-submit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mutation-limit",
+   "input": {
+    "boundary": "full",
+    "maxMutations": 2,
+    "steps": [
+     [
+      "smag_list",
+      {}
+     ],
+     [
+      "smag_write",
+      {
+       "path": "a.txt",
+       "content": "1"
+      }
+     ],
+     [
+      "smag_replace",
+      {
+       "path": "a.txt",
+       "old_text": "1",
+       "new_text": "2"
+      }
+     ],
+     [
+      "smag_write",
+      {
+       "path": "a.txt",
+       "content": "3"
+      }
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "files": [
+        ".",
+        3
+       ]
+      }
+     },
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "bytes": 1
+      }
+     },
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true
+      }
+     },
+     {
+      "kind": "rejected",
+      "message": "harness guard: mutation limit exceeded"
+     }
+    ]
+   },
+   "calls": [
+    [
+     "listFiles",
+     ".",
+     3
+    ],
+    [
+     "writeFile",
+     "a.txt",
+     "1"
+    ],
+    [
+     "replaceText",
+     "a.txt",
+     "1",
+     "2"
+    ]
+   ],
+   "snapshot": {
+    "observations": 1,
+    "mutations": 2,
+    "postMutationObservations": 0,
+    "events": [
+     {
+      "kind": "observation",
+      "command": "smag-list"
+     },
+     {
+      "kind": "mutation",
+      "command": "smag-write-b64"
+     },
+     {
+      "kind": "mutation",
+      "command": "smag-replace-b64"
+     }
+    ]
+   }
+  },
+  {
+   "id": "failed-mutation-is-not-counted",
+   "input": {
+    "boundary": "full",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_list",
+      {}
+     ],
+     [
+      "smag_write",
+      {
+       "path": "locked.txt",
+       "content": "x"
+      }
+     ],
+     [
+      "smag_submit",
+      {}
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "files": [
+        ".",
+        3
+       ]
+      }
+     },
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": false,
+       "error": "locked"
+      }
+     },
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "terminal": true,
+       "summary": ""
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "listFiles",
+     ".",
+     3
+    ],
+    [
+     "writeFile",
+     "locked.txt",
+     "x"
+    ]
+   ],
+   "snapshot": {
+    "observations": 1,
+    "mutations": 0,
+    "postMutationObservations": 0,
+    "events": [
+     {
+      "kind": "observation",
+      "command": "smag-list"
+     },
+     {
+      "kind": "mutation",
+      "command": "smag-write-b64"
+     },
+     {
+      "kind": "terminal",
+      "command": "smag-submit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "unknown-tool",
+   "input": {
+    "boundary": "full",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_delete",
+      {
+       "path": "a"
+      }
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "rejected",
+      "message": "unknown SMAG MCP tool: smag_delete"
+     }
+    ]
+   },
+   "calls": [],
+   "snapshot": {
+    "observations": 0,
+    "mutations": 0,
+    "postMutationObservations": 0,
+    "events": []
+   }
+  },
+  {
+   "id": "caller-cannot-choose-workspace",
+   "input": {
+    "boundary": "full",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_list",
+      {
+       "cwd": "/etc"
+      }
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "rejected",
+      "message": "SMAG MCP caller cannot choose workspace authority"
+     }
+    ]
+   },
+   "calls": [],
+   "snapshot": {
+    "observations": 0,
+    "mutations": 0,
+    "postMutationObservations": 0,
+    "events": []
+   }
+  },
+  {
+   "id": "unknown-argument",
+   "input": {
+    "boundary": "full",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_list",
+      {
+       "foo": 1
+      }
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "rejected",
+      "message": "unknown argument for smag_list: foo"
+     }
+    ]
+   },
+   "calls": [],
+   "snapshot": {
+    "observations": 0,
+    "mutations": 0,
+    "postMutationObservations": 0,
+    "events": []
+   }
+  },
+  {
+   "id": "depth-above-maximum",
+   "input": {
+    "boundary": "full",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_list",
+      {
+       "depth": 9
+      }
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "rejected",
+      "message": "SMAG MCP depth must be <= 8"
+     }
+    ]
+   },
+   "calls": [],
+   "snapshot": {
+    "observations": 0,
+    "mutations": 0,
+    "postMutationObservations": 0,
+    "events": []
+   }
+  },
+  {
+   "id": "depth-fractional",
+   "input": {
+    "boundary": "full",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_list",
+      {
+       "depth": 1.5
+      }
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "rejected",
+      "message": "SMAG MCP depth must be an integer"
+     }
+    ]
+   },
+   "calls": [],
+   "snapshot": {
+    "observations": 0,
+    "mutations": 0,
+    "postMutationObservations": 0,
+    "events": []
+   }
+  },
+  {
+   "id": "depth-integral-float-accepted",
+   "input": {
+    "boundary": "full",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_list",
+      {
+       "depth": 2
+      }
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "files": [
+        ".",
+        2
+       ]
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "listFiles",
+     ".",
+     2
+    ]
+   ],
+   "snapshot": {
+    "observations": 1,
+    "mutations": 0,
+    "postMutationObservations": 0,
+    "events": [
+     {
+      "kind": "observation",
+      "command": "smag-list"
+     }
+    ]
+   }
+  },
+  {
+   "id": "read-end-before-start",
+   "input": {
+    "boundary": "full",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_read",
+      {
+       "path": "a",
+       "start_line": 5,
+       "end_line": 2
+      }
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "rejected",
+      "message": "SMAG MCP end_line must be greater than or equal to start_line"
+     }
+    ]
+   },
+   "calls": [],
+   "snapshot": {
+    "observations": 0,
+    "mutations": 0,
+    "postMutationObservations": 0,
+    "events": []
+   }
+  },
+  {
+   "id": "write-empty-path-rejected",
+   "input": {
+    "boundary": "full",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_list",
+      {}
+     ],
+     [
+      "smag_write",
+      {
+       "path": "",
+       "content": "x"
+      }
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "files": [
+        ".",
+        3
+       ]
+      }
+     },
+     {
+      "kind": "rejected",
+      "message": "SMAG MCP path must be a non-empty string"
+     }
+    ]
+   },
+   "calls": [
+    [
+     "listFiles",
+     ".",
+     3
+    ]
+   ],
+   "snapshot": {
+    "observations": 1,
+    "mutations": 0,
+    "postMutationObservations": 0,
+    "events": [
+     {
+      "kind": "observation",
+      "command": "smag-list"
+     }
+    ]
+   }
+  },
+  {
+   "id": "write-empty-content-allowed",
+   "input": {
+    "boundary": "full",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_list",
+      {}
+     ],
+     [
+      "smag_write",
+      {
+       "path": "a",
+       "content": ""
+      }
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "files": [
+        ".",
+        3
+       ]
+      }
+     },
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "bytes": 0
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "listFiles",
+     ".",
+     3
+    ],
+    [
+     "writeFile",
+     "a",
+     ""
+    ]
+   ],
+   "snapshot": {
+    "observations": 1,
+    "mutations": 1,
+    "postMutationObservations": 0,
+    "events": [
+     {
+      "kind": "observation",
+      "command": "smag-list"
+     },
+     {
+      "kind": "mutation",
+      "command": "smag-write-b64"
+     }
+    ]
+   }
+  },
+  {
+   "id": "boundary-missing-method",
+   "input": {
+    "boundary": "empty",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_list",
+      {}
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "rejected",
+      "message": "SMAG capability boundary requires listFiles"
+     }
+    ]
+   },
+   "calls": [],
+   "snapshot": {
+    "observations": 0,
+    "mutations": 0,
+    "postMutationObservations": 0,
+    "events": [
+     {
+      "kind": "observation",
+      "command": "smag-list"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dispatcher-requires-boundary",
+   "input": {
+    "boundary": "none",
+    "steps": []
+   },
+   "outcome": {
+    "kind": "constructor-throws",
+    "message": "OpenHands MCP dispatcher requires a SMAG capability boundary"
+   },
+   "calls": [],
+   "snapshot": null
+  },
+  {
+   "id": "plain-boundary-value-wrapped",
+   "input": {
+    "boundary": "plain",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_list",
+      {}
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "resolved",
+      "value": {
+       "ok": true,
+       "value": "plain-listing"
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "listFiles"
+    ]
+   ],
+   "snapshot": {
+    "observations": 1,
+    "mutations": 0,
+    "postMutationObservations": 0,
+    "events": [
+     {
+      "kind": "observation",
+      "command": "smag-list"
+     }
+    ]
+   }
+  },
+  {
+   "id": "null-arguments-rejected",
+   "input": {
+    "boundary": "full",
+    "maxMutations": null,
+    "steps": [
+     [
+      "smag_list",
+      null
+     ]
+    ]
+   },
+   "outcome": {
+    "kind": "steps",
+    "steps": [
+     {
+      "kind": "rejected",
+      "message": "SMAG MCP arguments must be an object"
+     }
+    ]
+   },
+   "calls": [],
+   "snapshot": {
+    "observations": 0,
+    "mutations": 0,
+    "postMutationObservations": 0,
+    "events": []
+   }
+  }
+ ]
+}
