@@ -54,11 +54,11 @@ supervise loop itself is still not ported (see ARCHITECTURE.md).
 
 Source-faithful mutations on scratch copies:
 
-- Harness port (13 detected, 1 equivalent): reversed case tertiary, `build` not skipped, symbol cap 17, line start
+- Harness port (11 detected, 1 equivalent): reversed case tertiary, `build` not skipped, symbol cap 17, line start
   only at text start, non-array policy list not empty, positive-integer check disabled, guard `ok` truthy,
-  post-mutation reset removed, mutation-limit off by one, `maxFileBytes` ignored, relevance base score removed,
-  and the second reset scenario. The first run of the collect-truncation mutation survived and is **equivalent**
-  (the loop checks `scanTruncated` on every entry), so it is not a test gap.
+  post-mutation reset removed, mutation-limit off by one, `maxFileBytes` ignored, relevance base score removed.
+  The collect-truncation mutation survived and is **equivalent** (the loop checks `scanTruncated` on every entry),
+  so it is not a test gap.
 - Evidence/manifest port (5 detected, 1 equivalent): null stage treated as default, numeric-string duration
   accepted, `NOT_EXECUTED` mapping removed, `BLOCKED_DEPENDENCY`→`CODE_CONFIRMED` removed, manifest harness identity
   ignores the map. `claimId` optional (not `member`) survived and is **equivalent** for every null result, because the
