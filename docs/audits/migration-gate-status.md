@@ -43,6 +43,7 @@ bridges; real runs UNKNOWN_EXTERNAL). The SWE-agent adapter is bound to `SweAgen
 stand-in entry point (ADR-0036).
 The SWE-agent runtime specification (versions, managed paths, Python selection, minimum version) is ported with parity
 evidence (ADR-0037). Its defaults are not yet wired into `SweAgentHost` (GAP).
+The mini-SWE runtime specification is ported the same way (ADR-0038). Its defaults are not wired into `MiniSweHost` (GAP).
 
 Not ported (**GAP**): the GitHub mission intake (`github-mission-intake.mjs`; network-dependent, its live behaviour is
 UNKNOWN_EXTERNAL), benchmarks, smag-core and GitHub modules, the Windows taskkill kill tree, worktree
