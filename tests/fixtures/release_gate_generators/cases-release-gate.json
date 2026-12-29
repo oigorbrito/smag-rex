@@ -1,0 +1,496 @@
+[
+  {
+    "name": "all-dimensions-pass",
+    "controls": [
+      {
+        "id": "doc",
+        "dimension": "DOCUMENTATION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "insp",
+        "dimension": "CODE_INSPECTION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "static",
+        "dimension": "STATIC_CHECKS",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "unit",
+        "dimension": "UNIT",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "integ",
+        "dimension": "INTEGRATION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "e2e",
+        "dimension": "REPRESENTATIVE_E2E",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "sec",
+        "dimension": "SECURITY",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "evid",
+        "dimension": "EVIDENCE_REVIEW",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "repro",
+        "dimension": "REPRODUCIBILITY",
+        "status": "PASS",
+        "executed": true
+      }
+    ]
+  },
+  {
+    "name": "empty-controls",
+    "controls": []
+  },
+  {
+    "name": "external-block-is-release-blocking",
+    "controls": [
+      {
+        "id": "e2e",
+        "dimension": "REPRESENTATIVE_E2E",
+        "status": "BLOCKED_EXTERNAL",
+        "reason": "no Codex binary"
+      },
+      {
+        "id": "fill-documentation",
+        "dimension": "DOCUMENTATION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-code_inspection",
+        "dimension": "CODE_INSPECTION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-static_checks",
+        "dimension": "STATIC_CHECKS",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-unit",
+        "dimension": "UNIT",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-integration",
+        "dimension": "INTEGRATION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-security",
+        "dimension": "SECURITY",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-evidence_review",
+        "dimension": "EVIDENCE_REVIEW",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-reproducibility",
+        "dimension": "REPRODUCIBILITY",
+        "status": "PASS",
+        "executed": true
+      }
+    ]
+  },
+  {
+    "name": "pass-without-execution-is-config-failure",
+    "controls": [
+      {
+        "id": "unit",
+        "dimension": "UNIT",
+        "status": "PASS",
+        "executed": false
+      },
+      {
+        "id": "fill-documentation",
+        "dimension": "DOCUMENTATION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-code_inspection",
+        "dimension": "CODE_INSPECTION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-static_checks",
+        "dimension": "STATIC_CHECKS",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-integration",
+        "dimension": "INTEGRATION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-representative_e2e",
+        "dimension": "REPRESENTATIVE_E2E",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-security",
+        "dimension": "SECURITY",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-evidence_review",
+        "dimension": "EVIDENCE_REVIEW",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-reproducibility",
+        "dimension": "REPRODUCIBILITY",
+        "status": "PASS",
+        "executed": true
+      }
+    ]
+  },
+  {
+    "name": "duplicate-ids",
+    "controls": [
+      {
+        "id": "a",
+        "dimension": "UNIT",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "a",
+        "dimension": "INTEGRATION",
+        "status": "FAILED"
+      }
+    ]
+  },
+  {
+    "name": "unknown-status",
+    "controls": [
+      {
+        "id": "a",
+        "dimension": "UNIT",
+        "status": "MAYBE"
+      }
+    ]
+  },
+  {
+    "name": "unknown-dimension",
+    "controls": [
+      {
+        "id": "a",
+        "dimension": "FOO",
+        "status": "PASS",
+        "executed": true
+      }
+    ]
+  },
+  {
+    "name": "missing-dimensions",
+    "controls": [
+      {
+        "id": "unit",
+        "dimension": "UNIT",
+        "status": "PASS",
+        "executed": true
+      }
+    ]
+  },
+  {
+    "name": "failed-blocking",
+    "controls": [
+      {
+        "id": "unit",
+        "dimension": "UNIT",
+        "status": "FAILED",
+        "executed": true,
+        "reason": "2 tests failed"
+      },
+      {
+        "id": "fill-documentation",
+        "dimension": "DOCUMENTATION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-code_inspection",
+        "dimension": "CODE_INSPECTION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-static_checks",
+        "dimension": "STATIC_CHECKS",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-integration",
+        "dimension": "INTEGRATION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-representative_e2e",
+        "dimension": "REPRESENTATIVE_E2E",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-security",
+        "dimension": "SECURITY",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-evidence_review",
+        "dimension": "EVIDENCE_REVIEW",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-reproducibility",
+        "dimension": "REPRODUCIBILITY",
+        "status": "PASS",
+        "executed": true
+      }
+    ]
+  },
+  {
+    "name": "failed-non-blocking-does-not-block",
+    "controls": [
+      {
+        "id": "unit",
+        "dimension": "UNIT",
+        "status": "FAILED",
+        "blocking": false
+      },
+      {
+        "id": "fill-documentation",
+        "dimension": "DOCUMENTATION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-code_inspection",
+        "dimension": "CODE_INSPECTION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-static_checks",
+        "dimension": "STATIC_CHECKS",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-integration",
+        "dimension": "INTEGRATION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-representative_e2e",
+        "dimension": "REPRESENTATIVE_E2E",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-security",
+        "dimension": "SECURITY",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-evidence_review",
+        "dimension": "EVIDENCE_REVIEW",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-reproducibility",
+        "dimension": "REPRODUCIBILITY",
+        "status": "PASS",
+        "executed": true
+      }
+    ]
+  },
+  {
+    "name": "not-applicable-noncritical-ok",
+    "controls": [
+      {
+        "id": "doc",
+        "dimension": "DOCUMENTATION",
+        "status": "NOT_APPLICABLE",
+        "critical": false
+      },
+      {
+        "id": "fill-code_inspection",
+        "dimension": "CODE_INSPECTION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-static_checks",
+        "dimension": "STATIC_CHECKS",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-unit",
+        "dimension": "UNIT",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-integration",
+        "dimension": "INTEGRATION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-representative_e2e",
+        "dimension": "REPRESENTATIVE_E2E",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-security",
+        "dimension": "SECURITY",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-evidence_review",
+        "dimension": "EVIDENCE_REVIEW",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-reproducibility",
+        "dimension": "REPRODUCIBILITY",
+        "status": "PASS",
+        "executed": true
+      }
+    ]
+  },
+  {
+    "name": "controls-not-array",
+    "controls": "not-an-array"
+  },
+  {
+    "name": "control-empty-id",
+    "controls": [
+      {
+        "id": "  ",
+        "dimension": "UNIT",
+        "status": "PASS",
+        "executed": true
+      }
+    ]
+  },
+  {
+    "name": "control-critical-not-boolean",
+    "controls": [
+      {
+        "id": "a",
+        "dimension": "UNIT",
+        "status": "PASS",
+        "executed": true,
+        "critical": "yes"
+      }
+    ]
+  },
+  {
+    "name": "blocked-dependency-noncritical",
+    "controls": [
+      {
+        "id": "e2e",
+        "dimension": "REPRESENTATIVE_E2E",
+        "status": "BLOCKED_DEPENDENCY",
+        "critical": false,
+        "reason": "no network"
+      },
+      {
+        "id": "fill-documentation",
+        "dimension": "DOCUMENTATION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-code_inspection",
+        "dimension": "CODE_INSPECTION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-static_checks",
+        "dimension": "STATIC_CHECKS",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-unit",
+        "dimension": "UNIT",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-integration",
+        "dimension": "INTEGRATION",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-security",
+        "dimension": "SECURITY",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-evidence_review",
+        "dimension": "EVIDENCE_REVIEW",
+        "status": "PASS",
+        "executed": true
+      },
+      {
+        "id": "fill-reproducibility",
+        "dimension": "REPRODUCIBILITY",
+        "status": "PASS",
+        "executed": true
+      }
+    ]
+  }
+]

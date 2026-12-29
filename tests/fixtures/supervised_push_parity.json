@@ -1,0 +1,564 @@
+[
+  {
+    "kind": "push",
+    "name": "push-ok",
+    "input": {
+      "name": "push-ok",
+      "opts": {
+        "governance": {
+          "finalDecision": "PASS"
+        },
+        "authorizedBranch": "feat/x",
+        "remotePath": "/work"
+      },
+      "script": {
+        "rev-parse": {
+          "ok": true,
+          "stdout": "abc123\n"
+        },
+        "push": {
+          "ok": true
+        }
+      }
+    },
+    "value": {
+      "ok": true,
+      "reason": "push succeeded",
+      "pushed": true,
+      "branch": "feat/x",
+      "remote": "origin",
+      "sha": "abc123"
+    }
+  },
+  {
+    "kind": "push",
+    "name": "push-ok-local-branch-and-remote",
+    "input": {
+      "name": "push-ok-local-branch-and-remote",
+      "opts": {
+        "governance": {
+          "finalDecision": "PASS"
+        },
+        "authorizedBranch": "feat/x",
+        "localBranch": "local-x",
+        "remoteName": "upstream",
+        "remotePath": "/work"
+      },
+      "script": {
+        "rev-parse": {
+          "ok": true,
+          "stdout": "def456"
+        },
+        "push": {
+          "ok": true
+        }
+      }
+    },
+    "value": {
+      "ok": true,
+      "reason": "push succeeded",
+      "pushed": true,
+      "branch": "feat/x",
+      "remote": "upstream",
+      "sha": "def456"
+    }
+  },
+  {
+    "kind": "push",
+    "name": "refused-governance-blocked",
+    "input": {
+      "name": "refused-governance-blocked",
+      "opts": {
+        "governance": {
+          "finalDecision": "BLOCKED"
+        },
+        "authorizedBranch": "feat/x"
+      },
+      "script": {}
+    },
+    "value": {
+      "ok": false,
+      "reason": "push refused: governance result is \"BLOCKED\", not PASS",
+      "pushed": false,
+      "branch": null,
+      "remote": null,
+      "sha": null
+    }
+  },
+  {
+    "kind": "push",
+    "name": "refused-governance-missing",
+    "input": {
+      "name": "refused-governance-missing",
+      "opts": {
+        "authorizedBranch": "feat/x"
+      },
+      "script": {}
+    },
+    "value": {
+      "ok": false,
+      "reason": "push refused: governance result is \"missing\", not PASS",
+      "pushed": false,
+      "branch": null,
+      "remote": null,
+      "sha": null
+    }
+  },
+  {
+    "kind": "push",
+    "name": "refused-governance-null-decision",
+    "input": {
+      "name": "refused-governance-null-decision",
+      "opts": {
+        "governance": {
+          "finalDecision": null
+        },
+        "authorizedBranch": "feat/x"
+      },
+      "script": {}
+    },
+    "value": {
+      "ok": false,
+      "reason": "push refused: governance result is \"missing\", not PASS",
+      "pushed": false,
+      "branch": null,
+      "remote": null,
+      "sha": null
+    }
+  },
+  {
+    "kind": "push",
+    "name": "refused-no-authorized-branch",
+    "input": {
+      "name": "refused-no-authorized-branch",
+      "opts": {
+        "governance": {
+          "finalDecision": "PASS"
+        }
+      },
+      "script": {}
+    },
+    "value": {
+      "ok": false,
+      "reason": "push refused: authorizedBranch not specified",
+      "pushed": false,
+      "branch": null,
+      "remote": null,
+      "sha": null
+    }
+  },
+  {
+    "kind": "push",
+    "name": "refused-protected-branch-case-insensitive",
+    "input": {
+      "name": "refused-protected-branch-case-insensitive",
+      "opts": {
+        "governance": {
+          "finalDecision": "PASS"
+        },
+        "authorizedBranch": "Main"
+      },
+      "script": {}
+    },
+    "value": {
+      "ok": false,
+      "reason": "push refused: \"Main\" is a protected branch. Use a work branch.",
+      "pushed": false,
+      "branch": "Main",
+      "remote": "origin",
+      "sha": null
+    }
+  },
+  {
+    "kind": "push",
+    "name": "refused-protected-release",
+    "input": {
+      "name": "refused-protected-release",
+      "opts": {
+        "governance": {
+          "finalDecision": "PASS"
+        },
+        "authorizedBranch": "release"
+      },
+      "script": {}
+    },
+    "value": {
+      "ok": false,
+      "reason": "push refused: \"release\" is a protected branch. Use a work branch.",
+      "pushed": false,
+      "branch": "release",
+      "remote": "origin",
+      "sha": null
+    }
+  },
+  {
+    "kind": "push",
+    "name": "push-failed-stderr",
+    "input": {
+      "name": "push-failed-stderr",
+      "opts": {
+        "governance": {
+          "finalDecision": "PASS"
+        },
+        "authorizedBranch": "feat/x",
+        "remotePath": "/work"
+      },
+      "script": {
+        "rev-parse": {
+          "ok": true,
+          "stdout": "abc123"
+        },
+        "push": {
+          "ok": false,
+          "stderr": "rejected: non-fast-forward",
+          "stdout": ""
+        }
+      }
+    },
+    "value": {
+      "ok": false,
+      "reason": "git push failed: rejected: non-fast-forward",
+      "pushed": false,
+      "branch": "feat/x",
+      "remote": "origin",
+      "sha": "abc123"
+    }
+  },
+  {
+    "kind": "push",
+    "name": "push-failed-stdout-only",
+    "input": {
+      "name": "push-failed-stdout-only",
+      "opts": {
+        "governance": {
+          "finalDecision": "PASS"
+        },
+        "authorizedBranch": "feat/x"
+      },
+      "script": {
+        "rev-parse": {
+          "ok": true,
+          "stdout": "abc123"
+        },
+        "push": {
+          "ok": false,
+          "stderr": "",
+          "stdout": "remote hung up"
+        }
+      }
+    },
+    "value": {
+      "ok": false,
+      "reason": "git push failed: remote hung up",
+      "pushed": false,
+      "branch": "feat/x",
+      "remote": "origin",
+      "sha": "abc123"
+    }
+  },
+  {
+    "kind": "push",
+    "name": "push-failed-no-output",
+    "input": {
+      "name": "push-failed-no-output",
+      "opts": {
+        "governance": {
+          "finalDecision": "PASS"
+        },
+        "authorizedBranch": "feat/x"
+      },
+      "script": {
+        "rev-parse": {
+          "ok": false
+        },
+        "push": {
+          "ok": false,
+          "stderr": "",
+          "stdout": ""
+        }
+      }
+    },
+    "value": {
+      "ok": false,
+      "reason": "git push failed: unknown error",
+      "pushed": false,
+      "branch": "feat/x",
+      "remote": "origin",
+      "sha": null
+    }
+  },
+  {
+    "kind": "ci",
+    "name": "ci-all-success",
+    "input": {
+      "name": "ci-all-success",
+      "sha": "s1",
+      "checks": {
+        "check_runs": [
+          {
+            "name": "unit",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://ci/1"
+          },
+          {
+            "name": "lint",
+            "status": "completed",
+            "conclusion": "skipped",
+            "html_url": "https://ci/2"
+          },
+          {
+            "name": "docs",
+            "status": "completed",
+            "conclusion": "neutral",
+            "html_url": "https://ci/3"
+          }
+        ]
+      }
+    },
+    "value": {
+      "status": "PASS",
+      "sha": "s1",
+      "runs": [
+        {
+          "name": "unit",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://ci/1"
+        },
+        {
+          "name": "lint",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://ci/2"
+        },
+        {
+          "name": "docs",
+          "status": "completed",
+          "conclusion": "neutral",
+          "url": "https://ci/3"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "ci",
+    "name": "ci-failure",
+    "input": {
+      "name": "ci-failure",
+      "sha": "s2",
+      "checks": {
+        "check_runs": [
+          {
+            "name": "unit",
+            "status": "completed",
+            "conclusion": "failure",
+            "html_url": "https://ci/4"
+          },
+          {
+            "name": "lint",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://ci/5"
+          }
+        ]
+      }
+    },
+    "value": {
+      "status": "FAIL",
+      "sha": "s2",
+      "runs": [
+        {
+          "name": "unit",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://ci/4"
+        },
+        {
+          "name": "lint",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://ci/5"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "ci",
+    "name": "ci-timed-out",
+    "input": {
+      "name": "ci-timed-out",
+      "sha": "s3",
+      "checks": {
+        "check_runs": [
+          {
+            "name": "e2e",
+            "status": "completed",
+            "conclusion": "timed_out",
+            "html_url": "https://ci/6"
+          }
+        ]
+      }
+    },
+    "value": {
+      "status": "FAIL",
+      "sha": "s3",
+      "runs": [
+        {
+          "name": "e2e",
+          "status": "completed",
+          "conclusion": "timed_out",
+          "url": "https://ci/6"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "ci",
+    "name": "ci-pending",
+    "input": {
+      "name": "ci-pending",
+      "sha": "s4",
+      "checks": {
+        "check_runs": [
+          {
+            "name": "unit",
+            "status": "completed",
+            "conclusion": "success",
+            "html_url": "https://ci/7"
+          },
+          {
+            "name": "e2e",
+            "status": "in_progress",
+            "conclusion": null,
+            "html_url": "https://ci/8"
+          }
+        ]
+      }
+    },
+    "value": {
+      "status": "PENDING",
+      "sha": "s4",
+      "runs": [
+        {
+          "name": "unit",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://ci/7"
+        },
+        {
+          "name": "e2e",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://ci/8"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "ci",
+    "name": "ci-no-checks",
+    "input": {
+      "name": "ci-no-checks",
+      "sha": "s5",
+      "checks": {
+        "check_runs": []
+      }
+    },
+    "value": {
+      "status": "NO_CHECKS",
+      "sha": "s5",
+      "runs": []
+    }
+  },
+  {
+    "kind": "ci",
+    "name": "ci-missing-check-runs-key",
+    "input": {
+      "name": "ci-missing-check-runs-key",
+      "sha": "s6",
+      "checks": {}
+    },
+    "value": {
+      "status": "NO_CHECKS",
+      "sha": "s6",
+      "runs": []
+    }
+  },
+  {
+    "kind": "ci",
+    "name": "ci-mixed-cancelled",
+    "input": {
+      "name": "ci-mixed-cancelled",
+      "sha": "s7",
+      "checks": {
+        "check_runs": [
+          {
+            "name": "unit",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "html_url": "https://ci/9"
+          }
+        ]
+      }
+    },
+    "value": {
+      "status": "MIXED",
+      "sha": "s7",
+      "runs": [
+        {
+          "name": "unit",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "url": "https://ci/9"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "ci",
+    "name": "ci-run-without-url",
+    "input": {
+      "name": "ci-run-without-url",
+      "sha": "s8",
+      "checks": {
+        "check_runs": [
+          {
+            "name": "unit",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    "value": {
+      "status": "PASS",
+      "sha": "s8",
+      "runs": [
+        {
+          "name": "unit",
+          "status": "completed",
+          "conclusion": "success",
+          "url": {
+            "$undef": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "kind": "ci",
+    "name": "ci-fetch-error",
+    "input": {
+      "name": "ci-fetch-error",
+      "sha": "s9",
+      "fetchError": "HTTP 502 from checks API"
+    },
+    "value": {
+      "status": "FETCH_ERROR",
+      "sha": "s9",
+      "reason": "HTTP 502 from checks API",
+      "runs": []
+    }
+  }
+]
