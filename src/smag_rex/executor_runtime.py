@@ -14,8 +14,9 @@ Declared divergences and limits:
   ``JSON`` drops).
 * The source's ``SMAG_MAX_TURNS`` is ``String(maxTurns)``; the port uses ``str`` on an integer, the same text for
   integers.
-* The default run uses the source's minimal environment policy. Bare command names are not resolved through ``PATH``
-  here; pass an absolute ``command`` or resolve it first (startup_readiness.resolve_executable).
+* The default run is ``supervise._default_run`` (minimal environment policy, no cancellation signal). Cancelling an
+  adapter does not stop the child on this path, the same gap as supervise's default run. Bare command names are not
+  resolved through ``PATH``; pass an absolute ``command`` or resolve it first (startup_readiness.resolve_executable).
 """
 
 from __future__ import annotations
@@ -23,7 +24,7 @@ from __future__ import annotations
 from typing import Any, Callable, Mapping, Optional
 
 from .executor_contract import ProcessExecutorAdapter
-from .process_runner import run_process
+from .supervise import _default_run as _supervise_default_run  # the run supervise already uses for run_process
 
 PORTED_EXECUTORS = ("codex", "opencode")
 _TASK_VERB = {"codex": "exec", "opencode": "run"}
@@ -65,23 +66,6 @@ def build_executor_runtime(executor: Mapping[str, Any], task: Any, config: Optio
     return runtime
 
 
-async def _default_run(payload: dict) -> dict:
-    """Run one child process with the payload's command, args, cwd, env and timeout (the source's default run)."""
-    return await run_process(
-        payload["command"],
-        payload.get("args") or [],
-        cwd=payload.get("cwd"),
-        env_mode=payload.get("envMode") or "minimal",
-        env=payload.get("env"),
-        env_allow=payload.get("envAllow"),
-        timeout_ms=payload.get("timeoutMs") or 0,
-        sensitive_env_keys=payload.get("sensitiveEnvKeys"),
-        sensitive_values=payload.get("sensitiveValues"),
-        signal=payload.get("signal"),
-        on_event=payload.get("onEvent"),
-    )
-
-
 def build_process_executor_adapter(
     executor: Mapping[str, Any],
     runtime: Mapping[str, Any],
@@ -96,4 +80,4 @@ def build_process_executor_adapter(
         "provider": None,
         "model": None,
     }
-    return ProcessExecutorAdapter({"identity": identity, "runtime": dict(runtime), "run": run or _default_run})
+    return ProcessExecutorAdapter({"identity": identity, "runtime": dict(runtime), "run": run or _supervise_default_run})

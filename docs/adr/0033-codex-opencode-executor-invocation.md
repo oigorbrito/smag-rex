@@ -13,11 +13,12 @@ invocation were not ported. Without them no code path launches `codex exec` or `
 
 - `src/smag_rex/executor_runtime.py` ports `buildExecutorRuntime` for `codex` and `opencode` only. Other executors
   (`mini-swe`, `swe-agent`, `agy`, the generic default) raise `ValueError`. `smag-native` stays unavailable, as in source.
-- `build_process_executor_adapter` wraps the runtime in the existing `ProcessExecutorAdapter` (ADR-0005 contract) and runs
-  it through `process_runner.run_process` with the source's minimal environment policy.
-- `executor_contract.Signal` gained `on_abort(callback)`. The process runner registers its kill through it, as it does with
-  an `AbortSignal`. Before this change, every `execute` that reached the default run failed with `AttributeError`, because
-  `execute` always supplies a contract signal. The test that exposed it is `tests/test_executor_invocation.py`.
+- `build_process_executor_adapter` wraps the runtime in the existing `ProcessExecutorAdapter` (ADR-0005 contract). Its
+  default run is `supervise._default_run`, the run supervise already uses for `run_process`. No new run wrapper.
+- Cancellation is not wired on this path: `_default_run` passes no signal, so cancelling the adapter does not stop the
+  child. This is the same gap as supervise's default run. Closing it means passing a signal that `run_process` accepts.
+- A first version added `on_abort` to the shared contract `Signal` and wrote its own run wrapper. It was reverted: the
+  change was needed only by that wrapper, and the duplicate run repeated `_default_run`.
 
 ## Evidence
 
@@ -28,6 +29,7 @@ invocation were not ported. Without them no code path launches `codex exec` or `
   each argument, `SMAG_TASK` and `SMAG_MAX_TURNS`), `nonzero/` and a missing binary. Assertions: the argument list
   `["exec", task]` (Codex) and `["run", task]` (OpenCode); the environment carries the task; a non-zero exit and a missing
   binary are `FAILED`, not `PASS`.
+- The donor's `buildExecutorRuntime` is the source for the builder; the process run is the existing port path.
 - Mutations on a scratch copy, each detected: Codex verb changed to `run` (7 failures); empty task treated as a task
   (1 failure).
 
