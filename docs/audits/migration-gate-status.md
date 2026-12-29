@@ -47,8 +47,9 @@ The mini-SWE runtime specification is ported the same way (ADR-0038). Its defaul
 
 The `SweAgentHost` defaults now follow the donor's process bridge (ADR-0039).
 
-The operational selection and adapter assembly of `smag-core.mjs` are ported (ADR-0040). The CLI `main()`, the executor
-probes (`discoverExecutors`) and the CLI-only helpers are not (GAP). The donor's defaults were confirmed by reading its
+The operational selection and adapter assembly of `smag-core.mjs` are ported (ADR-0040). Executor discovery (`discoverExecutors`, all probes, resolve/select) is ported and tested against donor
+output with committed fake binaries (ADR-0041). Running the real executors is UNKNOWN_EXTERNAL. The CLI `main()` and
+the CLI-only helpers are not (GAP). The donor's defaults were confirmed by reading its
 source, not by executing it.
 
 Not ported (**GAP**): the GitHub mission intake (`github-mission-intake.mjs`; network-dependent, its live behaviour is

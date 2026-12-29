@@ -1,0 +1,8 @@
+#!/bin/sh
+# Test double for executor binaries. Behaviour is set per case by environment variables:
+# FAKE_STDOUT and FAKE_STDERR (each printed with a trailing newline), FAKE_EXIT (default 0),
+# FAKE_SIGNAL=1 (the process kills itself with SIGKILL). Arguments are ignored.
+if [ -n "$FAKE_STDOUT" ]; then printf '%s\n' "$FAKE_STDOUT"; fi
+if [ -n "$FAKE_STDERR" ]; then printf '%s\n' "$FAKE_STDERR" >&2; fi
+if [ "$FAKE_SIGNAL" = "1" ]; then kill -9 $$; fi
+exit "${FAKE_EXIT:-0}"
