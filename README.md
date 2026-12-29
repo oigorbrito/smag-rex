@@ -6,8 +6,8 @@
 `oigorbrito/smag` and the Python `oigorbrito/smag-rex` into one codebase, as decided in ADR-0001. The original
 repositories are the reference and are not archived yet.
 
-> Repository name: the code currently lives in the GitHub repository `oigorbrito/smagx`. Renaming it to `smag-rex`
-> is a pending decision.
+> Repository: `oigorbrito/smag-rex`. The donor repositories are archived references: `oigorbrito/old-rex` (former
+> `smag-rex`) and `oigorbrito/old-smag` (former `smag`). The Python package name `smagx` is still pending a separate decision.
 
 **STATUS: NOT_RELEASED.** No release has been made. No license file is committed yet (see `LICENSE-SELECT.md`;
 OSPS-LE-03.01 is a GAP and a maintainer decision).

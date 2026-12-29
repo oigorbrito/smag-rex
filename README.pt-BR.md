@@ -6,8 +6,8 @@
 (Node/TypeScript) e o `oigorbrito/smag-rex` (Python) em uma única base de código, conforme decidido no ADR-0001. Os
 repositórios originais são a referência e ainda não foram arquivados.
 
-> Nome do repositório: o código está hoje no repositório GitHub `oigorbrito/smagx`. A renomeação para `smag-rex` é
-> uma decisão pendente.
+> Repositório: `oigorbrito/smag-rex`. Os repositórios doadores são referências: `oigorbrito/old-rex` (antigo
+> `smag-rex`) e `oigorbrito/old-smag` (antigo `smag`). O nome do pacote Python `smagx` ainda depende de uma decisão separada.
 
 **STATUS: NOT_RELEASED.** Nenhum release foi feito. Ainda não há arquivo de licença versionado (veja
 `LICENSE-SELECT.pt-BR.md`; OSPS-LE-03.01 é uma GAP e uma decisão do mantenedor).
