@@ -1,0 +1,2156 @@
+{
+ "generator": "retry-budget.mjs runWithRetry (clock, supervise, fingerprint and no-progress handler scripted)",
+ "rows": [
+  {
+   "id": "pass-first",
+   "spec": {
+    "results": [
+     {
+      "finalDecision": "PASS"
+     }
+    ],
+    "clock": [
+     0,
+     5,
+     10
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "PASS",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "PASS"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 5
+       }
+      }
+     ],
+     "totalAttempts": 1,
+     "elapsedMs": 10
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     }
+    ],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 3
+   }
+  },
+  {
+   "id": "fail-then-pass",
+   "spec": {
+    "maxAttempts": 3,
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     },
+     {
+      "finalDecision": "PASS"
+     }
+    ],
+    "clock": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "PASS",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 1
+       }
+      },
+      {
+       "attempt": 2,
+       "result": {
+        "finalDecision": "PASS"
+       },
+       "provenance": {
+        "attemptNumber": 2,
+        "priorAttempts": 1,
+        "elapsedMsAtCompletion": 2
+       }
+      }
+     ],
+     "totalAttempts": 2,
+     "elapsedMs": 3
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     },
+     {
+      "attempt": 2,
+      "priorAttempts": 1
+     }
+    ],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 4
+   }
+  },
+  {
+   "id": "runtime-failed-exhausts",
+   "spec": {
+    "maxAttempts": 3,
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "RUNTIME_FAILED",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0
+       }
+      },
+      {
+       "attempt": 2,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 2,
+        "priorAttempts": 1,
+        "elapsedMsAtCompletion": 0
+       }
+      },
+      {
+       "attempt": 3,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 3,
+        "priorAttempts": 2,
+        "elapsedMsAtCompletion": 0
+       }
+      }
+     ],
+     "totalAttempts": 3,
+     "elapsedMs": 0
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     },
+     {
+      "attempt": 2,
+      "priorAttempts": 1
+     },
+     {
+      "attempt": 3,
+      "priorAttempts": 2
+     }
+    ],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 5
+   }
+  },
+  {
+   "id": "blocked-not-retryable",
+   "spec": {
+    "maxAttempts": 3,
+    "results": [
+     {
+      "finalDecision": "BLOCKED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "BLOCKED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0
+       }
+      }
+     ],
+     "totalAttempts": 1,
+     "elapsedMs": 0
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     }
+    ],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 3
+   }
+  },
+  {
+   "id": "max-attempts-zero-invalid",
+   "spec": {
+    "maxAttempts": 0,
+    "results": [
+     {
+      "finalDecision": "PASS"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "maxAttempts must be a finite positive safe integer",
+     "attempts": [],
+     "totalAttempts": 0,
+     "retryConfigurationInvalid": true
+    }
+   },
+   "calls": {
+    "supervise": [],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 0
+   }
+  },
+  {
+   "id": "max-attempts-null-defaults-one",
+   "spec": {
+    "maxAttempts": null,
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "RUNTIME_FAILED",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0
+       }
+      }
+     ],
+     "totalAttempts": 1,
+     "elapsedMs": 0
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     }
+    ],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 3
+   }
+  },
+  {
+   "id": "max-attempts-float-two",
+   "spec": {
+    "maxAttempts": 2,
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "RUNTIME_FAILED",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0
+       }
+      },
+      {
+       "attempt": 2,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 2,
+        "priorAttempts": 1,
+        "elapsedMsAtCompletion": 0
+       }
+      }
+     ],
+     "totalAttempts": 2,
+     "elapsedMs": 0
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     },
+     {
+      "attempt": 2,
+      "priorAttempts": 1
+     }
+    ],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 4
+   }
+  },
+  {
+   "id": "max-attempts-fraction-invalid",
+   "spec": {
+    "maxAttempts": 1.5,
+    "results": [
+     {
+      "finalDecision": "PASS"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "maxAttempts must be a finite positive safe integer",
+     "attempts": [],
+     "totalAttempts": 0,
+     "retryConfigurationInvalid": true
+    }
+   },
+   "calls": {
+    "supervise": [],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 0
+   }
+  },
+  {
+   "id": "should-retry-never",
+   "spec": {
+    "maxAttempts": 3,
+    "shouldRetry": "never",
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "RUNTIME_FAILED",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0
+       }
+      }
+     ],
+     "totalAttempts": 1,
+     "elapsedMs": 0
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     }
+    ],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 3
+   }
+  },
+  {
+   "id": "clock-nan-blocks",
+   "spec": {
+    "maxAttempts": 1,
+    "results": [
+     {
+      "finalDecision": "PASS"
+     }
+    ],
+    "clock": [
+     {
+      "$num": "NaN"
+     }
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "retry clock must return a finite timestamp",
+     "attempts": [],
+     "totalAttempts": 0,
+     "retryConfigurationInvalid": true
+    }
+   },
+   "calls": {
+    "supervise": [],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 1
+   }
+  },
+  {
+   "id": "budget-turns-exceeded-before-second",
+   "spec": {
+    "maxAttempts": 3,
+    "budget": {
+     "maxTurns": 1,
+     "usedTurns": 0
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     },
+     {
+      "finalDecision": "PASS"
+     }
+    ],
+    "clock": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "PASS",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 2
+       }
+      },
+      {
+       "attempt": 2,
+       "result": {
+        "finalDecision": "PASS"
+       },
+       "provenance": {
+        "attemptNumber": 2,
+        "priorAttempts": 1,
+        "elapsedMsAtCompletion": 4
+       }
+      }
+     ],
+     "totalAttempts": 2,
+     "elapsedMs": 5
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     },
+     {
+      "attempt": 2,
+      "priorAttempts": 1
+     }
+    ],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 6
+   }
+  },
+  {
+   "id": "budget-elapsed-exceeded-before-second",
+   "spec": {
+    "maxAttempts": 3,
+    "budget": {
+     "maxElapsedMs": 100
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     },
+     {
+      "finalDecision": "PASS"
+     }
+    ],
+    "clock": [
+     0,
+     10,
+     20,
+     150,
+     151,
+     152
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "budget exceeded before attempt 2: elapsed ms 150ms >= limit 100ms",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 20
+       }
+      }
+     ],
+     "totalAttempts": 1,
+     "budgetExceeded": true,
+     "budgetUnknown": false,
+     "budgetState": {
+      "status": "EXCEEDED",
+      "withinBudget": false,
+      "reason": "elapsed ms 150ms >= limit 100ms"
+     }
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     }
+    ],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 4
+   }
+  },
+  {
+   "id": "budget-unknown-before-first",
+   "spec": {
+    "maxAttempts": 2,
+    "budget": {
+     "maxCostUsd": 1,
+     "currentCostUsd": null
+    },
+    "results": [
+     {
+      "finalDecision": "PASS"
+     }
+    ],
+    "clock": [
+     0,
+     1
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "budget unknown before attempt 1: cost limit configured but measurement is unknown",
+     "attempts": [],
+     "totalAttempts": 0,
+     "budgetExceeded": false,
+     "budgetUnknown": true,
+     "budgetState": {
+      "status": "UNKNOWN",
+      "withinBudget": false,
+      "reason": "cost limit configured but measurement is unknown",
+      "unknownCost": true
+     }
+    }
+   },
+   "calls": {
+    "supervise": [],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 2
+   }
+  },
+  {
+   "id": "clock-goes-backwards",
+   "spec": {
+    "maxAttempts": 2,
+    "budget": {
+     "maxTurns": 5,
+     "usedTurns": 0
+    },
+    "results": [
+     {
+      "finalDecision": "PASS"
+     }
+    ],
+    "clock": [
+     100,
+     50
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "retry clock produced invalid elapsed time",
+     "attempts": [],
+     "totalAttempts": 0,
+     "budgetUnknown": true
+    }
+   },
+   "calls": {
+    "supervise": [],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 2
+   }
+  },
+  {
+   "id": "budget-empty-object-is-truthy",
+   "spec": {
+    "maxAttempts": 1,
+    "budget": {},
+    "results": [
+     {
+      "finalDecision": "PASS"
+     }
+    ],
+    "clock": [
+     0,
+     1,
+     2
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "PASS",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "PASS"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 2
+       }
+      }
+     ],
+     "totalAttempts": 1,
+     "elapsedMs": 2
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     }
+    ],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 4
+   }
+  },
+  {
+   "id": "progress-no-progress-default-mci",
+   "spec": {
+    "maxAttempts": 5,
+    "progress": {
+     "fingerprints": [
+      "same",
+      "same"
+     ]
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "progress no_progress after attempt 2: identical progress fingerprint repeated 2 consecutive times",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "same"
+       }
+      },
+      {
+       "attempt": 2,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 2,
+        "priorAttempts": 1,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "same"
+       }
+      }
+     ],
+     "totalAttempts": 2,
+     "elapsedMs": 0,
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "same",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     },
+     "noProgressDetected": true
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     },
+     {
+      "attempt": 2,
+      "priorAttempts": 1
+     }
+    ],
+    "fingerprint": [
+     {
+      "attempt": 1,
+      "attemptsLen": 1
+     },
+     {
+      "attempt": 2,
+      "attemptsLen": 2
+     }
+    ],
+    "onNoProgress": [],
+    "clockCalls": 4
+   }
+  },
+  {
+   "id": "progress-interleaved-continues",
+   "spec": {
+    "maxAttempts": 4,
+    "progress": {
+     "fingerprints": [
+      "a",
+      "b",
+      "a",
+      "b"
+     ]
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "RUNTIME_FAILED",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a"
+       }
+      },
+      {
+       "attempt": 2,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 2,
+        "priorAttempts": 1,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "b"
+       }
+      },
+      {
+       "attempt": 3,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 3,
+        "priorAttempts": 2,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a"
+       }
+      },
+      {
+       "attempt": 4,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 4,
+        "priorAttempts": 3,
+        "elapsedMsAtCompletion": 0
+       }
+      }
+     ],
+     "totalAttempts": 4,
+     "elapsedMs": 0
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     },
+     {
+      "attempt": 2,
+      "priorAttempts": 1
+     },
+     {
+      "attempt": 3,
+      "priorAttempts": 2
+     },
+     {
+      "attempt": 4,
+      "priorAttempts": 3
+     }
+    ],
+    "fingerprint": [
+     {
+      "attempt": 1,
+      "attemptsLen": 1
+     },
+     {
+      "attempt": 2,
+      "attemptsLen": 2
+     },
+     {
+      "attempt": 3,
+      "attemptsLen": 3
+     }
+    ],
+    "onNoProgress": [],
+    "clockCalls": 6
+   }
+  },
+  {
+   "id": "progress-continue-resets-streak",
+   "spec": {
+    "maxAttempts": 4,
+    "progress": {
+     "fingerprints": [
+      "a",
+      "a",
+      "a"
+     ],
+     "onNoProgress": [
+      {
+       "action": "CONTINUE",
+       "reason": "try again"
+      }
+     ]
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "RUNTIME_FAILED",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a"
+       }
+      },
+      {
+       "attempt": 2,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 2,
+        "priorAttempts": 1,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a",
+        "noProgressResponse": "CONTINUE"
+       }
+      },
+      {
+       "attempt": 3,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 3,
+        "priorAttempts": 2,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a"
+       }
+      },
+      {
+       "attempt": 4,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 4,
+        "priorAttempts": 3,
+        "elapsedMsAtCompletion": 0
+       }
+      }
+     ],
+     "totalAttempts": 4,
+     "elapsedMs": 0,
+     "progressResponses": [
+      {
+       "attempt": 2,
+       "action": "CONTINUE",
+       "reason": "try again"
+      }
+     ]
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     },
+     {
+      "attempt": 2,
+      "priorAttempts": 1
+     },
+     {
+      "attempt": 3,
+      "priorAttempts": 2
+     },
+     {
+      "attempt": 4,
+      "priorAttempts": 3
+     }
+    ],
+    "fingerprint": [
+     {
+      "attempt": 1,
+      "attemptsLen": 1
+     },
+     {
+      "attempt": 2,
+      "attemptsLen": 2
+     },
+     {
+      "attempt": 3,
+      "attemptsLen": 3
+     }
+    ],
+    "onNoProgress": [
+     {
+      "attempt": 2,
+      "status": "NO_PROGRESS"
+     }
+    ],
+    "clockCalls": 6
+   }
+  },
+  {
+   "id": "progress-onNoProgress-block-with-reason",
+   "spec": {
+    "maxAttempts": 5,
+    "progress": {
+     "fingerprints": [
+      "a",
+      "a"
+     ],
+     "onNoProgress": [
+      {
+       "action": "BLOCK",
+       "reason": "stop"
+      }
+     ]
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "no-progress policy blocked after attempt 2: stop",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a"
+       }
+      },
+      {
+       "attempt": 2,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 2,
+        "priorAttempts": 1,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a",
+        "noProgressResponse": "BLOCK"
+       }
+      }
+     ],
+     "totalAttempts": 2,
+     "elapsedMs": 0,
+     "noProgressDetected": true,
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "a",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     },
+     "progressResponses": [
+      {
+       "attempt": 2,
+       "action": "BLOCK",
+       "reason": "stop"
+      }
+     ]
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     },
+     {
+      "attempt": 2,
+      "priorAttempts": 1
+     }
+    ],
+    "fingerprint": [
+     {
+      "attempt": 1,
+      "attemptsLen": 1
+     },
+     {
+      "attempt": 2,
+      "attemptsLen": 2
+     }
+    ],
+    "onNoProgress": [
+     {
+      "attempt": 2,
+      "status": "NO_PROGRESS"
+     }
+    ],
+    "clockCalls": 4
+   }
+  },
+  {
+   "id": "progress-onNoProgress-block-no-reason",
+   "spec": {
+    "maxAttempts": 5,
+    "progress": {
+     "fingerprints": [
+      "a",
+      "a"
+     ],
+     "onNoProgress": [
+      {
+       "action": "BLOCK"
+      }
+     ]
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "progress no_progress after attempt 2: identical progress fingerprint repeated 2 consecutive times",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a"
+       }
+      },
+      {
+       "attempt": 2,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 2,
+        "priorAttempts": 1,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a",
+        "noProgressResponse": "BLOCK"
+       }
+      }
+     ],
+     "totalAttempts": 2,
+     "elapsedMs": 0,
+     "noProgressDetected": true,
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "a",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     },
+     "progressResponses": [
+      {
+       "attempt": 2,
+       "action": "BLOCK"
+      }
+     ]
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     },
+     {
+      "attempt": 2,
+      "priorAttempts": 1
+     }
+    ],
+    "fingerprint": [
+     {
+      "attempt": 1,
+      "attemptsLen": 1
+     },
+     {
+      "attempt": 2,
+      "attemptsLen": 2
+     }
+    ],
+    "onNoProgress": [
+     {
+      "attempt": 2,
+      "status": "NO_PROGRESS"
+     }
+    ],
+    "clockCalls": 4
+   }
+  },
+  {
+   "id": "progress-onNoProgress-empty-reason-ignored",
+   "spec": {
+    "maxAttempts": 5,
+    "progress": {
+     "fingerprints": [
+      "a",
+      "a"
+     ],
+     "onNoProgress": [
+      {
+       "action": "CONTINUE",
+       "reason": ""
+      }
+     ]
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "RUNTIME_FAILED",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a"
+       }
+      },
+      {
+       "attempt": 2,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 2,
+        "priorAttempts": 1,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a",
+        "noProgressResponse": "CONTINUE"
+       }
+      },
+      {
+       "attempt": 3,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 3,
+        "priorAttempts": 2,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a"
+       }
+      },
+      {
+       "attempt": 4,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 4,
+        "priorAttempts": 3,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a",
+        "noProgressResponse": "CONTINUE"
+       }
+      },
+      {
+       "attempt": 5,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 5,
+        "priorAttempts": 4,
+        "elapsedMsAtCompletion": 0
+       }
+      }
+     ],
+     "totalAttempts": 5,
+     "elapsedMs": 0,
+     "progressResponses": [
+      {
+       "attempt": 2,
+       "action": "CONTINUE"
+      },
+      {
+       "attempt": 4,
+       "action": "CONTINUE"
+      }
+     ]
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     },
+     {
+      "attempt": 2,
+      "priorAttempts": 1
+     },
+     {
+      "attempt": 3,
+      "priorAttempts": 2
+     },
+     {
+      "attempt": 4,
+      "priorAttempts": 3
+     },
+     {
+      "attempt": 5,
+      "priorAttempts": 4
+     }
+    ],
+    "fingerprint": [
+     {
+      "attempt": 1,
+      "attemptsLen": 1
+     },
+     {
+      "attempt": 2,
+      "attemptsLen": 2
+     },
+     {
+      "attempt": 3,
+      "attemptsLen": 3
+     },
+     {
+      "attempt": 4,
+      "attemptsLen": 4
+     }
+    ],
+    "onNoProgress": [
+     {
+      "attempt": 2,
+      "status": "NO_PROGRESS"
+     },
+     {
+      "attempt": 4,
+      "status": "NO_PROGRESS"
+     }
+    ],
+    "clockCalls": 7
+   }
+  },
+  {
+   "id": "progress-onNoProgress-invalid-action",
+   "spec": {
+    "maxAttempts": 5,
+    "progress": {
+     "fingerprints": [
+      "a",
+      "a"
+     ],
+     "onNoProgress": [
+      {
+       "action": "MAYBE"
+      }
+     ]
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "invalid no-progress response after attempt 2: expected BLOCK or CONTINUE",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a"
+       }
+      },
+      {
+       "attempt": 2,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 2,
+        "priorAttempts": 1,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a"
+       }
+      }
+     ],
+     "totalAttempts": 2,
+     "elapsedMs": 0,
+     "noProgressDetected": true,
+     "progressResponseInvalid": true,
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "a",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     },
+     {
+      "attempt": 2,
+      "priorAttempts": 1
+     }
+    ],
+    "fingerprint": [
+     {
+      "attempt": 1,
+      "attemptsLen": 1
+     },
+     {
+      "attempt": 2,
+      "attemptsLen": 2
+     }
+    ],
+    "onNoProgress": [
+     {
+      "attempt": 2,
+      "status": "NO_PROGRESS"
+     }
+    ],
+    "clockCalls": 4
+   }
+  },
+  {
+   "id": "progress-onNoProgress-throws",
+   "spec": {
+    "maxAttempts": 5,
+    "progress": {
+     "fingerprints": [
+      "a",
+      "a"
+     ],
+     "onNoProgress": [
+      {
+       "throw": "boom"
+      }
+     ]
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "no-progress response failed after attempt 2: boom",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a"
+       }
+      },
+      {
+       "attempt": 2,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 2,
+        "priorAttempts": 1,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a"
+       }
+      }
+     ],
+     "totalAttempts": 2,
+     "elapsedMs": 0,
+     "noProgressDetected": true,
+     "progressResponseFailed": true,
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "a",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     },
+     {
+      "attempt": 2,
+      "priorAttempts": 1
+     }
+    ],
+    "fingerprint": [
+     {
+      "attempt": 1,
+      "attemptsLen": 1
+     },
+     {
+      "attempt": 2,
+      "attemptsLen": 2
+     }
+    ],
+    "onNoProgress": [
+     {
+      "attempt": 2,
+      "status": "NO_PROGRESS"
+     }
+    ],
+    "clockCalls": 4
+   }
+  },
+  {
+   "id": "progress-fingerprint-throws",
+   "spec": {
+    "maxAttempts": 5,
+    "progress": {
+     "fingerprints": [
+      {
+       "throw": "fp boom"
+      }
+     ]
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "progress measurement failed after attempt 1: fp boom",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0
+       }
+      }
+     ],
+     "totalAttempts": 1,
+     "elapsedMs": 0,
+     "progressUnknown": true,
+     "progressState": {
+      "status": "UNKNOWN",
+      "blocked": true,
+      "reason": "progress measurement failed after attempt 1: fp boom"
+     }
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     }
+    ],
+    "fingerprint": [
+     {
+      "attempt": 1,
+      "attemptsLen": 1
+     }
+    ],
+    "onNoProgress": [],
+    "clockCalls": 3
+   }
+  },
+  {
+   "id": "progress-fingerprint-blank-unknown",
+   "spec": {
+    "maxAttempts": 5,
+    "progress": {
+     "fingerprints": [
+      ""
+     ]
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "progress unknown after attempt 1: configured progress detector received a missing or invalid fingerprint",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0
+       }
+      }
+     ],
+     "totalAttempts": 1,
+     "elapsedMs": 0,
+     "progressState": {
+      "status": "UNKNOWN",
+      "blocked": true,
+      "reason": "configured progress detector received a missing or invalid fingerprint"
+     },
+     "progressUnknown": true
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     }
+    ],
+    "fingerprint": [
+     {
+      "attempt": 1,
+      "attemptsLen": 1
+     }
+    ],
+    "onNoProgress": [],
+    "clockCalls": 3
+   }
+  },
+  {
+   "id": "progress-mci-one-invalid",
+   "spec": {
+    "maxAttempts": 5,
+    "progress": {
+     "fingerprints": [
+      "a"
+     ],
+     "maxConsecutiveIdentical": 1
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "maxConsecutiveIdentical must be a safe integer >= 2",
+     "attempts": [],
+     "totalAttempts": 0,
+     "progressConfigurationInvalid": true,
+     "progressState": {
+      "status": "INVALID_CONFIGURATION",
+      "blocked": true,
+      "reason": "maxConsecutiveIdentical must be a safe integer >= 2"
+     }
+    }
+   },
+   "calls": {
+    "supervise": [],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 0
+   }
+  },
+  {
+   "id": "progress-not-object",
+   "spec": {
+    "maxAttempts": 5,
+    "progressRaw": "x",
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "progress must be an object when configured",
+     "attempts": [],
+     "totalAttempts": 0,
+     "progressConfigurationInvalid": true,
+     "progressState": {
+      "status": "INVALID_CONFIGURATION",
+      "blocked": true
+     }
+    }
+   },
+   "calls": {
+    "supervise": [],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 0
+   }
+  },
+  {
+   "id": "progress-missing-fingerprint-fn",
+   "spec": {
+    "maxAttempts": 5,
+    "progress": {
+     "maxConsecutiveIdentical": 2
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "progress.fingerprint must be a function when no-progress detection is configured",
+     "attempts": [],
+     "totalAttempts": 0,
+     "progressConfigurationInvalid": true,
+     "progressState": {
+      "status": "INVALID_CONFIGURATION",
+      "blocked": true
+     }
+    }
+   },
+   "calls": {
+    "supervise": [],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 0
+   }
+  },
+  {
+   "id": "progress-onNoProgress-not-function",
+   "spec": {
+    "maxAttempts": 5,
+    "progress": {
+     "fingerprints": [
+      "a"
+     ],
+     "onNoProgressRaw": "nope"
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "progress.onNoProgress must be a function when configured",
+     "attempts": [],
+     "totalAttempts": 0,
+     "progressConfigurationInvalid": true,
+     "progressState": {
+      "status": "INVALID_CONFIGURATION",
+      "blocked": true
+     }
+    }
+   },
+   "calls": {
+    "supervise": [],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 0
+   }
+  },
+  {
+   "id": "progress-no-progress-without-handler",
+   "spec": {
+    "maxAttempts": 5,
+    "progress": {
+     "fingerprints": [
+      "a",
+      "a"
+     ]
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "progress no_progress after attempt 2: identical progress fingerprint repeated 2 consecutive times",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a"
+       }
+      },
+      {
+       "attempt": 2,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 2,
+        "priorAttempts": 1,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a"
+       }
+      }
+     ],
+     "totalAttempts": 2,
+     "elapsedMs": 0,
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "a",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     },
+     "noProgressDetected": true
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     },
+     {
+      "attempt": 2,
+      "priorAttempts": 1
+     }
+    ],
+    "fingerprint": [
+     {
+      "attempt": 1,
+      "attemptsLen": 1
+     },
+     {
+      "attempt": 2,
+      "attemptsLen": 2
+     }
+    ],
+    "onNoProgress": [],
+    "clockCalls": 4
+   }
+  },
+  {
+   "id": "progress-fingerprint-not-called-on-last",
+   "spec": {
+    "maxAttempts": 2,
+    "progress": {
+     "fingerprints": [
+      "a",
+      "b"
+     ]
+    },
+    "results": [
+     {
+      "finalDecision": "RUNTIME_FAILED"
+     }
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "RUNTIME_FAILED",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0,
+        "progressFingerprint": "a"
+       }
+      },
+      {
+       "attempt": 2,
+       "result": {
+        "finalDecision": "RUNTIME_FAILED"
+       },
+       "provenance": {
+        "attemptNumber": 2,
+        "priorAttempts": 1,
+        "elapsedMsAtCompletion": 0
+       }
+      }
+     ],
+     "totalAttempts": 2,
+     "elapsedMs": 0
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     },
+     {
+      "attempt": 2,
+      "priorAttempts": 1
+     }
+    ],
+    "fingerprint": [
+     {
+      "attempt": 1,
+      "attemptsLen": 1
+     }
+    ],
+    "onNoProgress": [],
+    "clockCalls": 4
+   }
+  },
+  {
+   "id": "progress-pass-never-measures",
+   "spec": {
+    "maxAttempts": 3,
+    "progress": {
+     "fingerprints": [
+      "a"
+     ]
+    },
+    "results": [
+     {
+      "finalDecision": "PASS"
+     }
+    ],
+    "clock": [
+     0,
+     1
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "PASS",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {
+        "finalDecision": "PASS"
+       },
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 1
+       }
+      }
+     ],
+     "totalAttempts": 1,
+     "elapsedMs": 1
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     }
+    ],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 3
+   }
+  },
+  {
+   "id": "missing-final-decision-internal",
+   "spec": {
+    "maxAttempts": 1,
+    "results": [
+     {}
+    ],
+    "clock": [
+     0
+    ]
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "INTERNAL_FAILURE",
+     "attempts": [
+      {
+       "attempt": 1,
+       "result": {},
+       "provenance": {
+        "attemptNumber": 1,
+        "priorAttempts": 0,
+        "elapsedMsAtCompletion": 0
+       }
+      }
+     ],
+     "totalAttempts": 1,
+     "elapsedMs": 0
+    }
+   },
+   "calls": {
+    "supervise": [
+     {
+      "attempt": 1,
+      "priorAttempts": 0
+     }
+    ],
+    "fingerprint": [],
+    "onNoProgress": [],
+    "clockCalls": 3
+   }
+  }
+ ]
+}

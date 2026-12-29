@@ -1,0 +1,1330 @@
+{
+ "generator": "retry-budget.mjs evaluateBudget, buildBudgetGate; no-progress.mjs evaluateNoProgress, buildProgressFingerprint",
+ "rows": [
+  {
+   "id": "budget-none",
+   "kind": "evaluateBudget",
+   "input": {},
+   "outcome": {
+    "value": {
+     "status": "NOT_CONFIGURED",
+     "reason": "no budget limits or provider-credit state configured"
+    }
+   }
+  },
+  {
+   "id": "budget-explicit-nulls",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxCostUsd": null,
+    "maxTokens": null
+   },
+   "outcome": {
+    "value": {
+     "status": "NOT_CONFIGURED",
+     "reason": "no budget limits or provider-credit state configured"
+    }
+   }
+  },
+  {
+   "id": "budget-explicit-nulls:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxCostUsd": null,
+    "maxTokens": null
+   },
+   "outcome": {
+    "value": null
+   }
+  },
+  {
+   "id": "cost-within",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxCostUsd": 1,
+    "currentCostUsd": 0.5
+   },
+   "outcome": {
+    "value": {
+     "status": "EVALUATED",
+     "withinBudget": true,
+     "providerCreditState": "NOT_CONFIGURED"
+    }
+   }
+  },
+  {
+   "id": "cost-within:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxCostUsd": 1,
+    "currentCostUsd": 0.5
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": true,
+     "budgetStatus": "EVALUATED"
+    }
+   }
+  },
+  {
+   "id": "cost-exceeded",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxCostUsd": 0.25,
+    "currentCostUsd": 0.5
+   },
+   "outcome": {
+    "value": {
+     "status": "EXCEEDED",
+     "withinBudget": false,
+     "reason": "cost $0.5000 >= limit $0.2500"
+    }
+   }
+  },
+  {
+   "id": "cost-exceeded:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxCostUsd": 0.25,
+    "currentCostUsd": 0.5
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "cost $0.5000 >= limit $0.2500",
+     "budgetStatus": "EXCEEDED"
+    }
+   }
+  },
+  {
+   "id": "cost-tie-rounds-half-up",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxCostUsd": 0.03125,
+    "currentCostUsd": 0.03125
+   },
+   "outcome": {
+    "value": {
+     "status": "EXCEEDED",
+     "withinBudget": false,
+     "reason": "cost $0.0313 >= limit $0.0313"
+    }
+   }
+  },
+  {
+   "id": "cost-tie-rounds-half-up:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxCostUsd": 0.03125,
+    "currentCostUsd": 0.03125
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "cost $0.0313 >= limit $0.0313",
+     "budgetStatus": "EXCEEDED"
+    }
+   }
+  },
+  {
+   "id": "cost-measurement-unknown",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxCostUsd": 1,
+    "currentCostUsd": null
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "withinBudget": false,
+     "reason": "cost limit configured but measurement is unknown",
+     "unknownCost": true
+    }
+   }
+  },
+  {
+   "id": "cost-measurement-unknown:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxCostUsd": 1,
+    "currentCostUsd": null
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "cost limit configured but measurement is unknown",
+     "budgetStatus": "UNKNOWN"
+    }
+   }
+  },
+  {
+   "id": "cost-string-measurement",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxCostUsd": 1,
+    "currentCostUsd": "0.1"
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "withinBudget": false,
+     "reason": "currentCostUsd must be a finite non-negative number",
+     "invalidMeasurement": true
+    }
+   }
+  },
+  {
+   "id": "cost-string-measurement:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxCostUsd": 1,
+    "currentCostUsd": "0.1"
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "currentCostUsd must be a finite non-negative number",
+     "budgetStatus": "UNKNOWN"
+    }
+   }
+  },
+  {
+   "id": "cost-negative-limit",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxCostUsd": -1,
+    "currentCostUsd": 0
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "withinBudget": false,
+     "reason": "maxCostUsd must be a finite non-negative number",
+     "invalidMeasurement": true
+    }
+   }
+  },
+  {
+   "id": "cost-negative-limit:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxCostUsd": -1,
+    "currentCostUsd": 0
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "maxCostUsd must be a finite non-negative number",
+     "budgetStatus": "UNKNOWN"
+    }
+   }
+  },
+  {
+   "id": "cost-negative-measurement",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxCostUsd": 1,
+    "currentCostUsd": -0.1
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "withinBudget": false,
+     "reason": "currentCostUsd must be a finite non-negative number",
+     "invalidMeasurement": true
+    }
+   }
+  },
+  {
+   "id": "cost-negative-measurement:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxCostUsd": 1,
+    "currentCostUsd": -0.1
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "currentCostUsd must be a finite non-negative number",
+     "budgetStatus": "UNKNOWN"
+    }
+   }
+  },
+  {
+   "id": "tokens-exceeded-equal",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxTokens": 10,
+    "usedTokens": 10
+   },
+   "outcome": {
+    "value": {
+     "status": "EXCEEDED",
+     "withinBudget": false,
+     "reason": "tokens 10 >= limit 10"
+    }
+   }
+  },
+  {
+   "id": "tokens-exceeded-equal:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxTokens": 10,
+    "usedTokens": 10
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "tokens 10 >= limit 10",
+     "budgetStatus": "EXCEEDED"
+    }
+   }
+  },
+  {
+   "id": "tokens-unknown",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxTokens": 10,
+    "usedTokens": null
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "withinBudget": false,
+     "reason": "tokens limit configured but measurement is unknown",
+     "unknownTokens": true
+    }
+   }
+  },
+  {
+   "id": "tokens-unknown:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxTokens": 10,
+    "usedTokens": null
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "tokens limit configured but measurement is unknown",
+     "budgetStatus": "UNKNOWN"
+    }
+   }
+  },
+  {
+   "id": "tokens-float-integer-limit",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxTokens": 2,
+    "usedTokens": 3
+   },
+   "outcome": {
+    "value": {
+     "status": "EXCEEDED",
+     "withinBudget": false,
+     "reason": "tokens 3 >= limit 2"
+    }
+   }
+  },
+  {
+   "id": "tokens-float-integer-limit:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxTokens": 2,
+    "usedTokens": 3
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "tokens 3 >= limit 2",
+     "budgetStatus": "EXCEEDED"
+    }
+   }
+  },
+  {
+   "id": "tokens-fractional-limit",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxTokens": 1.5,
+    "usedTokens": 0
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "withinBudget": false,
+     "reason": "maxTokens must be a finite positive safe integer",
+     "invalidMeasurement": true
+    }
+   }
+  },
+  {
+   "id": "tokens-fractional-limit:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxTokens": 1.5,
+    "usedTokens": 0
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "maxTokens must be a finite positive safe integer",
+     "budgetStatus": "UNKNOWN"
+    }
+   }
+  },
+  {
+   "id": "tokens-zero-limit",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxTokens": 0,
+    "usedTokens": 0
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "withinBudget": false,
+     "reason": "maxTokens must be a finite positive safe integer",
+     "invalidMeasurement": true
+    }
+   }
+  },
+  {
+   "id": "tokens-zero-limit:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxTokens": 0,
+    "usedTokens": 0
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "maxTokens must be a finite positive safe integer",
+     "budgetStatus": "UNKNOWN"
+    }
+   }
+  },
+  {
+   "id": "tokens-negative-used",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxTokens": 5,
+    "usedTokens": -1
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "withinBudget": false,
+     "reason": "usedTokens must be a finite non-negative safe integer",
+     "invalidMeasurement": true
+    }
+   }
+  },
+  {
+   "id": "tokens-negative-used:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxTokens": 5,
+    "usedTokens": -1
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "usedTokens must be a finite non-negative safe integer",
+     "budgetStatus": "UNKNOWN"
+    }
+   }
+  },
+  {
+   "id": "tokens-zero-used-ok",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxTokens": 5,
+    "usedTokens": 0
+   },
+   "outcome": {
+    "value": {
+     "status": "EVALUATED",
+     "withinBudget": true,
+     "providerCreditState": "NOT_CONFIGURED"
+    }
+   }
+  },
+  {
+   "id": "tokens-zero-used-ok:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxTokens": 5,
+    "usedTokens": 0
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": true,
+     "budgetStatus": "EVALUATED"
+    }
+   }
+  },
+  {
+   "id": "turns-exceeded",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxTurns": 2,
+    "usedTurns": 3
+   },
+   "outcome": {
+    "value": {
+     "status": "EXCEEDED",
+     "withinBudget": false,
+     "reason": "turns 3 >= limit 2"
+    }
+   }
+  },
+  {
+   "id": "turns-exceeded:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxTurns": 2,
+    "usedTurns": 3
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "turns 3 >= limit 2",
+     "budgetStatus": "EXCEEDED"
+    }
+   }
+  },
+  {
+   "id": "elapsed-exceeded-fraction",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxElapsedMs": 1000,
+    "currentElapsedMs": 1500.5
+   },
+   "outcome": {
+    "value": {
+     "status": "EXCEEDED",
+     "withinBudget": false,
+     "reason": "elapsed ms 1500.5ms >= limit 1000ms"
+    }
+   }
+  },
+  {
+   "id": "elapsed-exceeded-fraction:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxElapsedMs": 1000,
+    "currentElapsedMs": 1500.5
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "elapsed ms 1500.5ms >= limit 1000ms",
+     "budgetStatus": "EXCEEDED"
+    }
+   }
+  },
+  {
+   "id": "elapsed-unknown",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxElapsedMs": 1000,
+    "currentElapsedMs": null
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "withinBudget": false,
+     "reason": "elapsed ms limit configured but measurement is unknown",
+     "unknownElapsedTime": true
+    }
+   }
+  },
+  {
+   "id": "elapsed-unknown:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxElapsedMs": 1000,
+    "currentElapsedMs": null
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "elapsed ms limit configured but measurement is unknown",
+     "budgetStatus": "UNKNOWN"
+    }
+   }
+  },
+  {
+   "id": "elapsed-integer-float-format",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxElapsedMs": 1000,
+    "currentElapsedMs": 2000
+   },
+   "outcome": {
+    "value": {
+     "status": "EXCEEDED",
+     "withinBudget": false,
+     "reason": "elapsed ms 2000ms >= limit 1000ms"
+    }
+   }
+  },
+  {
+   "id": "elapsed-integer-float-format:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxElapsedMs": 1000,
+    "currentElapsedMs": 2000
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "elapsed ms 2000ms >= limit 1000ms",
+     "budgetStatus": "EXCEEDED"
+    }
+   }
+  },
+  {
+   "id": "credit-exhausted",
+   "kind": "evaluateBudget",
+   "input": {
+    "providerCreditState": "EXHAUSTED"
+   },
+   "outcome": {
+    "value": {
+     "status": "EXCEEDED",
+     "withinBudget": false,
+     "reason": "provider credit exhausted",
+     "providerCreditState": "EXHAUSTED"
+    }
+   }
+  },
+  {
+   "id": "credit-exhausted:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "providerCreditState": "EXHAUSTED"
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "provider credit exhausted",
+     "budgetStatus": "EXCEEDED"
+    }
+   }
+  },
+  {
+   "id": "credit-unknown",
+   "kind": "evaluateBudget",
+   "input": {
+    "providerCreditState": "UNKNOWN"
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "withinBudget": false,
+     "reason": "provider credit state is unknown",
+     "providerCreditState": "UNKNOWN"
+    }
+   }
+  },
+  {
+   "id": "credit-unknown:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "providerCreditState": "UNKNOWN"
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "provider credit state is unknown",
+     "budgetStatus": "UNKNOWN"
+    }
+   }
+  },
+  {
+   "id": "credit-available-evaluated",
+   "kind": "evaluateBudget",
+   "input": {
+    "providerCreditState": "AVAILABLE",
+    "maxTokens": 9,
+    "usedTokens": 1
+   },
+   "outcome": {
+    "value": {
+     "status": "EVALUATED",
+     "withinBudget": true,
+     "providerCreditState": "AVAILABLE"
+    }
+   }
+  },
+  {
+   "id": "credit-available-evaluated:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "providerCreditState": "AVAILABLE",
+    "maxTokens": 9,
+    "usedTokens": 1
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": true,
+     "budgetStatus": "EVALUATED"
+    }
+   }
+  },
+  {
+   "id": "credit-null-is-invalid",
+   "kind": "evaluateBudget",
+   "input": {
+    "providerCreditState": null,
+    "maxTokens": 9,
+    "usedTokens": 1
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "withinBudget": false,
+     "reason": "providerCreditState must be NOT_CONFIGURED, AVAILABLE, EXHAUSTED, or UNKNOWN",
+     "invalidMeasurement": true
+    }
+   }
+  },
+  {
+   "id": "credit-null-is-invalid:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "providerCreditState": null,
+    "maxTokens": 9,
+    "usedTokens": 1
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "providerCreditState must be NOT_CONFIGURED, AVAILABLE, EXHAUSTED, or UNKNOWN",
+     "budgetStatus": "UNKNOWN"
+    }
+   }
+  },
+  {
+   "id": "credit-unrecognised",
+   "kind": "evaluateBudget",
+   "input": {
+    "providerCreditState": "BOGUS"
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "withinBudget": false,
+     "reason": "providerCreditState must be NOT_CONFIGURED, AVAILABLE, EXHAUSTED, or UNKNOWN",
+     "invalidMeasurement": true
+    }
+   }
+  },
+  {
+   "id": "credit-unrecognised:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "providerCreditState": "BOGUS"
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "providerCreditState must be NOT_CONFIGURED, AVAILABLE, EXHAUSTED, or UNKNOWN",
+     "budgetStatus": "UNKNOWN"
+    }
+   }
+  },
+  {
+   "id": "validation-beats-credit",
+   "kind": "evaluateBudget",
+   "input": {
+    "providerCreditState": "EXHAUSTED",
+    "maxCostUsd": -1
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "withinBudget": false,
+     "reason": "maxCostUsd must be a finite non-negative number",
+     "invalidMeasurement": true
+    }
+   }
+  },
+  {
+   "id": "validation-beats-credit:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "providerCreditState": "EXHAUSTED",
+    "maxCostUsd": -1
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "maxCostUsd must be a finite non-negative number",
+     "budgetStatus": "UNKNOWN"
+    }
+   }
+  },
+  {
+   "id": "multi-first-exceeded-wins",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxCostUsd": 1,
+    "currentCostUsd": 2,
+    "maxTokens": 1,
+    "usedTokens": 9
+   },
+   "outcome": {
+    "value": {
+     "status": "EXCEEDED",
+     "withinBudget": false,
+     "reason": "cost $2.0000 >= limit $1.0000"
+    }
+   }
+  },
+  {
+   "id": "multi-first-exceeded-wins:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxCostUsd": 1,
+    "currentCostUsd": 2,
+    "maxTokens": 1,
+    "usedTokens": 9
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": false,
+     "reason": "cost $2.0000 >= limit $1.0000",
+     "budgetStatus": "EXCEEDED"
+    }
+   }
+  },
+  {
+   "id": "multi-all-within",
+   "kind": "evaluateBudget",
+   "input": {
+    "maxCostUsd": 1,
+    "currentCostUsd": 0.1,
+    "maxTokens": 10,
+    "usedTokens": 1,
+    "maxTurns": 5,
+    "usedTurns": 1,
+    "maxElapsedMs": 100,
+    "currentElapsedMs": 1
+   },
+   "outcome": {
+    "value": {
+     "status": "EVALUATED",
+     "withinBudget": true,
+     "providerCreditState": "NOT_CONFIGURED"
+    }
+   }
+  },
+  {
+   "id": "multi-all-within:gate",
+   "kind": "buildBudgetGate",
+   "input": {
+    "maxCostUsd": 1,
+    "currentCostUsd": 0.1,
+    "maxTokens": 10,
+    "usedTokens": 1,
+    "maxTurns": 5,
+    "usedTurns": 1,
+    "maxElapsedMs": 100,
+    "currentElapsedMs": 1
+   },
+   "outcome": {
+    "value": {
+     "evaluated": true,
+     "passed": true,
+     "budgetStatus": "EVALUATED"
+    }
+   }
+  },
+  {
+   "id": "fp-basic",
+   "kind": "buildProgressFingerprint",
+   "input": {
+    "action": "edit",
+    "outcome": "ok"
+   },
+   "outcome": {
+    "value": "d76903557d3403ae91e102266865e5ffd458775c64ec9da988238f4a83edbee7"
+   }
+  },
+  {
+   "id": "fp-extra-keys-ignored",
+   "kind": "buildProgressFingerprint",
+   "input": {
+    "action": "edit",
+    "extra": 1
+   },
+   "outcome": {
+    "value": "8cdbd37e14fcd8ef58ef2844847f10ad77867e87854b1c6cc6e6db784752b502"
+   }
+  },
+  {
+   "id": "fp-nested",
+   "kind": "buildProgressFingerprint",
+   "input": {
+    "evidence": {
+     "b": 1,
+     "a": [
+      true,
+      null,
+      "x"
+     ]
+    }
+   },
+   "outcome": {
+    "value": "46c9cc2be983a8d7a321541e5612ca46a0ff9d6602248c1b4864a88ac73c8960"
+   }
+  },
+  {
+   "id": "fp-key-order-same-as-basic",
+   "kind": "buildProgressFingerprint",
+   "input": {
+    "outcome": "ok",
+    "action": "edit"
+   },
+   "outcome": {
+    "value": "d76903557d3403ae91e102266865e5ffd458775c64ec9da988238f4a83edbee7"
+   }
+  },
+  {
+   "id": "fp-empty-object-throws",
+   "kind": "buildProgressFingerprint",
+   "input": {},
+   "outcome": {
+    "error": "progress fingerprint requires action, outcome, or evidence"
+   }
+  },
+  {
+   "id": "fp-string-input-throws",
+   "kind": "buildProgressFingerprint",
+   "input": "x",
+   "outcome": {
+    "error": "progress fingerprint input must be an object"
+   }
+  },
+  {
+   "id": "fp-array-input-throws",
+   "kind": "buildProgressFingerprint",
+   "input": [
+    1
+   ],
+   "outcome": {
+    "error": "progress fingerprint input must be an object"
+   }
+  },
+  {
+   "id": "fp-nan-throws",
+   "kind": "buildProgressFingerprint",
+   "input": {
+    "evidence": {
+     "n": {
+      "$num": "NaN"
+     }
+    }
+   },
+   "outcome": {
+    "error": "progress fingerprint values must be finite numbers"
+   }
+  },
+  {
+   "id": "fp-infinity-throws",
+   "kind": "buildProgressFingerprint",
+   "input": {
+    "evidence": {
+     "n": {
+      "$num": "Infinity"
+     }
+    }
+   },
+   "outcome": {
+    "error": "progress fingerprint values must be finite numbers"
+   }
+  },
+  {
+   "id": "fp-negzero-is-zero",
+   "kind": "buildProgressFingerprint",
+   "input": {
+    "evidence": {
+     "n": {
+      "$num": "-0"
+     }
+    }
+   },
+   "outcome": {
+    "value": "41d4473b8a72a74a83650b49afaaab30689452dde8d5b97c600ea2ae9256f50e"
+   }
+  },
+  {
+   "id": "fp-integer-float",
+   "kind": "buildProgressFingerprint",
+   "input": {
+    "evidence": {
+     "n": 1
+    }
+   },
+   "outcome": {
+    "value": "e30237ae1052bd587b18a1dc57dfe42227510889cca0428bafc992638883eefb"
+   }
+  },
+  {
+   "id": "fp-exp-21",
+   "kind": "buildProgressFingerprint",
+   "input": {
+    "evidence": {
+     "n": {
+      "$num": "1e21"
+     }
+    }
+   },
+   "outcome": {
+    "value": "998c5f9412c559ad7ede5ba0489c0fcd0dc8c109caedb0dd2b138dc567ef6624"
+   }
+  },
+  {
+   "id": "fp-point-30000",
+   "kind": "buildProgressFingerprint",
+   "input": {
+    "evidence": {
+     "n": {
+      "$num": "0.30000000000000004"
+     }
+    }
+   },
+   "outcome": {
+    "value": "3de903c249f05dc531639ab07806e045005fe64f8fcedf69e6af41ce509bf6e5"
+   }
+  },
+  {
+   "id": "fp-utf16-key-order",
+   "kind": "buildProgressFingerprint",
+   "input": {
+    "evidence": {
+     "～": 1,
+     "😀": 2
+    }
+   },
+   "outcome": {
+    "value": "85166679a46597f849c4631accc99b1e222cf6384d9cbb7f454ad53b6a78bd1a"
+   }
+  },
+  {
+   "id": "fp-control-string",
+   "kind": "buildProgressFingerprint",
+   "input": {
+    "evidence": "a\u0001b\n\"q\"\\"
+   },
+   "outcome": {
+    "value": "51a7bc926d0f3f1d567e460f68345a3860cdeca94845517b5170f8000dbea3e5"
+   }
+  },
+  {
+   "id": "fp-unicode-string",
+   "kind": "buildProgressFingerprint",
+   "input": {
+    "evidence": "ç 😀"
+   },
+   "outcome": {
+    "value": "0398dcb331c34f4106ae300346df7438ce152138887a70bbe4fb2c80fa11bf82"
+   }
+  },
+  {
+   "id": "fp-cyclic-throws",
+   "kind": "buildProgressFingerprint",
+   "input": "CYCLIC",
+   "outcome": {
+    "error": "cyclic progress fingerprint input is not supported"
+   }
+  },
+  {
+   "id": "np-mci-one-invalid",
+   "kind": "evaluateNoProgress",
+   "input": {
+    "fingerprints": [
+     "a"
+    ],
+    "maxConsecutiveIdentical": 1
+   },
+   "outcome": {
+    "value": {
+     "status": "INVALID_CONFIGURATION",
+     "blocked": true,
+     "reason": "maxConsecutiveIdentical must be a safe integer >= 2"
+    }
+   }
+  },
+  {
+   "id": "np-mci-two-float",
+   "kind": "evaluateNoProgress",
+   "input": {
+    "fingerprints": [
+     "a",
+     "a"
+    ],
+    "maxConsecutiveIdentical": 2
+   },
+   "outcome": {
+    "value": {
+     "status": "NO_PROGRESS",
+     "blocked": true,
+     "reason": "identical progress fingerprint repeated 2 consecutive times",
+     "fingerprint": "a",
+     "consecutiveIdentical": 2,
+     "maxConsecutiveIdentical": 2
+    }
+   }
+  },
+  {
+   "id": "np-mci-string-invalid",
+   "kind": "evaluateNoProgress",
+   "input": {
+    "fingerprints": [
+     "a"
+    ],
+    "maxConsecutiveIdentical": "2"
+   },
+   "outcome": {
+    "value": {
+     "status": "INVALID_CONFIGURATION",
+     "blocked": true,
+     "reason": "maxConsecutiveIdentical must be a safe integer >= 2"
+    }
+   }
+  },
+  {
+   "id": "np-mci-fraction-invalid",
+   "kind": "evaluateNoProgress",
+   "input": {
+    "fingerprints": [
+     "a"
+    ],
+    "maxConsecutiveIdentical": 2.5
+   },
+   "outcome": {
+    "value": {
+     "status": "INVALID_CONFIGURATION",
+     "blocked": true,
+     "reason": "maxConsecutiveIdentical must be a safe integer >= 2"
+    }
+   }
+  },
+  {
+   "id": "np-not-array",
+   "kind": "evaluateNoProgress",
+   "input": {
+    "fingerprints": "a"
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "blocked": true,
+     "reason": "progress fingerprints must be an array"
+    }
+   }
+  },
+  {
+   "id": "np-empty",
+   "kind": "evaluateNoProgress",
+   "input": {
+    "fingerprints": []
+   },
+   "outcome": {
+    "value": {
+     "status": "PROGRESS_NOT_PROVEN",
+     "consecutiveIdentical": 0,
+     "maxConsecutiveIdentical": 2
+    }
+   }
+  },
+  {
+   "id": "np-empty-string-entry",
+   "kind": "evaluateNoProgress",
+   "input": {
+    "fingerprints": [
+     "a",
+     ""
+    ]
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "blocked": true,
+     "reason": "configured progress detector received a missing or invalid fingerprint"
+    }
+   }
+  },
+  {
+   "id": "np-blank-entry",
+   "kind": "evaluateNoProgress",
+   "input": {
+    "fingerprints": [
+     "a",
+     "  "
+    ]
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "blocked": true,
+     "reason": "configured progress detector received a missing or invalid fingerprint"
+    }
+   }
+  },
+  {
+   "id": "np-number-entry",
+   "kind": "evaluateNoProgress",
+   "input": {
+    "fingerprints": [
+     "a",
+     5
+    ]
+   },
+   "outcome": {
+    "value": {
+     "status": "UNKNOWN",
+     "blocked": true,
+     "reason": "configured progress detector received a missing or invalid fingerprint"
+    }
+   }
+  },
+  {
+   "id": "np-two-identical",
+   "kind": "evaluateNoProgress",
+   "input": {
+    "fingerprints": [
+     "a",
+     "a"
+    ]
+   },
+   "outcome": {
+    "value": {
+     "status": "NO_PROGRESS",
+     "blocked": true,
+     "reason": "identical progress fingerprint repeated 2 consecutive times",
+     "fingerprint": "a",
+     "consecutiveIdentical": 2,
+     "maxConsecutiveIdentical": 2
+    }
+   }
+  },
+  {
+   "id": "np-interleaved",
+   "kind": "evaluateNoProgress",
+   "input": {
+    "fingerprints": [
+     "a",
+     "b",
+     "a"
+    ]
+   },
+   "outcome": {
+    "value": {
+     "status": "PROGRESS_NOT_PROVEN",
+     "consecutiveIdentical": 1,
+     "maxConsecutiveIdentical": 2
+    }
+   }
+  },
+  {
+   "id": "np-tail-identical-after-change",
+   "kind": "evaluateNoProgress",
+   "input": {
+    "fingerprints": [
+     "a",
+     "a",
+     "b"
+    ]
+   },
+   "outcome": {
+    "value": {
+     "status": "PROGRESS_NOT_PROVEN",
+     "consecutiveIdentical": 1,
+     "maxConsecutiveIdentical": 2
+    }
+   }
+  },
+  {
+   "id": "np-three-identical-mci-three",
+   "kind": "evaluateNoProgress",
+   "input": {
+    "fingerprints": [
+     "a",
+     "a",
+     "a"
+    ],
+    "maxConsecutiveIdentical": 3
+   },
+   "outcome": {
+    "value": {
+     "status": "NO_PROGRESS",
+     "blocked": true,
+     "reason": "identical progress fingerprint repeated 3 consecutive times",
+     "fingerprint": "a",
+     "consecutiveIdentical": 3,
+     "maxConsecutiveIdentical": 3
+    }
+   }
+  },
+  {
+   "id": "np-three-identical-mci-four",
+   "kind": "evaluateNoProgress",
+   "input": {
+    "fingerprints": [
+     "a",
+     "a",
+     "a"
+    ],
+    "maxConsecutiveIdentical": 4
+   },
+   "outcome": {
+    "value": {
+     "status": "PROGRESS_NOT_PROVEN",
+     "consecutiveIdentical": 3,
+     "maxConsecutiveIdentical": 4
+    }
+   }
+  },
+  {
+   "id": "np-default-args",
+   "kind": "evaluateNoProgress",
+   "input": {},
+   "outcome": {
+    "value": {
+     "status": "PROGRESS_NOT_PROVEN",
+     "consecutiveIdentical": 0,
+     "maxConsecutiveIdentical": 2
+    }
+   }
+  }
+ ]
+}
