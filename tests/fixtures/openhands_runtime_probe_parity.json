@@ -1,0 +1,580 @@
+{
+ "generator": "openhands-runtime-spec.mjs + openhands-runtime-probe.mjs",
+ "stubs": [
+  "stub-match.sh",
+  "stub-mismatch.sh",
+  "stub-badjson.sh",
+  "stub-import-fail.sh",
+  "stub-exit3.sh",
+  "stub-imports-badjson.sh"
+ ],
+ "scenarios": [
+  {
+   "id": "minimum-3.12",
+   "kind": "minimum",
+   "input": "3.12",
+   "outcome": true
+  },
+  {
+   "id": "minimum-3.11",
+   "kind": "minimum",
+   "input": "3.11",
+   "outcome": false
+  },
+  {
+   "id": "minimum-3.13",
+   "kind": "minimum",
+   "input": "3.13",
+   "outcome": true
+  },
+  {
+   "id": "minimum-4.0",
+   "kind": "minimum",
+   "input": "4.0",
+   "outcome": true
+  },
+  {
+   "id": "minimum-3",
+   "kind": "minimum",
+   "input": "3",
+   "outcome": false
+  },
+  {
+   "id": "minimum-3.12.4",
+   "kind": "minimum",
+   "input": "3.12.4",
+   "outcome": true
+  },
+  {
+   "id": "minimum-abc",
+   "kind": "minimum",
+   "input": "abc",
+   "outcome": false
+  },
+  {
+   "id": "minimum-",
+   "kind": "minimum",
+   "input": "",
+   "outcome": false
+  },
+  {
+   "id": "minimum-undefined",
+   "kind": "minimum",
+   "input": null,
+   "outcome": false
+  },
+  {
+   "id": "minimum-null",
+   "kind": "minimum",
+   "input": null,
+   "outcome": false
+  },
+  {
+   "id": "resolve-env-override",
+   "kind": "resolve",
+   "input": {
+    "platform": "linux",
+    "env": {
+     "SMAG_OPENHANDS_PYTHON": "/custom/py"
+    },
+    "managedExists": true
+   },
+   "outcome": "/custom/py"
+  },
+  {
+   "id": "resolve-managed-exists",
+   "kind": "resolve",
+   "input": {
+    "platform": "linux",
+    "env": {},
+    "managedExists": true
+   },
+   "outcome": "/managed/python"
+  },
+  {
+   "id": "resolve-fallback-linux",
+   "kind": "resolve",
+   "input": {
+    "platform": "linux",
+    "env": {},
+    "managedExists": false
+   },
+   "outcome": "python3"
+  },
+  {
+   "id": "resolve-fallback-win32",
+   "kind": "resolve",
+   "input": {
+    "platform": "win32",
+    "env": {},
+    "managedExists": false
+   },
+   "outcome": "python"
+  },
+  {
+   "id": "managed-python-linux",
+   "kind": "managed",
+   "input": "linux",
+   "outcome": "/home/user/smag/.smag/runtime/openhands-qualification/venv/bin/python"
+  },
+  {
+   "id": "managed-python-win32",
+   "kind": "managed",
+   "input": "win32",
+   "outcome": "/home/user/smag/.smag/runtime/openhands-qualification/venv/Scripts/python.exe"
+  },
+  {
+   "id": "packages-match",
+   "kind": "packages",
+   "input": "stub-match.sh",
+   "outcome": {
+    "ok": true,
+    "versionsMatch": true,
+    "expected": {
+     "openhands-sdk": "1.49.2",
+     "openhands-tools": "1.49.2",
+     "openhands-workspace": "1.49.2",
+     "openhands-agent-server": "1.49.2"
+    },
+    "installed": {
+     "openhands-sdk": "1.49.2",
+     "openhands-tools": "1.49.2",
+     "openhands-workspace": "1.49.2",
+     "openhands-agent-server": "1.49.2"
+    },
+    "reason": null
+   }
+  },
+  {
+   "id": "packages-mismatch",
+   "kind": "packages",
+   "input": "stub-mismatch.sh",
+   "outcome": {
+    "ok": false,
+    "versionsMatch": false,
+    "expected": {
+     "openhands-sdk": "1.49.2",
+     "openhands-tools": "1.49.2",
+     "openhands-workspace": "1.49.2",
+     "openhands-agent-server": "1.49.2"
+    },
+    "installed": {
+     "openhands-sdk": "1.0.0",
+     "openhands-tools": "1.49.2",
+     "openhands-workspace": "1.49.2",
+     "openhands-agent-server": "1.49.2"
+    },
+    "reason": "OpenHands package version mismatch"
+   }
+  },
+  {
+   "id": "packages-badjson",
+   "kind": "packages",
+   "input": "stub-badjson.sh",
+   "outcome": {
+    "ok": false,
+    "versionsMatch": null,
+    "expected": {
+     "openhands-sdk": "1.49.2",
+     "openhands-tools": "1.49.2",
+     "openhands-workspace": "1.49.2",
+     "openhands-agent-server": "1.49.2"
+    },
+    "installed": null,
+    "reason": "OpenHands package probe returned invalid JSON"
+   }
+  },
+  {
+   "id": "packages-exit3",
+   "kind": "packages",
+   "input": "stub-exit3.sh",
+   "outcome": {
+    "ok": false,
+    "versionsMatch": null,
+    "expected": {
+     "openhands-sdk": "1.49.2",
+     "openhands-tools": "1.49.2",
+     "openhands-workspace": "1.49.2",
+     "openhands-agent-server": "1.49.2"
+    },
+    "installed": null,
+    "reason": "boom on stderr"
+   }
+  },
+  {
+   "id": "packages-missing-command",
+   "kind": "packages",
+   "input": "no-such-python",
+   "outcome": {
+    "ok": false,
+    "versionsMatch": null,
+    "expected": {
+     "openhands-sdk": "1.49.2",
+     "openhands-tools": "1.49.2",
+     "openhands-workspace": "1.49.2",
+     "openhands-agent-server": "1.49.2"
+    },
+    "installed": null,
+    "reason": "spawnSync <FIXTURE_DIR>/no-such-python ENOENT"
+   }
+  },
+  {
+   "id": "imports-ok",
+   "kind": "imports",
+   "input": "stub-match.sh",
+   "outcome": {
+    "ok": true,
+    "imports": [
+     "libtmux",
+     "openhands.tools",
+     "openhands.workspace",
+     "openhands.agent_server.api"
+    ],
+    "errors": {}
+   }
+  },
+  {
+   "id": "imports-fail",
+   "kind": "imports",
+   "input": "stub-import-fail.sh",
+   "outcome": {
+    "ok": false,
+    "imports": [
+     "libtmux",
+     "openhands.tools",
+     "openhands.workspace",
+     "openhands.agent_server.api"
+    ],
+    "errors": {
+     "libtmux": "ModuleNotFoundError: No module named libtmux"
+    }
+   }
+  },
+  {
+   "id": "imports-badjson",
+   "kind": "imports",
+   "input": "stub-imports-badjson.sh",
+   "outcome": {
+    "ok": false,
+    "imports": [
+     "libtmux",
+     "openhands.tools",
+     "openhands.workspace",
+     "openhands.agent_server.api"
+    ],
+    "errors": {
+     "probe": "invalid OpenHands runtime import probe output"
+    }
+   }
+  },
+  {
+   "id": "imports-exit3",
+   "kind": "imports",
+   "input": "stub-exit3.sh",
+   "outcome": {
+    "ok": false,
+    "imports": [
+     "libtmux",
+     "openhands.tools",
+     "openhands.workspace",
+     "openhands.agent_server.api"
+    ],
+    "errors": {
+     "probe": "boom on stderr"
+    }
+   }
+  },
+  {
+   "id": "imports-missing-command",
+   "kind": "imports",
+   "input": "no-such-python",
+   "outcome": {
+    "ok": false,
+    "imports": [
+     "libtmux",
+     "openhands.tools",
+     "openhands.workspace",
+     "openhands.agent_server.api"
+    ],
+    "errors": {
+     "probe": "spawnSync <FIXTURE_DIR>/no-such-python ENOENT"
+    }
+   }
+  },
+  {
+   "id": "assert-ready-ok",
+   "kind": "assertReady",
+   "input": "stub-match.sh",
+   "outcome": {
+    "kind": "value",
+    "value": {
+     "packages": {
+      "ok": true,
+      "versionsMatch": true,
+      "expected": {
+       "openhands-sdk": "1.49.2",
+       "openhands-tools": "1.49.2",
+       "openhands-workspace": "1.49.2",
+       "openhands-agent-server": "1.49.2"
+      },
+      "installed": {
+       "openhands-sdk": "1.49.2",
+       "openhands-tools": "1.49.2",
+       "openhands-workspace": "1.49.2",
+       "openhands-agent-server": "1.49.2"
+      },
+      "reason": null
+     },
+     "imports": {
+      "ok": true,
+      "imports": [
+       "libtmux",
+       "openhands.tools",
+       "openhands.workspace",
+       "openhands.agent_server.api"
+      ],
+      "errors": {}
+     }
+    }
+   }
+  },
+  {
+   "id": "assert-ready-packages-fail",
+   "kind": "assertReady",
+   "input": "stub-mismatch.sh",
+   "outcome": {
+    "kind": "rejected",
+    "message": "OpenHands package version mismatch: {\"openhands-sdk\":\"1.0.0\",\"openhands-tools\":\"1.49.2\",\"openhands-workspace\":\"1.49.2\",\"openhands-agent-server\":\"1.49.2\"}"
+   }
+  },
+  {
+   "id": "assert-ready-imports-fail",
+   "kind": "assertReady",
+   "input": "stub-import-fail.sh",
+   "outcome": {
+    "kind": "rejected",
+    "message": "OpenHands runtime import probe failed: {\"libtmux\":\"ModuleNotFoundError: No module named libtmux\"}"
+   }
+  },
+  {
+   "id": "manifest-missing",
+   "kind": "manifest",
+   "input": {
+    "file": "no-such-manifest.json",
+    "installed": null
+   },
+   "outcome": {
+    "ok": false,
+    "status": "MISSING",
+    "manifestPath": "<FIXTURE_DIR>/no-such-manifest.json",
+    "reason": "OpenHands runtime manifest is missing",
+    "manifest": null
+   }
+  },
+  {
+   "id": "manifest-invalid-json",
+   "kind": "manifest",
+   "input": {
+    "file": "manifest-invalid.json",
+    "installed": null
+   },
+   "outcome": {
+    "ok": false,
+    "status": "INVALID",
+    "manifestPath": "<FIXTURE_DIR>/manifest-invalid.json",
+    "reason": "OpenHands runtime manifest is invalid JSON",
+    "manifest": null
+   }
+  },
+  {
+   "id": "manifest-current",
+   "kind": "manifest",
+   "input": {
+    "file": "manifest-current.json",
+    "installed": null
+   },
+   "outcome": {
+    "ok": true,
+    "status": "CURRENT",
+    "manifestPath": "<FIXTURE_DIR>/manifest-current.json",
+    "reason": null,
+    "manifest": {
+     "schemaVersion": 1,
+     "purpose": "qualification",
+     "pythonVersion": "3.12.4",
+     "packages": {
+      "openhands-sdk": "1.49.2",
+      "openhands-tools": "1.49.2",
+      "openhands-workspace": "1.49.2",
+      "openhands-agent-server": "1.49.2"
+     },
+     "runtimeImports": {
+      "ok": true
+     },
+     "dependencyFreezeSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "packageCount": 2
+    }
+   }
+  },
+  {
+   "id": "manifest-current-installed-match",
+   "kind": "manifest",
+   "input": {
+    "file": "manifest-current.json",
+    "installed": {
+     "openhands-sdk": "1.49.2",
+     "openhands-tools": "1.49.2",
+     "openhands-workspace": "1.49.2",
+     "openhands-agent-server": "1.49.2"
+    }
+   },
+   "outcome": {
+    "ok": true,
+    "status": "CURRENT",
+    "manifestPath": "<FIXTURE_DIR>/manifest-current.json",
+    "reason": null,
+    "manifest": {
+     "schemaVersion": 1,
+     "purpose": "qualification",
+     "pythonVersion": "3.12.4",
+     "packages": {
+      "openhands-sdk": "1.49.2",
+      "openhands-tools": "1.49.2",
+      "openhands-workspace": "1.49.2",
+      "openhands-agent-server": "1.49.2"
+     },
+     "runtimeImports": {
+      "ok": true
+     },
+     "dependencyFreezeSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "packageCount": 2
+    }
+   }
+  },
+  {
+   "id": "manifest-current-installed-mismatch",
+   "kind": "manifest",
+   "input": {
+    "file": "manifest-current.json",
+    "installed": {
+     "openhands-sdk": "9.9.9",
+     "openhands-tools": "1.49.2",
+     "openhands-workspace": "1.49.2",
+     "openhands-agent-server": "1.49.2"
+    }
+   },
+   "outcome": {
+    "ok": false,
+    "status": "STALE",
+    "manifestPath": "<FIXTURE_DIR>/manifest-current.json",
+    "reason": "OpenHands runtime manifest does not match the qualified runtime",
+    "manifest": {
+     "schemaVersion": 1,
+     "purpose": "qualification",
+     "pythonVersion": "3.12.4",
+     "packages": {
+      "openhands-sdk": "1.49.2",
+      "openhands-tools": "1.49.2",
+      "openhands-workspace": "1.49.2",
+      "openhands-agent-server": "1.49.2"
+     },
+     "runtimeImports": {
+      "ok": true
+     },
+     "dependencyFreezeSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "packageCount": 2
+    }
+   }
+  },
+  {
+   "id": "manifest-stale-pin",
+   "kind": "manifest",
+   "input": {
+    "file": "manifest-stale-pin.json",
+    "installed": null
+   },
+   "outcome": {
+    "ok": false,
+    "status": "STALE",
+    "manifestPath": "<FIXTURE_DIR>/manifest-stale-pin.json",
+    "reason": "OpenHands runtime manifest does not match the qualified runtime",
+    "manifest": {
+     "schemaVersion": 1,
+     "purpose": null,
+     "pythonVersion": null,
+     "packages": {
+      "openhands-sdk": "1.0.0",
+      "openhands-tools": "1.49.2",
+      "openhands-workspace": "1.49.2",
+      "openhands-agent-server": "1.49.2"
+     },
+     "runtimeImports": {
+      "ok": true
+     },
+     "dependencyFreezeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "packageCount": null
+    }
+   }
+  },
+  {
+   "id": "manifest-bad-fingerprint",
+   "kind": "manifest",
+   "input": {
+    "file": "manifest-bad-fingerprint.json",
+    "installed": null
+   },
+   "outcome": {
+    "ok": false,
+    "status": "STALE",
+    "manifestPath": "<FIXTURE_DIR>/manifest-bad-fingerprint.json",
+    "reason": "OpenHands runtime manifest does not match the qualified runtime",
+    "manifest": {
+     "schemaVersion": 1,
+     "purpose": null,
+     "pythonVersion": null,
+     "packages": {
+      "openhands-sdk": "1.49.2",
+      "openhands-tools": "1.49.2",
+      "openhands-workspace": "1.49.2",
+      "openhands-agent-server": "1.49.2"
+     },
+     "runtimeImports": {
+      "ok": true
+     },
+     "dependencyFreezeSha256": null,
+     "packageCount": null
+    }
+   }
+  },
+  {
+   "id": "manifest-imports-not-ok",
+   "kind": "manifest",
+   "input": {
+    "file": "manifest-imports-not-ok.json",
+    "installed": null
+   },
+   "outcome": {
+    "ok": false,
+    "status": "STALE",
+    "manifestPath": "<FIXTURE_DIR>/manifest-imports-not-ok.json",
+    "reason": "OpenHands runtime manifest does not match the qualified runtime",
+    "manifest": {
+     "schemaVersion": 1,
+     "purpose": null,
+     "pythonVersion": null,
+     "packages": {
+      "openhands-sdk": "1.49.2",
+      "openhands-tools": "1.49.2",
+      "openhands-workspace": "1.49.2",
+      "openhands-agent-server": "1.49.2"
+     },
+     "runtimeImports": {
+      "ok": false
+     },
+     "dependencyFreezeSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "packageCount": null
+    }
+   }
+  }
+ ]
+}
