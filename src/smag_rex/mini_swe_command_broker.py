@@ -26,7 +26,7 @@ import math
 import re
 from typing import Any, Awaitable, Callable, Iterable, Optional
 
-from .js_undefined import UNDEFINED
+from .js_primitives import js_truthy  # noqa: F401  (re-export)
 
 _JS_WHITESPACE = frozenset(
     "\t\n\x0b\x0c\r \xa0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
@@ -76,16 +76,6 @@ def _is_finite_number(value: Any) -> bool:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return False
     return math.isfinite(value)
-
-
-def js_truthy(value: Any) -> bool:
-    if value is None or value is False or value is UNDEFINED:
-        return False
-    if isinstance(value, (int, float)) and not isinstance(value, bool):
-        return value != 0 and not (isinstance(value, float) and math.isnan(value))
-    if isinstance(value, str):
-        return value != ""
-    return True
 
 
 def create_mini_swe_command_broker(

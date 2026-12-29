@@ -26,6 +26,7 @@ from .executor_contract import EmbeddedRuntimeAdapter, _maybe_await, _member
 from .openhands_mcp_loopback import create_smag_mcp_loopback_server
 from .openhands_agent_server_bridge import OpenHandsAgentServerBridge
 from .openhands_runtime_spec import OPENHANDS_PACKAGES
+from .js_primitives import nullish
 
 ACTIVE_MESSAGE = "OpenHands runtime already has an active SMAG staging execution"
 _LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1")
@@ -125,7 +126,7 @@ class _OpenHandsRuntime:
         # Synchronous from the check to the claim: no await in between (ADR-0015).
         boundary = CapabilityBoundary(
             cwd,
-            policy=_nullish(input.get("policy"), {}),
+            policy=nullish(input.get("policy"), {}),
             network="deny",
             environment=self._boundary_environment,
             sensitive_environment_keys=self._sensitive_environment_keys,
@@ -133,7 +134,7 @@ class _OpenHandsRuntime:
         harness = input.get("harness")
         limits = harness.get("limits") if isinstance(harness, dict) else None
         requested = limits.get("maxMutations") if isinstance(limits, dict) else None
-        server_options: dict = {"boundary": boundary, "max_mutations": _nullish(requested, self._max_mutations)}
+        server_options: dict = {"boundary": boundary, "max_mutations": nullish(requested, self._max_mutations)}
         if self._mcp_max_body_bytes is not None:
             server_options["max_body_bytes"] = self._mcp_max_body_bytes
         server = create_smag_mcp_loopback_server(**server_options)
@@ -235,10 +236,6 @@ def _consume_result(task: "asyncio.Future") -> None:
         task.exception()
 
 
-def _nullish(value: Any, default: Any) -> Any:
-    return default if value is None else value
-
-
 def _validate_bridge(bridge: Any) -> None:
     if bridge is None or isinstance(bridge, (str, bytes, int, float, bool, list, tuple)) or inspect.isfunction(bridge):
         raise TypeError("OpenHands bridge must be an object")
@@ -273,8 +270,8 @@ def _normalize_outcome(outcome: Any, trajectory: Any, diagnostics: Any) -> dict:
     return {
         **outcome,
         "status": status,
-        "usage": _nullish(outcome.get("usage"), None),
-        "cost": _nullish(outcome.get("cost"), "UNKNOWN_COST"),
+        "usage": nullish(outcome.get("usage"), None),
+        "cost": nullish(outcome.get("cost"), "UNKNOWN_COST"),
         "harnessTrajectory": trajectory if trajectory is not None else None,
         "mcpDiagnostics": diagnostics if diagnostics is not None else None,
         "smagSubmitObserved": submitted,

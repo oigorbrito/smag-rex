@@ -19,11 +19,12 @@ from .executor_contract import ProcessExecutorAdapter
 from .executor_discovery import select_executor
 from .executor_routing import classify_executor_route, resolve_executor_route
 from .mini_swe_adapter import create_governed_mini_swe_runtime_adapter
-from .mini_swe_command_broker import js_truthy
+from .js_primitives import js_truthy
 from .supervise import _default_run as _supervise_default_run
 from .swe_agent_adapter import create_swe_agent_runtime_adapter, swe_agent_host_bridge
 from .mini_swe_runtime_spec import MINI_SWE_PINNED_VERSION, MINI_SWE_RUNTIME_MANIFEST
 from .swe_agent_runtime_spec import SWE_AGENT_PINNED_VERSION
+from .js_primitives import nullish
 
 EXIT_CODES = {
     "PASS": 0,
@@ -98,27 +99,27 @@ def build_operational_executor_adapter(
     process_factory = create_process_adapter or _default_process_adapter
 
     if executor.get("id") == "mini-swe":
-        mini = _or(config.get("miniSwe"), {})
+        mini = nullish(config.get("miniSwe"), {})
         return mini_factory({
-            "version": _or(executor.get("version"), "unknown"),
-            "provider": _or(mini.get("provider"), None),
-            "model": _or(mini.get("model"), os.environ.get("SMAG_MINI_SWE_MODEL")),
-            "modelConfig": sanitize_mini_swe_model_config(_or(mini.get("modelConfig"), {})),
-            "providerEnvironmentKeys": sanitize_provider_environment_keys(_or(mini.get("providerEnvironmentKeys"), [])),
-            "python": _or(mini.get("python"), executor.get("command")),
-            "allowedCommands": _or(mini.get("allowedCommands"), []),
-            "commandTimeoutMs": _or(mini.get("commandTimeoutMs"), 30000),
-            "sensitiveEnvironmentKeys": _or(mini.get("sensitiveEnvironmentKeys"), []),
+            "version": nullish(executor.get("version"), "unknown"),
+            "provider": nullish(mini.get("provider"), None),
+            "model": nullish(mini.get("model"), os.environ.get("SMAG_MINI_SWE_MODEL")),
+            "modelConfig": sanitize_mini_swe_model_config(nullish(mini.get("modelConfig"), {})),
+            "providerEnvironmentKeys": sanitize_provider_environment_keys(nullish(mini.get("providerEnvironmentKeys"), [])),
+            "python": nullish(mini.get("python"), executor.get("command")),
+            "allowedCommands": nullish(mini.get("allowedCommands"), []),
+            "commandTimeoutMs": nullish(mini.get("commandTimeoutMs"), 30000),
+            "sensitiveEnvironmentKeys": nullish(mini.get("sensitiveEnvironmentKeys"), []),
         })
 
     if executor.get("id") == "swe-agent":
-        swe = _or(config.get("sweAgent"), {})
-        model = _or(runtime.get("model"), _or(swe.get("model"), os.environ.get("SMAG_SWE_AGENT_MODEL")))
-        version = _or(executor.get("version"), SWE_AGENT_PINNED_VERSION)
+        swe = nullish(config.get("sweAgent"), {})
+        model = nullish(runtime.get("model"), nullish(swe.get("model"), os.environ.get("SMAG_SWE_AGENT_MODEL")))
+        version = nullish(executor.get("version"), SWE_AGENT_PINNED_VERSION)
 
         def create_bridge(_context: Any = None) -> Any:
             options = {
-                "python": _or(swe.get("python"), _or(runtime.get("command"), executor.get("command"))),
+                "python": nullish(swe.get("python"), nullish(runtime.get("command"), executor.get("command"))),
                 "version": version,
                 "model": model,
                 "apiBase": swe.get("apiBase"),
@@ -129,7 +130,7 @@ def build_operational_executor_adapter(
 
         return swe_factory({
             "version": version,
-            "provider": _or(runtime.get("provider"), _or(swe.get("provider"), "ollama")),
+            "provider": nullish(runtime.get("provider"), nullish(swe.get("provider"), "ollama")),
             "model": model,
             "createBridge": create_bridge,
         })
@@ -140,8 +141,8 @@ def build_operational_executor_adapter(
             "id": executor.get("id"),
             "name": executor.get("name"),
             "version": version if version is not None else "unknown",
-            "provider": _or(runtime.get("provider"), None),
-            "model": _or(runtime.get("model"), None),
+            "provider": nullish(runtime.get("provider"), None),
+            "model": nullish(runtime.get("model"), None),
         },
         "runtime": dict(runtime),
         "run": _supervise_default_run,
@@ -174,58 +175,58 @@ def build_executor_runtime(
     if executor_id == "smag-native":
         raise ValueError('executor "smag-native" is experimental-only and unavailable in the SMAG product runtime')
     if executor_id == "mini-swe":
-        mini = _or(config.get("miniSwe"), {})
-        model_config = sanitize_mini_swe_model_config(_or(mini.get("modelConfig"), {}))
-        provider_keys = sanitize_provider_environment_keys(_or(mini.get("providerEnvironmentKeys"), []))
+        mini = nullish(config.get("miniSwe"), {})
+        model_config = sanitize_mini_swe_model_config(nullish(mini.get("modelConfig"), {}))
+        provider_keys = sanitize_provider_environment_keys(nullish(mini.get("providerEnvironmentKeys"), []))
         return {
             **metadata,
-            "provider": _or(mini.get("provider"), None),
-            "model": _or(mini.get("model"), _or(env.get("SMAG_MINI_SWE_MODEL"), None)),
-            "command": _or(mini.get("python"), _or(executor.get("command"), _default_python())),
+            "provider": nullish(mini.get("provider"), None),
+            "model": nullish(mini.get("model"), nullish(env.get("SMAG_MINI_SWE_MODEL"), None)),
+            "command": nullish(mini.get("python"), nullish(executor.get("command"), _default_python())),
             "args": [],
             "env": env_overrides,
             "embeddedMode": "restricted",
             "allowedCommands": [],
-            "expectedExecutorVersion": _or(
+            "expectedExecutorVersion": nullish(
                 mini.get("expectedVersion"),
-                _or(env.get("SMAG_MINI_SWE_EXPECTED_VERSION"), MINI_SWE_PINNED_VERSION),
+                nullish(env.get("SMAG_MINI_SWE_EXPECTED_VERSION"), MINI_SWE_PINNED_VERSION),
             ),
             "modelConfig": model_config,
             "providerEnvironmentKeys": provider_keys,
             "donorEnvironmentFingerprintSha256": read_mini_swe_dependency_fingerprint(),
         }
     if executor_id == "swe-agent":
-        swe = _or(config.get("sweAgent"), {})
+        swe = nullish(config.get("sweAgent"), {})
         return {
             **metadata,
-            "provider": _or(swe.get("provider"), "ollama"),
-            "model": _or(swe.get("model"), _or(env.get("SMAG_SWE_AGENT_MODEL"), None)),
-            "command": _or(swe.get("python"), _or(executor.get("command"), _default_python())),
+            "provider": nullish(swe.get("provider"), "ollama"),
+            "model": nullish(swe.get("model"), nullish(env.get("SMAG_SWE_AGENT_MODEL"), None)),
+            "command": nullish(swe.get("python"), nullish(executor.get("command"), _default_python())),
             "args": [],
             "env": env_overrides,
-            "expectedExecutorVersion": _or(
+            "expectedExecutorVersion": nullish(
                 swe.get("expectedVersion"),
-                _or(env.get("SMAG_SWE_AGENT_EXPECTED_VERSION"), SWE_AGENT_PINNED_VERSION),
+                nullish(env.get("SMAG_SWE_AGENT_EXPECTED_VERSION"), SWE_AGENT_PINNED_VERSION),
             ),
         }
     if executor_id == "codex":
         return {
             **metadata,
-            "command": _or(executor.get("command"), "codex"),
+            "command": nullish(executor.get("command"), "codex"),
             "args": ["exec", task] if js_truthy(task) else ["exec"],
             "env": env_overrides,
         }
     if executor_id == "opencode":
         return {
             **metadata,
-            "command": _or(executor.get("command"), "opencode"),
+            "command": nullish(executor.get("command"), "opencode"),
             "args": ["run", task] if js_truthy(task) else ["run"],
             "env": env_overrides,
         }
     if executor_id == "agy":
         return {
             **metadata,
-            "command": _or(executor.get("command"), "agy"),
+            "command": nullish(executor.get("command"), "agy"),
             "args": ["--print", task, "--dangerously-skip-permissions"] if js_truthy(task) else [],
             "env": env_overrides,
         }
@@ -288,11 +289,6 @@ def _assert_no_secret_config(value: Any, path: list) -> None:
         if _SECRET_KEY.search(key_text):
             raise ValueError("miniSwe.modelConfig must not contain secrets: " + ".".join(next_path))
         _assert_no_secret_config(child, next_path)
-
-
-def _or(value: Any, default: Any) -> Any:
-    """JavaScript ``??``: only null and undefined fall back, so an empty string or zero is kept."""
-    return default if value is None else value
 
 
 def _default_mini_adapter(args: dict) -> Any:

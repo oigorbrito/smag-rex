@@ -10,17 +10,13 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from .mini_swe_command_broker import js_truthy
+from .js_primitives import is_nullish, js_truthy, nullish
 from .no_progress import js_number_string
 from .js_undefined import UNDEFINED
 from .provenance import _to_utf8_bytes
 
 __all__ = ["UNDEFINED", "is_nullish", "opt", "member", "nullish", "js_truthy", "js_string", "js_utf8", "js_num",
            "is_finite_number", "is_positive_integer", "utf16_sort_key"]
-
-
-def is_nullish(value: Any) -> bool:
-    return value is None or value is UNDEFINED
 
 
 def opt(obj: Any, key: str) -> Any:
@@ -38,11 +34,6 @@ def member(obj: Any, key: str) -> Any:
         kind = "null" if obj is None else "undefined"
         raise TypeError(f"Cannot read properties of {kind} (reading '{key}')")
     return opt(obj, key)
-
-
-def nullish(value: Any, default: Any) -> Any:
-    """JavaScript ``value ?? default``."""
-    return default if is_nullish(value) else value
 
 
 def js_string(value: Any) -> str:

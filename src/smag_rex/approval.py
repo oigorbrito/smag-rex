@@ -20,7 +20,8 @@ from typing import Any, Optional
 
 from .mini_swe_command_broker import js_trim, js_truthy
 from .no_progress import js_number_string
-from .provenance import UNDEFINED, _get, _is_object, _nullish, hash_structured
+from .js_primitives import nullish
+from .provenance import UNDEFINED, _get, _is_object, hash_structured
 
 _KINDS = ("execution", "promotion")
 _ES_DATE = re.compile(
@@ -106,7 +107,7 @@ def _normalize_required_string(value: Any, field: str) -> str:
 def _normalize_baseline(value: Any) -> Optional[dict]:
     if value is None or value is UNDEFINED or not _is_object(value):
         return None
-    return {"head": _nullish(_get(value, "head"), None), "fingerprint": _nullish(_get(value, "fingerprint"), None)}
+    return {"head": nullish(_get(value, "head"), None), "fingerprint": nullish(_get(value, "fingerprint"), None)}
 
 
 def _normalize_changes(changes: Any) -> list:
@@ -118,10 +119,10 @@ def _normalize_changes(changes: Any) -> list:
         if change is UNDEFINED or change is None:
             change = entry
         out.append({
-            "kind": _nullish(_get(change, "kind"), None),
-            "path": _nullish(_get(change, "path"), None),
-            "oldPath": _nullish(_get(change, "oldPath"), None),
-            "newPath": _nullish(_get(change, "newPath"), None),
+            "kind": nullish(_get(change, "kind"), None),
+            "path": nullish(_get(change, "path"), None),
+            "oldPath": nullish(_get(change, "oldPath"), None),
+            "newPath": nullish(_get(change, "newPath"), None),
         })
     return out
 
@@ -131,7 +132,7 @@ def create_approval_context(input_value: Any = None) -> dict:
     context = {
         "workUnitId": _normalize_required_string(_get(input_value, "workUnitId"), "workUnitId"),
         "baselineHashSha256": hash_structured(_normalize_baseline(_get(input_value, "baselineIdentity"))),
-        "policyHashSha256": hash_structured(_nullish(_get(input_value, "policy"), None)),
+        "policyHashSha256": hash_structured(nullish(_get(input_value, "policy"), None)),
     }
     changes = _get(input_value, "auditedChanges")
     context["diffHashSha256"] = UNDEFINED if changes is None or changes is UNDEFINED else hash_structured(_normalize_changes(changes))
@@ -164,10 +165,10 @@ def evaluate_durable_approval(approval: Any, context: dict, options: Any = None)
     options = {} if options is None else options
     required = _get(approval, "required") is True
     if not required:
-        kind = _nullish(_get(approval, "kind"), "execution")
+        kind = nullish(_get(approval, "kind"), "execution")
         return {"status": "NOT_CONFIGURED", "kind": kind}
 
-    kind = _nullish(_get(approval, "kind"), "execution")
+    kind = nullish(_get(approval, "kind"), "execution")
     if not isinstance(kind, str) or kind not in _KINDS:
         return {"status": "BLOCK", "kind": kind, "reason": f"unsupported approval kind: {_js_str(kind)}"}
 
@@ -237,7 +238,7 @@ def build_approval_grant(input_value: Any = None) -> dict:
     context = _get(input_value, "context")
     if not js_truthy(context) or context is UNDEFINED:
         raise ApprovalError("approval context required")
-    kind = _nullish(_get(input_value, "kind"), "execution")
+    kind = nullish(_get(input_value, "kind"), "execution")
     approved_at = _get(input_value, "approvedAt")
     if approved_at is None or approved_at is UNDEFINED:
         approved_at = time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime()) + ".000Z"

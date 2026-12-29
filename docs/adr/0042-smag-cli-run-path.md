@@ -15,9 +15,8 @@ ADR-0040, supervisor session, retry, readiness, adapters). So the run path can b
 
 - `src/smag_rex/profiles.py` and `src/smag_rex/config.py` (`load_config`): ported from `profiles.mjs` and `config.mjs`
   (`loadConfig` only). `smagInit` needs `project-detect` and is a GAP. Keys keep the donor's camelCase names.
-- `src/smag_rex/smag_core.py` `build_executor_runtime`: the full donor `buildExecutorRuntime` (every executor the donor
-  covers). `executor_runtime.build_executor_runtime` remains with its own fixture and covers only codex and opencode. Two
-  builders for the same two executors is duplication; a follow-up can make the older one delegate.
+- `src/smag_rex/smag_core.py` `build_executor_runtime`: the full donor `buildExecutorRuntime` (every executor the donor covers).
+  It is the only runtime builder after ADR-0043; the earlier `executor_runtime.py` was removed.
 - `src/smag_rex/smag_cli.py`: `parse_args`, `print_usage`, the lifecycle, header and result text, `run_task`, `run_file`,
   `run_agents`, the no-READY selection and the dispatcher `main`. Output goes to writers passed in; the exit code is
   returned, not set on a process.

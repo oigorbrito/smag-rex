@@ -23,27 +23,13 @@ import sys
 from typing import Any, Awaitable, Callable, Mapping, Optional
 
 from .process_runner import run_process as _run_process
+from .js_primitives import js_or_chain, nullish_chain
 
 DEFAULT_TIMEOUT_MS = 5000
 KNOWN_VERSION_ARGS = {"codex": ["--version"], "opencode": ["--version"], "agy": ["--version"]}
 
 RunProcess = Callable[[dict], Awaitable[dict]]
 FileExists = Callable[[str], Awaitable[bool]]
-
-
-def _nullish(*values: Any) -> Any:
-    for value in values:
-        if value is not None:
-            return value
-    return None
-
-
-def _or(*values: Any) -> Any:
-    """JavaScript ``||``: the first truthy value, else the last."""
-    for value in values[:-1]:
-        if value:
-            return value
-    return values[-1]
 
 
 async def _default_file_exists(path: str) -> bool:
@@ -96,7 +82,7 @@ def create_executor_readiness_probe(
         if not _stat.S_ISDIR(info.st_mode):
             return {"ok": False, "reason": "target workspace is not a directory: " + workspace}
 
-        executor_id = _nullish(executor.get("id") if isinstance(executor, dict) else None, runtime.get("executorName"))
+        executor_id = nullish_chain(executor.get("id") if isinstance(executor, dict) else None, runtime.get("executorName"))
         readiness_args = runtime["readinessArgs"] if isinstance(runtime.get("readinessArgs"), list) else KNOWN_VERSION_ARGS.get(executor_id)
 
         if readiness_args is None:
@@ -105,7 +91,7 @@ def create_executor_readiness_probe(
                 return {"ok": False, "reason": "runtime command is not resolvable: " + runtime["command"]}
             return {"ok": True, "kind": "resolved", "command": resolved}
 
-        env = _nullish(runtime.get("readinessEnv"), runtime.get("env"))
+        env = nullish_chain(runtime.get("readinessEnv"), runtime.get("env"))
         request = {"command": runtime["command"], "args": readiness_args, "cwd": workspace, "timeoutMs": timeout_ms}
         if env is not None:
             request["env"] = env
@@ -117,7 +103,7 @@ def create_executor_readiness_probe(
         if not probe.get("ok"):
             error = probe.get("error")
             error_message = error.get("message") if isinstance(error, dict) else getattr(error, "message", None)
-            detail = _or(probe.get("stderr"), probe.get("stdout"), error_message, probe.get("kind"), "unknown readiness failure")
+            detail = js_or_chain(probe.get("stderr"), probe.get("stdout"), error_message, probe.get("kind"), "unknown readiness failure")
             return {"ok": False, "reason": "executor " + str(executor_id) + " failed operational readiness: " + str(detail), "kind": probe.get("kind")}
 
         return {
@@ -125,7 +111,7 @@ def create_executor_readiness_probe(
             "kind": "operational",
             "executor": executor_id,
             "pid": probe.get("pid"),
-            "version": _first_non_empty_line(_or(probe.get("stdout"), probe.get("stderr"))),
+            "version": _first_non_empty_line(js_or_chain(probe.get("stdout"), probe.get("stderr"))),
         }
 
     return executor_readiness_probe
@@ -148,10 +134,10 @@ async def resolve_executable(
     if "/" in command or "\\" in command or posixpath.splitext(command)[1]:
         return command if await exists(command) else None
 
-    path_value = _nullish(environ.get("PATH"), environ.get("Path"), "")
+    path_value = nullish_chain(environ.get("PATH"), environ.get("Path"), "")
     separator = ";" if plat == "win32" else ":"
     entries = [entry for entry in path_value.split(separator) if entry]
-    extensions = _normalize_path_ext(_nullish(environ.get("PATHEXT"), ".COM;.EXE;.BAT;.CMD;.PS1")) if plat == "win32" else [""]
+    extensions = _normalize_path_ext(nullish_chain(environ.get("PATHEXT"), ".COM;.EXE;.BAT;.CMD;.PS1")) if plat == "win32" else [""]
 
     for entry in entries:
         for ext in extensions:

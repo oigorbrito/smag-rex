@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from smag_rex.executor_runtime import build_executor_runtime, build_process_executor_adapter
+from smag_rex.smag_core import build_executor_runtime, build_operational_executor_adapter as build_process_executor_adapter
 
 STUBS = Path(__file__).parent / "fixtures" / "executor_stubs"
 

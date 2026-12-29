@@ -32,6 +32,7 @@ from typing import Any, Optional
 from .js_undefined import UNDEFINED
 from .mini_swe_command_broker import js_trim
 from .no_progress import js_number_string
+from .js_primitives import nullish
 
 NOT_CONFIGURED = "NOT_CONFIGURED"
 EVIDENCE_SCHEMA_VERSION = 1
@@ -169,10 +170,6 @@ def _js_keys(value: Any) -> list:
     return []
 
 
-def _nullish(value: Any, default: Any) -> Any:
-    return default if value is None or value is UNDEFINED else value
-
-
 def _is_finite_number(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
@@ -251,7 +248,7 @@ def _sanitize_command_config(value: Any) -> Optional[dict]:
         "command": command_identity(_get(value, "command")),
         "args": [_redact_argument_shape(item) for item in args] if isinstance(args, list) else [],
         "timeoutMs": timeout if _is_finite_number(timeout) else None,
-        "envMode": normalize_optional_string(_nullish(_get(value, "envMode"), "minimal")),
+        "envMode": normalize_optional_string(nullish(_get(value, "envMode"), "minimal")),
         "envKeys": sorted(_js_keys(env), key=_utf16_key) if _is_truthy_object(env) else [],
     }
 
@@ -280,7 +277,7 @@ def sanitize_runtime_policy(runtime: Any) -> Optional[dict]:
     return {
         "command": command_identity(_get(runtime, "command")),
         "timeoutMs": timeout if _is_finite_number(timeout) else None,
-        "envMode": normalize_optional_string(_nullish(_get(runtime, "envMode"), "minimal")),
+        "envMode": normalize_optional_string(nullish(_get(runtime, "envMode"), "minimal")),
         "envKeys": sorted(_js_keys(env), key=_utf16_key) if _is_truthy_object(env) else [],
         "embeddedMode": normalize_optional_string(_get(runtime, "embeddedMode")),
         "allowedCommands": _string_list_sorted(_get(runtime, "allowedCommands")),
@@ -311,15 +308,15 @@ def create_execution_provenance(input_value: Any = None, probes: Optional[dict] 
         "runtimeVersion": probes["runtimeVersion"],
         "npmVersion": prefer_configured(configured("npmVersion"), probes.get("npmVersion")),
         "gitVersion": prefer_configured(configured("gitVersion"), probes.get("gitVersion")),
-        "runtimeEnvironmentMode": normalize_optional_string(_nullish(_get(runtime, "envMode"), "minimal")),
+        "runtimeEnvironmentMode": normalize_optional_string(nullish(_get(runtime, "envMode"), "minimal")),
     }
     environment["fingerprintSha256"] = hash_structured(environment)
 
     return {
         "schemaVersion": EVIDENCE_SCHEMA_VERSION,
         "harness": {
-            "packageName": _nullish(package.get("name"), NOT_CONFIGURED),
-            "packageVersion": _nullish(package.get("version"), NOT_CONFIGURED),
+            "packageName": nullish(package.get("name"), NOT_CONFIGURED),
+            "packageVersion": nullish(package.get("version"), NOT_CONFIGURED),
             "sourceHashSha256": probes["harnessSourceHash"],
             "commit": prefer_configured(configured("harnessCommit"), probes.get("commit")),
         },

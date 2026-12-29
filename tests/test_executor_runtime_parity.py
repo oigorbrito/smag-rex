@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from smag_rex.executor_runtime import build_executor_runtime
+from smag_rex.smag_core import build_executor_runtime
 
 FIXTURE = Path(__file__).parent / "fixtures" / "executor_runtime_parity.json"
 
@@ -44,11 +44,9 @@ class ExecutorRuntimeParityTest(unittest.TestCase):
                 got = build_executor_runtime(task_input["executor"], task_input["task"], task_input["config"])
                 self.assertEqual(got, _drop_undefined(row["value"]))
 
-    def test_unported_executor_is_refused(self):
-        for executor_id in ("mini-swe", "swe-agent", "agy", "smag-native"):
-            with self.subTest(executor=executor_id):
-                with self.assertRaises(ValueError):
-                    build_executor_runtime({"id": executor_id}, "task", {})
+    def test_smag_native_is_refused(self):
+        with self.assertRaises(ValueError):
+            build_executor_runtime({"id": "smag-native"}, "task", {})
 
 
 if __name__ == "__main__":

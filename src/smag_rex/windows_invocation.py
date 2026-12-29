@@ -21,20 +21,13 @@ import ntpath
 import os
 import re
 from typing import Any, Awaitable, Callable, Mapping, Optional
+from .js_primitives import nullish_chain
 
 UNSAFE_SHELL_META = re.compile(r'[&|<>^%!()"\r\n]')
 _DEFAULT_SYSTEM_ROOT = "C:\\Windows"
 _SHIM_EXTENSIONS = (".cmd", ".CMD", ".bat", ".BAT")
 
 FileExists = Callable[[str], Awaitable[bool]]
-
-
-def _nullish(*values: Any) -> Any:
-    """JavaScript ``??`` chain: the first value that is neither None nor undefined."""
-    for value in values:
-        if value is not None:
-            return value
-    return None
 
 
 async def _default_file_exists(path: str) -> bool:
@@ -55,11 +48,11 @@ async def resolve_windows_runtime_invocation(
 
     environ = env if env is not None else os.environ
     exists = file_exists or _default_file_exists
-    path_value = _nullish(environ.get("Path"), environ.get("PATH"), "")
+    path_value = nullish_chain(environ.get("Path"), environ.get("PATH"), "")
     for entry in [part for part in path_value.split(";") if part]:
         ps1 = ntpath.join(entry, command + ".ps1")
         if await exists(ps1):
-            system_root = _nullish(environ.get("SystemRoot"), environ.get("SYSTEMROOT"), _DEFAULT_SYSTEM_ROOT)
+            system_root = nullish_chain(environ.get("SystemRoot"), environ.get("SYSTEMROOT"), _DEFAULT_SYSTEM_ROOT)
             powershell = ntpath.join(system_root, "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
             return {
                 "command": powershell,

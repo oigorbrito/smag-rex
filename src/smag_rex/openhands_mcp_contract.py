@@ -19,6 +19,7 @@ import math
 import re
 from pathlib import Path
 from typing import Any, Optional
+from .js_primitives import nullish
 
 _DATA = Path(__file__).with_name("data") / "openhands_mcp_tools.json"
 SMAG_OPENHANDS_MCP_TOOLS: list = json.loads(_DATA.read_text(encoding="utf-8"))
@@ -121,7 +122,7 @@ class OpenHandsMcpDispatcher:
 
         if name == "smag_list":
             _require_method(self._boundary, "listFiles")
-            result = _normalize(await _call(self._boundary, "listFiles", _or(args.get("path"), "."), _or(args.get("depth"), 3)))
+            result = _normalize(await _call(self._boundary, "listFiles", nullish(args.get("path"), "."), nullish(args.get("depth"), 3)))
         elif name == "smag_read":
             _require_method(self._boundary, "readFile")
             _require_string(args.get("path"), "path")
@@ -129,7 +130,7 @@ class OpenHandsMcpDispatcher:
         elif name == "smag_search":
             _require_method(self._boundary, "search")
             _require_string(args.get("pattern"), "pattern")
-            result = _normalize(await _call(self._boundary, "search", args["pattern"], _or(args.get("path"), ".")))
+            result = _normalize(await _call(self._boundary, "search", args["pattern"], nullish(args.get("path"), ".")))
         elif name == "smag_write":
             _require_method(self._boundary, "writeFile")
             _require_string(args.get("path"), "path")
@@ -150,10 +151,6 @@ class OpenHandsMcpDispatcher:
 
     def snapshot_trajectory(self) -> dict:
         return self._guard.snapshot()
-
-
-def _or(value: Any, default: Any) -> Any:
-    return default if value is None else value
 
 
 async def _call(boundary: Any, method: str, *args: Any) -> Any:

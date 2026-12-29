@@ -22,8 +22,10 @@ from pathlib import Path
 from typing import Any
 
 from .capability_boundary import create_smag_capability_boundary
-from .mini_swe_command_broker import js_parse_int, js_trim, js_trim_end, js_truthy
+from .mini_swe_command_broker import js_parse_int, js_trim, js_trim_end
+from .js_primitives import js_truthy
 from .provider_layer import create_responses_provider
+from .js_primitives import js_or
 
 _CONTRACT_PATH = Path(__file__).resolve().parent / "data" / "native_executor_contract.json"
 _CONTRACT = json.loads(_CONTRACT_PATH.read_text(encoding="utf-8"))
@@ -42,11 +44,6 @@ class NativeExecutorError(Exception):
     """A failure the source reports with exit code 2 (``fail()``)."""
 
 
-def _or(value: Any, default: Any) -> Any:
-    """JavaScript ``value || default``."""
-    return value if js_truthy(value) else default
-
-
 def _get(args: Any, name: str) -> Any:
     if args is None:
         raise TypeError("Cannot read properties of null (reading '" + name + "')")
@@ -61,7 +58,7 @@ def json_stringify(value: Any) -> str:
 
 async def execute_tool(name: Any, args: Any, boundary: Any) -> Any:
     if name == "list_files":
-        return await boundary.list_files(_or(_get(args, "path"), "."), _or(_get(args, "depth"), 3))
+        return await boundary.list_files(js_or(_get(args, "path"), "."), js_or(_get(args, "depth"), 3))
     if name == "read_file":
         return await boundary.read_file(_get(args, "path"), _get(args, "start_line"), _get(args, "end_line"))
     if name == "write_file":
@@ -69,12 +66,12 @@ async def execute_tool(name: Any, args: Any, boundary: Any) -> Any:
     if name == "replace_text":
         return await boundary.replace_text(_get(args, "path"), _get(args, "old_text"), _get(args, "new_text"))
     if name == "search":
-        return await boundary.search(_get(args, "pattern"), _or(_get(args, "path"), "."))
+        return await boundary.search(_get(args, "pattern"), js_or(_get(args, "path"), "."))
     if name == "run_command":
         return await boundary.run_command(
             _get(args, "command"),
-            _or(_get(args, "args"), []),
-            _or(_get(args, "timeout_ms"), 30000),
+            js_or(_get(args, "args"), []),
+            js_or(_get(args, "timeout_ms"), 30000),
         )
     raise RuntimeError("unknown tool: " + str(name))
 
@@ -149,16 +146,16 @@ async def run_cli(argv: list, env: dict, cwd: str, *, fetch_impl: Any = None) ->
         return 0, "smag-native " + VERSION + "\n", ""
 
     args = argv[1:] if argv and argv[0] == "run" else argv
-    task = js_trim(" ".join(args)) or js_trim(str(_or(env.get("SMAG_TASK"), "")))
+    task = js_trim(" ".join(args)) or js_trim(str(js_or(env.get("SMAG_TASK"), "")))
     if not task:
         return 2, "", "smag-native: task is required\n"
 
     try:
         provider = create_responses_provider(
-            kind=_or(env.get("SMAG_NATIVE_PROVIDER"), "cloud"),
-            api_url=_or(env.get("SMAG_NATIVE_API_URL"), DEFAULT_API_URL),
-            api_key=_or(env.get("OPENAI_API_KEY"), _or(env.get("SMAG_NATIVE_API_KEY"), None)),
-            model=_or(env.get("SMAG_NATIVE_MODEL"), DEFAULT_MODEL),
+            kind=js_or(env.get("SMAG_NATIVE_PROVIDER"), "cloud"),
+            api_url=js_or(env.get("SMAG_NATIVE_API_URL"), DEFAULT_API_URL),
+            api_key=js_or(env.get("OPENAI_API_KEY"), js_or(env.get("SMAG_NATIVE_API_KEY"), None)),
+            model=js_or(env.get("SMAG_NATIVE_MODEL"), DEFAULT_MODEL),
             fetch_impl=fetch_impl,
         )
     except Exception as error:  # noqa: BLE001

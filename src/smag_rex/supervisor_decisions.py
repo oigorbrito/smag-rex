@@ -17,11 +17,13 @@ from __future__ import annotations
 
 from typing import Any, Mapping, Optional
 
-from .mini_swe_command_broker import js_trim, js_truthy
+from .mini_swe_command_broker import js_trim
+from .js_primitives import js_truthy
 from .no_progress import js_number_string
 from .path_policy import validate_policy_shape
 from .process_runner import PolicyError, build_child_environment
 from .retry_budget import build_budget_gate
+from .js_primitives import nullish_chain
 
 COMPLETION_MODE_MUTATION = "mutation-or-acceptance"
 COMPLETION_MODE_READ_ONLY = "read-only"
@@ -33,13 +35,6 @@ BUILD_VALIDATION_KIND = {
     "POLICY": "POLICY",
     "ACCEPTANCE": "ACCEPTANCE",
 }
-
-
-def _nullish(*values: Any) -> Any:
-    for value in values:
-        if value is not None:
-            return value
-    return None
 
 
 def js_str(value: Any) -> str:
@@ -73,7 +68,7 @@ def evaluate_supervisor_completion(input_value: Any, result: Any) -> dict:
         return {
             "satisfied": False,
             "preserveDecision": True,
-            "reason": "upstream decision is " + js_str(_nullish(result.get("finalDecision"), "UNKNOWN")),
+            "reason": "upstream decision is " + js_str(nullish_chain(result.get("finalDecision"), "UNKNOWN")),
             "evidence": _completion_evidence(result),
         }
 
@@ -81,7 +76,7 @@ def evaluate_supervisor_completion(input_value: Any, result: Any) -> dict:
         return _satisfied("dry-run completion is governed separately", result)
 
     completion = _get(input_value, "completion")
-    mode = _nullish(_get(completion, "mode"), COMPLETION_MODE_MUTATION)
+    mode = nullish_chain(_get(completion, "mode"), COMPLETION_MODE_MUTATION)
     if mode == COMPLETION_MODE_READ_ONLY:
         if not _runtime_succeeded(result.get("runtime")):
             return _unsatisfied("read-only runtime did not complete successfully", result)
@@ -134,9 +129,9 @@ def _completion_evidence(result: Any) -> dict:
     return {
         "runtimeOk": _runtime_succeeded(result.get("runtime") if isinstance(result, dict) else None),
         "auditedChangeCount": len(changes) if isinstance(changes, list) else 0,
-        "promotionStatus": _nullish(_get(result.get("promotionResult") if isinstance(result, dict) else None, "status"), "NOT_RECORDED"),
-        "stagingAcceptanceStatus": _nullish(_get(result.get("stagingAcceptance") if isinstance(result, dict) else None, "status"), "NOT_CONFIGURED"),
-        "targetAcceptanceStatus": _nullish(_get(result.get("targetAcceptance") if isinstance(result, dict) else None, "status"), "NOT_CONFIGURED"),
+        "promotionStatus": nullish_chain(_get(result.get("promotionResult") if isinstance(result, dict) else None, "status"), "NOT_RECORDED"),
+        "stagingAcceptanceStatus": nullish_chain(_get(result.get("stagingAcceptance") if isinstance(result, dict) else None, "status"), "NOT_CONFIGURED"),
+        "targetAcceptanceStatus": nullish_chain(_get(result.get("targetAcceptance") if isinstance(result, dict) else None, "status"), "NOT_CONFIGURED"),
     }
 
 
@@ -252,7 +247,7 @@ def evaluate_dispatch_authority(
         return {
             "status": "BLOCK",
             "finalDecision": "BLOCKED",
-            "reason": _nullish(_get(gate, "reason"), "budget blocked"),
+            "reason": nullish_chain(_get(gate, "reason"), "budget blocked"),
             "capabilityResult": capability_result,
             "budgetGate": gate,
         }
@@ -292,7 +287,7 @@ def validate_supervisor_definition(
     return {
         "targetWorkspace": target,
         "runtimeCommand": runtime["command"],
-        "executorId": _nullish(_get(executor, "id"), runtime.get("executorName")),
+        "executorId": nullish_chain(_get(executor, "id"), runtime.get("executorName")),
         "policyValidated": True,
         "acceptanceValidated": True,
     }
@@ -316,17 +311,17 @@ def _validate_executor_binding(executor: Any) -> None:
         _fail("executor binding must be an object", "EXECUTOR", "executor")
     if executor.get("status") != "READY":
         _fail(
-            "executor " + js_str(_nullish(executor.get("id"), "unknown")) + " is " + js_str(_nullish(executor.get("status"), "UNKNOWN"))
-            + ": " + js_str(_nullish(executor.get("reason"), "not ready")),
+            "executor " + js_str(nullish_chain(executor.get("id"), "unknown")) + " is " + js_str(nullish_chain(executor.get("status"), "UNKNOWN"))
+            + ": " + js_str(nullish_chain(executor.get("reason"), "not ready")),
             "EXECUTOR",
             "executor.status",
         )
 
 
 def _validate_policy(policy: Any) -> None:
-    result = validate_policy_shape(_nullish(policy, {}))
+    result = validate_policy_shape(nullish_chain(policy, {}))
     if not result["ok"]:
-        _fail(_nullish(result.get("reason"), "invalid policy"), "POLICY", "policy")
+        _fail(nullish_chain(result.get("reason"), "invalid policy"), "POLICY", "policy")
 
 
 def _validate_acceptance(acceptance: Any, parent_env: Any) -> None:
@@ -365,7 +360,7 @@ def _validate_timeout(timeout: Any, field: str, kind: str) -> None:
 
 
 def _validate_environment(spec: dict, prefix: str, kind: str, parent_env: Any) -> None:
-    mode = _nullish(spec.get("envMode"), "minimal")
+    mode = nullish_chain(spec.get("envMode"), "minimal")
     try:
         build_child_environment(
             mode=mode,

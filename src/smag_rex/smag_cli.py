@@ -23,7 +23,7 @@ from typing import Any, Callable, Mapping, Optional
 from .config import load_config
 from .js_undefined import UNDEFINED
 from .executor_discovery import discover_executors, select_executor
-from .mini_swe_command_broker import js_truthy
+from .js_primitives import js_truthy
 from .retry_budget import build_budget_gate, run_with_retry
 from .smag_core import (
     EXIT_CODES,
@@ -34,6 +34,7 @@ from .smag_core import (
 )
 from .startup_readiness import create_executor_readiness_probe
 from .supervisor_session import create_supervisor_session
+from .js_primitives import nullish
 
 NOT_PORTED_SUBCOMMANDS = ("init", "doctor", "reproduce", "issue", "pr", "github", "mission")
 SUBCOMMANDS = ("agents", "init", "doctor", "run", "reproduce", "issue", "pr", "github", "mission")
@@ -70,10 +71,6 @@ def _js_plain(value: Any) -> Any:
 
 
 _DROP = object()
-
-
-def _nullish(value: Any, default: Any) -> Any:
-    return default if value is None else value
 
 
 def _js_string(value: Any) -> str:
@@ -220,7 +217,7 @@ def format_task_header(task: Any, executor: Mapping[str, Any], target_workspace:
     lines = [
         "\nSMAG — Supervised Execution",
         f"Workspace:  {target_workspace}",
-        f"Task:       {_nullish(task, '(from stdin)')}",
+        f"Task:       {nullish(task, '(from stdin)')}",
         f"Executor:   {executor.get('name')}{' ' + version if js_truthy(version) else ''}  [{executor.get('id')}]",
     ]
     if approve_before_promote:
@@ -275,7 +272,7 @@ async def interactive_executor_select(
         err.write("\nRun: smag doctor  for details.\n\n")
         return None
 
-    lines = ["\nSMAG", f"Workspace: {cwd}", f"Task: {_nullish(task, '(none)')}", "", "Executors detected:"]
+    lines = ["\nSMAG", f"Workspace: {cwd}", f"Task: {nullish(task, '(none)')}", "", "Executors detected:"]
     for index, entry in enumerate(discovered):
         status = entry.get("status")
         icon = "" if status == "READY" else ("⚠ " if status == "INSTALLED" else "✗ ")
@@ -328,7 +325,7 @@ async def run_task(cwd: str, parsed: dict, out: Any, err: Any, env: Mapping[str,
     task = parsed["task"]
     as_json = bool(flags.get("json"))
 
-    preferred = _nullish(flags.get("agent"), _nullish(flags.get("executor"), config.get("executor")))
+    preferred = nullish(flags.get("agent"), nullish(flags.get("executor"), config.get("executor")))
     discovered = await discover_executors({"context": {"config": config}, "env": env})
 
     executor: Optional[dict] = None
@@ -339,7 +336,7 @@ async def run_task(cwd: str, parsed: dict, out: Any, err: Any, env: Mapping[str,
             routing_metadata=_truthy_routing_metadata(config),
             discovered=discovered,
         )
-        executor = _nullish(routed["executor"], select_executor(None, discovered))
+        executor = nullish(routed["executor"], select_executor(None, discovered))
     except ValueError as error:
         routing_required = bool(routed and routed["route"].get("preferredExecutor")) or bool(
             _truthy_routing_metadata(config) and not js_truthy(preferred)
@@ -352,7 +349,7 @@ async def run_task(cwd: str, parsed: dict, out: Any, err: Any, env: Mapping[str,
             err.write(f"smag: {error}\n")
             return EXIT_CODES["INTERNAL_FAILURE"]
 
-    target_workspace = os.path.abspath(os.path.join(cwd, _nullish(config.get("targetWorkspace"), ".")))
+    target_workspace = os.path.abspath(os.path.join(cwd, nullish(config.get("targetWorkspace"), ".")))
 
     if flags.get("retry") is not None:
         config["maxAttempts"] = js_parse_int(flags["retry"]) + 1
@@ -362,7 +359,7 @@ async def run_task(cwd: str, parsed: dict, out: Any, err: Any, env: Mapping[str,
         config["maxCostUsd"] = js_parse_float(flags["max-cost"])
 
     approval = config["approval"] if js_truthy((config.get("approval") or {}).get("required")) else None
-    promotion_approval = {"required": True} if approve_before_promote else _nullish(config.get("promotionApproval"), None)
+    promotion_approval = {"required": True} if approve_before_promote else nullish(config.get("promotionApproval"), None)
     budget = build_budget_gate({"maxCostUsd": config.get("maxCostUsd"), "currentCostUsd": None})
 
     runtime = build_executor_runtime(executor, task, config, env=env)
@@ -377,16 +374,16 @@ async def run_task(cwd: str, parsed: dict, out: Any, err: Any, env: Mapping[str,
         "targetWorkspace": target_workspace,
         "runtime": runtime,
         "policy": config.get("policy"),
-        "acceptance": _nullish(config.get("acceptance"), None),
-        "completion": _nullish(config.get("completion"), {"mode": "mutation-or-acceptance"}),
+        "acceptance": nullish(config.get("acceptance"), None),
+        "completion": nullish(config.get("completion"), {"mode": "mutation-or-acceptance"}),
         "approval": approval,
         "promotionApproval": promotion_approval,
-        "isolation": _nullish(config.get("isolation"), None),
-        "harness": _nullish(config.get("harness"), None),
+        "isolation": nullish(config.get("isolation"), None),
+        "harness": nullish(config.get("harness"), None),
         "budget": budget,
         "dryRun": is_dry_run,
     }
-    max_attempts = _nullish(config.get("maxAttempts"), 1)
+    max_attempts = nullish(config.get("maxAttempts"), 1)
     executor_id = executor.get("id")
 
     async def supervise_once(*_args: Any) -> dict:  # run_with_retry passes attempt data; the donor ignores it
@@ -407,7 +404,7 @@ async def run_task(cwd: str, parsed: dict, out: Any, err: Any, env: Mapping[str,
     retry_result = await run_with_retry(supervise_once, {"maxAttempts": max_attempts})
     attempts = retry_result.get("attempts") or []
     last = attempts[-1].get("result") if attempts else None
-    raw = _nullish(last, _NO_DECISION_RESULT)
+    raw = nullish(last, _NO_DECISION_RESULT)
 
     spec = _build_spec(task, raw, executor, retry_result.get("totalAttempts"))
     if as_json:

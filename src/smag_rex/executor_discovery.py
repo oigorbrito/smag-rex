@@ -21,21 +21,15 @@ import subprocess
 import sys
 from typing import Any, Mapping, Optional
 
-from .mini_swe_command_broker import js_trim, js_truthy
+from .mini_swe_command_broker import js_trim
+from .js_primitives import js_truthy
 from .mini_swe_runtime_spec import MINI_SWE_PINNED_VERSION, resolve_mini_swe_python
 from .swe_agent_runtime_spec import SWE_AGENT_PINNED_VERSION, resolve_swe_agent_python
+from .js_primitives import nullish_chain
 
 PROBE_TIMEOUT_S = 5.0
 _SEMVER = re.compile(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.\-]+)?")
 SMAG_NATIVE_VERSION = "smag-native 0.1.0"
-
-
-def _nullish(*values: Any) -> Any:
-    """JavaScript ``??`` chain: the first value that is not null or undefined. Empty strings and zero are kept."""
-    for value in values:
-        if value is not None:
-            return value
-    return None
 
 
 def _env(env: Optional[Mapping[str, str]]) -> Mapping[str, str]:
@@ -117,7 +111,7 @@ async def _probe_python_package(
         return {"status": "NOT_INSTALLED", "version": None, "reason": not_importable_reason}
     version = extract_semantic_version_line(result["stdout"])
     section = _config_section(context, config_key)
-    expected = _nullish(section.get("expectedVersion"), env.get(expected_env), pinned)
+    expected = nullish_chain(section.get("expectedVersion"), env.get(expected_env), pinned)
     if js_truthy(expected) and version != expected:
         found = version if version is not None else "unknown"
         return {
@@ -125,7 +119,7 @@ async def _probe_python_package(
             "version": version,
             "reason": f"{label} version mismatch: expected {expected}, found {found}",
         }
-    model = _nullish(section.get("model"), env.get(model_env))
+    model = nullish_chain(section.get("model"), env.get(model_env))
     if not js_truthy(model):
         return {"status": "INSTALLED", "version": version, "reason": model_reason}
     return {"status": "READY", "version": version}
