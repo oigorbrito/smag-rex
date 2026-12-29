@@ -1,0 +1,11 @@
+[
+  {"name": "codex-task-default-config", "executor": {"id": "codex", "version": "0.9.1"}, "task": "fix the failing test", "config": {}},
+  {"name": "codex-no-task", "executor": {"id": "codex", "version": "0.9.1"}, "task": null, "config": {}},
+  {"name": "codex-empty-task", "executor": {"id": "codex"}, "task": "", "config": {}},
+  {"name": "codex-custom-command", "executor": {"id": "codex", "command": "/opt/bin/codex", "version": "1.2.3"}, "task": "refactor module", "config": {"maxTurns": 5}},
+  {"name": "codex-max-turns-zero", "executor": {"id": "codex"}, "task": "t", "config": {"maxTurns": 0}},
+  {"name": "codex-task-with-spaces", "executor": {"id": "codex"}, "task": "two  words\nand a newline", "config": {}},
+  {"name": "opencode-task", "executor": {"id": "opencode", "version": "2.1.0"}, "task": "add docs", "config": {}},
+  {"name": "opencode-no-task", "executor": {"id": "opencode"}, "task": null, "config": {"maxTurns": 3}},
+  {"name": "opencode-custom-command", "executor": {"id": "opencode", "command": "/usr/local/bin/opencode"}, "task": "x", "config": {}}
+]

@@ -1,0 +1,4 @@
+#!/bin/sh
+for a in "$@"; do printf 'arg=%s\n' "$a"; done
+printf 'SMAG_TASK=%s\n' "$SMAG_TASK"
+printf 'SMAG_MAX_TURNS=%s\n' "$SMAG_MAX_TURNS"

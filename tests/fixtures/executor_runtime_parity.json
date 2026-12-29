@@ -1,0 +1,217 @@
+[
+  {
+    "name": "codex-task-default-config",
+    "input": {
+      "executor": {
+        "id": "codex",
+        "version": "0.9.1"
+      },
+      "task": "fix the failing test",
+      "config": {}
+    },
+    "value": {
+      "executorName": "codex",
+      "executorVersion": "0.9.1",
+      "command": "codex",
+      "args": [
+        "exec",
+        "fix the failing test"
+      ],
+      "env": {
+        "SMAG_TASK": "fix the failing test"
+      }
+    }
+  },
+  {
+    "name": "codex-no-task",
+    "input": {
+      "executor": {
+        "id": "codex",
+        "version": "0.9.1"
+      },
+      "task": null,
+      "config": {}
+    },
+    "value": {
+      "executorName": "codex",
+      "executorVersion": "0.9.1",
+      "command": "codex",
+      "args": [
+        "exec"
+      ],
+      "env": {}
+    }
+  },
+  {
+    "name": "codex-empty-task",
+    "input": {
+      "executor": {
+        "id": "codex"
+      },
+      "task": "",
+      "config": {}
+    },
+    "value": {
+      "executorName": "codex",
+      "executorVersion": {
+        "$undef": true
+      },
+      "command": "codex",
+      "args": [
+        "exec"
+      ],
+      "env": {}
+    }
+  },
+  {
+    "name": "codex-custom-command",
+    "input": {
+      "executor": {
+        "id": "codex",
+        "command": "/opt/bin/codex",
+        "version": "1.2.3"
+      },
+      "task": "refactor module",
+      "config": {
+        "maxTurns": 5
+      }
+    },
+    "value": {
+      "executorName": "codex",
+      "executorVersion": "1.2.3",
+      "command": "/opt/bin/codex",
+      "args": [
+        "exec",
+        "refactor module"
+      ],
+      "env": {
+        "SMAG_MAX_TURNS": "5",
+        "SMAG_TASK": "refactor module"
+      }
+    }
+  },
+  {
+    "name": "codex-max-turns-zero",
+    "input": {
+      "executor": {
+        "id": "codex"
+      },
+      "task": "t",
+      "config": {
+        "maxTurns": 0
+      }
+    },
+    "value": {
+      "executorName": "codex",
+      "executorVersion": {
+        "$undef": true
+      },
+      "command": "codex",
+      "args": [
+        "exec",
+        "t"
+      ],
+      "env": {
+        "SMAG_MAX_TURNS": "0",
+        "SMAG_TASK": "t"
+      }
+    }
+  },
+  {
+    "name": "codex-task-with-spaces",
+    "input": {
+      "executor": {
+        "id": "codex"
+      },
+      "task": "two  words\nand a newline",
+      "config": {}
+    },
+    "value": {
+      "executorName": "codex",
+      "executorVersion": {
+        "$undef": true
+      },
+      "command": "codex",
+      "args": [
+        "exec",
+        "two  words\nand a newline"
+      ],
+      "env": {
+        "SMAG_TASK": "two  words\nand a newline"
+      }
+    }
+  },
+  {
+    "name": "opencode-task",
+    "input": {
+      "executor": {
+        "id": "opencode",
+        "version": "2.1.0"
+      },
+      "task": "add docs",
+      "config": {}
+    },
+    "value": {
+      "executorName": "opencode",
+      "executorVersion": "2.1.0",
+      "command": "opencode",
+      "args": [
+        "run",
+        "add docs"
+      ],
+      "env": {
+        "SMAG_TASK": "add docs"
+      }
+    }
+  },
+  {
+    "name": "opencode-no-task",
+    "input": {
+      "executor": {
+        "id": "opencode"
+      },
+      "task": null,
+      "config": {
+        "maxTurns": 3
+      }
+    },
+    "value": {
+      "executorName": "opencode",
+      "executorVersion": {
+        "$undef": true
+      },
+      "command": "opencode",
+      "args": [
+        "run"
+      ],
+      "env": {
+        "SMAG_MAX_TURNS": "3"
+      }
+    }
+  },
+  {
+    "name": "opencode-custom-command",
+    "input": {
+      "executor": {
+        "id": "opencode",
+        "command": "/usr/local/bin/opencode"
+      },
+      "task": "x",
+      "config": {}
+    },
+    "value": {
+      "executorName": "opencode",
+      "executorVersion": {
+        "$undef": true
+      },
+      "command": "/usr/local/bin/opencode",
+      "args": [
+        "run",
+        "x"
+      ],
+      "env": {
+        "SMAG_TASK": "x"
+      }
+    }
+  }
+]

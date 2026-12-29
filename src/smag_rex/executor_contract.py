@@ -32,11 +32,24 @@ class Signal:
     def __init__(self) -> None:
         self.aborted = False
         self.reason: Any = None
+        self._callbacks: list = []
 
     def abort(self, reason: Any = None) -> None:
         if not self.aborted:
             self.aborted = True
             self.reason = reason
+            callbacks, self._callbacks = self._callbacks, []
+            for callback in callbacks:
+                callback()
+
+    def on_abort(self, callback: Any) -> None:
+        """Run ``callback()`` when the signal aborts; the process runner registers its kill through this."""
+        if not callable(callback):
+            raise TypeError("on_abort requires a callable")
+        if self.aborted:
+            callback()
+        else:
+            self._callbacks.append(callback)
 
 
 def normalize_identity(identity: Any) -> Mapping[str, Any]:
