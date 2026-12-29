@@ -45,7 +45,10 @@ The SWE-agent runtime specification (versions, managed paths, Python selection, 
 evidence (ADR-0037). Its defaults are not yet wired into `SweAgentHost` (GAP).
 The mini-SWE runtime specification is ported the same way (ADR-0038). Its defaults are not wired into `MiniSweHost` (GAP).
 
-The `SweAgentHost` defaults now follow the donor's process bridge (ADR-0039). The donor's defaults were confirmed by reading its
+The `SweAgentHost` defaults now follow the donor's process bridge (ADR-0039).
+
+The operational selection and adapter assembly of `smag-core.mjs` are ported (ADR-0040). The CLI `main()`, the executor
+probes (`discoverExecutors`) and the CLI-only helpers are not (GAP). The donor's defaults were confirmed by reading its
 source, not by executing it.
 
 Not ported (**GAP**): the GitHub mission intake (`github-mission-intake.mjs`; network-dependent, its live behaviour is

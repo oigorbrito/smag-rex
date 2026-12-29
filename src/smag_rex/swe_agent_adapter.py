@@ -400,3 +400,15 @@ class _SweAgentHostBridge:
 
     def cancel(self, reason: Any = "cancelled") -> None:
         self._host.cancel()
+
+
+def swe_agent_host_bridge(options: Mapping[str, Any]) -> "_SweAgentHostBridge":
+    """Donor createSweAgentProcessBridge, dict options in, bridge out. Keys follow the donor: python, version, model,
+    apiBase, callLimit, processTimeoutMs, sourceRoot. Absent keys take the host defaults (ADR-0039)."""
+    host_options: dict = {}
+    key_map = {"python": "python", "version": "version", "apiBase": "api_base", "callLimit": "call_limit",
+               "processTimeoutMs": "process_timeout_ms", "sourceRoot": "source_root"}
+    for donor_key, host_key in key_map.items():
+        if options.get(donor_key) is not None:
+            host_options[host_key] = options[donor_key]
+    return _SweAgentHostBridge(SweAgentHost(model=options.get("model"), **host_options))

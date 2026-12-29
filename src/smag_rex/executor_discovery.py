@@ -15,7 +15,7 @@ import subprocess
 import sys
 from typing import Any, Optional
 
-from .mini_swe_command_broker import js_trim
+from .mini_swe_command_broker import js_trim, js_truthy
 
 PROBE_TIMEOUT_S = 5.0
 _SEMVER = re.compile(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.\-]+)?")
@@ -79,3 +79,25 @@ def extract_semantic_version_line(output: Any) -> Optional[str]:
         if _SEMVER.fullmatch(line):
             return line
     return None
+
+
+def resolve_executor(executor_id: Any, discovered: Any) -> dict:
+    """Donor resolveExecutor: the discovered entry for an id, which must be READY."""
+    found = next((entry for entry in (discovered or []) if entry.get("id") == executor_id), None)
+    if found is None:
+        raise ValueError(f'executor "{executor_id}" is not a known executor')
+    if found.get("status") != "READY":
+        reason = found.get("reason")
+        reason_text = reason if reason is not None else "not available"
+        raise ValueError(f'executor "{executor_id}" is {found.get("status")}: {reason_text}')
+    return found
+
+
+def select_executor(preferred: Any, discovered: Any) -> dict:
+    """Donor selectExecutor: the preferred executor if one is given, else the first READY executor."""
+    if js_truthy(preferred):
+        return resolve_executor(preferred, discovered)
+    ready = next((entry for entry in (discovered or []) if entry.get("status") == "READY"), None)
+    if ready is None:
+        raise ValueError("no READY executor found")
+    return ready

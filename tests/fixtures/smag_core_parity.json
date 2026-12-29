@@ -1,0 +1,646 @@
+[
+  {
+    "kind": "exit",
+    "input": "PASS",
+    "value": 0
+  },
+  {
+    "kind": "exit",
+    "input": "PENDING_APPROVAL",
+    "value": 11
+  },
+  {
+    "kind": "exit",
+    "input": "RUNTIME_FAILED",
+    "value": 12
+  },
+  {
+    "kind": "exit",
+    "input": "FAILED_ACCEPTANCE",
+    "value": 13
+  },
+  {
+    "kind": "exit",
+    "input": "UNSATISFIED",
+    "value": 13
+  },
+  {
+    "kind": "exit",
+    "input": "BLOCKED_BASE_DRIFT",
+    "value": 14
+  },
+  {
+    "kind": "exit",
+    "input": "BLOCKED",
+    "value": 10
+  },
+  {
+    "kind": "exit",
+    "input": "BLOCKED_DEPENDENCY",
+    "value": 10
+  },
+  {
+    "kind": "exit",
+    "input": "UNKNOWN",
+    "value": 70
+  },
+  {
+    "kind": "exit",
+    "input": "pass",
+    "value": 70
+  },
+  {
+    "kind": "exit",
+    "input": null,
+    "value": 70
+  },
+  {
+    "kind": "resolve",
+    "name": "ready-executor",
+    "input": {
+      "name": "ready-executor",
+      "id": "codex"
+    },
+    "value": {
+      "id": "codex",
+      "status": "READY",
+      "version": "0.9.1"
+    }
+  },
+  {
+    "kind": "resolve",
+    "name": "unknown-executor",
+    "input": {
+      "name": "unknown-executor",
+      "id": "nope"
+    },
+    "threw": "executor \"nope\" is not a known executor"
+  },
+  {
+    "kind": "resolve",
+    "name": "not-installed-with-reason",
+    "input": {
+      "name": "not-installed-with-reason",
+      "id": "mini-swe"
+    },
+    "threw": "executor \"mini-swe\" is NOT_INSTALLED: python missing"
+  },
+  {
+    "kind": "resolve",
+    "name": "blocked-without-reason",
+    "input": {
+      "name": "blocked-without-reason",
+      "id": "swe-agent"
+    },
+    "threw": "executor \"swe-agent\" is BLOCKED: not available"
+  },
+  {
+    "kind": "select",
+    "name": "preferred-ready",
+    "input": {
+      "name": "preferred-ready",
+      "preferred": "agy"
+    },
+    "value": {
+      "id": "agy",
+      "status": "READY"
+    }
+  },
+  {
+    "kind": "select",
+    "name": "no-preference-takes-first-ready",
+    "input": {
+      "name": "no-preference-takes-first-ready",
+      "preferred": null
+    },
+    "value": {
+      "id": "codex",
+      "status": "READY",
+      "version": "0.9.1"
+    }
+  },
+  {
+    "kind": "select",
+    "name": "empty-preference-is-no-preference",
+    "input": {
+      "name": "empty-preference-is-no-preference",
+      "preferred": ""
+    },
+    "value": {
+      "id": "codex",
+      "status": "READY",
+      "version": "0.9.1"
+    }
+  },
+  {
+    "kind": "select",
+    "name": "preferred-not-ready",
+    "input": {
+      "name": "preferred-not-ready",
+      "preferred": "mini-swe"
+    },
+    "threw": "executor \"mini-swe\" is NOT_INSTALLED: python missing"
+  },
+  {
+    "kind": "selection",
+    "name": "no-route-no-executor",
+    "input": {
+      "name": "no-route-no-executor",
+      "explicitExecutor": null,
+      "routingMetadata": {}
+    },
+    "value": {
+      "executor": null,
+      "route": {
+        "preferredExecutor": null,
+        "evidenceClass": null,
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "automatic": false,
+        "fallbackAllowed": false
+      }
+    }
+  },
+  {
+    "kind": "selection",
+    "name": "explicit-executor-routed",
+    "input": {
+      "name": "explicit-executor-routed",
+      "explicitExecutor": "codex",
+      "routingMetadata": {}
+    },
+    "value": {
+      "executor": {
+        "id": "codex",
+        "status": "READY",
+        "version": "0.9.1"
+      },
+      "route": {
+        "preferredExecutor": "codex",
+        "evidenceClass": null,
+        "reason": "EXPLICIT_OVERRIDE",
+        "automatic": false,
+        "fallbackAllowed": false,
+        "selectedExecutor": "codex",
+        "available": true
+      }
+    }
+  },
+  {
+    "kind": "selection",
+    "name": "explicit-unavailable-routed",
+    "input": {
+      "name": "explicit-unavailable-routed",
+      "explicitExecutor": "mini-swe",
+      "routingMetadata": {}
+    },
+    "threw": "routed executor \"mini-swe\" is unavailable (NOT_INSTALLED): python missing"
+  },
+  {
+    "kind": "selection",
+    "name": "explicit-unknown-routed",
+    "input": {
+      "name": "explicit-unknown-routed",
+      "explicitExecutor": "not-real",
+      "routingMetadata": {}
+    },
+    "threw": "routed executor \"not-real\" is unavailable (NOT_DISCOVERED)"
+  },
+  {
+    "kind": "builder",
+    "name": "mini-swe-full-config",
+    "input": {
+      "name": "mini-swe-full-config",
+      "executor": {
+        "id": "mini-swe",
+        "version": "0.1.0",
+        "command": "/usr/bin/python3"
+      },
+      "runtime": {},
+      "config": {
+        "miniSwe": {
+          "provider": "ollama",
+          "model": "llama3",
+          "modelConfig": {
+            "temperature": 0
+          },
+          "providerEnvironmentKeys": [
+            "OLLAMA_HOST",
+            "OLLAMA_HOST"
+          ],
+          "python": "/venv/bin/python",
+          "allowedCommands": [
+            "ls"
+          ],
+          "commandTimeoutMs": 5000,
+          "sensitiveEnvironmentKeys": [
+            "TOKEN_X"
+          ]
+        }
+      }
+    },
+    "value": {
+      "kind": "mini"
+    },
+    "calls": [
+      {
+        "factory": "mini",
+        "args": {
+          "version": "0.1.0",
+          "provider": "ollama",
+          "model": "llama3",
+          "modelConfig": {
+            "temperature": 0
+          },
+          "providerEnvironmentKeys": [
+            "OLLAMA_HOST"
+          ],
+          "python": "/venv/bin/python",
+          "allowedCommands": [
+            "ls"
+          ],
+          "commandTimeoutMs": 5000,
+          "sensitiveEnvironmentKeys": [
+            "TOKEN_X"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "kind": "builder",
+    "name": "mini-swe-defaults-model-from-env-no-version",
+    "input": {
+      "name": "mini-swe-defaults-model-from-env-no-version",
+      "executor": {
+        "id": "mini-swe"
+      },
+      "runtime": {},
+      "config": {},
+      "env": {
+        "SMAG_MINI_SWE_MODEL": "env-mini"
+      }
+    },
+    "value": {
+      "kind": "mini"
+    },
+    "calls": [
+      {
+        "factory": "mini",
+        "args": {
+          "version": "unknown",
+          "provider": null,
+          "model": "env-mini",
+          "modelConfig": {},
+          "providerEnvironmentKeys": [],
+          "allowedCommands": [],
+          "commandTimeoutMs": 30000,
+          "sensitiveEnvironmentKeys": []
+        }
+      }
+    ]
+  },
+  {
+    "kind": "builder",
+    "name": "mini-swe-null-model-falls-back-to-env",
+    "input": {
+      "name": "mini-swe-null-model-falls-back-to-env",
+      "executor": {
+        "id": "mini-swe",
+        "version": "0.2.0"
+      },
+      "runtime": {},
+      "config": {
+        "miniSwe": {
+          "model": null
+        }
+      },
+      "env": {
+        "SMAG_MINI_SWE_MODEL": "env-mini-2"
+      }
+    },
+    "value": {
+      "kind": "mini"
+    },
+    "calls": [
+      {
+        "factory": "mini",
+        "args": {
+          "version": "0.2.0",
+          "provider": null,
+          "model": "env-mini-2",
+          "modelConfig": {},
+          "providerEnvironmentKeys": [],
+          "allowedCommands": [],
+          "commandTimeoutMs": 30000,
+          "sensitiveEnvironmentKeys": []
+        }
+      }
+    ]
+  },
+  {
+    "kind": "builder",
+    "name": "mini-swe-secret-in-model-config-refused",
+    "input": {
+      "name": "mini-swe-secret-in-model-config-refused",
+      "executor": {
+        "id": "mini-swe"
+      },
+      "runtime": {},
+      "config": {
+        "miniSwe": {
+          "modelConfig": {
+            "opts": {
+              "apiKey": "x"
+            }
+          }
+        }
+      }
+    },
+    "threw": "miniSwe.modelConfig must not contain secrets: opts.apiKey",
+    "calls": []
+  },
+  {
+    "kind": "builder",
+    "name": "mini-swe-secret-key-case-insensitive-refused",
+    "input": {
+      "name": "mini-swe-secret-key-case-insensitive-refused",
+      "executor": {
+        "id": "mini-swe"
+      },
+      "runtime": {},
+      "config": {
+        "miniSwe": {
+          "modelConfig": {
+            "Access_Token": "x"
+          }
+        }
+      }
+    },
+    "threw": "miniSwe.modelConfig must not contain secrets: Access_Token",
+    "calls": []
+  },
+  {
+    "kind": "builder",
+    "name": "mini-swe-array-secret-path",
+    "input": {
+      "name": "mini-swe-array-secret-path",
+      "executor": {
+        "id": "mini-swe"
+      },
+      "runtime": {},
+      "config": {
+        "miniSwe": {
+          "modelConfig": {
+            "list": [
+              {
+                "password": "p"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "threw": "miniSwe.modelConfig must not contain secrets: list.0.password",
+    "calls": []
+  },
+  {
+    "kind": "builder",
+    "name": "mini-swe-invalid-provider-keys-refused",
+    "input": {
+      "name": "mini-swe-invalid-provider-keys-refused",
+      "executor": {
+        "id": "mini-swe"
+      },
+      "runtime": {},
+      "config": {
+        "miniSwe": {
+          "providerEnvironmentKeys": [
+            " "
+          ]
+        }
+      }
+    },
+    "threw": "miniSwe.providerEnvironmentKeys must be an array of non-empty strings",
+    "calls": []
+  },
+  {
+    "kind": "builder",
+    "name": "mini-swe-provider-keys-not-array-refused",
+    "input": {
+      "name": "mini-swe-provider-keys-not-array-refused",
+      "executor": {
+        "id": "mini-swe"
+      },
+      "runtime": {},
+      "config": {
+        "miniSwe": {
+          "providerEnvironmentKeys": "OLLAMA_HOST"
+        }
+      }
+    },
+    "threw": "miniSwe.providerEnvironmentKeys must be an array of non-empty strings",
+    "calls": []
+  },
+  {
+    "kind": "builder",
+    "name": "swe-agent-runtime-overrides-config",
+    "input": {
+      "name": "swe-agent-runtime-overrides-config",
+      "executor": {
+        "id": "swe-agent",
+        "version": "2.0"
+      },
+      "runtime": {
+        "model": "m1",
+        "provider": "p1",
+        "command": "/rt/python"
+      },
+      "config": {
+        "sweAgent": {
+          "python": "/cfg/python",
+          "apiBase": "http://x:1",
+          "callLimit": 3,
+          "processTimeoutMs": 1000
+        }
+      }
+    },
+    "value": {
+      "kind": "swe"
+    },
+    "calls": [
+      {
+        "factory": "swe",
+        "args": {
+          "version": "2.0",
+          "provider": "p1",
+          "model": "m1"
+        }
+      },
+      {
+        "factory": "bridge",
+        "args": {
+          "python": "/cfg/python",
+          "version": "2.0",
+          "model": "m1",
+          "apiBase": "http://x:1",
+          "callLimit": 3,
+          "processTimeoutMs": 1000
+        }
+      }
+    ]
+  },
+  {
+    "kind": "builder",
+    "name": "swe-agent-defaults-from-env-and-pins",
+    "input": {
+      "name": "swe-agent-defaults-from-env-and-pins",
+      "executor": {
+        "id": "swe-agent"
+      },
+      "runtime": {},
+      "config": {},
+      "env": {
+        "SMAG_SWE_AGENT_MODEL": "env-swe"
+      }
+    },
+    "value": {
+      "kind": "swe"
+    },
+    "calls": [
+      {
+        "factory": "swe",
+        "args": {
+          "version": "1.1.0",
+          "provider": "ollama",
+          "model": "env-swe"
+        }
+      },
+      {
+        "factory": "bridge",
+        "args": {
+          "version": "1.1.0",
+          "model": "env-swe"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "builder",
+    "name": "smag-native-refused",
+    "input": {
+      "name": "smag-native-refused",
+      "executor": {
+        "id": "smag-native",
+        "version": "1"
+      },
+      "runtime": {},
+      "config": {}
+    },
+    "threw": "executor \"smag-native\" is experimental-only and unavailable in the SMAG product runtime",
+    "calls": []
+  },
+  {
+    "kind": "builder",
+    "name": "codex-process-identity-from-runtime",
+    "input": {
+      "name": "codex-process-identity-from-runtime",
+      "executor": {
+        "id": "codex",
+        "name": "Codex",
+        "version": "0.9.1",
+        "command": "codex"
+      },
+      "runtime": {
+        "provider": "openai",
+        "model": "gpt",
+        "command": "codex"
+      },
+      "config": {}
+    },
+    "value": {
+      "kind": "process"
+    },
+    "calls": [
+      {
+        "factory": "process",
+        "args": {
+          "identity": {
+            "id": "codex",
+            "name": "Codex",
+            "version": "0.9.1",
+            "provider": "openai",
+            "model": "gpt"
+          },
+          "runtime": {
+            "provider": "openai",
+            "model": "gpt",
+            "command": "codex"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "kind": "builder",
+    "name": "process-version-empty-kept-unknown-only-when-missing",
+    "input": {
+      "name": "process-version-empty-kept-unknown-only-when-missing",
+      "executor": {
+        "id": "opencode",
+        "name": "OpenCode",
+        "version": ""
+      },
+      "runtime": {},
+      "config": {}
+    },
+    "value": {
+      "kind": "process"
+    },
+    "calls": [
+      {
+        "factory": "process",
+        "args": {
+          "identity": {
+            "id": "opencode",
+            "name": "OpenCode",
+            "version": "",
+            "provider": null,
+            "model": null
+          },
+          "runtime": {}
+        }
+      }
+    ]
+  },
+  {
+    "kind": "builder",
+    "name": "process-without-version-is-unknown",
+    "input": {
+      "name": "process-without-version-is-unknown",
+      "executor": {
+        "id": "opencode",
+        "name": "OpenCode"
+      },
+      "runtime": {},
+      "config": {}
+    },
+    "value": {
+      "kind": "process"
+    },
+    "calls": [
+      {
+        "factory": "process",
+        "args": {
+          "identity": {
+            "id": "opencode",
+            "name": "OpenCode",
+            "version": "unknown",
+            "provider": null,
+            "model": null
+          },
+          "runtime": {}
+        }
+      }
+    ]
+  }
+]
