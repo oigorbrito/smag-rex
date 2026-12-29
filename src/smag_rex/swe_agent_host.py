@@ -29,8 +29,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from .swe_agent_runtime_spec import SWE_AGENT_PINNED_VERSION  # single definition (ADR-0037)
-DEFAULT_SOURCE_ROOT = Path(os.environ.get("SMAG_SWE_AGENT_SOURCE_ROOT", "."))
+from .swe_agent_runtime_spec import SWE_AGENT_PINNED_VERSION, SWE_AGENT_SOURCE_ROOT, resolve_swe_agent_python  # ADR-0037, ADR-0039
 FIXTURE_TRAJECTORY_DIR = (
     "tests/test_data/trajectories/"
     "gpt4__swe-agent-test-repo__default_from_url__t-0.00__p-0.95__c-3.00__install-1"
@@ -110,10 +109,10 @@ class SweAgentHost:
         self,
         *,
         model: Optional[str] = None,
-        python: str = "python3",
+        python: Optional[str] = None,
         version: str = SWE_AGENT_PINNED_VERSION,
         source_root: Optional[str] = None,
-        api_base: str = "http://127.0.0.1:11434",
+        api_base: Optional[str] = None,
         call_limit: int = 10,
         execution_timeout_seconds: int = 30,
         total_execution_timeout_seconds: int = 180,
@@ -125,10 +124,14 @@ class SweAgentHost:
         self._model = _normalize_model(model)
         if not self._model:
             raise TypeError("SWE-agent process bridge requires model")
-        self._python = python
+        # Defaults follow the donor's createSweAgentProcessBridge (ADR-0039): the Python from the runtime specification,
+        # the source root from the managed runtime, the API base from SMAG_SWE_AGENT_OLLAMA_URL.
+        self._python = python if python is not None else resolve_swe_agent_python()
         self._version = version
-        self._source_root = str(source_root or DEFAULT_SOURCE_ROOT)
-        self._api_base = api_base
+        self._source_root = str(source_root) if source_root is not None else str(SWE_AGENT_SOURCE_ROOT)
+        if api_base is None:
+            api_base = os.environ.get("SMAG_SWE_AGENT_OLLAMA_URL")
+        self._api_base = api_base if api_base is not None else "http://127.0.0.1:11434"
         self._call_limit = call_limit
         self._exec_timeout = execution_timeout_seconds
         self._total_exec_timeout = total_execution_timeout_seconds

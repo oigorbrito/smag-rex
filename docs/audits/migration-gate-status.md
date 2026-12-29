@@ -45,6 +45,9 @@ The SWE-agent runtime specification (versions, managed paths, Python selection, 
 evidence (ADR-0037). Its defaults are not yet wired into `SweAgentHost` (GAP).
 The mini-SWE runtime specification is ported the same way (ADR-0038). Its defaults are not wired into `MiniSweHost` (GAP).
 
+The `SweAgentHost` defaults now follow the donor's process bridge (ADR-0039). The donor's defaults were confirmed by reading its
+source, not by executing it.
+
 Not ported (**GAP**): the GitHub mission intake (`github-mission-intake.mjs`; network-dependent, its live behaviour is
 UNKNOWN_EXTERNAL), benchmarks, smag-core and GitHub modules, the Windows taskkill kill tree, worktree
 isolation, the `smag.mjs` supervisor CLI, and the old-rex SWE-ReX runtime (including the TERM dependency above).
