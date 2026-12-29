@@ -1,0 +1,190 @@
+{
+ "generator": "provenance.mjs createExecutionProvenance (real probes on the recording host)",
+ "rows": [
+  {
+   "id": "p-empty",
+   "input": {},
+   "outcome": {
+    "value": {
+     "schemaVersion": 1,
+     "harness": {
+      "packageName": "smag-ia",
+      "packageVersion": "0.1.5",
+      "sourceHashSha256": "18d57d877ec4b32a91890d89c8217253df8341368929f6e8c20fc0a46566149b",
+      "commit": "90a8a4bf07bbd2f173feebf46217c378abccb234"
+     },
+     "executor": {
+      "name": "NOT_CONFIGURED",
+      "version": "NOT_CONFIGURED"
+     },
+     "model": {
+      "provider": "NOT_CONFIGURED",
+      "name": "NOT_CONFIGURED"
+     },
+     "environment": {
+      "profile": "LINUX_NATIVE",
+      "platform": "linux",
+      "osRelease": "6.18.44-fc-v5796",
+      "arch": "x64",
+      "nodeVersion": "v24.24.0",
+      "npmVersion": "10.9.9",
+      "gitVersion": "git version 2.43.0",
+      "runtimeEnvironmentMode": "minimal",
+      "fingerprintSha256": "d76f34f46b3afe6dd1ea2f54eaff1ff8c27bf3dfa738a811fc5a522b7eb7d811"
+     },
+     "configuration": {
+      "agentInstructionsHashSha256": "d926664f4ab2d19a46b959a81f29e8559e7a46f2762f6cad26965d0ea5abb975",
+      "policyHashSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "acceptanceHashSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "runtimePolicyHashSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "donorEnvironmentFingerprintSha256": "NOT_CONFIGURED"
+     }
+    }
+   }
+  },
+  {
+   "id": "p-configured",
+   "input": {
+    "policy": {
+     "allow": [
+      "src/**"
+     ],
+     "deny": [
+      ".env"
+     ]
+    },
+    "acceptance": {
+     "staging": {
+      "command": "/usr/bin/pytest",
+      "args": [
+       "-q",
+       "tests/a b.py"
+      ],
+      "timeoutMs": 60000,
+      "env": {
+       "CI": "1"
+      }
+     },
+     "target": {
+      "command": "npm"
+     }
+    },
+    "runtime": {
+     "command": "/opt/tools/Codex.exe",
+     "executorName": "codex-native",
+     "executorVersion": "0.9.1",
+     "provider": "openai",
+     "model": "gpt-x",
+     "envMode": "inherit",
+     "env": {
+      "A": "1"
+     },
+     "timeoutMs": 120000,
+     "embeddedMode": "stdio",
+     "allowedCommands": [
+      "b",
+      "a"
+     ],
+     "expectedExecutorVersion": "0.9.1",
+     "providerEnvironmentKeys": [
+      "K2",
+      "K1"
+     ],
+     "modelConfig": {
+      "t": 0.1
+     },
+     "donorEnvironmentFingerprintSha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "provenance": {
+     "npmVersion": "10.0.0",
+     "gitVersion": "git version 9.9",
+     "harnessCommit": "ffffffffffffffffffffffffffffffffffffffff"
+    }
+   },
+   "outcome": {
+    "value": {
+     "schemaVersion": 1,
+     "harness": {
+      "packageName": "smag-ia",
+      "packageVersion": "0.1.5",
+      "sourceHashSha256": "18d57d877ec4b32a91890d89c8217253df8341368929f6e8c20fc0a46566149b",
+      "commit": "ffffffffffffffffffffffffffffffffffffffff"
+     },
+     "executor": {
+      "name": "codex-native",
+      "version": "0.9.1"
+     },
+     "model": {
+      "provider": "openai",
+      "name": "gpt-x"
+     },
+     "environment": {
+      "profile": "LINUX_NATIVE",
+      "platform": "linux",
+      "osRelease": "6.18.44-fc-v5796",
+      "arch": "x64",
+      "nodeVersion": "v24.24.0",
+      "npmVersion": "10.0.0",
+      "gitVersion": "git version 9.9",
+      "runtimeEnvironmentMode": "inherit",
+      "fingerprintSha256": "c78632cfbffd4d2352fb860390a3c26c552a63e877091182fe35884d6ba3d617"
+     },
+     "configuration": {
+      "agentInstructionsHashSha256": "d926664f4ab2d19a46b959a81f29e8559e7a46f2762f6cad26965d0ea5abb975",
+      "policyHashSha256": "a5707111398364829c4cee0729589d7dacfeafbacec3b304cb75de7a507014b3",
+      "acceptanceHashSha256": "3e6031e2b0ef191300d8d0efe66f07f43f10d46b2bc741ef57780bd63a2dab5c",
+      "runtimePolicyHashSha256": "45d7b12f2abb029901239ef1e6379efbca7845038ad09ec946c5e2545bb0746e",
+      "donorEnvironmentFingerprintSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    }
+   }
+  },
+  {
+   "id": "p-bad-donor-and-blank-envmode",
+   "input": {
+    "runtime": {
+     "command": "x",
+     "envMode": "   ",
+     "donorEnvironmentFingerprintSha256": "zz"
+    }
+   },
+   "outcome": {
+    "value": {
+     "schemaVersion": 1,
+     "harness": {
+      "packageName": "smag-ia",
+      "packageVersion": "0.1.5",
+      "sourceHashSha256": "18d57d877ec4b32a91890d89c8217253df8341368929f6e8c20fc0a46566149b",
+      "commit": "90a8a4bf07bbd2f173feebf46217c378abccb234"
+     },
+     "executor": {
+      "name": "x",
+      "version": "NOT_CONFIGURED"
+     },
+     "model": {
+      "provider": "NOT_CONFIGURED",
+      "name": "NOT_CONFIGURED"
+     },
+     "environment": {
+      "profile": "LINUX_NATIVE",
+      "platform": "linux",
+      "osRelease": "6.18.44-fc-v5796",
+      "arch": "x64",
+      "nodeVersion": "v24.24.0",
+      "npmVersion": "10.9.9",
+      "gitVersion": "git version 2.43.0",
+      "runtimeEnvironmentMode": "NOT_CONFIGURED",
+      "fingerprintSha256": "a6e2d0e8fa6ba619b63779a02081e1a1ba211118b763f2043b92bf6bc3412e65"
+     },
+     "configuration": {
+      "agentInstructionsHashSha256": "d926664f4ab2d19a46b959a81f29e8559e7a46f2762f6cad26965d0ea5abb975",
+      "policyHashSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "acceptanceHashSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "runtimePolicyHashSha256": "bdf41d2479e92188d4577700cccdd93efd02475af052e0c4794d1cc87cf99608",
+      "donorEnvironmentFingerprintSha256": "NOT_CONFIGURED"
+     }
+    }
+   }
+  }
+ ]
+}

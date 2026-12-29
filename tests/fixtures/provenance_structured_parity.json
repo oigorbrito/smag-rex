@@ -1,0 +1,1031 @@
+{
+ "generator": "provenance.mjs hashStructured, sanitizeAcceptance, sanitizeRuntimePolicy",
+ "rows": [
+  {
+   "id": "h-null",
+   "fn": "hashStructured",
+   "input": null,
+   "outcome": {
+    "hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+   }
+  },
+  {
+   "id": "h-undefined-top",
+   "fn": "hashStructured",
+   "input": {
+    "$undef": true
+   },
+   "outcome": {
+    "throws": true
+   }
+  },
+  {
+   "id": "h-bool",
+   "fn": "hashStructured",
+   "input": true,
+   "outcome": {
+    "hash": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+   }
+  },
+  {
+   "id": "h-string-ascii",
+   "fn": "hashStructured",
+   "input": "abc",
+   "outcome": {
+    "hash": "6cc43f858fbb763301637b5af970e2a46b46f461f27e5a0f41e009c59b827b25"
+   }
+  },
+  {
+   "id": "h-string-quotes-escapes",
+   "fn": "hashStructured",
+   "input": "a\"b\\c\nd\te\u0001",
+   "outcome": {
+    "hash": "23fddd1f0bfd8eeeee4d6d09bfea9e25d890f0a2d7bb72302e99961409138804"
+   }
+  },
+  {
+   "id": "h-string-unicode-and-u2028",
+   "fn": "hashStructured",
+   "input": "ação   é",
+   "outcome": {
+    "hash": "d26bf61dbf9ca234260080eb7472a5be01887273cac3153024198600b4602677"
+   }
+  },
+  {
+   "id": "h-string-lone-high-surrogate",
+   "fn": "hashStructured",
+   "input": "x\ud800y",
+   "outcome": {
+    "hash": "9a169437fef5075be16c17ac52ede80c3a746d2b759a623ae040ef8af69e5eb0"
+   }
+  },
+  {
+   "id": "h-string-lone-low-surrogate",
+   "fn": "hashStructured",
+   "input": "\udc00",
+   "outcome": {
+    "hash": "353c7370beca95e64c258c908edac60c2ab30d355ca1b5b7fc31c5bce4a4c65a"
+   }
+  },
+  {
+   "id": "h-string-astral-pair",
+   "fn": "hashStructured",
+   "input": "😀",
+   "outcome": {
+    "hash": "7a0c50b92434b015545fe93ab723db2d4b2cdd14a441405624a9ce8be29f1d5a"
+   }
+  },
+  {
+   "id": "h-number-int",
+   "fn": "hashStructured",
+   "input": 2,
+   "outcome": {
+    "hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+   }
+  },
+  {
+   "id": "h-number-float",
+   "fn": "hashStructured",
+   "input": 0.1,
+   "outcome": {
+    "hash": "14be4b45f18e0d8c67b4f719b5144eee88497e413709d11d85b096d8e2346310"
+   }
+  },
+  {
+   "id": "h-number-exp-large",
+   "fn": "hashStructured",
+   "input": 1e+21,
+   "outcome": {
+    "hash": "241c4643fa70b1dcde1205b71be4e3bebb17e9f880c8e1a33d0ead6c27271d3c"
+   }
+  },
+  {
+   "id": "h-number-exp-small",
+   "fn": "hashStructured",
+   "input": 1e-7,
+   "outcome": {
+    "hash": "5b33e02f2c5103a05d32f6ba9cb058294452bfbf393967f68bb30c1bdcbbab22"
+   }
+  },
+  {
+   "id": "h-number-big-int",
+   "fn": "hashStructured",
+   "input": 12345678901234567000,
+   "outcome": {
+    "hash": "afdcd3321a2fcdb3414cb69a0c92c6bb8d74c06066d721083cc01fec664ab97f"
+   }
+  },
+  {
+   "id": "h-number-negzero",
+   "fn": "hashStructured",
+   "input": {
+    "$num": "-0"
+   },
+   "outcome": {
+    "hash": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+   }
+  },
+  {
+   "id": "h-number-nan",
+   "fn": "hashStructured",
+   "input": {
+    "$num": "NaN"
+   },
+   "outcome": {
+    "hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+   }
+  },
+  {
+   "id": "h-number-infinity",
+   "fn": "hashStructured",
+   "input": {
+    "$num": "Infinity"
+   },
+   "outcome": {
+    "hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+   }
+  },
+  {
+   "id": "h-number-neg-infinity",
+   "fn": "hashStructured",
+   "input": {
+    "$num": "-Infinity"
+   },
+   "outcome": {
+    "hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+   }
+  },
+  {
+   "id": "h-array-empty",
+   "fn": "hashStructured",
+   "input": [],
+   "outcome": {
+    "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   }
+  },
+  {
+   "id": "h-array-with-undefined",
+   "fn": "hashStructured",
+   "input": [
+    1,
+    {
+     "$undef": true
+    },
+    "x"
+   ],
+   "outcome": {
+    "hash": "59333c9140bed0f8b6d47a7f2c08f2ed65c6e7fa514bcd0b97e58a6ec660b2a1"
+   }
+  },
+  {
+   "id": "h-array-with-nan",
+   "fn": "hashStructured",
+   "input": [
+    {
+     "$num": "NaN"
+    }
+   ],
+   "outcome": {
+    "hash": "1d8fc6ceb1f94c6326d6d5483d258fcb2e179e9869325b245d105c2219bf69fd"
+   }
+  },
+  {
+   "id": "h-object-empty",
+   "fn": "hashStructured",
+   "input": {},
+   "outcome": {
+    "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+   }
+  },
+  {
+   "id": "h-object-keys-utf16-order",
+   "fn": "hashStructured",
+   "input": {
+    "b": 1,
+    "a": 2,
+    "😀": 3,
+    "￿": 4,
+    "B": 5
+   },
+   "outcome": {
+    "hash": "88894c860f2da176c04ae6745917376d71a61c01719437b4cf1f83818161f9b0"
+   }
+  },
+  {
+   "id": "h-object-undefined-value",
+   "fn": "hashStructured",
+   "input": {
+    "k": {
+     "$undef": true
+    },
+    "z": 1
+   },
+   "outcome": {
+    "hash": "705125641b7caba46dede400bb6dc919087379623e5e10b6eff056c0d496fa69"
+   }
+  },
+  {
+   "id": "h-object-nan-value",
+   "fn": "hashStructured",
+   "input": {
+    "k": {
+     "$num": "NaN"
+    }
+   },
+   "outcome": {
+    "hash": "1593875d9ce96c358d8bc6a80b95e4fa420e006fae36a5e510d1ebf07a1a55aa"
+   }
+  },
+  {
+   "id": "h-object-nested",
+   "fn": "hashStructured",
+   "input": {
+    "a": {
+     "c": [
+      1,
+      {
+       "y": null,
+       "x": false
+      }
+     ]
+    },
+    "b": "s"
+   },
+   "outcome": {
+    "hash": "7dc92d64f579b83dc87cc4746879c0a01e2aaf535416019222dc45c0e4c91036"
+   }
+  },
+  {
+   "id": "h-object-numeric-like-keys",
+   "fn": "hashStructured",
+   "input": {
+    "9": "b",
+    "10": "a",
+    "x": "c"
+   },
+   "outcome": {
+    "hash": "369235e72fc1c554de71743abd06ef0952d056c13a12d189eb2a3c2f4afbc655"
+   }
+  },
+  {
+   "id": "h-string-high-surrogate-alone",
+   "fn": "hashStructured",
+   "input": "\ud83d",
+   "outcome": {
+    "hash": "2ef39d7e532783c70326bd1414557d41c30b77c9a5293288de1df7eb67575ffc"
+   }
+  },
+  {
+   "id": "h-object-astral-vs-bmp-key-order",
+   "fn": "hashStructured",
+   "input": {
+    "": 1,
+    "😀": 2
+   },
+   "outcome": {
+    "hash": "28c95d1bbb2209223307e62f489020e8f9e0cfa16adf2daf6d88127a1e8dd22a"
+   }
+  },
+  {
+   "id": "a-null",
+   "fn": "sanitizeAcceptance",
+   "input": null,
+   "outcome": {
+    "value": null
+   }
+  },
+  {
+   "id": "a-array",
+   "fn": "sanitizeAcceptance",
+   "input": [
+    1
+   ],
+   "outcome": {
+    "value": {
+     "staging": null,
+     "target": null
+    }
+   }
+  },
+  {
+   "id": "a-string",
+   "fn": "sanitizeAcceptance",
+   "input": "s",
+   "outcome": {
+    "value": null
+   }
+  },
+  {
+   "id": "a-both-empty",
+   "fn": "sanitizeAcceptance",
+   "input": {},
+   "outcome": {
+    "value": {
+     "staging": null,
+     "target": null
+    }
+   }
+  },
+  {
+   "id": "a-command-slash-root",
+   "fn": "sanitizeAcceptance",
+   "input": {
+    "staging": {
+     "command": "/"
+    }
+   },
+   "outcome": {
+    "value": {
+     "staging": {
+      "command": "",
+      "args": [],
+      "timeoutMs": null,
+      "envMode": "minimal",
+      "envKeys": []
+     },
+     "target": null
+    }
+   }
+  },
+  {
+   "id": "a-command-trailing-slash",
+   "fn": "sanitizeAcceptance",
+   "input": {
+    "staging": {
+     "command": "/usr/bin/git/"
+    }
+   },
+   "outcome": {
+    "value": {
+     "staging": {
+      "command": "git",
+      "args": [],
+      "timeoutMs": null,
+      "envMode": "minimal",
+      "envKeys": []
+     },
+     "target": null
+    }
+   }
+  },
+  {
+   "id": "a-command-whitespace-only",
+   "fn": "sanitizeAcceptance",
+   "input": {
+    "target": {
+     "command": "   "
+    }
+   },
+   "outcome": {
+    "value": {
+     "staging": null,
+     "target": {
+      "command": "NOT_CONFIGURED",
+      "args": [],
+      "timeoutMs": null,
+      "envMode": "minimal",
+      "envKeys": []
+     }
+    }
+   }
+  },
+  {
+   "id": "a-command-upper",
+   "fn": "sanitizeAcceptance",
+   "input": {
+    "target": {
+     "command": "/opt/Tool/RUN.EXE"
+    }
+   },
+   "outcome": {
+    "value": {
+     "staging": null,
+     "target": {
+      "command": "run.exe",
+      "args": [],
+      "timeoutMs": null,
+      "envMode": "minimal",
+      "envKeys": []
+     }
+    }
+   }
+  },
+  {
+   "id": "a-args-mixed",
+   "fn": "sanitizeAcceptance",
+   "input": {
+    "staging": {
+     "command": "sh",
+     "args": [
+      "abc",
+      "x y",
+      "a\\b",
+      "ok_1.2:/-",
+      "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123",
+      3,
+      null,
+      {
+       "$undef": true
+      },
+      ""
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "staging": {
+      "command": "sh",
+      "args": [
+       "abc",
+       "<arg:3>",
+       "a\\b",
+       "ok_1.2:/-",
+       "<arg:154>",
+       "number",
+       "object",
+       "undefined",
+       ""
+      ],
+      "timeoutMs": null,
+      "envMode": "minimal",
+      "envKeys": []
+     },
+     "target": null
+    }
+   }
+  },
+  {
+   "id": "a-args-nonarray",
+   "fn": "sanitizeAcceptance",
+   "input": {
+    "staging": {
+     "args": "not-array"
+    }
+   },
+   "outcome": {
+    "value": {
+     "staging": {
+      "command": "NOT_CONFIGURED",
+      "args": [],
+      "timeoutMs": null,
+      "envMode": "minimal",
+      "envKeys": []
+     },
+     "target": null
+    }
+   }
+  },
+  {
+   "id": "a-timeout-nan",
+   "fn": "sanitizeAcceptance",
+   "input": {
+    "staging": {
+     "timeoutMs": {
+      "$num": "NaN"
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "staging": {
+      "command": "NOT_CONFIGURED",
+      "args": [],
+      "timeoutMs": null,
+      "envMode": "minimal",
+      "envKeys": []
+     },
+     "target": null
+    }
+   }
+  },
+  {
+   "id": "a-timeout-string",
+   "fn": "sanitizeAcceptance",
+   "input": {
+    "target": {
+     "timeoutMs": "5"
+    }
+   },
+   "outcome": {
+    "value": {
+     "staging": null,
+     "target": {
+      "command": "NOT_CONFIGURED",
+      "args": [],
+      "timeoutMs": null,
+      "envMode": "minimal",
+      "envKeys": []
+     }
+    }
+   }
+  },
+  {
+   "id": "a-env-keys-sorted",
+   "fn": "sanitizeAcceptance",
+   "input": {
+    "staging": {
+     "env": {
+      "Z": "1",
+      "a": "2",
+      "😀": "3"
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "staging": {
+      "command": "NOT_CONFIGURED",
+      "args": [],
+      "timeoutMs": null,
+      "envMode": "minimal",
+      "envKeys": [
+       "Z",
+       "a",
+       "😀"
+      ]
+     },
+     "target": null
+    }
+   }
+  },
+  {
+   "id": "a-env-array",
+   "fn": "sanitizeAcceptance",
+   "input": {
+    "staging": {
+     "env": [
+      "p",
+      "q"
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "staging": {
+      "command": "NOT_CONFIGURED",
+      "args": [],
+      "timeoutMs": null,
+      "envMode": "minimal",
+      "envKeys": [
+       "0",
+       "1"
+      ]
+     },
+     "target": null
+    }
+   }
+  },
+  {
+   "id": "a-envmode-blank",
+   "fn": "sanitizeAcceptance",
+   "input": {
+    "target": {
+     "envMode": "   "
+    }
+   },
+   "outcome": {
+    "value": {
+     "staging": null,
+     "target": {
+      "command": "NOT_CONFIGURED",
+      "args": [],
+      "timeoutMs": null,
+      "envMode": "NOT_CONFIGURED",
+      "envKeys": []
+     }
+    }
+   }
+  },
+  {
+   "id": "a-arg-trailing-newline",
+   "fn": "sanitizeAcceptance",
+   "input": {
+    "staging": {
+     "command": "sh",
+     "args": [
+      "abc\n"
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "staging": {
+      "command": "sh",
+      "args": [
+       "<arg:4>"
+      ],
+      "timeoutMs": null,
+      "envMode": "minimal",
+      "envKeys": []
+     },
+     "target": null
+    }
+   }
+  },
+  {
+   "id": "a-arg-long-astral-utf16-length",
+   "fn": "sanitizeAcceptance",
+   "input": {
+    "staging": {
+     "command": "sh",
+     "args": [
+      "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "staging": {
+      "command": "sh",
+      "args": [
+       "<arg:140>"
+      ],
+      "timeoutMs": null,
+      "envMode": "minimal",
+      "envKeys": []
+     },
+     "target": null
+    }
+   }
+  },
+  {
+   "id": "a-arg-kinds",
+   "fn": "sanitizeAcceptance",
+   "input": {
+    "staging": {
+     "args": [
+      null,
+      {
+       "$undef": true
+      },
+      true,
+      1.5,
+      {},
+      [],
+      ""
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "staging": {
+      "command": "NOT_CONFIGURED",
+      "args": [
+       "object",
+       "undefined",
+       "boolean",
+       "number",
+       "object",
+       "object",
+       ""
+      ],
+      "timeoutMs": null,
+      "envMode": "minimal",
+      "envKeys": []
+     },
+     "target": null
+    }
+   }
+  },
+  {
+   "id": "r-null",
+   "fn": "sanitizeRuntimePolicy",
+   "input": null,
+   "outcome": {
+    "value": null
+   }
+  },
+  {
+   "id": "r-string",
+   "fn": "sanitizeRuntimePolicy",
+   "input": "x",
+   "outcome": {
+    "value": null
+   }
+  },
+  {
+   "id": "r-empty",
+   "fn": "sanitizeRuntimePolicy",
+   "input": {},
+   "outcome": {
+    "value": {
+     "command": "NOT_CONFIGURED",
+     "timeoutMs": null,
+     "envMode": "minimal",
+     "envKeys": [],
+     "embeddedMode": "NOT_CONFIGURED",
+     "allowedCommands": [],
+     "expectedExecutorVersion": "NOT_CONFIGURED",
+     "providerEnvironmentKeys": [],
+     "modelConfigHashSha256": "NOT_CONFIGURED"
+    }
+   }
+  },
+  {
+   "id": "r-full",
+   "fn": "sanitizeRuntimePolicy",
+   "input": {
+    "command": "/usr/local/bin/Codex",
+    "timeoutMs": 30000,
+    "envMode": "inherit",
+    "env": {
+     "B": "1",
+     "A": "2"
+    },
+    "embeddedMode": "  sandbox ",
+    "allowedCommands": [
+     "b",
+     "a",
+     3,
+     "c"
+    ],
+    "expectedExecutorVersion": "1.2.3",
+    "providerEnvironmentKeys": [
+     "Z",
+     "Y"
+    ],
+    "modelConfig": {
+     "temperature": 0.2,
+     "max": 10
+    }
+   },
+   "outcome": {
+    "value": {
+     "command": "codex",
+     "timeoutMs": 30000,
+     "envMode": "inherit",
+     "envKeys": [
+      "A",
+      "B"
+     ],
+     "embeddedMode": "sandbox",
+     "allowedCommands": [
+      "a",
+      "b",
+      "c"
+     ],
+     "expectedExecutorVersion": "1.2.3",
+     "providerEnvironmentKeys": [
+      "Y",
+      "Z"
+     ],
+     "modelConfigHashSha256": "9393e7fc19e7ffb13b550203813deb4fb1792c8069d74dbb328ae00fd5692ffd"
+    }
+   }
+  },
+  {
+   "id": "r-command-blank",
+   "fn": "sanitizeRuntimePolicy",
+   "input": {
+    "command": "   "
+   },
+   "outcome": {
+    "value": {
+     "command": "NOT_CONFIGURED",
+     "timeoutMs": null,
+     "envMode": "minimal",
+     "envKeys": [],
+     "embeddedMode": "NOT_CONFIGURED",
+     "allowedCommands": [],
+     "expectedExecutorVersion": "NOT_CONFIGURED",
+     "providerEnvironmentKeys": [],
+     "modelConfigHashSha256": "NOT_CONFIGURED"
+    }
+   }
+  },
+  {
+   "id": "r-command-slash",
+   "fn": "sanitizeRuntimePolicy",
+   "input": {
+    "command": "/"
+   },
+   "outcome": {
+    "value": {
+     "command": "",
+     "timeoutMs": null,
+     "envMode": "minimal",
+     "envKeys": [],
+     "embeddedMode": "NOT_CONFIGURED",
+     "allowedCommands": [],
+     "expectedExecutorVersion": "NOT_CONFIGURED",
+     "providerEnvironmentKeys": [],
+     "modelConfigHashSha256": "NOT_CONFIGURED"
+    }
+   }
+  },
+  {
+   "id": "r-timeout-float",
+   "fn": "sanitizeRuntimePolicy",
+   "input": {
+    "timeoutMs": 1.5
+   },
+   "outcome": {
+    "value": {
+     "command": "NOT_CONFIGURED",
+     "timeoutMs": 1.5,
+     "envMode": "minimal",
+     "envKeys": [],
+     "embeddedMode": "NOT_CONFIGURED",
+     "allowedCommands": [],
+     "expectedExecutorVersion": "NOT_CONFIGURED",
+     "providerEnvironmentKeys": [],
+     "modelConfigHashSha256": "NOT_CONFIGURED"
+    }
+   }
+  },
+  {
+   "id": "r-timeout-nan",
+   "fn": "sanitizeRuntimePolicy",
+   "input": {
+    "timeoutMs": {
+     "$num": "NaN"
+    }
+   },
+   "outcome": {
+    "value": {
+     "command": "NOT_CONFIGURED",
+     "timeoutMs": null,
+     "envMode": "minimal",
+     "envKeys": [],
+     "embeddedMode": "NOT_CONFIGURED",
+     "allowedCommands": [],
+     "expectedExecutorVersion": "NOT_CONFIGURED",
+     "providerEnvironmentKeys": [],
+     "modelConfigHashSha256": "NOT_CONFIGURED"
+    }
+   }
+  },
+  {
+   "id": "r-timeout-bool",
+   "fn": "sanitizeRuntimePolicy",
+   "input": {
+    "timeoutMs": true
+   },
+   "outcome": {
+    "value": {
+     "command": "NOT_CONFIGURED",
+     "timeoutMs": null,
+     "envMode": "minimal",
+     "envKeys": [],
+     "embeddedMode": "NOT_CONFIGURED",
+     "allowedCommands": [],
+     "expectedExecutorVersion": "NOT_CONFIGURED",
+     "providerEnvironmentKeys": [],
+     "modelConfigHashSha256": "NOT_CONFIGURED"
+    }
+   }
+  },
+  {
+   "id": "r-modelconfig-array",
+   "fn": "sanitizeRuntimePolicy",
+   "input": {
+    "modelConfig": [
+     1,
+     2
+    ]
+   },
+   "outcome": {
+    "value": {
+     "command": "NOT_CONFIGURED",
+     "timeoutMs": null,
+     "envMode": "minimal",
+     "envKeys": [],
+     "embeddedMode": "NOT_CONFIGURED",
+     "allowedCommands": [],
+     "expectedExecutorVersion": "NOT_CONFIGURED",
+     "providerEnvironmentKeys": [],
+     "modelConfigHashSha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684"
+    }
+   }
+  },
+  {
+   "id": "r-modelconfig-null",
+   "fn": "sanitizeRuntimePolicy",
+   "input": {
+    "modelConfig": null
+   },
+   "outcome": {
+    "value": {
+     "command": "NOT_CONFIGURED",
+     "timeoutMs": null,
+     "envMode": "minimal",
+     "envKeys": [],
+     "embeddedMode": "NOT_CONFIGURED",
+     "allowedCommands": [],
+     "expectedExecutorVersion": "NOT_CONFIGURED",
+     "providerEnvironmentKeys": [],
+     "modelConfigHashSha256": "NOT_CONFIGURED"
+    }
+   }
+  },
+  {
+   "id": "r-allowed-not-array",
+   "fn": "sanitizeRuntimePolicy",
+   "input": {
+    "allowedCommands": "x"
+   },
+   "outcome": {
+    "value": {
+     "command": "NOT_CONFIGURED",
+     "timeoutMs": null,
+     "envMode": "minimal",
+     "envKeys": [],
+     "embeddedMode": "NOT_CONFIGURED",
+     "allowedCommands": [],
+     "expectedExecutorVersion": "NOT_CONFIGURED",
+     "providerEnvironmentKeys": [],
+     "modelConfigHashSha256": "NOT_CONFIGURED"
+    }
+   }
+  },
+  {
+   "id": "r-env-null",
+   "fn": "sanitizeRuntimePolicy",
+   "input": {
+    "env": null
+   },
+   "outcome": {
+    "value": {
+     "command": "NOT_CONFIGURED",
+     "timeoutMs": null,
+     "envMode": "minimal",
+     "envKeys": [],
+     "embeddedMode": "NOT_CONFIGURED",
+     "allowedCommands": [],
+     "expectedExecutorVersion": "NOT_CONFIGURED",
+     "providerEnvironmentKeys": [],
+     "modelConfigHashSha256": "NOT_CONFIGURED"
+    }
+   }
+  },
+  {
+   "id": "r-env-array",
+   "fn": "sanitizeRuntimePolicy",
+   "input": {
+    "env": [
+     "k"
+    ]
+   },
+   "outcome": {
+    "value": {
+     "command": "NOT_CONFIGURED",
+     "timeoutMs": null,
+     "envMode": "minimal",
+     "envKeys": [
+      "0"
+     ],
+     "embeddedMode": "NOT_CONFIGURED",
+     "allowedCommands": [],
+     "expectedExecutorVersion": "NOT_CONFIGURED",
+     "providerEnvironmentKeys": [],
+     "modelConfigHashSha256": "NOT_CONFIGURED"
+    }
+   }
+  },
+  {
+   "id": "r-envmode-missing",
+   "fn": "sanitizeRuntimePolicy",
+   "input": {
+    "command": "git"
+   },
+   "outcome": {
+    "value": {
+     "command": "git",
+     "timeoutMs": null,
+     "envMode": "minimal",
+     "envKeys": [],
+     "embeddedMode": "NOT_CONFIGURED",
+     "allowedCommands": [],
+     "expectedExecutorVersion": "NOT_CONFIGURED",
+     "providerEnvironmentKeys": [],
+     "modelConfigHashSha256": "NOT_CONFIGURED"
+    }
+   }
+  },
+  {
+   "id": "r-modelconfig-undefined-field",
+   "fn": "sanitizeRuntimePolicy",
+   "input": {
+    "modelConfig": {
+     "a": {
+      "$undef": true
+     },
+     "b": 2
+    }
+   },
+   "outcome": {
+    "value": {
+     "command": "NOT_CONFIGURED",
+     "timeoutMs": null,
+     "envMode": "minimal",
+     "envKeys": [],
+     "embeddedMode": "NOT_CONFIGURED",
+     "allowedCommands": [],
+     "expectedExecutorVersion": "NOT_CONFIGURED",
+     "providerEnvironmentKeys": [],
+     "modelConfigHashSha256": "816c016e619ab60607118caade2828578045156dad01b2dfba63bf44b610c053"
+    }
+   }
+  }
+ ]
+}

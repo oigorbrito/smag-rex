@@ -1,0 +1,469 @@
+{
+ "hash": [
+  {
+   "id": "h-null",
+   "input": null
+  },
+  {
+   "id": "h-undefined-top",
+   "input": {
+    "$undef": true
+   }
+  },
+  {
+   "id": "h-bool",
+   "input": true
+  },
+  {
+   "id": "h-string-ascii",
+   "input": "abc"
+  },
+  {
+   "id": "h-string-quotes-escapes",
+   "input": "a\"b\\c\nd\te\u0001"
+  },
+  {
+   "id": "h-string-unicode-and-u2028",
+   "input": "a\u00e7\u00e3o \u2028 \u00e9"
+  },
+  {
+   "id": "h-string-lone-high-surrogate",
+   "input": "x\ud800y"
+  },
+  {
+   "id": "h-string-lone-low-surrogate",
+   "input": "\udc00"
+  },
+  {
+   "id": "h-string-astral-pair",
+   "input": "\ud83d\ude00"
+  },
+  {
+   "id": "h-number-int",
+   "input": 2
+  },
+  {
+   "id": "h-number-float",
+   "input": 0.1
+  },
+  {
+   "id": "h-number-exp-large",
+   "input": 1e+21
+  },
+  {
+   "id": "h-number-exp-small",
+   "input": 1e-07
+  },
+  {
+   "id": "h-number-big-int",
+   "input": 12345678901234567890
+  },
+  {
+   "id": "h-number-negzero",
+   "input": {
+    "$num": "-0"
+   }
+  },
+  {
+   "id": "h-number-nan",
+   "input": {
+    "$num": "NaN"
+   }
+  },
+  {
+   "id": "h-number-infinity",
+   "input": {
+    "$num": "Infinity"
+   }
+  },
+  {
+   "id": "h-number-neg-infinity",
+   "input": {
+    "$num": "-Infinity"
+   }
+  },
+  {
+   "id": "h-array-empty",
+   "input": []
+  },
+  {
+   "id": "h-array-with-undefined",
+   "input": [
+    1,
+    {
+     "$undef": true
+    },
+    "x"
+   ]
+  },
+  {
+   "id": "h-array-with-nan",
+   "input": [
+    {
+     "$num": "NaN"
+    }
+   ]
+  },
+  {
+   "id": "h-object-empty",
+   "input": {}
+  },
+  {
+   "id": "h-object-keys-utf16-order",
+   "input": {
+    "b": 1,
+    "a": 2,
+    "\ud83d\ude00": 3,
+    "\uffff": 4,
+    "B": 5
+   }
+  },
+  {
+   "id": "h-object-undefined-value",
+   "input": {
+    "k": {
+     "$undef": true
+    },
+    "z": 1
+   }
+  },
+  {
+   "id": "h-object-nan-value",
+   "input": {
+    "k": {
+     "$num": "NaN"
+    }
+   }
+  },
+  {
+   "id": "h-object-nested",
+   "input": {
+    "a": {
+     "c": [
+      1,
+      {
+       "y": null,
+       "x": false
+      }
+     ]
+    },
+    "b": "s"
+   }
+  },
+  {
+   "id": "h-object-numeric-like-keys",
+   "input": {
+    "10": "a",
+    "9": "b",
+    "x": "c"
+   }
+  },
+  {
+   "id": "h-string-high-surrogate-alone",
+   "input": "\ud83d"
+  },
+  {
+   "id": "h-object-astral-vs-bmp-key-order",
+   "input": {
+    "\ue000": 1,
+    "\ud83d\ude00": 2
+   }
+  }
+ ],
+ "acceptance": [
+  {
+   "id": "a-null",
+   "input": null
+  },
+  {
+   "id": "a-array",
+   "input": [
+    1
+   ]
+  },
+  {
+   "id": "a-string",
+   "input": "s"
+  },
+  {
+   "id": "a-both-empty",
+   "input": {}
+  },
+  {
+   "id": "a-command-slash-root",
+   "input": {
+    "staging": {
+     "command": "/"
+    }
+   }
+  },
+  {
+   "id": "a-command-trailing-slash",
+   "input": {
+    "staging": {
+     "command": "/usr/bin/git/"
+    }
+   }
+  },
+  {
+   "id": "a-command-whitespace-only",
+   "input": {
+    "target": {
+     "command": "   "
+    }
+   }
+  },
+  {
+   "id": "a-command-upper",
+   "input": {
+    "target": {
+     "command": "/opt/Tool/RUN.EXE"
+    }
+   }
+  },
+  {
+   "id": "a-args-mixed",
+   "input": {
+    "staging": {
+     "command": "sh",
+     "args": [
+      "abc",
+      "x y",
+      "a\\b",
+      "ok_1.2:/-",
+      "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123",
+      3,
+      null,
+      {
+       "$undef": true
+      },
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "id": "a-args-nonarray",
+   "input": {
+    "staging": {
+     "args": "not-array"
+    }
+   }
+  },
+  {
+   "id": "a-timeout-nan",
+   "input": {
+    "staging": {
+     "timeoutMs": {
+      "$num": "NaN"
+     }
+    }
+   }
+  },
+  {
+   "id": "a-timeout-string",
+   "input": {
+    "target": {
+     "timeoutMs": "5"
+    }
+   }
+  },
+  {
+   "id": "a-env-keys-sorted",
+   "input": {
+    "staging": {
+     "env": {
+      "Z": "1",
+      "a": "2",
+      "\ud83d\ude00": "3"
+     }
+    }
+   }
+  },
+  {
+   "id": "a-env-array",
+   "input": {
+    "staging": {
+     "env": [
+      "p",
+      "q"
+     ]
+    }
+   }
+  },
+  {
+   "id": "a-envmode-blank",
+   "input": {
+    "target": {
+     "envMode": "   "
+    }
+   }
+  },
+  {
+   "id": "a-arg-trailing-newline",
+   "input": {
+    "staging": {
+     "command": "sh",
+     "args": [
+      "abc\n"
+     ]
+    }
+   }
+  },
+  {
+   "id": "a-arg-long-astral-utf16-length",
+   "input": {
+    "staging": {
+     "command": "sh",
+     "args": [
+      "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "a-arg-kinds",
+   "input": {
+    "staging": {
+     "args": [
+      null,
+      {
+       "$undef": true
+      },
+      true,
+      1.5,
+      {},
+      [],
+      ""
+     ]
+    }
+   }
+  }
+ ],
+ "runtime": [
+  {
+   "id": "r-null",
+   "input": null
+  },
+  {
+   "id": "r-string",
+   "input": "x"
+  },
+  {
+   "id": "r-empty",
+   "input": {}
+  },
+  {
+   "id": "r-full",
+   "input": {
+    "command": "/usr/local/bin/Codex",
+    "timeoutMs": 30000,
+    "envMode": "inherit",
+    "env": {
+     "B": "1",
+     "A": "2"
+    },
+    "embeddedMode": "  sandbox ",
+    "allowedCommands": [
+     "b",
+     "a",
+     3,
+     "c"
+    ],
+    "expectedExecutorVersion": "1.2.3",
+    "providerEnvironmentKeys": [
+     "Z",
+     "Y"
+    ],
+    "modelConfig": {
+     "temperature": 0.2,
+     "max": 10
+    }
+   }
+  },
+  {
+   "id": "r-command-blank",
+   "input": {
+    "command": "   "
+   }
+  },
+  {
+   "id": "r-command-slash",
+   "input": {
+    "command": "/"
+   }
+  },
+  {
+   "id": "r-timeout-float",
+   "input": {
+    "timeoutMs": 1.5
+   }
+  },
+  {
+   "id": "r-timeout-nan",
+   "input": {
+    "timeoutMs": {
+     "$num": "NaN"
+    }
+   }
+  },
+  {
+   "id": "r-timeout-bool",
+   "input": {
+    "timeoutMs": true
+   }
+  },
+  {
+   "id": "r-modelconfig-array",
+   "input": {
+    "modelConfig": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "r-modelconfig-null",
+   "input": {
+    "modelConfig": null
+   }
+  },
+  {
+   "id": "r-allowed-not-array",
+   "input": {
+    "allowedCommands": "x"
+   }
+  },
+  {
+   "id": "r-env-null",
+   "input": {
+    "env": null
+   }
+  },
+  {
+   "id": "r-env-array",
+   "input": {
+    "env": [
+     "k"
+    ]
+   }
+  },
+  {
+   "id": "r-envmode-missing",
+   "input": {
+    "command": "git"
+   }
+  },
+  {
+   "id": "r-modelconfig-undefined-field",
+   "input": {
+    "modelConfig": {
+     "a": {
+      "$undef": true
+     },
+     "b": 2
+    }
+   }
+  }
+ ]
+}
