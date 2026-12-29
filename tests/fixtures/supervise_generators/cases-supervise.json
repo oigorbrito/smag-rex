@@ -1,0 +1,1046 @@
+[
+ {
+  "id": "dry-run-pass",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "function a(){}"
+    }
+   ]
+  },
+  "input": {
+   "workUnitId": "wu-1",
+   "dryRun": true,
+   "task": "noop"
+  }
+ },
+ {
+  "id": "dry-run-promotion-required-not-required",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "input": {
+   "workUnitId": "wu-2",
+   "dryRun": true,
+   "promotionApproval": {
+    "required": true
+   }
+  }
+ },
+ {
+  "id": "policy-invalid-internal-failure",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "input": {
+   "workUnitId": "wu-3",
+   "dryRun": true,
+   "policy": {
+    "allow": [
+     "/abs/path"
+    ]
+   }
+  }
+ },
+ {
+  "id": "policy-null-treated-as-empty",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "input": {
+   "workUnitId": "wu-4",
+   "dryRun": true,
+   "policy": null
+  }
+ },
+ {
+  "id": "isolation-native-blocked",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "input": {
+   "workUnitId": "wu-5",
+   "dryRun": true,
+   "isolation": {
+    "required": true,
+    "filesystem": true
+   },
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   }
+  }
+ },
+ {
+  "id": "isolation-codex-unverified-blocked",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "input": {
+   "workUnitId": "wu-6",
+   "dryRun": true,
+   "isolation": {
+    "provider": "codex-native",
+    "required": true,
+    "filesystem": true
+   },
+   "runtime": {
+    "command": "codex",
+    "args": [
+     "exec"
+    ]
+   }
+  }
+ },
+ {
+  "id": "fs-fault-readdir-blocks",
+  "target": {
+   "tree": [
+    {
+     "path": "src/a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "input": {
+   "workUnitId": "wu-7",
+   "dryRun": true,
+   "faultInjection": {
+    "filesystem": [
+     {
+      "path": "src",
+      "operation": "readdir",
+      "reason": "denied by fixture",
+      "code": "EACCES",
+      "classification": "required"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "fs-fault-on-ignored-is-partial",
+  "target": {
+   "tree": [
+    {
+     "path": ".pytest_cache/x.txt",
+     "content": "c"
+    },
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "input": {
+   "workUnitId": "wu-8",
+   "dryRun": true,
+   "faultInjection": {
+    "filesystem": [
+     {
+      "path": ".pytest_cache",
+      "operation": "readdir",
+      "reason": "unreadable cache",
+      "code": "EPERM"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "legacy-approval-pending",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "input": {
+   "workUnitId": "wu-9",
+   "dryRun": true,
+   "approval": {
+    "required": true
+   }
+  }
+ },
+ {
+  "id": "legacy-approval-denied",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "input": {
+   "workUnitId": "wu-10",
+   "dryRun": true,
+   "approval": {
+    "required": true,
+    "granted": false,
+    "reason": "no"
+   }
+  }
+ },
+ {
+  "id": "budget-blocks",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "input": {
+   "workUnitId": "wu-11",
+   "dryRun": true,
+   "budget": {
+    "passed": false,
+    "reason": "over budget"
+   }
+  }
+ },
+ {
+  "id": "risk-not-evaluated-continues",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "input": {
+   "workUnitId": "wu-12",
+   "dryRun": true,
+   "risk": {
+    "evaluated": false
+   }
+  }
+ },
+ {
+  "id": "executor-promotes-non-git",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "old"
+    }
+   ]
+  },
+  "options": {
+   "executor": {
+    "writes": [
+     {
+      "path": "src/new.ts",
+      "content": "function n(){}"
+     },
+     {
+      "path": "a.ts",
+      "content": "new"
+     }
+    ]
+   }
+  },
+  "input": {
+   "workUnitId": "wu-13",
+   "task": "add n",
+   "policy": {
+    "allow": [
+     "src/",
+     "a.ts"
+    ]
+   },
+   "acceptance": {
+    "staging": {
+     "command": "stage-check"
+    },
+    "target": {
+     "command": "target-check"
+    }
+   },
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   }
+  }
+ },
+ {
+  "id": "executor-promotes-git-target",
+  "target": {
+   "git": true,
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "old"
+    }
+   ]
+  },
+  "options": {
+   "executor": {
+    "writes": [
+     {
+      "path": "src/new.ts",
+      "content": "function n(){}"
+     }
+    ]
+   }
+  },
+  "input": {
+   "workUnitId": "wu-14",
+   "task": "add n",
+   "policy": {
+    "allow": [
+     "src/"
+    ]
+   },
+   "acceptance": {
+    "staging": {
+     "command": "stage-check"
+    },
+    "target": {
+     "command": "target-check"
+    }
+   },
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   }
+  }
+ },
+ {
+  "id": "executor-throws-runtime-failed",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "options": {
+   "executor": {
+    "throw": "boom"
+   }
+  },
+  "input": {
+   "workUnitId": "wu-15",
+   "task": "x",
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   },
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   }
+  }
+ },
+ {
+  "id": "runner-nonzero-runtime-failed",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "options": {
+   "commands": {
+    "fake-exe": {
+     "ok": false,
+     "kind": "exit",
+     "code": 1,
+     "stdout": "",
+     "stderr": "bad things"
+    }
+   }
+  },
+  "input": {
+   "workUnitId": "wu-16",
+   "task": "x",
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   },
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   }
+  }
+ },
+ {
+  "id": "session-id-extracted-no-changes",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "options": {
+   "executor": {
+    "result": {
+     "ok": true,
+     "status": "PASS",
+     "kind": "exit",
+     "code": 0,
+     "stdout": "log sessionID=sess-42 done",
+     "stderr": ""
+    }
+   }
+  },
+  "input": {
+   "workUnitId": "wu-17",
+   "task": "x",
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   },
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   }
+  }
+ },
+ {
+  "id": "forbidden-write-blocked-by-audit",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "options": {
+   "executor": {
+    "writes": [
+     {
+      "path": "src/ok.ts",
+      "content": "function ok(){}"
+     },
+     {
+      "path": ".env",
+      "content": "SECRET=1"
+     }
+    ]
+   }
+  },
+  "input": {
+   "workUnitId": "wu-18",
+   "task": "x",
+   "policy": {
+    "allow": [
+     "src/"
+    ]
+   },
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   }
+  }
+ },
+ {
+  "id": "runtime-support-path-ignored",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "options": {
+   "executor": {
+    "writes": [
+     {
+      "path": ".home/cache.json",
+      "content": "{}"
+     }
+    ]
+   }
+  },
+  "input": {
+   "workUnitId": "wu-19",
+   "task": "x",
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   },
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   }
+  }
+ },
+ {
+  "id": "staging-acceptance-fails",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "options": {
+   "executor": {
+    "writes": [
+     {
+      "path": "src/x.ts",
+      "content": "function x(){}"
+     }
+    ]
+   },
+   "commands": {
+    "stage-check": {
+     "ok": false,
+     "kind": "exit",
+     "code": 2,
+     "stdout": "",
+     "stderr": "lint failed"
+    }
+   }
+  },
+  "input": {
+   "workUnitId": "wu-20",
+   "task": "x",
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   },
+   "acceptance": {
+    "staging": {
+     "command": "stage-check"
+    }
+   },
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   }
+  }
+ },
+ {
+  "id": "adequacy-zero-mutations-blocks",
+  "target": {
+   "tree": [
+    {
+     "path": "a.js",
+     "content": "const a = 1"
+    }
+   ]
+  },
+  "options": {
+   "executor": {
+    "writes": [
+     {
+      "path": "src/x.js",
+      "content": "const x = 1"
+     }
+    ]
+   }
+  },
+  "input": {
+   "workUnitId": "wu-21",
+   "task": "x",
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   },
+   "acceptanceAdequacy": {
+    "mode": "required"
+   },
+   "acceptance": {
+    "staging": {
+     "command": "stage-check"
+    }
+   },
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   }
+  }
+ },
+ {
+  "id": "drift-before-promotion-non-git",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "old"
+    }
+   ]
+  },
+  "options": {
+   "executor": {
+    "writes": [
+     {
+      "path": "src/new.ts",
+      "content": "function n(){}"
+     }
+    ]
+   }
+  },
+  "hooks": {
+   "beforePromotion": {
+    "writeTarget": {
+     "path": "drift.txt",
+     "content": "changed"
+    }
+   }
+  },
+  "input": {
+   "workUnitId": "wu-22",
+   "task": "x",
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   },
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   }
+  }
+ },
+ {
+  "id": "drift-before-promotion-git",
+  "target": {
+   "git": true,
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "old"
+    }
+   ]
+  },
+  "options": {
+   "executor": {
+    "writes": [
+     {
+      "path": "src/new.ts",
+      "content": "function n(){}"
+     }
+    ]
+   }
+  },
+  "hooks": {
+   "beforePromotion": {
+    "writeTarget": {
+     "path": "a.ts",
+     "content": "drifted"
+    }
+   }
+  },
+  "input": {
+   "workUnitId": "wu-23",
+   "task": "x",
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   },
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   }
+  }
+ },
+ {
+  "id": "target-acceptance-fails-rolls-back",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "old"
+    }
+   ]
+  },
+  "options": {
+   "executor": {
+    "writes": [
+     {
+      "path": "a.ts",
+      "content": "new"
+     },
+     {
+      "path": "src/new.ts",
+      "content": "function n(){}"
+     }
+    ]
+   },
+   "commands": {
+    "target-check": {
+     "ok": false,
+     "kind": "exit",
+     "code": 1,
+     "stdout": "",
+     "stderr": "target broken"
+    }
+   }
+  },
+  "input": {
+   "workUnitId": "wu-24",
+   "task": "x",
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   },
+   "acceptance": {
+    "target": {
+     "command": "target-check"
+    }
+   },
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   }
+  }
+ },
+ {
+  "id": "hook-throws-internal-failure",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "hooks": {
+   "beforeStagingAcceptance": {
+    "throw": "hook boom"
+   }
+  },
+  "options": {
+   "executor": {
+    "writes": [
+     {
+      "path": "src/x.ts",
+      "content": "function x(){}"
+     }
+    ]
+   }
+  },
+  "input": {
+   "workUnitId": "wu-25",
+   "task": "x",
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   },
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   }
+  }
+ },
+ {
+  "id": "promotion-approval-without-grant",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "old"
+    }
+   ]
+  },
+  "options": {
+   "executor": {
+    "writes": [
+     {
+      "path": "src/new.ts",
+      "content": "function n(){}"
+     }
+    ]
+   }
+  },
+  "input": {
+   "workUnitId": "wu-26",
+   "task": "x",
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   },
+   "promotionApproval": {
+    "required": true
+   },
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   }
+  }
+ },
+ {
+  "id": "executor-start-hook-args",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "options": {
+   "recordExecutorStart": true,
+   "executor": {}
+  },
+  "input": {
+   "workUnitId": "wu-27",
+   "task": "x",
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   },
+   "runtime": {
+    "command": "fake-exe",
+    "args": [
+     "--flag"
+    ]
+   }
+  }
+ },
+ {
+  "id": "harness-invalid-limit-internal-failure",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "input": {
+   "workUnitId": "wu-28",
+   "task": "x",
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   },
+   "harness": {
+    "maxFiles": 0
+   }
+  }
+ },
+ {
+  "id": "missing-target-throws",
+  "input": {
+   "workUnitId": "wu-29",
+   "dryRun": true,
+   "targetWorkspace": null
+  }
+ },
+ {
+  "id": "staging-root-missing-throws",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "input": {
+   "workUnitId": "wu-30",
+   "dryRun": true,
+   "stagingRoot": "/nonexistent-supervise-staging-root-xyz"
+  }
+ },
+ {
+  "id": "executor-without-runtime-fails",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "options": {
+   "executor": {
+    "writes": [
+     {
+      "path": "src/x.ts",
+      "content": "function x(){}"
+     }
+    ]
+   }
+  },
+  "input": {
+   "workUnitId": "wu-31",
+   "task": "x",
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   }
+  }
+ },
+ {
+  "id": "runner-nonzero-empty-output",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "options": {
+   "commands": {
+    "fake-exe": {
+     "ok": false,
+     "kind": "exit",
+     "code": 1,
+     "stdout": "",
+     "stderr": ""
+    }
+   }
+  },
+  "input": {
+   "workUnitId": "wu-32",
+   "task": "x",
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   },
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   }
+  }
+ },
+ {
+  "id": "staging-acceptance-empty-output",
+  "target": {
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "x"
+    }
+   ]
+  },
+  "options": {
+   "executor": {
+    "writes": [
+     {
+      "path": "src/x.ts",
+      "content": "function x(){}"
+     }
+    ]
+   },
+   "commands": {
+    "stage-check": {
+     "ok": false,
+     "kind": "exit",
+     "code": 3,
+     "stdout": "",
+     "stderr": ""
+    }
+   }
+  },
+  "input": {
+   "workUnitId": "wu-33",
+   "task": "x",
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   },
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   },
+   "acceptance": {
+    "staging": {
+     "command": "stage-check"
+    }
+   }
+  }
+ },
+ {
+  "id": "drift-head-only-git",
+  "target": {
+   "git": true,
+   "tree": [
+    {
+     "path": "a.ts",
+     "content": "old"
+    }
+   ]
+  },
+  "options": {
+   "executor": {
+    "writes": [
+     {
+      "path": "src/new.ts",
+      "content": "function n(){}"
+     }
+    ]
+   }
+  },
+  "hooks": {
+   "beforePromotion": {
+    "gitCommit": "empty drift commit"
+   }
+  },
+  "input": {
+   "workUnitId": "wu-34",
+   "task": "x",
+   "runtime": {
+    "command": "fake-exe",
+    "args": []
+   },
+   "policy": {
+    "allow": [
+     "**"
+    ]
+   }
+  }
+ }
+]
