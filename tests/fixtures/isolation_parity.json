@@ -1,0 +1,1330 @@
+{
+ "generator": "isolation.mjs prepareIsolationExecution, evaluateIsolationRequirement",
+ "rows": [
+  {
+   "id": "null-requirement",
+   "input": {
+    "id": "null-requirement",
+    "op": "evaluate",
+    "requirement": null
+   },
+   "outcome": {
+    "value": {
+     "status": "NOT_CONFIGURED",
+     "required": false,
+     "provider": "native-process",
+     "requiredCapabilities": [],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [],
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "string-requirement",
+   "input": {
+    "id": "string-requirement",
+    "op": "evaluate",
+    "requirement": "yes"
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "native-process",
+     "requiredCapabilities": [],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [],
+     "reason": "isolation requirement must be an object",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "array-requirement",
+   "input": {
+    "id": "array-requirement",
+    "op": "evaluate",
+    "requirement": []
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "native-process",
+     "requiredCapabilities": [],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [],
+     "reason": "isolation requirement must be an object",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "required-not-boolean",
+   "input": {
+    "id": "required-not-boolean",
+    "op": "evaluate",
+    "requirement": {
+     "required": "true"
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "native-process",
+     "requiredCapabilities": [],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [],
+     "reason": "isolation.required must be boolean",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "provider-empty",
+   "input": {
+    "id": "provider-empty",
+    "op": "evaluate",
+    "requirement": {
+     "provider": ""
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "native-process",
+     "requiredCapabilities": [],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [],
+     "reason": "isolation.provider must be a non-empty string",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "provider-whitespace",
+   "input": {
+    "id": "provider-whitespace",
+    "op": "evaluate",
+    "requirement": {
+     "provider": "   "
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "native-process",
+     "requiredCapabilities": [],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [],
+     "reason": "isolation.provider must be a non-empty string",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "provider-number",
+   "input": {
+    "id": "provider-number",
+    "op": "evaluate",
+    "requirement": {
+     "provider": 5
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "native-process",
+     "requiredCapabilities": [],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [],
+     "reason": "isolation.provider must be a non-empty string",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "filesystem-not-boolean",
+   "input": {
+    "id": "filesystem-not-boolean",
+    "op": "evaluate",
+    "requirement": {
+     "filesystem": "yes"
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "native-process",
+     "requiredCapabilities": [],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [],
+     "reason": "isolation.filesystem must be boolean",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "all-false-not-required",
+   "input": {
+    "id": "all-false-not-required",
+    "op": "evaluate",
+    "requirement": {
+     "filesystem": false,
+     "network": false,
+     "credentials": false
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "NOT_REQUIRED",
+     "required": false,
+     "provider": "native-process",
+     "requiredCapabilities": [],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [],
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "required-without-capability",
+   "input": {
+    "id": "required-without-capability",
+    "op": "evaluate",
+    "requirement": {
+     "required": true
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "native-process",
+     "requiredCapabilities": [],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [],
+     "reason": "isolation.required=true requires at least one explicit capability",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "native-filesystem-blocked",
+   "input": {
+    "id": "native-filesystem-blocked",
+    "op": "evaluate",
+    "requirement": {
+     "filesystem": true
+    },
+    "provider": "native"
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "native-process",
+     "requiredCapabilities": [
+      "filesystem"
+     ],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [
+      "filesystem"
+     ],
+     "reason": "isolation provider does not enforce required capabilities: filesystem",
+     "attestation": {
+      "provider": "native-process",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": "plain child_process execution provides no host containment guarantees"
+     },
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "native-required-all-blocked-order",
+   "input": {
+    "id": "native-required-all-blocked-order",
+    "op": "evaluate",
+    "requirement": {
+     "required": true,
+     "credentials": true,
+     "filesystem": true,
+     "network": true
+    },
+    "provider": "native"
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "native-process",
+     "requiredCapabilities": [
+      "filesystem",
+      "network",
+      "credentials"
+     ],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [
+      "filesystem",
+      "network",
+      "credentials"
+     ],
+     "reason": "isolation provider does not enforce required capabilities: filesystem, network, credentials",
+     "attestation": {
+      "provider": "native-process",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": "plain child_process execution provides no host containment guarantees"
+     },
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "no-provider-explicit-null",
+   "input": {
+    "id": "no-provider-explicit-null",
+    "op": "evaluate",
+    "requirement": {
+     "filesystem": true
+    },
+    "provider": null
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "NOT_CONFIGURED",
+     "requiredCapabilities": [
+      "filesystem"
+     ],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [
+      "filesystem"
+     ],
+     "reason": "required isolation provider cannot enforce runtime preparation",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "provider-without-prepare",
+   "input": {
+    "id": "provider-without-prepare",
+    "op": "evaluate",
+    "requirement": {
+     "filesystem": true
+    },
+    "provider": {
+     "id": "x"
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "x",
+     "requiredCapabilities": [
+      "filesystem"
+     ],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [
+      "filesystem"
+     ],
+     "reason": "required isolation provider cannot enforce runtime preparation",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "provider-empty-id-without-prepare",
+   "input": {
+    "id": "provider-empty-id-without-prepare",
+    "op": "evaluate",
+    "requirement": {
+     "filesystem": true
+    },
+    "provider": {
+     "id": ""
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "",
+     "requiredCapabilities": [
+      "filesystem"
+     ],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [
+      "filesystem"
+     ],
+     "reason": "required isolation provider cannot enforce runtime preparation",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "prepare-throws-error",
+   "input": {
+    "id": "prepare-throws-error",
+    "op": "evaluate",
+    "requirement": {
+     "network": true
+    },
+    "provider": {
+     "id": "p",
+     "prepare": {
+      "throw": "boom"
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "p",
+     "requiredCapabilities": [
+      "network"
+     ],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [
+      "network"
+     ],
+     "reason": "isolation provider preparation failed: boom",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "prepare-throws-non-error",
+   "input": {
+    "id": "prepare-throws-non-error",
+    "op": "evaluate",
+    "requirement": {
+     "network": true
+    },
+    "provider": {
+     "id": "p",
+     "prepare": {
+      "throwValue": "plain"
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "p",
+     "requiredCapabilities": [
+      "network"
+     ],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [
+      "network"
+     ],
+     "reason": "isolation provider preparation failed: plain",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "prepare-no-runtime",
+   "input": {
+    "id": "prepare-no-runtime",
+    "op": "evaluate",
+    "requirement": {
+     "network": true
+    },
+    "provider": {
+     "id": "p",
+     "prepare": {
+      "return": {
+       "attestation": {
+        "capabilities": {
+         "network": true
+        },
+        "evidenceClass": "EXECUTED"
+       }
+      }
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "p",
+     "requiredCapabilities": [
+      "network"
+     ],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [
+      "network"
+     ],
+     "reason": "isolation provider did not return an executable runtime",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "prepare-blank-command",
+   "input": {
+    "id": "prepare-blank-command",
+    "op": "evaluate",
+    "requirement": {
+     "network": true
+    },
+    "provider": {
+     "id": "p",
+     "prepare": {
+      "return": {
+       "runtime": {
+        "command": "   "
+       },
+       "attestation": {
+        "capabilities": {
+         "network": true
+        },
+        "evidenceClass": "EXECUTED"
+       }
+      }
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "p",
+     "requiredCapabilities": [
+      "network"
+     ],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [
+      "network"
+     ],
+     "reason": "isolation provider did not return an executable runtime",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "prepare-non-string-command",
+   "input": {
+    "id": "prepare-non-string-command",
+    "op": "evaluate",
+    "requirement": {
+     "network": true
+    },
+    "provider": {
+     "id": "p",
+     "prepare": {
+      "return": {
+       "runtime": {
+        "command": 5
+       },
+       "attestation": {
+        "capabilities": {
+         "network": true
+        },
+        "evidenceClass": "EXECUTED"
+       }
+      }
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "p",
+     "requiredCapabilities": [
+      "network"
+     ],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [
+      "network"
+     ],
+     "reason": "isolation provider did not return an executable runtime",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "provider-id-mismatch",
+   "input": {
+    "id": "provider-id-mismatch",
+    "op": "evaluate",
+    "requirement": {
+     "provider": "other",
+     "network": true
+    },
+    "provider": {
+     "id": "p",
+     "prepare": {
+      "return": {
+       "runtime": {
+        "command": "sh"
+       },
+       "attestation": {
+        "provider": "p",
+        "capabilities": {
+         "network": true
+        },
+        "evidenceClass": "EXECUTED"
+       }
+      }
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "p",
+     "requiredCapabilities": [
+      "network"
+     ],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [
+      "network"
+     ],
+     "reason": "required isolation provider other but active provider is p",
+     "runtime": {
+      "command": "noop",
+      "args": []
+     },
+     "attestation": {
+      "provider": "p",
+      "capabilities": {
+       "filesystem": false,
+       "network": true,
+       "credentials": false
+      },
+      "evidenceClass": "EXECUTED",
+      "reason": {
+       "$undef": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "provider-required-matches",
+   "input": {
+    "id": "provider-required-matches",
+    "op": "evaluate",
+    "requirement": {
+     "provider": "p",
+     "network": true
+    },
+    "provider": {
+     "id": "p",
+     "prepare": {
+      "return": {
+       "runtime": {
+        "command": "sh"
+       },
+       "attestation": {
+        "capabilities": {
+         "network": true
+        },
+        "evidenceClass": "EXECUTED"
+       }
+      }
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "PASS",
+     "required": true,
+     "provider": "p",
+     "requiredCapabilities": [
+      "network"
+     ],
+     "satisfiedCapabilities": [
+      "network"
+     ],
+     "missingCapabilities": [],
+     "attestation": {
+      "provider": "NOT_CONFIGURED",
+      "capabilities": {
+       "filesystem": false,
+       "network": true,
+       "credentials": false
+      },
+      "evidenceClass": "EXECUTED",
+      "reason": {
+       "$undef": true
+      }
+     },
+     "runtime": {
+      "command": "sh"
+     }
+    }
+   }
+  },
+  {
+   "id": "partial-capabilities-missing",
+   "input": {
+    "id": "partial-capabilities-missing",
+    "op": "evaluate",
+    "requirement": {
+     "filesystem": true,
+     "network": true
+    },
+    "provider": {
+     "id": "p",
+     "prepare": {
+      "return": {
+       "runtime": {
+        "command": "sh"
+       },
+       "attestation": {
+        "capabilities": {
+         "filesystem": true,
+         "network": false
+        },
+        "evidenceClass": "MEASURED"
+       }
+      }
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "p",
+     "requiredCapabilities": [
+      "filesystem",
+      "network"
+     ],
+     "satisfiedCapabilities": [
+      "filesystem"
+     ],
+     "missingCapabilities": [
+      "network"
+     ],
+     "reason": "isolation provider does not enforce required capabilities: network",
+     "attestation": {
+      "provider": "NOT_CONFIGURED",
+      "capabilities": {
+       "filesystem": true,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "MEASURED",
+      "reason": {
+       "$undef": true
+      }
+     },
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "truthy-capability-is-not-true",
+   "input": {
+    "id": "truthy-capability-is-not-true",
+    "op": "evaluate",
+    "requirement": {
+     "network": true
+    },
+    "provider": {
+     "id": "p",
+     "prepare": {
+      "return": {
+       "runtime": {
+        "command": "sh"
+       },
+       "attestation": {
+        "capabilities": {
+         "network": "yes"
+        },
+        "evidenceClass": "MEASURED"
+       }
+      }
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "p",
+     "requiredCapabilities": [
+      "network"
+     ],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [
+      "network"
+     ],
+     "reason": "isolation provider does not enforce required capabilities: network",
+     "attestation": {
+      "provider": "NOT_CONFIGURED",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "MEASURED",
+      "reason": {
+       "$undef": true
+      }
+     },
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "code-confirmed-not-strong",
+   "input": {
+    "id": "code-confirmed-not-strong",
+    "op": "evaluate",
+    "requirement": {
+     "network": true
+    },
+    "provider": {
+     "id": "p",
+     "prepare": {
+      "return": {
+       "runtime": {
+        "command": "sh"
+       },
+       "attestation": {
+        "capabilities": {
+         "network": true
+        },
+        "evidenceClass": "CODE_CONFIRMED"
+       }
+      }
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "p",
+     "requiredCapabilities": [
+      "network"
+     ],
+     "satisfiedCapabilities": [
+      "network"
+     ],
+     "missingCapabilities": [],
+     "unverifiedCapabilities": [
+      "network"
+     ],
+     "reason": "isolation capabilities are not backed by executed/measured evidence: CODE_CONFIRMED",
+     "attestation": {
+      "provider": "NOT_CONFIGURED",
+      "capabilities": {
+       "filesystem": false,
+       "network": true,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": {
+       "$undef": true
+      }
+     },
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "evidence-missing-not-established",
+   "input": {
+    "id": "evidence-missing-not-established",
+    "op": "evaluate",
+    "requirement": {
+     "network": true
+    },
+    "provider": {
+     "id": "p",
+     "prepare": {
+      "return": {
+       "runtime": {
+        "command": "sh"
+       },
+       "attestation": {
+        "capabilities": {
+         "network": true
+        }
+       }
+      }
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "p",
+     "requiredCapabilities": [
+      "network"
+     ],
+     "satisfiedCapabilities": [
+      "network"
+     ],
+     "missingCapabilities": [],
+     "unverifiedCapabilities": [
+      "network"
+     ],
+     "reason": "isolation capabilities are not backed by executed/measured evidence: NOT_ESTABLISHED",
+     "attestation": {
+      "provider": "NOT_CONFIGURED",
+      "capabilities": {
+       "filesystem": false,
+       "network": true,
+       "credentials": false
+      },
+      "evidenceClass": "NOT_ESTABLISHED",
+      "reason": {
+       "$undef": true
+      }
+     },
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "attestation-missing-blocks",
+   "input": {
+    "id": "attestation-missing-blocks",
+    "op": "evaluate",
+    "requirement": {
+     "network": true
+    },
+    "provider": {
+     "id": "p",
+     "prepare": {
+      "return": {
+       "runtime": {
+        "command": "sh"
+       }
+      }
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "p",
+     "requiredCapabilities": [
+      "network"
+     ],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [
+      "network"
+     ],
+     "reason": "isolation provider does not enforce required capabilities: network",
+     "attestation": {
+      "$undef": true
+     },
+     "runtime": {
+      "command": "noop",
+      "args": []
+     }
+    }
+   }
+  },
+  {
+   "id": "executed-pass-returns-prepared-runtime",
+   "input": {
+    "id": "executed-pass-returns-prepared-runtime",
+    "op": "evaluate",
+    "requirement": {
+     "filesystem": true,
+     "network": true,
+     "credentials": true,
+     "required": true
+    },
+    "runtime": {
+     "command": "original",
+     "args": []
+    },
+    "provider": {
+     "id": "p",
+     "prepare": {
+      "return": {
+       "runtime": {
+        "command": "wrapped-sh",
+        "args": [
+         "-c"
+        ],
+        "env": {
+         "A": "1"
+        }
+       },
+       "attestation": {
+        "provider": "  p  ",
+        "capabilities": {
+         "filesystem": true,
+         "network": true,
+         "credentials": true
+        },
+        "evidenceClass": "EXECUTED",
+        "reason": "  ok  "
+       }
+      }
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "PASS",
+     "required": true,
+     "provider": "p",
+     "requiredCapabilities": [
+      "filesystem",
+      "network",
+      "credentials"
+     ],
+     "satisfiedCapabilities": [
+      "filesystem",
+      "network",
+      "credentials"
+     ],
+     "missingCapabilities": [],
+     "attestation": {
+      "provider": "p",
+      "capabilities": {
+       "filesystem": true,
+       "network": true,
+       "credentials": true
+      },
+      "evidenceClass": "EXECUTED",
+      "reason": "ok"
+     },
+     "runtime": {
+      "command": "wrapped-sh",
+      "args": [
+       "-c"
+      ],
+      "env": {
+       "A": "1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "measured-pass",
+   "input": {
+    "id": "measured-pass",
+    "op": "evaluate",
+    "requirement": {
+     "network": true
+    },
+    "provider": {
+     "id": "p",
+     "prepare": {
+      "return": {
+       "runtime": {
+        "command": "sh"
+       },
+       "attestation": {
+        "capabilities": {
+         "network": true
+        },
+        "evidenceClass": "MEASURED"
+       }
+      }
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "PASS",
+     "required": true,
+     "provider": "p",
+     "requiredCapabilities": [
+      "network"
+     ],
+     "satisfiedCapabilities": [
+      "network"
+     ],
+     "missingCapabilities": [],
+     "attestation": {
+      "provider": "NOT_CONFIGURED",
+      "capabilities": {
+       "filesystem": false,
+       "network": true,
+       "credentials": false
+      },
+      "evidenceClass": "MEASURED",
+      "reason": {
+       "$undef": true
+      }
+     },
+     "runtime": {
+      "command": "sh"
+     }
+    }
+   }
+  },
+  {
+   "id": "provider-id-fallback-when-attestation-silent",
+   "input": {
+    "id": "provider-id-fallback-when-attestation-silent",
+    "op": "evaluate",
+    "requirement": {
+     "network": true
+    },
+    "provider": {
+     "id": "fallback",
+     "prepare": {
+      "return": {
+       "runtime": {
+        "command": "sh"
+       },
+       "attestation": {
+        "capabilities": {
+         "network": true
+        },
+        "evidenceClass": "EXECUTED"
+       }
+      }
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "PASS",
+     "required": true,
+     "provider": "fallback",
+     "requiredCapabilities": [
+      "network"
+     ],
+     "satisfiedCapabilities": [
+      "network"
+     ],
+     "missingCapabilities": [],
+     "attestation": {
+      "provider": "NOT_CONFIGURED",
+      "capabilities": {
+       "filesystem": false,
+       "network": true,
+       "credentials": false
+      },
+      "evidenceClass": "EXECUTED",
+      "reason": {
+       "$undef": true
+      }
+     },
+     "runtime": {
+      "command": "sh"
+     }
+    }
+   }
+  },
+  {
+   "id": "empty-provider-id-kept",
+   "input": {
+    "id": "empty-provider-id-kept",
+    "op": "evaluate",
+    "requirement": {
+     "network": true
+    },
+    "provider": {
+     "id": "",
+     "prepare": {
+      "return": {
+       "runtime": {
+        "command": "sh"
+       },
+       "attestation": {
+        "capabilities": {
+         "network": true
+        },
+        "evidenceClass": "EXECUTED"
+       }
+      }
+     }
+    }
+   },
+   "outcome": {
+    "value": {
+     "status": "PASS",
+     "required": true,
+     "provider": "",
+     "requiredCapabilities": [
+      "network"
+     ],
+     "satisfiedCapabilities": [
+      "network"
+     ],
+     "missingCapabilities": [],
+     "attestation": {
+      "provider": "NOT_CONFIGURED",
+      "capabilities": {
+       "filesystem": false,
+       "network": true,
+       "credentials": false
+      },
+      "evidenceClass": "EXECUTED",
+      "reason": {
+       "$undef": true
+      }
+     },
+     "runtime": {
+      "command": "sh"
+     }
+    }
+   }
+  },
+  {
+   "id": "decision-only-native",
+   "input": {
+    "id": "decision-only-native",
+    "op": "decisionOnly",
+    "requirement": {
+     "required": true,
+     "filesystem": true
+    },
+    "provider": "native"
+   },
+   "outcome": {
+    "value": {
+     "status": "BLOCKED_DEPENDENCY",
+     "required": true,
+     "provider": "native-process",
+     "requiredCapabilities": [
+      "filesystem"
+     ],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": [
+      "filesystem"
+     ],
+     "reason": "isolation provider does not enforce required capabilities: filesystem",
+     "attestation": {
+      "provider": "native-process",
+      "capabilities": {
+       "filesystem": false,
+       "network": false,
+       "credentials": false
+      },
+      "evidenceClass": "CODE_CONFIRMED",
+      "reason": "plain child_process execution provides no host containment guarantees"
+     }
+    }
+   }
+  },
+  {
+   "id": "decision-only-not-required",
+   "input": {
+    "id": "decision-only-not-required",
+    "op": "decisionOnly",
+    "requirement": {
+     "network": false
+    },
+    "provider": "native"
+   },
+   "outcome": {
+    "value": {
+     "status": "NOT_REQUIRED",
+     "required": false,
+     "provider": "native-process",
+     "requiredCapabilities": [],
+     "satisfiedCapabilities": [],
+     "missingCapabilities": []
+    }
+   }
+  }
+ ]
+}
