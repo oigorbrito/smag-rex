@@ -1,0 +1,2411 @@
+[
+ {
+  "id": "v-valid-empty",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": []
+  }
+ },
+ {
+  "id": "v-valid-pending-units",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "b",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [
+      "a"
+     ],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-null-mission",
+  "validate": null
+ },
+ {
+  "id": "v-array-mission",
+  "validate": []
+ },
+ {
+  "id": "v-unknown-mission-key",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [],
+   "extra": 1
+  }
+ },
+ {
+  "id": "v-action-history-null",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [],
+   "actionHistory": null
+  }
+ },
+ {
+  "id": "v-action-unknown-key",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [],
+   "actionHistory": [
+    {
+     "actionType": "X",
+     "missionId": "m1",
+     "workUnitId": "a",
+     "timestamp": "2026-01-01T00:00:00Z",
+     "previousState": "A",
+     "newState": "B",
+     "bogus": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-action-missing-type",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [],
+   "actionHistory": [
+    {
+     "missionId": "m1",
+     "workUnitId": "a",
+     "timestamp": "2026-01-01T00:00:00Z",
+     "previousState": "A",
+     "newState": "B"
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-action-actor-null",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [],
+   "actionHistory": [
+    {
+     "actionType": "X",
+     "missionId": "m1",
+     "workUnitId": "a",
+     "timestamp": "2026-01-01T00:00:00Z",
+     "actor": null,
+     "previousState": "A",
+     "newState": "B"
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-action-valid",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [],
+   "actionHistory": [
+    {
+     "actionType": "X",
+     "missionId": "m1",
+     "workUnitId": "a",
+     "timestamp": "2026-01-01T00:00:00Z",
+     "actor": "e",
+     "previousState": "A",
+     "newState": "B",
+     "reason": "r"
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-blank-mission-id",
+  "validate": {
+   "missionId": "   ",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": []
+  }
+ },
+ {
+  "id": "v-bad-created-at",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "not-a-date",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": []
+  }
+ },
+ {
+  "id": "v-bad-updated-at-month",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-13-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": []
+  }
+ },
+ {
+  "id": "v-unknown-status",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "DONE",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": []
+  }
+ },
+ {
+  "id": "v-status-array-value",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": [
+    "PENDING"
+   ],
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": []
+  }
+ },
+ {
+  "id": "v-continue-on-block-string",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": "no",
+   "workUnits": []
+  }
+ },
+ {
+  "id": "v-work-units-not-array",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": null
+  }
+ },
+ {
+  "id": "v-unit-not-object",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    null
+   ]
+  }
+ },
+ {
+  "id": "v-unit-unknown-key",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null,
+     "weird": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-duplicate-unit",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-attempts-fraction",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 1.5,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-attempts-negative",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": -1,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-attempts-absent",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-pass-attempts-zero",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "COMPLETED",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PASS",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": "2026-01-01T00:00:00Z",
+     "finalDecision": "PASS",
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-pass-no-timestamps",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "COMPLETED",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PASS",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": "PASS",
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-pass-wrong-decision",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "COMPLETED",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PASS",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": "2026-01-01T00:00:00Z",
+     "finalDecision": "BLOCKED",
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-failed-pass-decision",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "FAILED",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "FAILED",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": "2026-01-01T00:00:00Z",
+     "finalDecision": "PASS",
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-failed-null-decision",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "FAILED",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "FAILED",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": "2026-01-01T00:00:00Z",
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-blocked-no-reason",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "BLOCKED",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "BLOCKED",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-running-no-started",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "RUNNING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "RUNNING",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-running-zero-attempts",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "RUNNING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "RUNNING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-dependency-missing",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [
+      "zz"
+     ],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-dependency-non-string",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [
+      3
+     ],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-completed-with-pending",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "COMPLETED",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-failed-without-failed-unit",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "FAILED",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-blockers-without-blocked",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "COMPLETED_WITH_BLOCKERS",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-blockers-with-running",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "COMPLETED_WITH_BLOCKERS",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "RUNNING",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "b",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "BLOCKED",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": "x",
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-runtime-array",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": [],
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-trace-without-requirements",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null,
+     "trace": [
+      {
+       "requirementId": "r",
+       "acceptanceCriterionId": "c"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-requirement-duplicate",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null,
+     "requirements": [
+      {
+       "id": "r"
+      },
+      {
+       "id": "r"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-trace-unknown-requirement",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null,
+     "requirements": [
+      {
+       "id": "r",
+       "acceptanceCriteria": [
+        {
+         "id": "c"
+        }
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "requirementId": "x",
+       "acceptanceCriterionId": "c"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-pass-orphan-requirement",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "COMPLETED",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PASS",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": "2026-01-01T00:00:00Z",
+     "finalDecision": "PASS",
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null,
+     "requirements": [
+      {
+       "id": "r"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-pass-missing-required-evidence",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "COMPLETED",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PASS",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": "2026-01-01T00:00:00Z",
+     "finalDecision": "PASS",
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null,
+     "requirements": [
+      {
+       "id": "r",
+       "acceptanceCriteria": [
+        {
+         "id": "c",
+         "evidenceRequired": true
+        }
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "requirementId": "r",
+       "acceptanceCriterionId": "c"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-pass-with-evidence",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "COMPLETED",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PASS",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": "2026-01-01T00:00:00Z",
+     "finalDecision": "PASS",
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null,
+     "requirements": [
+      {
+       "id": "r",
+       "acceptanceCriteria": [
+        {
+         "id": "c",
+         "evidenceRequired": true
+        }
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "requirementId": "r",
+       "acceptanceCriterionId": "c",
+       "evidenceRef": "ev"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "v-pass-orphan-criterion",
+  "validate": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "COMPLETED",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PASS",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": "2026-01-01T00:00:00Z",
+     "finalDecision": "PASS",
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null,
+     "requirements": [
+      {
+       "id": "r",
+       "acceptanceCriteria": [
+        {
+         "id": "c"
+        }
+       ]
+      }
+     ],
+     "trace": [
+      {
+       "requirementId": "r",
+       "acceptanceCriterionId": "c2"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "create-two-units",
+  "create": {
+   "missionId": "m2",
+   "source": "github:x",
+   "workUnits": [
+    {
+     "workUnitId": "a"
+    },
+    {
+     "workUnitId": "b",
+     "dependencies": [
+      "a"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "create-missing-unit-id",
+  "create": {
+   "missionId": "m3",
+   "source": "s",
+   "workUnits": [
+    {
+     "task": "t"
+    }
+   ]
+  }
+ },
+ {
+  "id": "create-blank-mission-id",
+  "create": {
+   "missionId": "  ",
+   "source": "s",
+   "workUnits": []
+  }
+ },
+ {
+  "id": "create-options-continue",
+  "create": {
+   "missionId": "m4",
+   "source": "s",
+   "workUnits": [],
+   "options": {
+    "continueOnBlock": true
+   }
+  }
+ },
+ {
+  "id": "tx-pass-chain",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "b",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [
+      "a"
+     ],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "status"
+   },
+   {
+    "op": "next"
+   },
+   {
+    "op": "select",
+    "executor": "codex"
+   },
+   {
+    "op": "record",
+    "id": "a",
+    "result": {
+     "finalDecision": "PASS",
+     "evidencePackage": {
+      "evidenceRef": "ev-a"
+     },
+     "executor": "codex"
+    }
+   },
+   {
+    "op": "next"
+   },
+   {
+    "op": "select"
+   },
+   {
+    "op": "record",
+    "id": "b",
+    "result": {
+     "finalDecision": "PASS"
+    }
+   },
+   {
+    "op": "status"
+   },
+   {
+    "op": "select"
+   }
+  ]
+ },
+ {
+  "id": "tx-blocked-stops-without-continue",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "b",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "select"
+   },
+   {
+    "op": "record",
+    "id": "a",
+    "result": {
+     "finalDecision": "BLOCKED_BUDGET",
+     "reason": "over budget"
+    }
+   },
+   {
+    "op": "next"
+   },
+   {
+    "op": "status"
+   }
+  ]
+ },
+ {
+  "id": "tx-blocked-default-reason",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "select"
+   },
+   {
+    "op": "record",
+    "id": "a",
+    "result": {
+     "finalDecision": "BLOCKED"
+    }
+   }
+  ]
+ },
+ {
+  "id": "tx-continue-on-block-completes-with-blockers",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": true,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "b",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "select"
+   },
+   {
+    "op": "record",
+    "id": "a",
+    "result": {
+     "finalDecision": "BLOCKED",
+     "reason": "policy"
+    }
+   },
+   {
+    "op": "status"
+   },
+   {
+    "op": "select"
+   },
+   {
+    "op": "record",
+    "id": "b",
+    "result": {
+     "finalDecision": "PASS"
+    }
+   },
+   {
+    "op": "status"
+   }
+  ]
+ },
+ {
+  "id": "tx-pending-approval",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "select"
+   },
+   {
+    "op": "record",
+    "id": "a",
+    "result": {
+     "finalDecision": "PENDING_APPROVAL"
+    }
+   },
+   {
+    "op": "next"
+   }
+  ]
+ },
+ {
+  "id": "tx-internal-failure-marks-failed",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "b",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "select"
+   },
+   {
+    "op": "record",
+    "id": "a",
+    "result": {
+     "finalDecision": "INTERNAL_FAILURE",
+     "reason": "boom"
+    }
+   },
+   {
+    "op": "status"
+   }
+  ]
+ },
+ {
+  "id": "tx-select-none-eligible",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "COMPLETED",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PASS",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": "2026-01-01T00:00:00Z",
+     "finalDecision": "PASS",
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "select"
+   }
+  ]
+ },
+ {
+  "id": "tx-record-unknown-unit",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "record",
+    "id": "zz",
+    "result": {
+     "finalDecision": "PASS"
+    }
+   }
+  ]
+ },
+ {
+  "id": "tx-record-missing-decision-throws",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "select"
+   },
+   {
+    "op": "record",
+    "id": "a",
+    "result": {
+     "reason": "x"
+    }
+   }
+  ]
+ },
+ {
+  "id": "tx-reconcile-retry",
+  "seedFile": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "RUNNING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "RUNNING",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "load",
+    "id": "m1"
+   },
+   {
+    "op": "status"
+   },
+   {
+    "op": "reconcile",
+    "id": "a",
+    "action": "retry"
+   },
+   {
+    "op": "next"
+   }
+  ]
+ },
+ {
+  "id": "tx-reconcile-fail",
+  "seedFile": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "RUNNING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "RUNNING",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "load",
+    "id": "m1"
+   },
+   {
+    "op": "reconcile",
+    "id": "a",
+    "action": "fail"
+   }
+  ]
+ },
+ {
+  "id": "tx-reconcile-pass",
+  "seedFile": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "RUNNING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "RUNNING",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "load",
+    "id": "m1"
+   },
+   {
+    "op": "reconcile",
+    "id": "a",
+    "action": "pass"
+   }
+  ]
+ },
+ {
+  "id": "tx-reconcile-invalid-action",
+  "seedFile": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "RUNNING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "RUNNING",
+     "attempts": 1,
+     "executor": null,
+     "startedAt": "2026-01-01T00:00:00Z",
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "load",
+    "id": "m1"
+   },
+   {
+    "op": "reconcile",
+    "id": "a",
+    "action": "yolo"
+   }
+  ]
+ },
+ {
+  "id": "tx-reconcile-not-in-state",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "reconcile",
+    "id": "a",
+    "action": "retry"
+   }
+  ]
+ },
+ {
+  "id": "tx-load-invalid-id",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": []
+  },
+  "ops": [
+   {
+    "op": "load",
+    "id": "../escape"
+   }
+  ]
+ },
+ {
+  "id": "tx-save-roundtrip-no-temp-left",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": false,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "save"
+   },
+   {
+    "op": "load",
+    "id": "m1"
+   }
+  ]
+ },
+ {
+  "id": "tx-dependency-not-passed-skipped",
+  "mission": {
+   "missionId": "m1",
+   "createdAt": "2026-01-01T00:00:00Z",
+   "updatedAt": "2026-01-01T00:00:00Z",
+   "status": "PENDING",
+   "source": "test",
+   "continueOnBlock": true,
+   "workUnits": [
+    {
+     "workUnitId": "a",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    },
+    {
+     "workUnitId": "b",
+     "sourceRef": null,
+     "task": null,
+     "summary": null,
+     "status": "PENDING",
+     "attempts": 0,
+     "executor": null,
+     "startedAt": null,
+     "finishedAt": null,
+     "finalDecision": null,
+     "evidenceRef": null,
+     "blockerReason": null,
+     "dependencies": [
+      "a"
+     ],
+     "runtime": null,
+     "policy": null,
+     "budget": null,
+     "risk": null,
+     "approval": null,
+     "acceptance": null,
+     "promotionApproval": null,
+     "isolation": null
+    }
+   ]
+  },
+  "ops": [
+   {
+    "op": "select"
+   },
+   {
+    "op": "record",
+    "id": "a",
+    "result": {
+     "finalDecision": "BLOCKED",
+     "reason": "policy"
+    }
+   },
+   {
+    "op": "next"
+   }
+  ]
+ }
+]

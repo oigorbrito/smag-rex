@@ -219,8 +219,12 @@ def derive_child_capability_grant(parent_grant: Any, requested: Any = None) -> d
 
 
 def resolve_budget_gate(budget: Any) -> Any:
-    if budget is None:
+    # Source: `if (!budget) return null`. Any falsy value (undefined, null, 0, "", false) means no gate.
+    if not js_truthy(budget):
         return None
+    if not isinstance(budget, dict):
+        # Object.hasOwn / Object.keys on a non-object truthy value never reports an evaluated, passed or raw field.
+        return budget
     if "evaluated" in budget or "passed" in budget:
         return budget
     if any(key in RAW_BUDGET_KEYS for key in budget):
