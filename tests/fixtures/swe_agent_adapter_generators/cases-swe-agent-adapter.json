@@ -1,0 +1,755 @@
+[
+  {
+    "name": "submitted-valid-patch",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/src/a.txt b/src/a.txt\n--- a/src/a.txt\n+++ b/src/a.txt\n@@ -1,3 +1,3 @@\n one\n-two\n+TWO\n three\n",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "smag_view",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "submitted-missing-reobserve",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/src/a.txt b/src/a.txt\n--- a/src/a.txt\n+++ b/src/a.txt\n@@ -1,3 +1,3 @@\n one\n-two\n+TWO\n three\n",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "submitted-actions-fallback",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/src/a.txt b/src/a.txt\n--- a/src/a.txt\n+++ b/src/a.txt\n@@ -1,3 +1,3 @@\n one\n-two\n+TWO\n three\n",
+      "toolCalls": [],
+      "trajectory": {
+        "actions": [
+          "smag_view a",
+          {
+            "action": "smag_replace b"
+          },
+          "smag_view c",
+          {
+            "action": "submit"
+          }
+        ]
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "submitted-two-files",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n",
+      "src/b.txt": "alpha\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/src/a.txt b/src/a.txt\n--- a/src/a.txt\n+++ b/src/a.txt\n@@ -1,3 +1,3 @@\n one\n-two\n+TWO\n three\ndiff --git a/src/b.txt b/src/b.txt\n--- a/src/b.txt\n+++ b/src/b.txt\n@@ -1 +1 @@\n-alpha\n+beta\n",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "smag_view",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt",
+      "src/b.txt"
+    ]
+  },
+  {
+    "name": "submitted-empty-patch",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "smag_view",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "submitted-context-mismatch",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/src/a.txt b/src/a.txt\n--- a/src/a.txt\n+++ b/src/a.txt\n@@ -1,3 +1,3 @@\n ONE\n-two\n+TWO\n three\n",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "smag_view",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "submitted-removal-mismatch",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/src/a.txt b/src/a.txt\n--- a/src/a.txt\n+++ b/src/a.txt\n@@ -1,3 +1,3 @@\n one\n-xwo\n+TWO\n three\n",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "smag_view",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "submitted-hunk-count-mismatch",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/src/a.txt b/src/a.txt\n--- a/src/a.txt\n+++ b/src/a.txt\n@@ -1,2 +1,3 @@\n one\n-two\n+TWO\n three\n",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "smag_view",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "patch-path-escape",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/../x b/../x\n--- a/../x\n+++ b/../x\n@@ -1 +1 @@\n-a\n+b\n",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "smag_view",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "patch-rename-refused",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/src/a.txt b/src/b.txt\n--- a/src/a.txt\n+++ b/src/b.txt\n@@ -1 +1 @@\n-a\n+b\n",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "smag_view",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "patch-unsupported-hunk",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/src/a.txt b/src/a.txt\n@@ bogus @@\n-a\n+b\n",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "smag_view",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "patch-file-without-hunks",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/src/a.txt b/src/a.txt\n--- a/src/a.txt\n",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "smag_view",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "patch-path-not-normalized",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/src/./a.txt b/src/./a.txt\n--- a/src/./a.txt\n+++ b/src/./a.txt\n@@ -1 +1 @@\n-a\n+b\n",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "smag_view",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "bridge-forbidden-governance-field",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/src/a.txt b/src/a.txt\n--- a/src/a.txt\n+++ b/src/a.txt\n@@ -1,3 +1,3 @@\n one\n-two\n+TWO\n three\n",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "smag_view",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01",
+      "approval": true
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "bridge-outcome-null",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": null,
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "bridge-missing-exit-status",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "patch": "x"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "bridge-submitted-without-patch",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "toolCalls": []
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "cancelled-is-not-pass",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "cancelled",
+      "toolCalls": [
+        "smag_view"
+      ],
+      "trajectory": {
+        "actions": [
+          "smag_view a"
+        ]
+      },
+      "usage": null
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "timeout-keeps-error",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "timeout",
+      "error": "budget exceeded",
+      "toolCalls": []
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "failed-default-error-text",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "error",
+      "toolCalls": []
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "no-selected-files",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": []
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/src/a.txt b/src/a.txt\n--- a/src/a.txt\n+++ b/src/a.txt\n@@ -1,3 +1,3 @@\n one\n-two\n+TWO\n three\n",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "smag_view",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "harness-null",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": null,
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/src/a.txt b/src/a.txt\n--- a/src/a.txt\n+++ b/src/a.txt\n@@ -1,3 +1,3 @@\n one\n-two\n+TWO\n three\n",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "smag_view",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "invalid-selected-entries-skipped",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          null,
+          {
+            "path": "   "
+          },
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "cancelled",
+      "toolCalls": []
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ]
+  },
+  {
+    "name": "missing-cwd",
+    "files": {
+      "src/a.txt": "one\ntwo\nthree\n"
+    },
+    "harness": {
+      "repository": {
+        "selectedFiles": [
+          {
+            "path": "src/a.txt"
+          }
+        ]
+      }
+    },
+    "outcome": {
+      "exitStatus": "submitted",
+      "patch": "diff --git a/src/a.txt b/src/a.txt\n--- a/src/a.txt\n+++ b/src/a.txt\n@@ -1,3 +1,3 @@\n one\n-two\n+TWO\n three\n",
+      "toolCalls": [
+        "smag_view",
+        "smag_replace",
+        "smag_view",
+        "submit"
+      ],
+      "trajectory": {
+        "actions": []
+      },
+      "usage": {
+        "tokens": 10
+      },
+      "cost": "0.01"
+    },
+    "checkFiles": [
+      "src/a.txt"
+    ],
+    "noCwd": true
+  }
+]

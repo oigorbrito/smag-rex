@@ -1,0 +1,1188 @@
+[
+  {
+    "name": "observe-mutate-reobserve-submit",
+    "input": {
+      "name": "observe-mutate-reobserve-submit",
+      "actions": [
+        {
+          "command": "smag-read src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-read src/a.txt"
+        },
+        {
+          "command": "smag-submit"
+        }
+      ],
+      "outcome": {
+        "exitStatus": "Submitted"
+      }
+    },
+    "value": {
+      "exitStatus": "Submitted",
+      "harnessTrajectory": {
+        "observations": 2,
+        "mutations": 1,
+        "postMutationObservations": 1,
+        "events": [
+          {
+            "kind": "observation",
+            "command": "smag-read"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "observation",
+            "command": "smag-read"
+          },
+          {
+            "kind": "terminal",
+            "command": "smag-submit"
+          }
+        ]
+      },
+      "status": "PASS",
+      "usage": null,
+      "cost": "UNKNOWN_COST"
+    },
+    "brokerCalls": [
+      {
+        "command": "smag-read src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-read src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-submit",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "mutation-before-observation",
+    "input": {
+      "name": "mutation-before-observation",
+      "actions": [
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        }
+      ],
+      "outcome": {
+        "exitStatus": "Submitted"
+      }
+    },
+    "value": {
+      "$undef": true
+    },
+    "threw": "harness guard: repository observation is required before mutation",
+    "brokerCalls": []
+  },
+  {
+    "name": "submit-without-post-mutation-observation",
+    "input": {
+      "name": "submit-without-post-mutation-observation",
+      "actions": [
+        {
+          "command": "smag-read src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-submit"
+        }
+      ],
+      "outcome": {
+        "exitStatus": "Submitted"
+      }
+    },
+    "value": {
+      "$undef": true
+    },
+    "threw": "harness guard: post-mutation observation is required before submit",
+    "brokerCalls": [
+      {
+        "command": "smag-read src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "mutation-limit-exceeded",
+    "input": {
+      "name": "mutation-limit-exceeded",
+      "actions": [
+        {
+          "command": "smag-read src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        }
+      ],
+      "outcome": {
+        "exitStatus": "Submitted"
+      },
+      "harness": {
+        "limits": {
+          "maxMutations": 1
+        }
+      }
+    },
+    "value": {
+      "$undef": true
+    },
+    "threw": "harness guard: mutation limit exceeded",
+    "brokerCalls": [
+      {
+        "command": "smag-read src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "default-mutation-limit-is-24",
+    "input": {
+      "name": "default-mutation-limit-is-24",
+      "actions": [
+        {
+          "command": "smag-read src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        },
+        {
+          "command": "smag-read src/a.txt"
+        },
+        {
+          "command": "smag-submit"
+        }
+      ],
+      "outcome": {
+        "exitStatus": "Submitted"
+      }
+    },
+    "value": {
+      "exitStatus": "Submitted",
+      "harnessTrajectory": {
+        "observations": 2,
+        "mutations": 24,
+        "postMutationObservations": 1,
+        "events": [
+          {
+            "kind": "observation",
+            "command": "smag-read"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "mutation",
+            "command": "smag-replace-b64"
+          },
+          {
+            "kind": "observation",
+            "command": "smag-read"
+          },
+          {
+            "kind": "terminal",
+            "command": "smag-submit"
+          }
+        ]
+      },
+      "status": "PASS",
+      "usage": null,
+      "cost": "UNKNOWN_COST"
+    },
+    "brokerCalls": [
+      {
+        "command": "smag-read src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-replace-b64 src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-read src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-submit",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "failed-observation-does-not-count",
+    "input": {
+      "name": "failed-observation-does-not-count",
+      "actions": [
+        {
+          "command": "smag-read a",
+          "_ok": false
+        },
+        {
+          "command": "smag-replace-b64 src/a.txt"
+        }
+      ],
+      "outcome": {
+        "exitStatus": "Submitted"
+      },
+      "brokerResults": {
+        "smag-read a": {
+          "ok": false
+        }
+      }
+    },
+    "value": {
+      "$undef": true
+    },
+    "threw": "harness guard: repository observation is required before mutation",
+    "brokerCalls": [
+      {
+        "command": "smag-read a",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "invalid-action-command",
+    "input": {
+      "name": "invalid-action-command",
+      "actions": [
+        {
+          "command": "   "
+        }
+      ],
+      "outcome": {
+        "exitStatus": "Submitted"
+      }
+    },
+    "value": {
+      "$undef": true
+    },
+    "threw": "mini-swe action.command must be a non-empty string",
+    "brokerCalls": []
+  },
+  {
+    "name": "action-not-object",
+    "input": {
+      "name": "action-not-object",
+      "actions": [
+        null
+      ],
+      "outcome": {
+        "exitStatus": "Submitted"
+      }
+    },
+    "value": {
+      "$undef": true
+    },
+    "threw": "mini-swe action must be an object",
+    "brokerCalls": []
+  },
+  {
+    "name": "exit-cancelled-maps-to-CANCELLED",
+    "input": {
+      "name": "exit-cancelled-maps-to-CANCELLED",
+      "actions": [
+        {
+          "command": "smag-read src/a.txt"
+        }
+      ],
+      "outcome": {
+        "exitStatus": "Cancelled"
+      }
+    },
+    "value": {
+      "exitStatus": "Cancelled",
+      "harnessTrajectory": {
+        "observations": 1,
+        "mutations": 0,
+        "postMutationObservations": 0,
+        "events": [
+          {
+            "kind": "observation",
+            "command": "smag-read"
+          }
+        ]
+      },
+      "status": "CANCELLED",
+      "usage": null,
+      "cost": "UNKNOWN_COST"
+    },
+    "brokerCalls": [
+      {
+        "command": "smag-read src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "exit-timeout-maps-to-TIMEOUT",
+    "input": {
+      "name": "exit-timeout-maps-to-TIMEOUT",
+      "actions": [
+        {
+          "command": "smag-read src/a.txt"
+        }
+      ],
+      "outcome": {
+        "exitStatus": "Timeout",
+        "usage": {
+          "tokens": 3
+        },
+        "cost": "0.02"
+      }
+    },
+    "value": {
+      "exitStatus": "Timeout",
+      "usage": {
+        "tokens": 3
+      },
+      "cost": "0.02",
+      "harnessTrajectory": {
+        "observations": 1,
+        "mutations": 0,
+        "postMutationObservations": 0,
+        "events": [
+          {
+            "kind": "observation",
+            "command": "smag-read"
+          }
+        ]
+      },
+      "status": "TIMEOUT"
+    },
+    "brokerCalls": [
+      {
+        "command": "smag-read src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "exit-other-maps-to-FAILED",
+    "input": {
+      "name": "exit-other-maps-to-FAILED",
+      "actions": [
+        {
+          "command": "smag-read src/a.txt"
+        }
+      ],
+      "outcome": {
+        "exitStatus": "Error"
+      }
+    },
+    "value": {
+      "exitStatus": "Error",
+      "harnessTrajectory": {
+        "observations": 1,
+        "mutations": 0,
+        "postMutationObservations": 0,
+        "events": [
+          {
+            "kind": "observation",
+            "command": "smag-read"
+          }
+        ]
+      },
+      "status": "FAILED",
+      "usage": null,
+      "cost": "UNKNOWN_COST"
+    },
+    "brokerCalls": [
+      {
+        "command": "smag-read src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "explicit-status-overrides-exit",
+    "input": {
+      "name": "explicit-status-overrides-exit",
+      "actions": [
+        {
+          "command": "smag-read src/a.txt"
+        }
+      ],
+      "outcome": {
+        "exitStatus": "Error",
+        "status": "PASS"
+      }
+    },
+    "value": {
+      "exitStatus": "Error",
+      "status": "PASS",
+      "harnessTrajectory": {
+        "observations": 1,
+        "mutations": 0,
+        "postMutationObservations": 0,
+        "events": [
+          {
+            "kind": "observation",
+            "command": "smag-read"
+          }
+        ]
+      },
+      "usage": null,
+      "cost": "UNKNOWN_COST"
+    },
+    "brokerCalls": [
+      {
+        "command": "smag-read src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "null-outcome-still-normalised",
+    "input": {
+      "name": "null-outcome-still-normalised",
+      "actions": [
+        {
+          "command": "smag-read src/a.txt"
+        }
+      ],
+      "outcome": null,
+      "outcomeNull": true
+    },
+    "value": {
+      "harnessTrajectory": {
+        "observations": 1,
+        "mutations": 0,
+        "postMutationObservations": 0,
+        "events": [
+          {
+            "kind": "observation",
+            "command": "smag-read"
+          }
+        ]
+      },
+      "status": "FAILED",
+      "usage": null,
+      "cost": "UNKNOWN_COST"
+    },
+    "brokerCalls": [
+      {
+        "command": "smag-read src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "missing-cwd",
+    "input": {
+      "name": "missing-cwd",
+      "actions": [
+        {
+          "command": "smag-read src/a.txt"
+        }
+      ],
+      "outcome": {
+        "exitStatus": "Submitted"
+      },
+      "noCwd": true
+    },
+    "value": {
+      "$undef": true
+    },
+    "threw": "mini-swe execution requires SMAG staging cwd",
+    "brokerCalls": []
+  },
+  {
+    "name": "bridge-null",
+    "input": {
+      "name": "bridge-null",
+      "actions": [],
+      "outcome": {
+        "exitStatus": "Submitted"
+      },
+      "bridgeMode": "null"
+    },
+    "value": {
+      "$undef": true
+    },
+    "threw": "mini-swe bridge must be an object",
+    "brokerCalls": []
+  },
+  {
+    "name": "bridge-without-execute",
+    "input": {
+      "name": "bridge-without-execute",
+      "actions": [],
+      "outcome": {
+        "exitStatus": "Submitted"
+      },
+      "bridgeMode": "no-execute"
+    },
+    "value": {
+      "$undef": true
+    },
+    "threw": "mini-swe bridge must implement execute",
+    "brokerCalls": []
+  },
+  {
+    "name": "second-execution-is-independent",
+    "input": {
+      "name": "second-execution-is-independent",
+      "actions": [
+        {
+          "command": "smag-read src/a.txt"
+        },
+        {
+          "command": "smag-submit"
+        }
+      ],
+      "outcome": {
+        "exitStatus": "Submitted"
+      },
+      "twice": true
+    },
+    "value": {
+      "first": {
+        "exitStatus": "Submitted",
+        "harnessTrajectory": {
+          "observations": 1,
+          "mutations": 0,
+          "postMutationObservations": 0,
+          "events": [
+            {
+              "kind": "observation",
+              "command": "smag-read"
+            },
+            {
+              "kind": "terminal",
+              "command": "smag-submit"
+            }
+          ]
+        },
+        "status": "PASS",
+        "usage": null,
+        "cost": "UNKNOWN_COST"
+      },
+      "second": {
+        "exitStatus": "Submitted",
+        "harnessTrajectory": {
+          "observations": 1,
+          "mutations": 0,
+          "postMutationObservations": 0,
+          "events": [
+            {
+              "kind": "observation",
+              "command": "smag-read"
+            },
+            {
+              "kind": "terminal",
+              "command": "smag-submit"
+            }
+          ]
+        },
+        "status": "PASS",
+        "usage": null,
+        "cost": "UNKNOWN_COST"
+      }
+    },
+    "brokerCalls": [
+      {
+        "command": "smag-read src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-submit",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-read src/a.txt",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      },
+      {
+        "command": "smag-submit",
+        "cwd": ".",
+        "rootIsStaging": true,
+        "policy": {
+          "allow": [
+            "src/**"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "kind": "governed",
+    "name": "governed-subprocess-without-isolated-runner-refused",
+    "input": {
+      "name": "governed-subprocess-without-isolated-runner-refused",
+      "options": {
+        "allowedCommands": [
+          "echo"
+        ],
+        "model": "llama3"
+      }
+    },
+    "value": {
+      "$undef": true
+    },
+    "threw": "governed restricted mini-swe is virtual-capabilities-only; subprocess commands require an attested isolated shell runner"
+  },
+  {
+    "kind": "governed",
+    "name": "governed-restricted-construction",
+    "input": {
+      "name": "governed-restricted-construction",
+      "options": {
+        "allowedCommands": [],
+        "model": "llama3",
+        "provider": "ollama",
+        "version": "0.1.0"
+      }
+    },
+    "value": {
+      "identity": {
+        "id": "mini-swe",
+        "name": "mini-SWE-agent",
+        "version": "0.1.0",
+        "provider": "ollama",
+        "model": "llama3"
+      },
+      "capabilities": null
+    }
+  }
+]
