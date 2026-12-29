@@ -3572,6 +3572,198 @@
      }
     }
    ]
+  },
+  {
+   "id": "srr04-planner-runtime-mutation-with-rebuild-blocked",
+   "scenario": {
+    "id": "srr04-planner-runtime-mutation-with-rebuild-blocked",
+    "retry": {
+     "maxAttempts": 5,
+     "clock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "replan": "fn",
+     "runtimeRebuild": true,
+     "noProgress": {
+      "response": "REPLAN",
+      "maxReplans": 1
+     }
+    },
+    "input": {
+     "plannedInstructions": "old",
+     "runtime": {
+      "executorName": "codex",
+      "command": "codex",
+      "args": [
+       "exec",
+       "old"
+      ],
+      "env": {
+       "KEEP": "1",
+       "SMAG_TASK": "old"
+      },
+      "sensitiveValues": [
+       "sentinel"
+      ],
+      "timeoutMs": 5000
+     }
+    },
+    "attempts": [
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     },
+     {
+      "finalDecision": "RUNTIME_FAILED",
+      "reason": "same"
+     }
+    ],
+    "replan": {
+     "proposals": [
+      {
+       "changes": {
+        "plannedInstructions": "new plan",
+        "runtime": {
+         "command": "other",
+         "args": []
+        }
+       }
+      }
+     ]
+    }
+   },
+   "outcome": {
+    "value": {
+     "finalDecision": "BLOCKED",
+     "reason": "no-progress response failed after attempt 2: replan attempted to change authority-bearing or unsupported fields: runtime",
+     "retry": {
+      "finalDecision": "BLOCKED",
+      "reason": "no-progress response failed after attempt 2: replan attempted to change authority-bearing or unsupported fields: runtime",
+      "totalAttempts": 2,
+      "elapsedMs": 3,
+      "attempts": [
+       {
+        "attempt": 1,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 1,
+         "priorAttempts": 0,
+         "elapsedMsAtCompletion": 1,
+         "progressFingerprint": "253150b62186cbc057fb3a0ec9fcbdc0b6a3f2bebbbead35a2a8e04c1d7ec1b6"
+        }
+       },
+       {
+        "attempt": 2,
+        "finalDecision": "RUNTIME_FAILED",
+        "reason": "same",
+        "runtime": null,
+        "auditResult": null,
+        "stagingAcceptance": null,
+        "targetAcceptance": null,
+        "provenance": {
+         "attemptNumber": 2,
+         "priorAttempts": 1,
+         "elapsedMsAtCompletion": 2,
+         "progressFingerprint": "253150b62186cbc057fb3a0ec9fcbdc0b6a3f2bebbbead35a2a8e04c1d7ec1b6"
+        }
+       }
+      ],
+      "noProgressDetected": true,
+      "progressResponseFailed": true,
+      "progressState": {
+       "status": "NO_PROGRESS",
+       "blocked": true,
+       "reason": "identical progress fingerprint repeated 2 consecutive times",
+       "fingerprint": "253150b62186cbc057fb3a0ec9fcbdc0b6a3f2bebbbead35a2a8e04c1d7ec1b6",
+       "consecutiveIdentical": 2,
+       "maxConsecutiveIdentical": 2
+      },
+      "replanAuthorityViolation": true
+     }
+    }
+   },
+   "seenInputs": [
+    {
+     "attempt": 1,
+     "priorCount": 0,
+     "plannedInstructions": "old",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "executorName": "codex",
+      "command": "codex",
+      "args": [
+       "exec",
+       "old"
+      ],
+      "env": {
+       "KEEP": "1",
+       "SMAG_TASK": "old"
+      },
+      "sensitiveValues": [
+       "sentinel"
+      ],
+      "timeoutMs": 5000
+     }
+    },
+    {
+     "attempt": 2,
+     "priorCount": 1,
+     "plannedInstructions": "old",
+     "planningProfile": {
+      "$undef": true
+     },
+     "runtime": {
+      "executorName": "codex",
+      "command": "codex",
+      "args": [
+       "exec",
+       "old"
+      ],
+      "env": {
+       "KEEP": "1",
+       "SMAG_TASK": "old"
+      },
+      "sensitiveValues": [
+       "sentinel"
+      ],
+      "timeoutMs": 5000
+     }
+    }
+   ],
+   "replanCalls": [
+    {
+     "attempt": 2,
+     "priorCount": 2,
+     "replanNumber": 1,
+     "plannedInstructions": "old",
+     "progressState": {
+      "status": "NO_PROGRESS",
+      "blocked": true,
+      "reason": "identical progress fingerprint repeated 2 consecutive times",
+      "fingerprint": "253150b62186cbc057fb3a0ec9fcbdc0b6a3f2bebbbead35a2a8e04c1d7ec1b6",
+      "consecutiveIdentical": 2,
+      "maxConsecutiveIdentical": 2
+     }
+    }
+   ]
   }
  ]
 }
