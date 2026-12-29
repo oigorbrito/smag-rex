@@ -377,6 +377,16 @@ class CapabilityBoundary:
         raise BoundaryError("network capability is unsupported by this boundary")
 
 
+# The capability contract used by openhands_mcp_contract.py names these operations as in the source (listFiles, ...).
+# The aliases below make the Python boundary satisfy that contract directly; behaviour lives in the snake_case methods.
+CapabilityBoundary.listFiles = CapabilityBoundary.list_files
+CapabilityBoundary.readFile = CapabilityBoundary.read_file
+CapabilityBoundary.writeFile = CapabilityBoundary.write_file
+CapabilityBoundary.replaceText = CapabilityBoundary.replace_text
+CapabilityBoundary.runCommand = CapabilityBoundary.run_command
+CapabilityBoundary.networkRequest = CapabilityBoundary.network_request
+
+
 def _command_failure(command: str, argv: list, code: Optional[int], kind: str, stdout: str, stderr: str, message: str) -> dict:
     return {
         "ok": False,
