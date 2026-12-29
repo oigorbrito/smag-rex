@@ -1,0 +1,226 @@
+{
+ "generator": "executor-discovery.mjs probeCodex via PATH (stub executables), buildProbeInvocation, extractSemanticVersionLine",
+ "rows": [
+  {
+   "id": "probe-ready",
+   "path": "<STUBS>/ok",
+   "outcome": {
+    "id": "codex",
+    "name": "Codex CLI",
+    "command": "codex",
+    "status": "READY",
+    "version": "codex-cli 0.9.1",
+    "reason": null
+   }
+  },
+  {
+   "id": "probe-nonzero",
+   "path": "<STUBS>/nonzero",
+   "outcome": {
+    "id": "codex",
+    "name": "Codex CLI",
+    "command": "codex",
+    "status": "INSTALLED",
+    "version": "codex 0.0.1",
+    "reason": "codex returned non-zero"
+   }
+  },
+  {
+   "id": "probe-missing",
+   "path": "<STUBS>/missing",
+   "outcome": {
+    "id": "codex",
+    "name": "Codex CLI",
+    "command": "codex",
+    "status": "NOT_INSTALLED",
+    "version": null,
+    "reason": "codex not found"
+   }
+  },
+  {
+   "id": "probe-not-executable",
+   "path": "<STUBS>/notexec",
+   "outcome": {
+    "id": "codex",
+    "name": "Codex CLI",
+    "command": "codex",
+    "status": "NOT_INSTALLED",
+    "version": null,
+    "reason": "codex not found"
+   }
+  },
+  {
+   "id": "invocation-posix",
+   "kind": "fn",
+   "input": [
+    "codex",
+    [
+     "--version"
+    ],
+    {
+     "platform": "linux"
+    }
+   ],
+   "outcome": {
+    "file": "codex",
+    "args": [
+     "--version"
+    ]
+   }
+  },
+  {
+   "id": "invocation-win-default-comspec",
+   "kind": "fn",
+   "input": [
+    "codex",
+    [
+     "--version"
+    ],
+    {
+     "platform": "win32",
+     "env": {}
+    }
+   ],
+   "outcome": {
+    "file": "cmd.exe",
+    "args": [
+     "/d",
+     "/s",
+     "/c",
+     "codex --version"
+    ]
+   }
+  },
+  {
+   "id": "invocation-win-comspec-env",
+   "kind": "fn",
+   "input": [
+    "codex",
+    [
+     "--version"
+    ],
+    {
+     "platform": "win32",
+     "env": {
+      "ComSpec": "C:\\Windows\\cmd.exe"
+     }
+    }
+   ],
+   "outcome": {
+    "file": "C:\\Windows\\cmd.exe",
+    "args": [
+     "/d",
+     "/s",
+     "/c",
+     "codex --version"
+    ]
+   }
+  },
+  {
+   "id": "invocation-win-comspec-lowercase",
+   "kind": "fn",
+   "input": [
+    "codex",
+    [
+     "--version"
+    ],
+    {
+     "platform": "win32",
+     "env": {
+      "COMSPEC": "D:\\cmd.exe"
+     }
+    }
+   ],
+   "outcome": {
+    "file": "D:\\cmd.exe",
+    "args": [
+     "/d",
+     "/s",
+     "/c",
+     "codex --version"
+    ]
+   }
+  },
+  {
+   "id": "semver:\"1.2.3\"",
+   "kind": "fn",
+   "input": "1.2.3",
+   "outcome": {
+    "kind": "resolved",
+    "value": "1.2.3"
+   }
+  },
+  {
+   "id": "semver:\"x\\n1.2.3\\n\"",
+   "kind": "fn",
+   "input": "x\n1.2.3\n",
+   "outcome": {
+    "kind": "resolved",
+    "value": "1.2.3"
+   }
+  },
+  {
+   "id": "semver:\"v1.2.3\"",
+   "kind": "fn",
+   "input": "v1.2.3",
+   "outcome": {
+    "kind": "resolved",
+    "value": null
+   }
+  },
+  {
+   "id": "semver:\"1.2.3-rc.1+build.5\\n\"",
+   "kind": "fn",
+   "input": "1.2.3-rc.1+build.5\n",
+   "outcome": {
+    "kind": "resolved",
+    "value": null
+   }
+  },
+  {
+   "id": "semver:\"1.2\\n\"",
+   "kind": "fn",
+   "input": "1.2\n",
+   "outcome": {
+    "kind": "resolved",
+    "value": null
+   }
+  },
+  {
+   "id": "semver:\"\"",
+   "kind": "fn",
+   "input": "",
+   "outcome": {
+    "kind": "resolved",
+    "value": null
+   }
+  },
+  {
+   "id": "semver:null",
+   "kind": "fn",
+   "input": null,
+   "outcome": {
+    "kind": "resolved",
+    "value": null
+   }
+  },
+  {
+   "id": "semver:null",
+   "kind": "fn",
+   "input": null,
+   "outcome": {
+    "kind": "resolved",
+    "value": null
+   }
+  },
+  {
+   "id": "semver:\"  4.5.6  \\r\\n junk\\n\"",
+   "kind": "fn",
+   "input": "  4.5.6  \r\n junk\n",
+   "outcome": {
+    "kind": "resolved",
+    "value": "4.5.6"
+   }
+  }
+ ]
+}
