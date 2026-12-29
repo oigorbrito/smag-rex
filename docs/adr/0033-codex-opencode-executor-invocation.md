@@ -15,10 +15,12 @@ invocation were not ported. Without them no code path launches `codex exec` or `
   (`mini-swe`, `swe-agent`, `agy`, the generic default) raise `ValueError`. `smag-native` stays unavailable, as in source.
 - `build_process_executor_adapter` wraps the runtime in the existing `ProcessExecutorAdapter` (ADR-0005 contract). Its
   default run is `supervise._default_run`, the run supervise already uses for `run_process`. No new run wrapper.
-- Cancellation is not wired on this path: `_default_run` passes no signal, so cancelling the adapter does not stop the
-  child. This is the same gap as supervise's default run. Closing it means passing a signal that `run_process` accepts.
-- A first version added `on_abort` to the shared contract `Signal` and wrote its own run wrapper. It was reverted: the
-  change was needed only by that wrapper, and the duplicate run repeated `_default_run`.
+- Cancellation is wired: `Signal.on_abort` (the AbortSignal `abort` listener) lets `run_process` kill the child, and
+  `supervise._default_run` now passes the payload's signal (donor `supervise.mjs` passes `runtime.signal`). Without a
+  signal in the payload the behaviour is unchanged. Test: `ExecutorCancellationTest` (a sleeping stub is cancelled and is
+  not a PASS). Mutation (signal pass-through removed) makes it error on timeout.
+- An earlier version wrote its own run wrapper and was reduced to the existing `_default_run`. `on_abort` is now back,
+  because cancellation needs it; it is additive and no existing path registers a callback.
 
 ## Evidence
 

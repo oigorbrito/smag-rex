@@ -66,3 +66,27 @@ class ExecutorInvocationTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(sys.platform.startswith("linux") or sys.platform == "darwin", "POSIX stub executables")
+class ExecutorCancellationTest(unittest.TestCase):
+    def test_cancel_stops_the_child_and_is_not_a_pass(self):
+        import time
+        tmp = tempfile.mkdtemp(prefix="exec-cancel-")
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        executor = {"id": "codex", "version": "0.0.0-stub", "command": str(STUBS / "sleep-ok" / "codex")}
+        runtime = build_executor_runtime(executor, "t", {})
+
+        async def scenario():
+            adapter = build_process_executor_adapter(executor, runtime)
+            await adapter.prepare({})
+            await adapter.build({})
+            task = asyncio.ensure_future(adapter.execute({"cwd": tmp, "timeoutMs": 60000}))
+            await asyncio.sleep(0.3)
+            adapter.cancel("operator requested")
+            return await asyncio.wait_for(task, timeout=10)
+
+        started = time.monotonic()
+        out = asyncio.run(scenario())
+        self.assertLess(time.monotonic() - started, 10)
+        self.assertNotEqual(out["status"], "PASS", out)

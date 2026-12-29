@@ -575,6 +575,7 @@ async def _default_run(payload: dict) -> dict:
         timeout_ms=nullish(payload.get("timeoutMs"), 0),
         sensitive_env_keys=payload.get("sensitiveEnvKeys"),
         sensitive_values=payload.get("sensitiveValues"),
+        signal=payload.get("signal"),
         on_event=payload.get("onEvent"),
     )
 
